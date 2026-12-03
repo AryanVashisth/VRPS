@@ -48,7 +48,8 @@ function pickMetrics(mod) {
 }
 
 window.openModule = function openModule(id) {
-  if (id === "overview") selectOverview();
+  if (id === "live") window.selectLive();
+  else if (id === "overview") selectOverview();
   else selectModule(id);
 };
 
@@ -60,6 +61,13 @@ function renderNav() {
     <span class="meta"><span class="pill">${state.modules.length} modules</span></span>
   </button>`;
   els.list.appendChild(overviewLi);
+
+  const liveLi = document.createElement("li");
+  liveLi.innerHTML = `<button type="button" class="module-btn" data-id="live" aria-current="${state.current === "live" ? "true" : "false"}" onclick="openModule('live')">
+    <span class="name">Live feed</span>
+    <span class="meta"><span class="pill" id="navLivePill">serial</span></span>
+  </button>`;
+  els.list.appendChild(liveLi);
 
   for (const mod of state.modules) {
     const li = document.createElement("li");
@@ -91,6 +99,7 @@ function renderOverview() {
 
 function selectOverview() {
   state.current = null;
+  window.hideLive && window.hideLive();
   els.overview.classList.add("active");
   els.overview.hidden = false;
   els.workGrid.hidden = true;
@@ -103,6 +112,7 @@ function selectModule(id) {
   const mod = state.modules.find((m) => m.id === id);
   if (!mod) return;
   state.current = id;
+  window.hideLive && window.hideLive();
   els.overview.classList.remove("active");
   els.overview.hidden = true;
   els.workGrid.hidden = false;

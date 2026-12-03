@@ -540,3 +540,37 @@ textarea {
     padding: 1rem;
   }
 }
+
+/* ---- live feed ---- */
+.live { display: grid; gap: 1rem; }
+.live[hidden] { display: none !important; }
+.live-bar { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; padding: 0.7rem 0.9rem; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+.live-bar .btn { margin-left: auto; }
+.link { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; }
+.link .dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--muted); }
+.link[data-state="connected"] .dot, .link[data-state="replay"] .dot, .link[data-state="tailing"] .dot { background: var(--ok); }
+.link[data-state="reconnecting"] .dot, .link[data-state="no_port"] .dot, .link[data-state="waiting_for_file"] .dot { background: var(--warn); }
+.link[data-state="offline"] .dot { background: var(--bad); }
+.live-stats { display: flex; gap: 1.1rem; color: var(--muted); font-size: 0.85rem; }
+.live-stats b { color: var(--ink); font-family: var(--mono); font-weight: 500; }
+.live-cols { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1rem; }
+@media (max-width: 960px) { .live-cols { grid-template-columns: 1fr; } }
+.mono { font-family: var(--mono); font-size: 0.82rem; }
+.strong { font-weight: 500; color: var(--ink); }
+.note-line { margin: 0.7rem 0 0; font-size: 0.8rem; color: var(--warn); }
+.pill.bad { background: #f0dcd6; color: var(--bad); border-color: #dfbcb2; }
+.empty { color: var(--muted); text-align: center; padding: 1rem; }
+.pred { padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
+.pred:last-child { border-bottom: 0; }
+.pred-name { font-size: 0.78rem; color: var(--muted); }
+.pred-label { font-size: 1.35rem; font-weight: 600; margin: 0.1rem 0; }
+.pred-state { font-size: 0.85rem; color: var(--ink-soft); }
+.pred.wait .pred-state { color: var(--muted); }
+.srcs { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.45rem; }
+.src { font-family: var(--mono); font-size: 0.7rem; padding: 0.1rem 0.4rem; border: 1px solid var(--line); border-radius: 3px; color: var(--muted); }
+.src.live { color: var(--ok); border-color: #b5cfbf; }
+.src.manual { color: var(--accent-ink); border-color: #e0c3a6; }
+.manual-group { margin-bottom: 1rem; }
+.manual-title { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.4rem; }
+#liveLines .line { max-width: 34rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#liveLines tr.rejected .line { color: var(--muted); }

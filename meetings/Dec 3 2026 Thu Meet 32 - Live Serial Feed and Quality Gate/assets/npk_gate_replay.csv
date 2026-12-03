@@ -1,0 +1,213 @@
+area,i,N,P,K,flag,status,reason,stable
+Herbal garden,0,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,1,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,2,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,3,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,4,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,5,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,6,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,7,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,8,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,9,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,10,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,11,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,12,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,13,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,14,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,15,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,16,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,17,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,18,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,19,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,20,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,21,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,22,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,23,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,24,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,25,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,26,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,27,0.0,0.0,1.0,0,rejected,device_flag,
+Herbal garden,28,0.0,1.0,2.0,0,rejected,device_flag,
+Herbal garden,29,1.0,2.0,4.0,1,accepted,,
+Herbal garden,30,1.0,2.0,4.0,1,accepted,,
+Herbal garden,31,1.0,2.0,3.0,1,accepted,,
+Herbal garden,32,0.0,1.0,2.0,0,rejected,device_flag,
+Herbal garden,33,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,34,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,35,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,36,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,37,0.0,0.0,1.0,0,rejected,device_flag,
+Herbal garden,38,1.0,2.0,5.0,1,accepted,,
+Herbal garden,39,2.0,3.0,8.0,1,accepted,,1.0
+Herbal garden,40,5.0,7.0,15.0,1,accepted,,
+Herbal garden,41,7.0,10.0,21.0,1,accepted,,
+Herbal garden,42,9.0,14.0,30.0,1,accepted,,
+Herbal garden,43,10.0,14.0,29.0,1,accepted,,
+Herbal garden,44,9.0,13.0,27.0,1,accepted,,
+Herbal garden,45,9.0,12.0,26.0,1,accepted,,
+Herbal garden,46,10.0,15.0,31.0,1,accepted,,9.0
+Herbal garden,47,13.0,19.0,38.0,1,accepted,,
+Herbal garden,48,15.0,22.0,45.0,1,accepted,,
+Herbal garden,49,16.0,23.0,47.0,1,accepted,,
+Herbal garden,50,17.0,24.0,46.0,1,accepted,,
+Herbal garden,51,13.0,18.0,35.0,1,accepted,,
+Herbal garden,52,11.0,16.0,32.0,1,accepted,,
+Herbal garden,53,11.0,16.0,35.0,1,accepted,,
+Herbal garden,54,16.0,23.0,48.0,1,accepted,,
+Herbal garden,55,19.0,26.0,53.0,1,accepted,,
+Herbal garden,56,19.0,27.0,54.0,1,accepted,,
+Herbal garden,57,19.0,27.0,54.0,1,accepted,,
+Herbal garden,58,19.0,27.0,55.0,1,accepted,,
+Herbal garden,59,19.0,27.0,55.0,1,accepted,,19.0
+Herbal garden,60,19.0,27.0,55.0,1,accepted,,19.0
+Herbal garden,61,19.0,27.0,55.0,1,accepted,,19.0
+Herbal garden,62,19.0,27.0,55.0,1,accepted,,19.0
+Herbal garden,63,17.0,24.0,46.0,1,accepted,,19.0
+Herbal garden,64,12.0,16.0,29.0,1,accepted,,
+Herbal garden,65,6.0,6.0,9.0,1,accepted,,
+Herbal garden,66,0.0,0.0,0.0,0,rejected,device_flag,
+Herbal garden,67,0.0,0.0,0.0,0,rejected,device_flag,
+Temple opp side,0,0.0,0.0,0.0,0,rejected,device_flag,
+Temple opp side,1,0.0,0.0,0.0,0,rejected,device_flag,
+Temple opp side,2,0.0,0.0,0.0,0,rejected,device_flag,
+Temple opp side,3,0.0,0.0,0.0,0,rejected,device_flag,
+Temple opp side,4,0.0,0.0,0.0,0,rejected,device_flag,
+Temple opp side,5,0.0,0.0,0.0,0,rejected,device_flag,
+Temple opp side,6,0.0,0.0,0.0,0,rejected,device_flag,
+Temple opp side,7,0.0,0.0,0.0,0,rejected,device_flag,
+Temple opp side,8,0.0,0.0,0.0,0,rejected,device_flag,
+Temple opp side,9,0.0,0.0,0.0,0,rejected,device_flag,
+Temple opp side,10,0.0,1.0,3.0,0,rejected,device_flag,
+Temple opp side,11,8.0,12.0,31.0,1,accepted,,
+Temple opp side,12,11.0,16.0,32.0,1,accepted,,
+Temple opp side,13,11.0,16.0,31.0,1,accepted,,
+Temple opp side,14,6.0,8.0,10.0,1,accepted,,
+Temple opp side,15,0.0,0.0,0.0,0,rejected,device_flag,
+Temple opp side,16,0.0,0.0,0.0,0,rejected,device_flag,
+Temple opp side,17,0.0,0.0,0.0,0,rejected,device_flag,
+Temple opp side,18,0.0,1.0,4.0,0,rejected,device_flag,
+Temple opp side,19,5.0,7.0,17.0,1,accepted,,
+Temple opp side,20,9.0,14.0,29.0,1,accepted,,
+Temple opp side,21,13.0,19.0,40.0,1,accepted,,
+Temple opp side,22,14.0,20.0,41.0,1,accepted,,
+Temple opp side,23,14.0,20.0,41.0,1,accepted,,
+Temple opp side,24,14.0,20.0,41.0,1,accepted,,
+Temple opp side,25,14.0,20.0,41.0,1,accepted,,14.0
+Temple opp side,26,14.0,20.0,41.0,1,accepted,,14.0
+Temple opp side,27,14.0,20.0,41.0,1,accepted,,14.0
+Temple opp side,28,14.0,20.0,42.0,1,accepted,,14.0
+Temple opp side,29,15.0,21.0,42.0,1,accepted,,14.0
+Temple opp side,30,15.0,21.0,43.0,1,accepted,,14.0
+Temple opp side,31,15.0,21.0,43.0,1,accepted,,15.0
+Temple opp side,32,15.0,21.0,44.0,1,accepted,,15.0
+Temple opp side,33,15.0,22.0,44.0,1,accepted,,15.0
+Temple opp side,34,15.0,22.0,44.0,1,accepted,,15.0
+Temple opp side,35,15.0,22.0,44.0,1,accepted,,15.0
+Temple opp side,36,15.0,22.0,44.0,1,accepted,,15.0
+Temple opp side,37,15.0,22.0,44.0,1,accepted,,15.0
+Temple opp side,38,15.0,22.0,44.0,1,accepted,,15.0
+Temple opp side,39,15.0,22.0,44.0,1,accepted,,15.0
+Temple opp side,40,15.0,22.0,44.0,1,accepted,,15.0
+Red stairs,0,41.0,57.0,117.0,1,accepted,,
+Red stairs,1,43.0,61.0,122.0,1,accepted,,
+Red stairs,2,43.0,61.0,122.0,1,accepted,,
+Red stairs,3,43.0,61.0,122.0,1,accepted,,
+Red stairs,4,43.0,61.0,123.0,1,accepted,,43.0
+Red stairs,5,43.0,61.0,122.0,1,accepted,,43.0
+Red stairs,6,43.0,61.0,122.0,1,accepted,,43.0
+Red stairs,7,43.0,61.0,122.0,1,accepted,,43.0
+Red stairs,8,43.0,61.0,123.0,1,accepted,,43.0
+Red stairs,9,43.0,61.0,123.0,1,accepted,,43.0
+Red stairs,10,43.0,61.0,123.0,1,accepted,,43.0
+Red stairs,11,43.0,61.0,123.0,1,accepted,,43.0
+Red stairs,12,44.0,61.0,123.0,1,accepted,,43.0
+Red stairs,13,44.0,61.0,123.0,1,accepted,,43.0
+Red stairs,14,44.0,61.0,123.0,1,accepted,,44.0
+Red stairs,15,44.0,61.0,123.0,1,accepted,,44.0
+Red stairs,16,44.0,61.0,123.0,1,accepted,,44.0
+Red stairs,17,41.0,56.0,111.0,1,accepted,,44.0
+Red stairs,18,35.0,48.0,96.0,1,accepted,,
+Red stairs,19,32.0,45.0,91.0,0,rejected,device_flag,
+Red stairs,20,38.0,54.0,111.0,1,accepted,,
+Red stairs,21,42.0,60.0,120.0,1,accepted,,
+Red stairs,22,43.0,61.0,122.0,1,accepted,,
+Red stairs,23,41.0,56.0,111.0,1,accepted,,
+Red stairs,24,34.0,47.0,90.0,1,accepted,,
+Red stairs,25,15.0,12.0,25.0,0,rejected,device_flag,
+Infront of A block,0,14.0,20.0,41.0,1,accepted,,
+Infront of A block,1,17.0,24.0,48.0,1,accepted,,
+Infront of A block,2,17.0,24.0,49.0,1,accepted,,
+Infront of A block,3,17.0,24.0,49.0,1,accepted,,
+Infront of A block,4,17.0,25.0,50.0,1,accepted,,
+Infront of A block,5,18.0,25.0,50.0,1,accepted,,17.0
+Infront of A block,6,18.0,25.0,51.0,1,accepted,,17.0
+Infront of A block,7,18.0,25.0,51.0,1,accepted,,18.0
+Infront of A block,8,18.0,25.0,51.0,1,accepted,,18.0
+Infront of A block,9,18.0,25.0,51.0,1,accepted,,18.0
+Infront of A block,10,18.0,25.0,51.0,1,accepted,,18.0
+Infront of A block,11,18.0,25.0,51.0,1,accepted,,18.0
+Infront of A block,12,18.0,25.0,51.0,1,accepted,,18.0
+Infront of A block,13,18.0,25.0,51.0,1,accepted,,18.0
+Infront of A block,14,18.0,26.0,52.0,1,accepted,,18.0
+Infront of A block,15,18.0,26.0,52.0,1,accepted,,18.0
+Infront of A block,16,18.0,26.0,52.0,1,accepted,,18.0
+Infront of A block,17,18.0,26.0,52.0,1,accepted,,18.0
+Infront of A block,18,18.0,26.0,52.0,1,accepted,,18.0
+Infront of A block,19,18.0,26.0,52.0,1,accepted,,18.0
+Infront of A block,20,18.0,26.0,52.0,1,accepted,,18.0
+Infront of A block,21,18.0,26.0,52.0,1,accepted,,18.0
+Infront of A block,22,18.0,26.0,52.0,1,accepted,,18.0
+Infront of A block,23,18.0,26.0,52.0,1,accepted,,18.0
+Infront of A block,24,18.0,26.0,52.0,1,accepted,,18.0
+Infront of A block,25,18.0,26.0,52.0,1,accepted,,18.0
+Infront of A block,26,18.0,26.0,52.0,1,accepted,,18.0
+Infront of A block,27,18.0,26.0,52.0,1,accepted,,18.0
+Infront of A block,28,18.0,26.0,52.0,1,accepted,,18.0
+Temple inside,0,0.0,0.0,0.0,0,rejected,device_flag,
+Temple inside,1,0.0,0.0,0.0,0,rejected,device_flag,
+Temple inside,2,5.0,9.0,21.0,1,accepted,,
+Temple inside,3,13.0,18.0,40.0,1,accepted,,
+Temple inside,4,18.0,27.0,56.0,1,accepted,,
+Temple inside,5,21.0,29.0,59.0,1,accepted,,
+Temple inside,6,21.0,30.0,60.0,1,accepted,,
+Temple inside,7,21.0,30.0,60.0,1,accepted,,
+Temple inside,8,21.0,30.0,60.0,1,accepted,,
+Temple inside,9,21.0,30.0,61.0,1,accepted,,21.0
+Temple inside,10,21.0,30.0,61.0,1,accepted,,21.0
+Temple inside,11,21.0,30.0,61.0,1,accepted,,21.0
+Temple inside,12,21.0,30.0,61.0,1,accepted,,21.0
+Temple inside,13,22.0,30.0,61.0,1,accepted,,21.0
+Temple inside,14,22.0,30.0,61.0,1,accepted,,21.0
+Temple inside,15,22.0,31.0,62.0,1,accepted,,22.0
+Temple inside,16,22.0,31.0,62.0,1,accepted,,22.0
+Temple inside,17,22.0,31.0,62.0,1,accepted,,22.0
+Temple inside,18,22.0,31.0,62.0,1,accepted,,22.0
+C block,0,3.0,6.0,17.0,0,rejected,device_flag,
+C block,1,10.0,16.0,36.0,1,accepted,,
+C block,2,17.0,25.0,51.0,1,accepted,,
+C block,3,21.0,29.0,59.0,1,accepted,,
+C block,4,21.0,30.0,60.0,1,accepted,,
+C block,5,21.0,30.0,60.0,1,accepted,,
+C block,6,21.0,30.0,60.0,1,accepted,,
+C block,7,21.0,30.0,60.0,1,accepted,,21.0
+C block,8,21.0,30.0,60.0,1,accepted,,21.0
+C block,9,21.0,30.0,60.0,1,accepted,,21.0
+C block,10,21.0,30.0,60.0,1,accepted,,21.0
+C block,11,21.0,30.0,60.0,1,accepted,,21.0
+C block,12,21.0,30.0,61.0,1,accepted,,21.0
+C block,13,21.0,30.0,61.0,1,accepted,,21.0
+C block,14,21.0,30.0,61.0,1,accepted,,21.0
+C block,15,21.0,30.0,61.0,1,accepted,,21.0
+C block,16,22.0,30.0,61.0,1,accepted,,21.0
+C block,17,22.0,31.0,62.0,1,accepted,,21.0
+C block,18,22.0,31.0,64.0,1,accepted,,22.0
+C block,19,23.0,32.0,65.0,1,accepted,,22.0
+C block,20,23.0,32.0,66.0,1,accepted,,22.0
+C block,21,23.0,33.0,66.0,1,accepted,,23.0
+C block,22,23.0,33.0,66.0,1,accepted,,23.0
+C block,23,23.0,33.0,66.0,1,accepted,,23.0
+C block,24,23.0,33.0,66.0,1,accepted,,23.0
+C block,25,23.0,33.0,66.0,1,accepted,,23.0
+C block,26,23.0,33.0,66.0,1,accepted,,23.0
+C block,27,23.0,33.0,66.0,1,accepted,,23.0
+C block,28,23.0,33.0,66.0,1,accepted,,23.0

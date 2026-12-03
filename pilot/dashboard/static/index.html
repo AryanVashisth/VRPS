@@ -56,6 +56,25 @@
         </div>
       </section>
 
+      <section class="live" id="livePanel" hidden>
+        <div class="live-bar">
+          <div class="link" id="liveLink"><span class="dot"></span><span id="liveLinkText">waiting for bridge</span></div>
+          <div class="live-stats" id="liveStats"></div>
+          <button type="button" class="btn" onclick="liveReset()">Reset session</button>
+        </div>
+        <div class="panel">
+          <header><h2>Sensor values</h2><span class="pill" id="liveArea">no site yet</span></header>
+          <div class="body"><table class="stack-table" id="liveVars"><thead><tr><th>Variable</th><th>Latest raw</th><th>Stable value</th><th>State</th><th>Age</th></tr></thead><tbody></tbody></table>
+          <p class="note-line" id="liveUnit"></p></div>
+        </div>
+        <div class="live-cols">
+          <div class="panel"><header><h2>Predictions from live values</h2></header><div class="body" id="livePreds"></div></div>
+          <div class="panel"><header><h2>Fields no sensor fills yet</h2></header><div class="body" id="liveManual"></div></div>
+        </div>
+        <div class="panel"><header><h2>Incoming lines</h2><span class="pill" id="liveReject"></span></header>
+          <div class="body"><table class="stack-table" id="liveLines"><tbody></tbody></table></div></div>
+      </section>
+
       <section class="grid" id="workGrid" hidden>
         <div class="panel">
           <header>
@@ -102,5 +121,6 @@
     </main>
   </div>
   <script src="/static/app.js"></script>
+  <script src="/static/live.js"></script>
 </body>
 </html>

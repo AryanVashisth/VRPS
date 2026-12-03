@@ -1,0 +1,17 @@
+sensor_id,variable,unit_on_device,schema_feature,module,conversion,quality_rule,status,notes
+npk_probe_campus,Nitrogen,probe reading (unit TBD — ask hardware owner),N,module_01_soil_fertility,blocked until unit confirmed vs SHC kg/ha,Quality Flag==1; discard all-zero settle rows,partial,Present in NPK LOG.csv; 6 campus areas
+npk_probe_campus,Phosphorous,probe reading (unit TBD),P,module_01_soil_fertility,blocked until unit confirmed,Quality Flag==1; discard zeros,partial,Spelling Phosphorous matches intern log
+npk_probe_campus,Potassium,probe reading (unit TBD),K,module_01_soil_fertility,blocked until unit confirmed,Quality Flag==1; discard zeros,partial,Red stairs K up to 123 — review as outlier site
+none,ph,—,ph,module_01_soil_fertility,no campus sensor in shared logs,—,blocked,Need pH probe or lab for Friday live trial
+none,ec,—,ec,module_01_soil_fertility,no sensor,—,blocked,ONNX imputer can take NaN; do not invent
+none,oc,—,oc,module_01_soil_fertility,no sensor,—,blocked,
+none,S,—,S,module_01_soil_fertility,no sensor,—,blocked,
+none,zn,—,zn,module_01_soil_fertility,no sensor,—,blocked,
+none,fe,—,fe,module_01_soil_fertility,no sensor,—,blocked,
+none,cu,—,cu,module_01_soil_fertility,no sensor,—,blocked,
+none,Mn,—,Mn,module_01_soil_fertility,no sensor,—,blocked,
+none,B,—,B,module_01_soil_fertility,no sensor,—,blocked,
+dht22_campus,Temperature,C,Temperature,module_03_crop_recommendation,direct if Celsius confirmed,quality_flag==1; flag RH spikes,mapped,DHT22_readings.csv; no Area/Timestamp columns
+dht22_campus,Humidity,%RH,Humidity,module_03_crop_recommendation,direct,quality_flag==1; review RH>80 spikes,mapped,Max RH 96.9 still flagged 1 — tighten rule Wed
+none,Rainfall,—,Rainfall,module_03_crop_recommendation,no sensor in logs,—,blocked,Needed for Module 3
+none,soil_moisture_series,—,lag_*/mean_*/delta_*,module_02_soil_moisture,needs time series + feature builder,—,blocked,Not in shared logs; Module 2 live path later

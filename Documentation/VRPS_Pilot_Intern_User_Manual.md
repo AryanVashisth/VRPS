@@ -132,6 +132,15 @@ Open http://127.0.0.1:8765
 
 Predictions stay on your laptop (ONNX Runtime). No cloud call.
 
+### 6b. Feed serial monitor output automatically (Live feed)
+
+1. Start the console as above, open **Live feed**.
+2. In a second terminal: `../.venv/bin/python serial_bridge.py --list`, then `--port <your port> --baud <your baud>`. Close Arduino Serial Monitor first.
+3. Watch the link dot turn green, readings appear under *Sensor values*, and *Predictions* fill in once N, P, K, temperature and humidity are settled.
+4. Rejected lines are shown with a reason. If the pass rate is low, read the reasons before touching the code.
+
+Full detail, formats and rules: `dashboard/README.md`. Share the CSVs in `dashboard/live_logs/` when reporting a problem.
+
 ---
 
 ## 7. What each module does (intern-level)

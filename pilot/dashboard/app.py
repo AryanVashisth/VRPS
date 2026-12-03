@@ -16,6 +16,9 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from live import LiveState  # noqa: E402
+
 PILOT_ROOT = Path(__file__).resolve().parents[1]
 STATIC = Path(__file__).resolve().parent / "static"
 
@@ -255,6 +258,66 @@ async def infer_image(module_id: str, file: UploadFile = File(...)) -> dict:
         raise HTTPException(400, f"Image inference failed: {exc}") from exc
     finally:
         Path(path).unlink(missing_ok=True)
+
+
+# ---------------------------------------------------------------- live feed
+_model_cache: dict[str, Any] = {}
+_MODEL_CLASSES = {
+    "module_01_soil_fertility": ("SoilFertilityModel",),
+    "module_03_crop_recommendation": ("CropRecommendationModel", "CropModel"),
+    "module_04_fertilizer_recommendation": ("FertilizerModel", "FertilizerRecommendationModel"),
+}
+
+
+def _live_predict(module_id: str, features: dict) -> dict:
+    """Predict for the live feed. The ONNX session is built once and reused."""
+    if module_id not in _model_cache:
+        mod = _import_infer(module_id)
+        cls = next(getattr(mod, n) for n in _MODEL_CLASSES[module_id] if hasattr(mod, n))
+        _model_cache[module_id] = cls()
+    return _model_cache[module_id].predict_one(features)
+
+
+live = LiveState(predict=_live_predict)
+
+
+class IngestBody(BaseModel):
+    line: str | None = None
+    source: str = "serial"
+    columns: list[str] | None = None
+    heartbeat: dict | None = None
+
+
+class ManualBody(BaseModel):
+    module_id: str
+    values: dict[str, Any]
+
+
+@app.post("/api/live/ingest")
+def live_ingest(body: IngestBody) -> dict:
+    if body.heartbeat is not None:
+        live.heartbeat(body.heartbeat)
+        return {"ok": True, "known_sources": list(live.headers)}
+    if body.line is None:
+        raise HTTPException(400, "line or heartbeat required")
+    return {"ok": True, **live.ingest(body.line, body.source, body.columns)}
+
+
+@app.get("/api/live/state")
+def live_state() -> dict:
+    return live.snapshot()
+
+
+@app.post("/api/live/manual")
+def live_manual(body: ManualBody) -> dict:
+    live.set_manual(body.module_id, body.values)
+    return {"ok": True}
+
+
+@app.post("/api/live/reset")
+def live_reset() -> dict:
+    live.reset()
+    return {"ok": True}
 
 
 @app.get("/")
