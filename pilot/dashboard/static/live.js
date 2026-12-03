@@ -89,7 +89,7 @@
           return `<div class="pred wait"><div class="pred-name">${NAMES[mid]}</div><div class="pred-state">${why}</div></div>`;
         }
         const r = p.result;
-        const label = r.fertility || r.crop || r.fertilizer || "—";
+        const label = r.fertility || r.crop || r.fertilizer || "n/a";
         const low = r.confidence != null && r.confidence < 0.5;
         const conf = r.confidence != null ? `confidence ${Number(r.confidence).toFixed(2)}${low ? " (low: treat as a software test)" : ""}` : "";
         const all = Object.entries(p.inputs);
