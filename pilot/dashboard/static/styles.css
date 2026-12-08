@@ -540,3 +540,228 @@ textarea {
     padding: 1rem;
   }
 }
+
+/* ---------------------------------------------------------------- live inputs */
+.live-box {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  padding: 0.7rem 0.8rem;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.live-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.live-toggles {
+  display: flex;
+  gap: 0.9rem;
+}
+
+.live-auto {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.live-row {
+  display: grid;
+  grid-template-columns: minmax(9rem, auto) 1fr;
+  grid-template-areas:
+    "src ctrl"
+    "val fill";
+  gap: 0.4rem 0.6rem;
+  align-items: center;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--line);
+}
+
+.live-switch {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.live-switch[hidden] {
+  display: none;
+}
+
+.live-row.is-off .live-ctrl,
+.live-row.is-off .live-val,
+.live-row.is-off > .btn,
+.live-raw.is-off {
+  opacity: 0.45;
+}
+
+.live-row[hidden],
+.live-raw[hidden] {
+  display: none;
+}
+
+.live-src {
+  grid-area: src;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+}
+
+.live-ctrl {
+  grid-area: ctrl;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  justify-content: flex-end;
+}
+
+.live-ctrl select,
+.live-ctrl input {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  padding: 0.3rem 0.4rem;
+  font-size: 0.8rem;
+  min-width: 0;
+}
+
+.live-ctrl select {
+  max-width: 14rem;
+}
+
+.live-ctrl input {
+  width: 6.5rem;
+}
+
+.live-val {
+  grid-area: val;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.live-row > .btn {
+  grid-area: fill;
+  justify-self: end;
+}
+
+.live-raw {
+  font-size: 0.72rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  min-height: 0.9rem;
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+.btn.small {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+.dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--line);
+  flex: none;
+}
+
+.dot.ok {
+  background: var(--ok);
+}
+
+.dot.warn {
+  background: var(--warn);
+}
+
+.dot.bad {
+  background: var(--bad);
+}
+
+.field input.is-live {
+  border-color: var(--ok);
+  background: #eef6f0;
+}
+
+.field:has(input.is-live) label::after {
+  content: " · live";
+  color: var(--ok);
+}
+
+.stable-badge {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--line);
+  color: var(--muted);
+}
+
+.stable-badge.ok {
+  background: #dcf5e3;
+  color: #17663a;
+}
+
+.stable-badge.warn {
+  background: #fdf0d5;
+  color: #8a5a00;
+}
+
+#resultView.is-stale {
+  opacity: 0.4;
+  transition: opacity 0.2s;
+}
+
+/* Module 2: live soil moisture sensor on/off */
+.live-hist {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.btn.live-toggle {
+  font-weight: 600;
+  min-width: 9.5rem;
+}
+
+.btn.live-toggle.on {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #fff;
+}
+
+.btn.live-toggle.on:hover {
+  background: #255a39;
+}
+
+/* The toggle stays fully visible while the row is off, so it can be turned back on. */
+.live-row.is-off > .btn.live-toggle {
+  opacity: 1;
+}
+
+/* Input-check warnings shown under a prediction */
+.result-warn {
+  margin-top: 0.6rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid #e6c98a;
+  border-radius: var(--radius);
+  background: #fdf0d5;
+  color: #6b4700;
+  font-size: 0.8rem;
+}
+
+.result-warn ul {
+  margin: 0.3rem 0 0;
+  padding-left: 1.1rem;
+}

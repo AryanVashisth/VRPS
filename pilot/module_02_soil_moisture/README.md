@@ -31,6 +31,10 @@ python -m src.infer
 
 Input: `float32[1,9]` in schema feature order.
 
+## Input checks
+
+`infer.py` checks inputs before the model runs. Missing, non-numeric, NaN, percent-instead-of-fraction or all-zero input raises `ValueError`, and no prediction is made. Values outside the training range (0.142-0.327) or deltas that do not match the lags still predict, with `confidence: "low"` and a `warnings` list. The same rules for the app are in `docs/ANDROID.md`.
+
 ## Data
 
 Zenodo `10.5281/zenodo.20665025`, Port 1, 15-minute series. Chronological 80/20 split. Rainfall/irrigation not joined in v1.

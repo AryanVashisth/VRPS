@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/styles.css?v=5" />
 </head>
 <body>
   <div class="app">
@@ -63,6 +63,61 @@
             <span class="pill" id="taskPill">—</span>
           </header>
           <div class="body">
+            <div class="live-box" id="liveBox" hidden>
+              <div class="live-head">
+                <strong>Live inputs <span class="stable-badge" id="liveStable">—</span></strong>
+                <span class="live-toggles">
+                  <label class="live-auto"><input type="checkbox" id="liveAuto" checked /> Auto-fill live</label>
+                  <label class="live-auto"><input type="checkbox" id="liveAutoPredict" checked /> Auto-predict</label>
+                  <label class="live-auto live-switch" id="liveWxOnLabel" title="Off: no weather fetch or auto-fill; type Temperature, Humidity, Rainfall by hand"><input type="checkbox" id="liveWxOn" checked /> Live weather (Temp · Humidity · Rainfall)</label>
+                </span>
+              </div>
+
+              <div class="live-row" id="liveNpkRow">
+                <div class="live-src">
+                  <span class="dot" id="npkDot"></span>
+                  <span>NPK · USB serial</span>
+                </div>
+                <div class="live-ctrl">
+                  <select id="serialPort" aria-label="Serial port"></select>
+                  <input id="serialBaud" type="number" min="300" step="1" aria-label="Baud rate" />
+                  <button type="button" class="btn small" id="serialRefresh" title="Rescan ports">↻</button>
+                  <button type="button" class="btn small" id="serialConnect">Connect</button>
+                </div>
+                <div class="live-val mono" id="npkVal">—</div>
+                <button type="button" class="btn small" id="npkFill">Fill NPK</button>
+              </div>
+              <div class="live-raw mono" id="npkRaw"></div>
+
+              <div class="live-row" id="liveMoistRow" hidden>
+                <div class="live-src">
+                  <span class="dot" id="moistDot"></span>
+                  <span>Soil moisture sensor · USB serial</span>
+                </div>
+                <div class="live-ctrl">
+                  <span class="mono live-hist" id="moistHist">history —</span>
+                </div>
+                <div class="live-val mono" id="moistVal">—</div>
+                <button type="button" class="btn small live-toggle on" id="moistToggle" aria-pressed="true" title="Live sensor on/off. Off = type the 9 fields by hand.">Live sensor: ON</button>
+              </div>
+              <div class="live-raw mono" id="moistRaw" hidden></div>
+
+              <div class="live-row" id="liveWxRow">
+                <div class="live-src">
+                  <span class="dot" id="wxDot"></span>
+                  <span>Temp · humidity · rainfall · Open-Meteo</span>
+                </div>
+                <div class="live-ctrl">
+                  <input id="wxLat" type="number" step="any" aria-label="Latitude" />
+                  <input id="wxLon" type="number" step="any" aria-label="Longitude" />
+                  <button type="button" class="btn small" id="wxFetch">Fetch</button>
+                </div>
+                <div class="live-val mono" id="wxVal">—</div>
+                <button type="button" class="btn small" id="wxFill">Fill weather</button>
+              </div>
+              <div class="live-raw mono" id="wxRaw"></div>
+            </div>
+
             <form id="inferForm">
               <div class="form-grid" id="formGrid"></div>
               <div class="file-row" id="imageRow" hidden>
@@ -101,6 +156,6 @@
       </section>
     </main>
   </div>
-  <script src="/static/app.js"></script>
+  <script src="/static/app.js?v=5"></script>
 </body>
 </html>

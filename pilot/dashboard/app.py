@@ -16,6 +16,9 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import live  # noqa: E402  (dashboard/live.py)
+
 PILOT_ROOT = Path(__file__).resolve().parents[1]
 STATIC = Path(__file__).resolve().parent / "static"
 
@@ -163,10 +166,7 @@ def _sample_for(module_id: str, schema: dict | None) -> dict:
     if not schema:
         return {}
     samples = {
-        "module_01_soil_fertility": {
-            "N": 90, "P": 42, "K": 43, "ph": 6.5, "ec": 0.5, "oc": 0.6,
-            "S": 12, "zn": 0.6, "fe": 5.0, "cu": 0.3, "Mn": 3.0, "B": 0.5,
-        },
+        "module_01_soil_fertility": {"N": 90, "P": 42, "K": 43, "ph": 6.5},
         "module_02_soil_moisture": {
             "lag_0": 0.22, "lag_1": 0.22, "lag_4": 0.21, "lag_16": 0.20, "lag_96": 0.19,
             "mean_last_4h": 0.215, "std_last_4h": 0.004, "delta_1": 0.0, "delta_4": 0.01,
@@ -255,6 +255,80 @@ async def infer_image(module_id: str, file: UploadFile = File(...)) -> dict:
         raise HTTPException(400, f"Image inference failed: {exc}") from exc
     finally:
         Path(path).unlink(missing_ok=True)
+
+
+# ---------------------------------------------------------------- live inputs
+# NPK from the USB serial port (Arduino auto-detected), Temperature/Humidity/Rainfall
+# from Open-Meteo.
+# These only pre-fill the form; every field stays editable by hand.
+
+LIVE_FIELD_MAP = {
+    # module -> {live key: form field name}
+    "module_01_soil_fertility": {"N": "N", "P": "P", "K": "K"},
+    # Soil moisture sensor only (no NPK, no weather). The browser fills all 9
+    # lag features from /api/live/moisture, not just lag_0.
+    "module_02_soil_moisture": {"Moisture": "lag_0"},
+    "module_03_crop_recommendation": {
+        "N": "N", "P": "P", "K": "K",
+        "Temperature": "Temperature", "Humidity": "Humidity", "Rainfall": "Rainfall",
+    },
+    "module_04_fertilizer_recommendation": {
+        "N": "Nitrogen", "P": "Phosphorous", "K": "Potassium",
+        "Temperature": "Temperature", "Humidity": "Humidity",
+    },
+}
+
+
+class SerialConnectBody(BaseModel):
+    port: str = live.AUTO_PORT  # "auto" = find the Arduino by itself
+    baud: int | None = None
+
+
+@app.get("/api/live/config")
+def live_config() -> dict:
+    return {
+        "field_map": LIVE_FIELD_MAP,
+        "default_lat": live.DEFAULT_LAT,
+        "default_lon": live.DEFAULT_LON,
+        "default_baud": live.DEFAULT_BAUD,
+        "auto_port": live.AUTO_PORT,
+        "rain_days": live.RAIN_DAYS,
+    }
+
+
+@app.get("/api/live/serial/ports")
+def live_serial_ports() -> list[dict]:
+    return live.list_serial_ports()
+
+
+@app.post("/api/live/serial/connect")
+def live_serial_connect(body: SerialConnectBody) -> dict:
+    live.serial_npk.connect(body.port.strip(), body.baud)
+    return live.serial_npk.snapshot()
+
+
+@app.post("/api/live/serial/disconnect")
+def live_serial_disconnect() -> dict:
+    live.serial_npk.disconnect()
+    return live.serial_npk.snapshot()
+
+
+@app.get("/api/live/npk")
+def live_npk() -> dict:
+    return live.serial_npk.snapshot()
+
+
+@app.get("/api/live/moisture")
+def live_moisture() -> dict:
+    return live.serial_npk.moisture_snapshot()
+
+
+@app.get("/api/live/weather")
+def live_weather(lat: float | None = None, lon: float | None = None, force: bool = False) -> dict:
+    try:
+        return live.fetch_weather(lat, lon, force=force)
+    except Exception as exc:  # noqa: BLE001 - offline, DNS, API down
+        raise HTTPException(502, f"Weather API failed: {exc}") from exc
 
 
 @app.get("/")

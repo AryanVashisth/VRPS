@@ -97,6 +97,7 @@ function selectOverview() {
   els.title.textContent = "Pilot stack";
   els.subtitle.textContent = "Run each shipped module with the same schema the Android path will use.";
   renderNav();
+  if (typeof refreshLiveBox === "function" && lv.box) refreshLiveBox();
 }
 
 function selectModule(id) {
@@ -113,6 +114,7 @@ function selectModule(id) {
   renderMetrics(mod);
   clearResult();
   renderNav();
+  refreshLiveBox();
 }
 
 function buildForm(mod) {
@@ -145,7 +147,11 @@ function fillSample(mod) {
   const sample = mod.sample || {};
   for (const [k, v] of Object.entries(sample)) {
     const input = document.getElementById(`f_${k}`);
-    if (input) input.value = v;
+    if (input) {
+      input.value = v;
+      input.classList.remove("is-live");
+      input.title = "";
+    }
   }
 }
 
@@ -186,10 +192,11 @@ function clearResult() {
   els.latency.textContent = "";
 }
 
-function showResult(result, ms) {
+function showResult(result, ms, auto = false) {
   els.resultEmpty.hidden = true;
   els.resultView.hidden = false;
-  els.latency.textContent = `${ms.toFixed(0)} ms`;
+  const at = new Date().toLocaleTimeString();
+  els.latency.textContent = `${auto ? "live · " : ""}${at} · ${ms.toFixed(0)} ms`;
 
   const label =
     result.fertility ||
@@ -218,6 +225,21 @@ function showResult(result, ms) {
     ${probs}
     <pre class="note">${JSON.stringify(result, null, 2)}</pre>
   `;
+  // Input-check warnings (e.g. Module 2): prediction ran, but say why to trust it less.
+  if (Array.isArray(result.warnings) && result.warnings.length) {
+    const box = document.createElement("div");
+    box.className = "result-warn";
+    const head = document.createElement("strong");
+    head.textContent = "Low confidence: check inputs";
+    const ul = document.createElement("ul");
+    for (const w of result.warnings) {
+      const li = document.createElement("li");
+      li.textContent = w;
+      ul.appendChild(li);
+    }
+    box.append(head, ul);
+    els.resultView.querySelector(".answer").after(box);
+  }
 }
 
 els.sampleBtn.addEventListener("click", () => {
@@ -225,14 +247,23 @@ els.sampleBtn.addEventListener("click", () => {
   if (mod) fillSample(mod);
 });
 
-els.form.addEventListener("submit", async (e) => {
-  e.preventDefault();
+let inferBusy = false;
+let inferAgain = false; // a live reading arrived while a request was in flight
+
+// auto = true when fired by live data (no click). Same request as the button.
+async function runInference(auto = false) {
   const mod = state.modules.find((m) => m.id === state.current);
   if (!mod) return;
+  if (inferBusy) {
+    if (auto) inferAgain = true;
+    return;
+  }
+  inferBusy = true;
   els.formError.hidden = true;
   if (!mod.ready) {
     els.formError.textContent = "This module is not ready yet (missing artifacts).";
     els.formError.hidden = false;
+    inferBusy = false;
     return;
   }
 
@@ -255,12 +286,25 @@ els.form.addEventListener("submit", async (e) => {
       data = await res.json();
       if (!res.ok) throw new Error(data.detail || "Inference failed");
     }
-    showResult(data.result, performance.now() - t0);
+    showResult(data.result, performance.now() - t0, auto);
+    if (!auto && typeof formSignature === "function") live.predictedSig = formSignature().sig; // manual Predict
+    els.resultView.classList.remove("is-stale");
   } catch (err) {
     els.formError.textContent = err.message || String(err);
     els.formError.hidden = false;
     clearResult();
+  } finally {
+    inferBusy = false;
+    if (inferAgain) {
+      inferAgain = false;
+      runInference(true);
+    }
   }
+}
+
+els.form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  runInference(false);
 });
 
 async function boot() {
@@ -272,7 +316,10 @@ async function boot() {
   els.health.textContent = `${health.ready.length} ready · ${health.pending.length} pending`;
   renderNav();
   renderOverview();
-  selectOverview();
+  // Open straight on Soil fertility so live NPK predictions show without any click.
+  const first = state.modules.find((m) => m.id === "module_01_soil_fertility" && m.ready);
+  if (first) selectModule(first.id);
+  else selectOverview();
 }
 
 boot().catch((err) => {
@@ -280,3 +327,513 @@ boot().catch((err) => {
   els.formError.hidden = false;
   els.formError.textContent = String(err);
 });
+
+// ---------------------------------------------------------------- live inputs
+// NPK live from the USB serial port (Arduino found automatically), and
+// Temperature/Humidity/Rainfall from Open-Meteo. Only pre-fills the form; every
+// field stays editable. Filled fields get a "live" tag until edited.
+
+const NPK_POLL_MS = 2000;
+const WX_REFRESH_MS = 60000; // server caches 5 min anyway
+const WX_KEYS = ["Temperature", "Humidity", "Rainfall"];
+const NPK_KEYS = ["N", "P", "K"];
+
+// Stability gate: auto-predict runs only once the inputs stop moving.
+const STABLE_READS = 3;     // NPK: this many polls in a row (~6 s at 2 s/poll)...
+const NPK_TOL_ABS = 2;      // ...each of N, P, K within max(2 mg/kg,
+const NPK_TOL_REL = 0.05;   //    5% of its mean) across those polls
+const SETTLE_MS = 3000;     // whole form unchanged this long before predicting
+
+const live = {
+  config: null,
+  npk: null,
+  wx: null,
+  wxAt: 0,
+  timer: null,
+  portsFor: undefined, // port the dropdown was last built for
+  npkHist: [],         // recent complete, fresh NPK readings
+  npkFilled: null,     // stable NPK last written into the form
+  sig: "",             // form values as of the last tick
+  sigSince: 0,         // when they last changed
+  predictedSig: null,  // form values the shown result belongs to
+  moist: null,         // last /api/live/moisture snapshot (Module 2)
+  moistFilledSig: null, // moisture features last written into the form
+};
+
+const lv = {
+  box: document.getElementById("liveBox"),
+  auto: document.getElementById("liveAuto"),
+  autoPredict: document.getElementById("liveAutoPredict"),
+  stable: document.getElementById("liveStable"),
+  wxOn: document.getElementById("liveWxOn"),
+  npkRow: document.getElementById("liveNpkRow"),
+  wxRow: document.getElementById("liveWxRow"),
+  port: document.getElementById("serialPort"),
+  baud: document.getElementById("serialBaud"),
+  refresh: document.getElementById("serialRefresh"),
+  connect: document.getElementById("serialConnect"),
+  npkDot: document.getElementById("npkDot"),
+  npkVal: document.getElementById("npkVal"),
+  npkRaw: document.getElementById("npkRaw"),
+  npkFill: document.getElementById("npkFill"),
+  wxDot: document.getElementById("wxDot"),
+  wxVal: document.getElementById("wxVal"),
+  wxRaw: document.getElementById("wxRaw"),
+  wxLat: document.getElementById("wxLat"),
+  wxLon: document.getElementById("wxLon"),
+  wxFetch: document.getElementById("wxFetch"),
+  wxFill: document.getElementById("wxFill"),
+  moistRow: document.getElementById("liveMoistRow"),
+  moistRaw: document.getElementById("moistRaw"),
+  moistDot: document.getElementById("moistDot"),
+  moistVal: document.getElementById("moistVal"),
+  moistHist: document.getElementById("moistHist"),
+  moistToggle: document.getElementById("moistToggle"),
+};
+
+function liveMap() {
+  return (live.config && live.config.field_map[state.current]) || null;
+}
+
+function setDot(dot, status) {
+  dot.className = `dot ${status}`;
+}
+
+function markLive(input, source) {
+  input.classList.add("is-live");
+  input.dataset.liveSource = source;
+  input.title = `Filled from ${source}. Edit to override.`;
+}
+
+function fillFields(values, keys, source) {
+  const map = liveMap();
+  if (!map) return 0;
+  let n = 0;
+  for (const key of keys) {
+    const field = map[key];
+    const v = values[key];
+    if (!field || v === null || v === undefined) continue;
+    const input = document.getElementById(`f_${field}`);
+    if (!input) continue;
+    if (input.value !== String(v) || !input.classList.contains("is-live")) n += 1;
+    input.value = v;
+    markLive(input, source);
+  }
+  return n; // how many fields actually changed
+}
+
+function renderNpk() {
+  const s = live.npk;
+  if (!s) return;
+  if (s.error && !s.connected) setDot(lv.npkDot, "bad");
+  else if (s.connected && !s.stale) setDot(lv.npkDot, "ok");
+  else if (s.connected) setDot(lv.npkDot, "warn");
+  else setDot(lv.npkDot, "");
+
+  const v = s.values || {};
+  lv.npkVal.textContent =
+    ["N", "P", "K"].some((k) => v[k] != null)
+      ? `N ${fmt(v.N)} · P ${fmt(v.P)} · K ${fmt(v.K)}`
+      : s.connected ? "waiting for data…" : "not connected";
+  const ageMax = Object.values(s.age_s || {}).reduce((a, b) => Math.max(a, b), 0);
+  const parts = [];
+  if (s.connected) parts.push(`${s.auto ? "auto: " : ""}${s.port} @ ${s.baud}${ageMax ? ` · ${ageMax}s ago` : ""}`);
+  if (s.error && !s.connected) parts.push(s.auto ? s.error : `error: ${s.error}`);
+  if (s.last_line) parts.push(`last line: ${s.last_line}`);
+  lv.npkRaw.textContent = parts.join("  |  ");
+  lv.connect.textContent = s.connected || s.auto || (s.port && s.error) ? "Disconnect" : "Connect";
+  lv.npkFill.disabled = !s.complete;
+  // Arduino plugged in / moved to another COM port: rebuild the dropdown.
+  if (s.port !== live.portsFor) loadPorts();
+}
+
+function renderWx(errMsg) {
+  if (errMsg) {
+    setDot(lv.wxDot, "bad");
+    lv.wxVal.textContent = "unavailable";
+    lv.wxRaw.textContent = errMsg;
+    lv.wxFill.disabled = true;
+    return;
+  }
+  const w = live.wx;
+  if (!w) return;
+  setDot(lv.wxDot, "ok");
+  lv.wxVal.textContent = WX_KEYS.map((k) => `${fmt(w.values[k])} ${w.units[k] || ""}`.trim()).join(" · ");
+  const rw = w.rain_window || {};
+  const rain = rw.from ? ` · rain ${rw.from} → ${rw.to}` : "";
+  lv.wxRaw.textContent = `obs ${w.time} (${w.timezone})${rain} · ${w.source}`;
+  lv.wxFill.disabled = w.values.Temperature == null;
+}
+
+async function pollNpk() {
+  try {
+    live.npk = await fetch("/api/live/npk").then((r) => r.json());
+    renderNpk();
+  } catch (_) {
+    setDot(lv.npkDot, "bad");
+  }
+}
+
+async function loadWeather(force = false) {
+  if (!lv.wxOn.checked) return;
+  const lat = lv.wxLat.value;
+  const lon = lv.wxLon.value;
+  const q = new URLSearchParams({ lat, lon, force: force ? "true" : "false" });
+  try {
+    const res = await fetch(`/api/live/weather?${q}`);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || "Weather fetch failed");
+    live.wx = data;
+    live.wxAt = Date.now();
+    renderWx();
+  } catch (err) {
+    renderWx(err.message || String(err));
+  }
+}
+
+async function loadPorts() {
+  live.portsFor = (live.npk || {}).port; // set before await so polls don't stack requests
+  const ports = await fetch("/api/live/serial/ports").then((r) => r.json()).catch(() => []);
+  const s = live.npk || {};
+  const autoLabel = s.auto && s.port ? `Auto-detect Arduino (${s.port})` : "Auto-detect Arduino";
+  lv.port.innerHTML =
+    `<option value="${(live.config && live.config.auto_port) || "auto"}">${autoLabel}</option>` +
+    ports.map((p) => `<option value="${p.device}">${p.device} — ${p.description}${p.arduino ? " ★" : ""}</option>`).join("");
+  if (!s.auto && s.port && ports.some((p) => p.device === s.port)) lv.port.value = s.port;
+}
+
+function npkTol(mean) {
+  return Math.max(NPK_TOL_ABS, Math.abs(mean) * NPK_TOL_REL);
+}
+
+// Track NPK readings; return the stable mean, or null while still moving.
+function npkStableValues() {
+  const s = live.npk;
+  if (!s || !s.complete || s.stale) {
+    live.npkHist = [];
+    return null;
+  }
+  live.npkHist.push({ ...s.values });
+  if (live.npkHist.length > STABLE_READS) live.npkHist.shift();
+  if (live.npkHist.length < STABLE_READS) return null;
+  const mean = {};
+  for (const k of NPK_KEYS) {
+    const vals = live.npkHist.map((r) => Number(r[k]));
+    const m = vals.reduce((a, b) => a + b, 0) / vals.length;
+    if (Math.max(...vals) - Math.min(...vals) > npkTol(m)) return null;
+    mean[k] = Math.round(m * 10) / 10;
+  }
+  return mean;
+}
+
+function formSignature() {
+  const mod = state.modules.find((m) => m.id === state.current);
+  const vals = (mod && mod.feature_order ? mod.feature_order : []).map((n) => {
+    const el = document.getElementById(`f_${n}`);
+    return el ? el.value.trim() : "";
+  });
+  return { sig: JSON.stringify([state.current, vals]), filled: vals.length > 0 && vals.every((v) => v !== "") };
+}
+
+function setStable(status, text) {
+  lv.stable.className = `stable-badge ${status}`;
+  lv.stable.textContent = text;
+}
+
+// Dim the shown result when the form no longer matches what it was computed from.
+function markResultStale() {
+  const stale = live.predictedSig !== null && live.sig !== live.predictedSig;
+  els.resultView.classList.toggle("is-stale", stale);
+  if (stale && !els.resultView.hidden) els.latency.textContent = "values changing · waiting for stable inputs";
+}
+
+// ---------------------------------------------------------------- live soil moisture (Module 2)
+// The sensor gives one value; Module 2 needs 9 lag features. The server keeps
+// 15-minute buckets of the readings and builds the features from them.
+const MOIST_ON_KEY = "vrps.liveMoisture";
+
+function moistOn() {
+  return lv.moistToggle.getAttribute("aria-pressed") === "true";
+}
+
+function moistHistoryText(h) {
+  if (!h) return "history —";
+  const hrs = (h.slots_present * 0.25).toFixed(1);
+  const need = ((h.slots_needed - 1) * 0.25).toFixed(0);
+  return `history ${hrs} / ${need} h`;
+}
+
+function renderMoist() {
+  const m = live.moist;
+  if (!m || !moistOn()) return;
+  if (m.moisture_error || (m.error && !m.connected)) setDot(lv.moistDot, "bad");
+  else if (m.connected && !m.stale) setDot(lv.moistDot, "ok");
+  else if (m.connected) setDot(lv.moistDot, "warn");
+  else setDot(lv.moistDot, "");
+
+  if (m.value != null) {
+    lv.moistVal.textContent = `${m.percent}% · ${m.value.toFixed(3)}${m.stale ? " (old)" : ""}`;
+  } else {
+    lv.moistVal.textContent = m.connected ? "waiting for moisture line…" : "sensor not connected";
+  }
+  const h = m.history || {};
+  lv.moistHist.textContent = moistHistoryText(h);
+
+  const parts = [];
+  if (m.connected) parts.push(`${m.auto ? "auto: " : ""}${m.port}${m.age_s != null ? ` · ${m.age_s}s ago` : ""}`);
+  if (m.error && !m.connected) parts.push(m.error);
+  if (m.moisture_error) parts.push(`rejected: ${m.moisture_error}`);
+  if (m.raw) parts.push(`sensor: ${m.raw}`);
+  if (h.features && h.approx && h.approx.length) parts.push(`approx (history incomplete): ${h.approx.join(", ")}`);
+  if (m.last_line) parts.push(`last line: ${m.last_line}`);
+  lv.moistRaw.textContent = parts.join("  |  ");
+}
+
+async function pollMoist() {
+  try {
+    live.moist = await fetch("/api/live/moisture").then((r) => r.json());
+    renderMoist();
+  } catch (_) {
+    setDot(lv.moistDot, "bad");
+  }
+}
+
+// Write the 9 features into the form, only when they actually changed, so a
+// value typed by hand is not overwritten every poll.
+function fillMoist() {
+  const m = live.moist;
+  const f = m && !m.stale && m.history && m.history.features;
+  if (!f) return;
+  const sig = JSON.stringify(f);
+  if (sig === live.moistFilledSig) return;
+  live.moistFilledSig = sig;
+  const approx = new Set(m.history.approx || []);
+  for (const [name, v] of Object.entries(f)) {
+    const input = document.getElementById(`f_${name}`);
+    if (!input) continue;
+    input.value = v;
+    markLive(input, approx.has(name) ? "moisture sensor (approx, history incomplete)" : "moisture sensor");
+  }
+}
+
+async function applyMoistOn() {
+  const on = moistOn();
+  lv.moistToggle.classList.toggle("on", on);
+  lv.moistToggle.textContent = on ? "Live sensor: ON" : "Live sensor: OFF";
+  lv.moistRow.classList.toggle("is-off", !on);
+  lv.moistRaw.classList.toggle("is-off", !on);
+  live.moistFilledSig = null;
+  if (on) {
+    // Serial was disconnected by hand (e.g. on the NPK page): go back to auto-detect.
+    const s = live.npk || live.moist;
+    if (s && !s.connected && !s.auto) {
+      live.npk = await fetch("/api/live/serial/connect", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ port: (live.config && live.config.auto_port) || "auto", baud: null }),
+      }).then((r) => r.json()).catch(() => live.npk);
+    }
+    renderMoist();
+    return;
+  }
+  setDot(lv.moistDot, "");
+  lv.moistVal.textContent = "off · manual entry";
+  lv.moistRaw.textContent = "Live sensor is off. Type the 9 fields by hand, or click Load sample.";
+  for (const input of els.formGrid.querySelectorAll("input.is-live")) {
+    if ((input.dataset.liveSource || "").startsWith("moisture")) {
+      input.classList.remove("is-live");
+      delete input.dataset.liveSource;
+      input.title = "";
+    }
+  }
+}
+
+async function tick() {
+  const map = liveMap();
+  if (!map) return;
+  const keys = Object.keys(map);
+  const wantsNpk = keys.includes("N");
+  const wantsWx = lv.wxOn.checked && WX_KEYS.some((k) => keys.includes(k));
+  const wantsMoist = keys.includes("Moisture") && moistOn();
+  const mod = state.current;
+  if (wantsNpk) await pollNpk();
+  if (wantsMoist) await pollMoist();
+  if (wantsWx && Date.now() - live.wxAt > WX_REFRESH_MS) await loadWeather(false);
+  if (state.current !== mod) return; // module switched while fetching
+  if (wantsMoist && lv.auto.checked) fillMoist();
+
+  // 1. NPK: fill the form only with a stable mean, and only when it has really
+  //    moved, so sensor jitter does not keep rewriting the form.
+  const npk = wantsNpk ? npkStableValues() : null;
+  if (lv.auto.checked) {
+    if (npk) {
+      const moved = !live.npkFilled || NPK_KEYS.some((k) => Math.abs(npk[k] - live.npkFilled[k]) > npkTol(npk[k]));
+      if (moved) {
+        fillFields(npk, NPK_KEYS, "serial NPK");
+        live.npkFilled = npk;
+      }
+    }
+    if (wantsWx && live.wx) fillFields(live.wx.values, WX_KEYS, "Open-Meteo");
+  }
+
+  // 2. Whole form must be filled and unchanged for SETTLE_MS.
+  const { sig, filled } = formSignature();
+  const now = Date.now();
+  if (sig !== live.sig) {
+    live.sig = sig;
+    live.sigSince = now;
+  }
+  markResultStale();
+
+  const autoNpk = wantsNpk && lv.auto.checked;
+  if (autoNpk && !(live.npk && live.npk.complete && !live.npk.stale)) return setStable("warn", "Waiting for NPK sensor");
+  if (autoNpk && !npk) return setStable("warn", `Stabilizing NPK ${live.npkHist.length}/${STABLE_READS}`);
+  if (wantsWx && lv.auto.checked && !live.wx) return setStable("warn", "Waiting for weather");
+  const m = live.moist;
+  if (wantsMoist && lv.auto.checked && !(m && !m.stale && m.history && m.history.features)) {
+    return setStable("warn", "Waiting for moisture sensor");
+  }
+  if (!filled) return setStable("warn", "Fill all fields");
+  const left = SETTLE_MS - (now - live.sigSince);
+  if (left > 0) return setStable("warn", `Settling ${Math.ceil(left / 1000)}s`);
+  if (wantsMoist && lv.auto.checked && m.history.approx.length) {
+    setStable("warn", `Approx · ${moistHistoryText(m.history)}`); // still predicts, flagged
+  } else {
+    setStable("ok", "Stable ✓");
+  }
+
+  // 3. Stable and not yet predicted for these exact values -> predict once.
+  if (lv.autoPredict.checked && sig !== live.predictedSig) {
+    live.predictedSig = sig;
+    runInference(true);
+  }
+}
+
+function refreshLiveBox() {
+  const map = liveMap();
+  clearInterval(live.timer);
+  live.timer = null;
+  if (!map) {
+    lv.box.hidden = true;
+    return;
+  }
+  const keys = Object.keys(map);
+  lv.box.hidden = false;
+  lv.npkRow.hidden = lv.npkRaw.hidden = !keys.includes("N");
+  lv.wxRow.hidden = lv.wxRaw.hidden = !WX_KEYS.some((k) => keys.includes(k));
+  document.getElementById("liveWxOnLabel").hidden = lv.wxRow.hidden;
+  lv.moistRow.hidden = lv.moistRaw.hidden = !keys.includes("Moisture");
+  if (!lv.moistRow.hidden) applyMoistOn();
+  live.wxAt = 0; // fresh weather when a module opens
+  live.npkHist = [];
+  live.npkFilled = null;
+  live.sig = "";
+  live.predictedSig = null;
+  setStable("warn", "Checking inputs…");
+  applyWxOn();
+  tick();
+  live.timer = setInterval(tick, NPK_POLL_MS);
+}
+
+// Typing in a live-filled field turns it back into a manual value.
+els.formGrid.addEventListener("input", (e) => {
+  const t = e.target;
+  if (t.classList && t.classList.contains("is-live")) {
+    t.classList.remove("is-live");
+    delete t.dataset.liveSource;
+    t.title = "";
+  }
+});
+
+lv.refresh.addEventListener("click", loadPorts);
+lv.connect.addEventListener("click", async () => {
+  if (lv.connect.textContent === "Disconnect") {
+    live.npk = await fetch("/api/live/serial/disconnect", { method: "POST" }).then((r) => r.json());
+  } else {
+    live.npk = await fetch("/api/live/serial/connect", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ port: lv.port.value, baud: Number(lv.baud.value) || null }),
+    }).then((r) => r.json());
+  }
+  renderNpk();
+});
+lv.npkFill.addEventListener("click", () => live.npk && fillFields(live.npk.values, NPK_KEYS, "serial NPK"));
+lv.wxFetch.addEventListener("click", () => loadWeather(true));
+lv.wxFill.addEventListener("click", () => live.wx && fillFields(live.wx.values, WX_KEYS, "Open-Meteo"));
+
+// Live weather on/off. Off: no Open-Meteo fetch, no auto-fill, and the weather
+// fields already in the form become plain manual values. Choice is remembered.
+const WX_ON_KEY = "vrps.liveWeather";
+
+function applyWxOn() {
+  const on = lv.wxOn.checked;
+  lv.wxRow.classList.toggle("is-off", !on);
+  lv.wxRaw.classList.toggle("is-off", !on);
+  lv.wxLat.disabled = lv.wxLon.disabled = lv.wxFetch.disabled = !on;
+  if (on) {
+    lv.wxFill.disabled = !(live.wx && live.wx.values.Temperature != null);
+    return;
+  }
+  lv.wxFill.disabled = true;
+  setDot(lv.wxDot, "");
+  lv.wxVal.textContent = "off · manual entry";
+  lv.wxRaw.textContent = "Live weather is off. Type Temperature, Humidity, Rainfall in the form.";
+  const map = liveMap() || {};
+  for (const key of WX_KEYS) {
+    const input = map[key] && document.getElementById(`f_${map[key]}`);
+    if (input && input.dataset.liveSource === "Open-Meteo") {
+      input.classList.remove("is-live");
+      delete input.dataset.liveSource;
+      input.title = "";
+    }
+  }
+}
+
+lv.wxOn.checked = localStorage.getItem(WX_ON_KEY) !== "off";
+applyWxOn();
+lv.wxOn.addEventListener("change", () => {
+  localStorage.setItem(WX_ON_KEY, lv.wxOn.checked ? "on" : "off");
+  applyWxOn();
+  if (lv.wxOn.checked) {
+    live.wxAt = 0; // fetch fresh now, then fill + predict
+    if (live.wx) renderWx();
+    tick();
+  }
+});
+// Live soil moisture on/off button (Module 2). Off: no sensor fill, fields are
+// plain manual values. On: fill from the sensor history again. Remembered.
+lv.moistToggle.setAttribute("aria-pressed", localStorage.getItem(MOIST_ON_KEY) === "off" ? "false" : "true");
+lv.moistToggle.addEventListener("click", async () => {
+  const on = !moistOn();
+  lv.moistToggle.setAttribute("aria-pressed", on ? "true" : "false");
+  localStorage.setItem(MOIST_ON_KEY, on ? "on" : "off");
+  await applyMoistOn();
+  if (on) {
+    live.predictedSig = null; // predict again from the sensor values
+    tick();
+  }
+});
+
+lv.auto.addEventListener("change", () => {
+  live.moistFilledSig = null; // re-enabling auto-fill writes the sensor values again
+  tick();
+});
+lv.autoPredict.addEventListener("change", () => {
+  // Turning it on: the next stable tick predicts, even for unchanged values.
+  if (lv.autoPredict.checked) {
+    live.predictedSig = null;
+    tick();
+  }
+});
+
+async function bootLive() {
+  live.config = await fetch("/api/live/config").then((r) => r.json());
+  lv.baud.value = live.config.default_baud;
+  lv.wxLat.value = live.config.default_lat;
+  lv.wxLon.value = live.config.default_lon;
+  await pollNpk();
+  await loadPorts();
+}
+
+bootLive().catch(() => {});
