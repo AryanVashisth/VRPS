@@ -8,7 +8,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-FEATURES = ["N", "P", "K", "ph", "ec", "oc", "S", "zn", "fe", "cu", "Mn", "B"]
+# Only what the field kit measures: NPK from the USB sensor, pH entered by hand.
+FEATURES = ["N", "P", "K", "ph"]
 
 
 def split_val_status(cell):
@@ -35,10 +36,7 @@ def status_to_score(code):
 
 def parse_ahmedpur(path: Path) -> pd.DataFrame:
     raw = pd.read_csv(path, header=None)
-    colmap = {
-        "ph": 2, "ec": 3, "oc": 5, "N": 7, "P": 8, "K": 9, "S": 10, "zn": 11,
-        "fe": 12, "cu": 13, "Mn": 14, "B": 15,
-    }
+    colmap = {"ph": 2, "N": 7, "P": 8, "K": 9}
     rows = []
     for i in range(4, len(raw)):
         r = raw.iloc[i]
@@ -55,7 +53,7 @@ def parse_ahmedpur(path: Path) -> pd.DataFrame:
                 continue
             val, code = split_val_status(r.iloc[idx])
             rec[feat] = val
-            if feat in {"N", "P", "K", "oc"} and code in {"L", "M", "H"}:
+            if feat in {"N", "P", "K"} and code in {"L", "M", "H"}:
                 scores.append(status_to_score(code))
         if len(scores) < 3:
             continue

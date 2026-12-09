@@ -137,7 +137,7 @@ Predictions stay on your laptop (ONNX Runtime). No cloud call.
 ## 7. What each module does (intern-level)
 
 ### Module 1 — Soil fertility
-- **In:** N, P, K, ph, ec, oc, S, zn, fe, cu, Mn, B  
+- **In:** N, P, K (live from USB NPK sensor), ph (manual)  
 - **Out:** Less Fertile / Fertile / Highly Fertile  
 - **Metric to quote:** macro F1 (not only accuracy)  
 - **Careful:** training mixes India SHC rows with other tables; units are not identical across sources. Ask before treating phone inputs as kg/ha.

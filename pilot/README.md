@@ -4,7 +4,7 @@ Production-leaning modules that can ship into an Android app and later plug into
 
 | Module | Original map | Status | Runtime on phone |
 | --- | --- | --- | --- |
-| `module_01_soil_fertility` | #1 Soil | v1.0.0 ready | ONNX Runtime Mobile |
+| `module_01_soil_fertility` | #1 Soil | v2.0.0 ready (N P K pH only) | ONNX Runtime Mobile |
 | `module_02_soil_moisture` | #2 Moisture | v1.0.0 ready (persistence preferred) | ONNX Runtime Mobile |
 | `module_03_crop_recommendation` | #6 Crop | v1.1.0 ready | ONNX Runtime Mobile |
 | `module_04_fertilizer_recommendation` | #4 Fertilizer | v1.0.0 ready (99 rows; trust CV F1) | ONNX Runtime Mobile |

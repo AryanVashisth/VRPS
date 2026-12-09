@@ -60,9 +60,8 @@ class SoilFertilityModel:
 
 def demo() -> None:
     model = SoilFertilityModel()
-    sample = {f: 0.0 for f in model.feature_order}
     # mid-range India-like soil
-    sample.update({"N": 2, "P": 150, "K": 18, "ph": 7.2, "ec": 0.5, "oc": 0.55, "S": 10, "zn": 0.6, "fe": 5, "cu": 0.3, "Mn": 3, "B": 0.5})
+    sample = {"N": 90, "P": 42, "K": 43, "ph": 6.5}
     print(json.dumps(model.predict_one(sample), indent=2))
 
 

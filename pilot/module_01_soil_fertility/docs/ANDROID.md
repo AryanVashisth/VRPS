@@ -8,7 +8,7 @@ Assets to bundle:
 - `schema.json` (feature order)
 - `labels.json`
 
-Input shape: `float32[1][12]` in schema order. Missing values: `Float.NaN` (imputer is inside ONNX).
+Input shape: `float32[1][4]` (N, P, K, ph) in schema order. Missing values: `Float.NaN` (imputer is inside ONNX).
 
 Outputs: class label + probability vector. Map label id with `labels.json`.
 

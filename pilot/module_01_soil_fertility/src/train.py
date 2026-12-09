@@ -61,8 +61,6 @@ def build_dataset() -> pd.DataFrame:
             "sample_id": f"CR_{i}",
             "source": "india_crop_recommendation_npk_rule",
             "N": n, "P": p, "K": k, "ph": float(row["ph"]),
-            "ec": np.nan, "oc": np.nan, "S": np.nan, "zn": np.nan,
-            "fe": np.nan, "cu": np.nan, "Mn": np.nan, "B": np.nan,
             "fertility": 0 if mean_sc < 0.75 else (1 if mean_sc < 1.5 else 2),
         })
     cr_df = pd.DataFrame(cr_rows)
@@ -138,21 +136,34 @@ def main() -> None:
 
     schema = {
         "module": "module_01_soil_fertility",
-        "version": "1.0.0",
+        "version": "2.0.0",
         "task": "multiclass_classification",
         "framework": "onnxruntime",
         "android": {
             "runtime": "onnxruntime-android",
             "note": "Runs on-device. No network bridge or tunnel required for inference.",
-            "input_tensor": "float32[1,12]",
+            "input_tensor": f"float32[1,{len(FEATURES)}]",
             "model_file": "soil_fertility_v1.onnx",
         },
+        "features": [
+            {"name": f, "index": i, "dtype": "float32",
+             "source": "serial NPK sensor" if f in ("N", "P", "K") else "manual"}
+            for i, f in enumerate(FEATURES)
+        ],
         "feature_order": FEATURES,
         "labels": [{"id": k, "name": v} for k, v in LABELS.items()],
-        "preprocessing": {"bundled_in_onnx": True},
+        "preprocessing": {
+            "missing": "median imputer fitted on train",
+            "scale": "standard scaler fitted on train",
+            "bundled_in_onnx": True,
+        },
         "train": {
             "seed": SEED,
             "algorithm": "RandomForestClassifier",
+            "n_estimators": 200,
+            "max_depth": 12,
+            "min_samples_leaf": 3,
+            "class_weight": "balanced",
             "n_rows_total": int(len(data)),
             "n_train": int(len(X_train)),
             "n_test": int(len(X_test)),
@@ -175,10 +186,14 @@ def main() -> None:
         "soil_fertility_v1.onnx": sha256(onnx_path),
         "schema.json": sha256(ART / "schema.json"),
         "labels.json": sha256(ART / "labels.json"),
+        "dataset": "data/processed/soil_fertility_india_v1.csv",
         "dataset_rows": int(len(data)),
     }, indent=2))
     (RES / "metrics.json").write_text(json.dumps({"holdout": schema["metrics_holdout"], "classification_report": report}, indent=2))
     (RES / "classification_report.txt").write_text(report)
+    pd.DataFrame(
+        {"feature": FEATURES, "importance": pipe.named_steps["model"].feature_importances_}
+    ).sort_values("importance", ascending=False).to_csv(RES / "feature_importance.csv", index=False)
     print(json.dumps(schema["metrics_holdout"], indent=2))
 
 

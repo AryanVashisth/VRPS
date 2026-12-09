@@ -1,9 +1,9 @@
                 precision    recall  f1-score   support
 
-  Less Fertile      0.995     0.976     0.985       626
-       Fertile      0.971     0.992     0.982       509
-Highly Fertile      0.961     0.980     0.970        50
+  Less Fertile      0.992     0.989     0.991       750
+       Fertile      0.976     0.971     0.973       414
+Highly Fertile      0.684     0.867     0.765        15
 
-      accuracy                          0.983      1185
-     macro avg      0.976     0.983     0.979      1185
-  weighted avg      0.983     0.983     0.983      1185
+      accuracy                          0.981      1179
+     macro avg      0.884     0.942     0.910      1179
+  weighted avg      0.982     0.981     0.982      1179
