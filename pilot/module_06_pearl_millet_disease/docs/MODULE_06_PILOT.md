@@ -1,55 +1,67 @@
 # Module 6 pilot: pearl millet leaf disease
 
-Date: 27 November 2026
-Version: 1.0.0
+Date: 10 December 2026
+Version: 3.0.0 (v2.0.0 colour features, v1.0.0 27 November 2026)
 Module id: `module_06_pearl_millet_disease`
 Path: `pilot/module_06_pearl_millet_disease/`
-Baseline: `development/module_03_pearl_millet_disease/`
+
+## Version history
+
+- **v1:** Exserohilum, Healthy, Downy mildew. 80 PESGL images, colour features + Random Forest.
+- **v2:** Blast, Healthy and Rust from a new dataset, with Downy mildew from v1. Same colour features. Downy mildew and Healthy were hard to separate (out-of-fold 27/30, weak margins).
+- **v3:** Same 4 classes. EfficientNet-B0 embeddings + logistic regression, exported as one ONNX file that takes the image. 41 PESGL healthy leaves were added. Downy mildew and Healthy are now separated within one source.
 
 ## Limits
 
-1. **Partial classes.** Three classes: Exserohilum rostratum (leaf spot), healthy, Sclerospora graminicola (downy mildew). The smut and Pyricularia archives from the source data were not downloaded, so the model will label a smut or blast leaf as one of the three classes above. Do not show it to farmers as a full pearl millet disease checker.
-2. **Tiny, imbalanced data.** 80 images: Exserohilum 9, Healthy 41, Downy mildew 30. The holdout has 16 images (2 Exserohilum).
-3. **Optimistic split.** The Zenodo folders carry no plant or leaf IDs. A random split can put photos of the same leaf in train and test. The 1.000 holdout score reflects that and the tiny test set. Treat the 5-fold CV macro F1 of 0.884 +/- 0.071 as an upper-leaning estimate. Field accuracy is unknown.
-4. **Colour features, not a CNN.** Per channel: mean, std, 8-bin histogram on a 64x64 resize. Background, lighting, and camera differences can shift these numbers. Lesion shape and texture are ignored.
-5. **Demo images come from the training set.** They are a smoke test of the pipeline, not a validation.
+1. **Classes not covered.** Smut and ergot. The model will label such a leaf as one of its four classes.
+2. **Downy mildew is small.** 30 photos (plus 8 fixed augmentations each, for training only). All come from PESGL.
+3. **Photo source per class.** Blast and Rust come from one camera set (256x256 `DSC_xxxx`). Healthy comes from Roboflow (640x640) and PESGL. Downy mildew comes from PESGL only. Within PESGL the model separates Downy mildew from Healthy perfectly out-of-fold, so it is not just detecting the source. Field photos may still differ.
+4. **Demo images come from the training set.** They are a smoke test of the pipeline, not a validation.
 
-## Features (fixed order, 30 floats)
+## Data
 
-`mean_r, mean_g, mean_b, std_r, std_g, std_b, hist_r_0..7, hist_g_0..7, hist_b_0..7`
+| id | Name | class_dir | Source | Photos | Photo groups |
+| --- | --- | --- | --- | --- | --- |
+| 0 | Blast | `blast` | new dataset `blast/` | 2,926 | 999 |
+| 1 | Downy mildew | `sclerospora_graminicola` | PESGL Zenodo 17086194 | 30 | 30 |
+| 2 | Healthy | `healthy` | new dataset `Healthy/` + PESGL | 1,326 + 41 | 502 + 41 |
+| 3 | Rust | `rust` | new dataset `rust/` | 2,059 | 1,003 |
 
-Computed by `src/features.py` (`colour_features`, `feature_names`): open as RGB, resize to 64x64 (PIL default resampling), divide by 255, per-channel mean and population std, then `np.histogram` with 8 bins over [0, 1] normalised to sum 1. This matches the development `train_baselines.py`.
+Photo group: `Blastnormal<k>DSC_0002` → `DSC_0002`. `<name>_jpg.rf.<hash>` → `<name>`. Each PESGL image is its own group. `data/processed/pearl_millet_images_v3.csv` lists every row with its group and source.
+
+## Preprocessing (app side)
+
+Open the photo as RGB, applying the EXIF rotation. Resize to 224x224 (bilinear, no crop), divide by 255, and convert HWC to CHW. Feed `float32[1,3,224,224]` as input `image`. ImageNet mean/std normalisation is inside the graph. Code: `src/features.py` (`image_array`).
 
 ## Model
 
-Pipeline exported to ONNX: median imputer, standard scaler, RandomForestClassifier (200 trees, min_samples_leaf=3, class_weight=balanced, seed 42). ONNX input: `float32[N,30]`. Outputs: label and probabilities (zipmap off).
+- Backbone: EfficientNet-B0 trunk + global average pool from torchvision (ImageNet weights, frozen), giving a 1280-d embedding.
+- Head: StandardScaler + LogisticRegression (class_weight=balanced, C chosen by group CV from 0.05 to 1.0). The scaler is folded into the linear layer.
+- Export: one ONNX file (opset 17). Output `probabilities`, `float32[1,4]`, in label-id order.
+- Metrics: StratifiedGroupKFold(5) on original photos. Fold 0 is the holdout. Augmented copies follow their photo. The exported head is refit on all rows.
 
-## Labels
+## Results
 
-| id | Name | Source folder |
-| --- | --- | --- |
-| 0 | Exserohilum leaf spot | `exserohilum_rostratum` |
-| 1 | Healthy | `healthy` |
-| 2 | Downy mildew | `sclerospora_graminicola` |
+| Metric | Value |
+| --- | --- |
+| Holdout accuracy | 0.998 (1,277 photos) |
+| Holdout macro F1 | 0.999 |
+| 5-fold group CV macro F1 | 0.998 +/- 0.001 |
+| PESGL Downy mildew / Healthy, out-of-fold | 30/30, 41/41 |
+| ONNX vs sklearn agreement (200 photos) | 1.000 |
 
 ## Artifacts
 
-`artifacts/`: `disease_v1.onnx`, `schema.json`, `labels.json`, `manifest.json` (SHA-256 hashes).
-`results/`: `metrics.json`, `confusion_matrix.png`, `classification_report.txt`.
-`data/processed/pearl_millet_colour_features_v1.csv`: one row per image with the 30 features.
-`data/demo_images/`: 6 sample leaves (2 per class) for a later dashboard.
+`artifacts/`: `disease_v3.onnx` (16 MB), `schema.json`, `labels.json`, `manifest.json` (SHA-256 hashes).
+`results/`: `metrics.json`, `confusion_matrix.png` (holdout + out-of-fold), `classification_report.txt`.
+`data/demo_images/`: 2 photos per class and source.
 
 ## Android
 
-ONNX Runtime on Android (`onnxruntime-android`) can run `disease_v1.onnx`, but **image to feature extraction is not in the graph**. Two options:
-
-1. **Reimplement in the app.** Resize to 64x64 RGB, scale to 0-1, compute the 30 features in the order in `schema.json`, feed `float32[1,30]`. Resize interpolation and rounding differ between PIL and Android bitmaps, so check parity against `data/processed/*.csv` before trusting results.
-2. **Call shared feature code** (for example a small server or Python/Chaquopy layer running `src/features.py`), then run ONNX locally.
-
-Option 2 gives exact parity with training. Option 1 keeps it offline.
+Load `disease_v3.onnx` with `onnxruntime-android`. Apply the preprocessing above and read the 4 probabilities. Feature code is not needed any more. Check parity on the demo images: the app should give the same label and confidence within about 0.01.
 
 ## Next steps
 
-- Download the smut and Pyricularia archives and retrain with 5 classes.
-- Collect plant-level IDs and split by plant.
-- Compare a small CNN (for example MobileNet) against this colour baseline.
+- Collect field photos of Downy mildew and healthy leaves, from the same phone and farm, and test on them.
+- Add smut and ergot.
+- If field accuracy drops, fine-tune the backbone (it is frozen now).

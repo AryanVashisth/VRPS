@@ -1,8 +1,11 @@
+# inference
 numpy>=1.26
-pandas>=2.1
 pillow>=10.0
-scikit-learn==1.9.1
-skl2onnx>=1.17
-onnx>=1.16
 onnxruntime>=1.18
+# training only (python -m src.train)
+pandas>=2.1
+scikit-learn==1.9.1
+torch>=2.2
+torchvision>=0.17
+onnx>=1.16
 matplotlib>=3.8

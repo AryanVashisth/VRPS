@@ -1,21 +1,24 @@
-"""ONNX inference for Module 6 pearl millet leaf disease (colour features).
+"""ONNX inference for Module 6 pearl millet leaf disease (v3, image input).
 
-ONNX input is 30 colour features, not pixels. predict_from_image uses
-src.features.colour_features to compute them first.
+The ONNX graph holds the whole model (normalisation, EfficientNet-B0, head,
+softmax). This file only resizes the photo to 224x224 and scales it to 0-1.
 """
 from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Dict, Mapping, Sequence, Union
+from typing import Dict
 
 import numpy as np
 import onnxruntime as ort
 
 try:
-    from .features import colour_features
+    from .features import image_array
 except ImportError:  # loaded as a loose file by the pilot console
-    from features import colour_features
+    import sys
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from features import image_array
 
 _ROOT = Path(__file__).resolve().parents[1]
 _ART = _ROOT / "artifacts"
@@ -26,38 +29,23 @@ class PearlMilletDiseaseModel:
         art = Path(artifacts_dir) if artifacts_dir else _ART
         self.schema = json.loads((art / "schema.json").read_text())
         self.labels = {int(k): v for k, v in json.loads((art / "labels.json").read_text()).items()}
-        self.feature_order = list(self.schema["feature_order"])
-        self.session = ort.InferenceSession(str(art / "disease_v1.onnx"), providers=["CPUExecutionProvider"])
+        model_file = self.schema.get("android", {}).get("model_file", "disease_v3.onnx")
+        self.session = ort.InferenceSession(str(art / model_file), providers=["CPUExecutionProvider"])
         self._input = self.session.get_inputs()[0].name
 
-    def _vector(self, features: Union[Mapping[str, float], Sequence[float], np.ndarray]) -> np.ndarray:
-        if isinstance(features, Mapping):
-            missing = [f for f in self.feature_order if f not in features]
-            if missing:
-                raise KeyError(f"Missing features: {missing}")
-            row = [np.nan if features[f] is None else float(features[f]) for f in self.feature_order]
-        else:
-            row = np.asarray(features, dtype=np.float32).reshape(-1).tolist()
-            if len(row) != len(self.feature_order):
-                raise ValueError(f"Expected {len(self.feature_order)} features, got {len(row)}")
-        return np.asarray([row], dtype=np.float32)
-
-    def predict_from_features(self, features) -> Dict:
-        outs = self.session.run(None, {self._input: self._vector(features)})
-        label = int(np.asarray(outs[0]).reshape(-1)[0])
-        probs = np.asarray(outs[1])
-        probs = probs[0] if probs.ndim == 2 else probs
-        prob_map = {self.labels[i]: float(probs[i]) for i in range(len(self.labels))}
+    def predict_from_image(self, path) -> Dict:
+        probs = self.session.run(None, {self._input: image_array(path)[None]})[0][0]
+        label = int(np.argmax(probs))
         return {
             "disease_id": label,
             "disease": self.labels[label],
-            "confidence": float(max(prob_map.values())),
-            "probabilities": prob_map,
+            "confidence": float(probs[label]),
+            "probabilities": {self.labels[i]: float(probs[i]) for i in range(len(self.labels))},
             "model_version": self.schema["version"],
         }
 
-    def predict_from_image(self, path) -> Dict:
-        return self.predict_from_features(colour_features(path))
+    def predict_from_features(self, features) -> Dict:
+        raise ValueError("Module 6 v3 takes a leaf image, not a feature vector. Use predict_from_image.")
 
 
 _default: PearlMilletDiseaseModel | None = None
@@ -70,10 +58,6 @@ def _model() -> PearlMilletDiseaseModel:
     return _default
 
 
-def predict_from_features(features) -> Dict:
-    return _model().predict_from_features(features)
-
-
 def predict_from_image(path) -> Dict:
     return _model().predict_from_image(path)
 
@@ -81,9 +65,10 @@ def predict_from_image(path) -> Dict:
 def demo() -> None:
     import sys
     demo_dir = _ROOT / "data" / "demo_images"
-    path = sys.argv[1] if len(sys.argv) > 1 else sorted(demo_dir.glob("*"))[0]
-    print(path)
-    print(json.dumps(predict_from_image(path), indent=2))
+    paths = sys.argv[1:] or sorted(demo_dir.glob("*"))
+    for p in paths:
+        r = predict_from_image(p)
+        print(f"{Path(p).name[:50]:50s} -> {r['disease']:13s} {r['confidence']:.2f}")
 
 
 if __name__ == "__main__":

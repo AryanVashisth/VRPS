@@ -1,9 +1,23 @@
-                       precision    recall  f1-score   support
+Holdout (fold 0)
+              precision    recall  f1-score   support
 
-Exserohilum leaf spot      1.000     1.000     1.000         2
-              Healthy      1.000     1.000     1.000         8
-         Downy mildew      1.000     1.000     1.000         6
+       Blast      0.998     1.000     0.999       586
+Downy mildew      1.000     1.000     1.000         6
+     Healthy      0.996     1.000     0.998       273
+        Rust      1.000     0.995     0.998       412
 
-             accuracy                          1.000        16
-            macro avg      1.000     1.000     1.000        16
-         weighted avg      1.000     1.000     1.000        16
+    accuracy                          0.998      1277
+   macro avg      0.999     0.999     0.999      1277
+weighted avg      0.998     0.998     0.998      1277
+
+Out-of-fold, all original photos
+              precision    recall  f1-score   support
+
+       Blast      0.997     0.998     0.997      2926
+Downy mildew      1.000     1.000     1.000        30
+     Healthy      0.999     1.000     1.000      1367
+        Rust      0.998     0.995     0.996      2059
+
+    accuracy                          0.997      6382
+   macro avg      0.998     0.998     0.998      6382
+weighted avg      0.997     0.997     0.997      6382

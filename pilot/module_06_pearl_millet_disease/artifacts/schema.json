@@ -1,100 +1,106 @@
 {
   "module": "module_06_pearl_millet_disease",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "task": "multiclass_classification",
   "framework": "onnxruntime",
   "android": {
     "runtime": "onnxruntime-android",
-    "note": "ONNX takes 30 colour features, not pixels. The app must compute the same features first.",
-    "input_tensor": "float32[1,30]",
-    "model_file": "disease_v1.onnx"
+    "note": "ONNX takes the image. Open as RGB, resize to 224x224 (bilinear, no crop), /255, CHW. ImageNet normalisation is inside the graph.",
+    "input_tensor": "float32[1,3,224,224] (name 'image', values 0-1)",
+    "output_tensor": "float32[1,4] (name 'probabilities', label order below)",
+    "model_file": "disease_v3.onnx"
   },
-  "feature_order": [
-    "mean_r",
-    "mean_g",
-    "mean_b",
-    "std_r",
-    "std_g",
-    "std_b",
-    "hist_r_0",
-    "hist_r_1",
-    "hist_r_2",
-    "hist_r_3",
-    "hist_r_4",
-    "hist_r_5",
-    "hist_r_6",
-    "hist_r_7",
-    "hist_g_0",
-    "hist_g_1",
-    "hist_g_2",
-    "hist_g_3",
-    "hist_g_4",
-    "hist_g_5",
-    "hist_g_6",
-    "hist_g_7",
-    "hist_b_0",
-    "hist_b_1",
-    "hist_b_2",
-    "hist_b_3",
-    "hist_b_4",
-    "hist_b_5",
-    "hist_b_6",
-    "hist_b_7"
-  ],
+  "input_type": "image",
   "labels": [
     {
       "id": 0,
-      "name": "Exserohilum leaf spot",
-      "class_dir": "exserohilum_rostratum"
+      "name": "Blast",
+      "class_dir": "blast",
+      "scientific": "Pyricularia / Magnaporthe grisea"
     },
     {
       "id": 1,
-      "name": "Healthy",
-      "class_dir": "healthy"
+      "name": "Downy mildew",
+      "class_dir": "sclerospora_graminicola",
+      "scientific": "Sclerospora graminicola"
     },
     {
       "id": 2,
-      "name": "Downy mildew",
-      "class_dir": "sclerospora_graminicola"
+      "name": "Healthy",
+      "class_dir": "healthy",
+      "scientific": "none"
+    },
+    {
+      "id": 3,
+      "name": "Rust",
+      "class_dir": "rust",
+      "scientific": "Puccinia substriata var. penicillariae"
     }
   ],
   "preprocessing": {
-    "image": "resize 64x64 RGB, /255, per-channel mean, std, 8-bin histogram (normalised)",
-    "model_bundled_in_onnx": [
-      "median imputer",
-      "standard scaler",
-      "random forest"
-    ],
-    "image_features_bundled_in_onnx": false
+    "image": "EXIF-rotate, RGB, resize 224x224 bilinear, /255, HWC->CHW",
+    "bundled_in_onnx": [
+      "ImageNet mean/std normalisation",
+      "EfficientNet-B0 trunk (frozen, ImageNet)",
+      "standard scaler (folded into linear head)",
+      "logistic regression head",
+      "softmax"
+    ]
   },
   "train": {
     "seed": 42,
-    "algorithm": "RandomForestClassifier",
-    "n_estimators": 200,
-    "min_samples_leaf": 3,
+    "algorithm": "EfficientNet-B0 embeddings + LogisticRegression",
+    "logreg_C": 0.3,
     "class_weight": "balanced",
-    "n_rows_total": 80,
-    "n_train": 64,
-    "n_test": 16,
+    "n_original_images": 6382,
+    "n_rows_with_aug": 6950,
+    "n_photo_groups": 2575,
     "class_counts": {
-      "Exserohilum leaf spot": 9,
-      "Healthy": 41,
-      "Downy mildew": 30
+      "Blast (new)": 2926,
+      "Downy mildew (pesgl)": 30,
+      "Healthy (new)": 1326,
+      "Healthy (pesgl)": 41,
+      "Rust (new)": 2059
     },
-    "split": "random stratified image split (no plant IDs; optimistic)",
+    "augmentation": "8 fixed variants (flips, rotations, crop, autocontrast) for PESGL images only",
+    "split": "StratifiedGroupKFold(5) on original photos, fold 0 = holdout; metrics on originals only",
+    "exported_model": "head refit on all rows",
+    "pesgl_oof_confusion_downy_vs_healthy": {
+      "rows_true": [
+        "Downy mildew",
+        "Healthy"
+      ],
+      "cols_pred": [
+        "Downy mildew",
+        "Healthy"
+      ],
+      "matrix": [
+        [
+          30,
+          0
+        ],
+        [
+          0,
+          41
+        ]
+      ]
+    },
+    "dropped_from_v1": [
+      "Exserohilum leaf spot"
+    ],
     "missing_classes": [
       "pearl millet smut",
-      "pyricularia (blast)"
+      "ergot"
     ]
   },
   "metrics_holdout": {
-    "accuracy": 1.0,
-    "macro_precision": 1.0,
-    "macro_recall": 1.0,
-    "macro_f1": 1.0,
-    "cv5_macro_f1_mean": 0.8837,
-    "cv5_macro_f1_std": 0.0707,
+    "accuracy": 0.9984,
+    "macro_precision": 0.9987,
+    "macro_recall": 0.9988,
+    "macro_f1": 0.9987,
+    "cv5_macro_f1_mean": 0.9983,
+    "cv5_macro_f1_std": 0.0008,
     "onnx_sklearn_agreement": 1.0
   },
-  "created_utc": "2026-11-27T03:08:21Z"
+  "created_utc": "2026-12-10T14:22:59Z"
 }

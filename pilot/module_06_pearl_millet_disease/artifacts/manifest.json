@@ -1,9 +1,9 @@
 {
   "module": "module_06_pearl_millet_disease",
-  "version": "1.0.0",
-  "disease_v1.onnx": "d57a29f8cb238d75116126f383b4c25db758122cef247c20972168e05113a5c7",
-  "schema.json": "29aeb0ad1b88048354690798247e7873f93cb33d0134c569252a9ffea8653740",
-  "labels.json": "42d732a8a4c57a1974165d68e9edca0b8e8acbbc2ace4c6bf4d562f652117faa",
-  "dataset": "data/processed/pearl_millet_colour_features_v1.csv",
-  "dataset_rows": 80
+  "version": "3.0.0",
+  "disease_v3.onnx": "df846702214d5fb9b69a7a5a29474e35ec085a77e04b61e9510c72094933950e",
+  "schema.json": "2539037a3afb07b7c861609df73fb8bafd17ccff0268fe5553453f4da5b6cff1",
+  "labels.json": "8a2e829ba4ce7db515605b2df97107b153bcd8ed68520187e6a899513f7e61b9",
+  "dataset": "data/processed/pearl_millet_images_v3.csv",
+  "dataset_rows": 6382
 }
