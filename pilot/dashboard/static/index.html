@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="page-type" content="software" />
+  <meta name="site-kind" content="software" />
+  <title>VRPS Pilot Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css?v=8" />
+</head>
+<body>
+  <div class="app">
+    <aside class="rail">
+      <div class="brand">
+        <strong>VRPS</strong>
+        <span>Pilot inference console</span>
+      </div>
+      <ul class="module-list" id="moduleList" aria-label="Pilot modules"></ul>
+      <div class="rail-foot">
+        Local ONNX only. No cloud call for prediction.<br />
+        Start: <code>uvicorn app:app --port 8765</code>
+      </div>
+    </aside>
+
+    <main class="workbench" id="workbench">
+      <div class="topbar">
+        <div>
+          <h1 id="title">Pilot stack</h1>
+          <p id="subtitle">Run each shipped module with the same schema the Android path will use.</p>
+        </div>
+        <div class="status-chip" id="healthChip">checking…</div>
+      </div>
+
+      <section class="overview active" id="overview">
+        <div class="panel">
+          <header>
+            <h2>All modules</h2>
+          </header>
+          <div class="body">
+            <table class="stack-table" id="stackTable">
+              <thead>
+                <tr>
+                  <th>Module</th>
+                  <th>Map</th>
+                  <th>Task</th>
+                  <th>Version</th>
+                  <th>State</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="all-view" id="allView" hidden>
+        <div class="all-bar">
+          <button type="button" class="btn primary" id="allRunBtn">Refresh all</button>
+          <span class="status-chip all-status" id="allStatus"></span>
+        </div>
+        <div class="all-cards" id="allCards"></div>
+      </section>
+
+      <section class="grid" id="workGrid" hidden>
+        <div class="panel">
+          <header>
+            <h2>Inputs</h2>
+            <span class="pill" id="taskPill">—</span>
+          </header>
+          <div class="body">
+            <div class="live-box" id="liveBox" hidden>
+              <div class="live-head">
+                <strong>Live inputs <span class="stable-badge" id="liveStable">—</span></strong>
+                <span class="live-toggles">
+                  <label class="live-auto"><input type="checkbox" id="liveAuto" checked /> Auto-fill live</label>
+                  <label class="live-auto"><input type="checkbox" id="liveAutoPredict" checked /> Auto-predict</label>
+                  <label class="live-auto live-switch" id="liveWxOnLabel" title="Off: no weather fetch or auto-fill; type Temperature, Humidity, Rainfall by hand"><input type="checkbox" id="liveWxOn" checked /> Live weather (Temp · Humidity · Rainfall)</label>
+                </span>
+              </div>
+
+              <div class="live-row" id="liveNpkRow">
+                <div class="live-src">
+                  <span class="dot" id="npkDot"></span>
+                  <span>NPK · USB serial</span>
+                </div>
+                <div class="live-ctrl">
+                  <select id="serialPort" aria-label="Serial port"></select>
+                  <input id="serialBaud" type="number" min="300" step="1" aria-label="Baud rate" />
+                  <button type="button" class="btn small" id="serialRefresh" title="Rescan ports">↻</button>
+                  <button type="button" class="btn small" id="serialConnect">Connect</button>
+                </div>
+                <div class="live-val mono" id="npkVal">—</div>
+                <button type="button" class="btn small" id="npkFill">Fill NPK</button>
+              </div>
+              <div class="live-raw mono" id="npkRaw"></div>
+
+              <div class="live-row" id="liveMoistRow" hidden>
+                <div class="live-src">
+                  <span class="dot" id="moistDot"></span>
+                  <span>Soil moisture sensor · USB serial</span>
+                </div>
+                <div class="live-ctrl">
+                  <span class="mono live-hist" id="moistHist">history —</span>
+                </div>
+                <div class="live-val mono" id="moistVal">—</div>
+                <button type="button" class="btn small live-toggle on" id="moistToggle" aria-pressed="true" title="Live sensor on/off. Off = type the 9 fields by hand.">Live sensor: ON</button>
+              </div>
+              <div class="live-raw mono" id="moistRaw" hidden></div>
+
+              <div class="live-row" id="liveWxRow">
+                <div class="live-src">
+                  <span class="dot" id="wxDot"></span>
+                  <span>Temp · humidity · rainfall · Open-Meteo</span>
+                </div>
+                <div class="live-ctrl">
+                  <input id="wxLat" type="number" step="any" aria-label="Latitude" />
+                  <input id="wxLon" type="number" step="any" aria-label="Longitude" />
+                  <button type="button" class="btn small" id="wxFetch">Fetch</button>
+                </div>
+                <div class="live-val mono" id="wxVal">—</div>
+                <button type="button" class="btn small" id="wxFill">Fill weather</button>
+              </div>
+              <div class="live-raw mono" id="wxRaw"></div>
+            </div>
+
+            <form id="inferForm">
+              <div class="form-grid" id="formGrid"></div>
+              <div class="file-row" id="imageRow" hidden>
+                <label for="leafImage">Leaf image (disease module)</label>
+                <input id="leafImage" type="file" accept="image/*" />
+              </div>
+              <div class="actions">
+                <button type="submit" class="btn primary" id="runBtn">Run inference</button>
+                <button type="button" class="btn" id="sampleBtn">Load sample</button>
+              </div>
+            </form>
+            <div id="formError" class="error" hidden style="margin-top:0.85rem"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <header>
+            <h2>Result</h2>
+            <span class="status-chip" id="latencyChip"></span>
+          </header>
+          <div class="body">
+            <div id="resultEmpty" class="result-empty">Set inputs and run. Output mirrors the pilot `infer.py` contract.</div>
+            <div id="resultView" class="result-block" hidden></div>
+          </div>
+        </div>
+
+        <div class="panel" style="grid-column: 1 / -1">
+          <header>
+            <h2>Holdout notes</h2>
+          </header>
+          <div class="body">
+            <div class="metrics" id="metricsRow"></div>
+            <pre class="note" id="schemaNote" style="margin-top:0.85rem"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js?v=8"></script>
+</body>
+</html>

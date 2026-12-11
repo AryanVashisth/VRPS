@@ -1,0 +1,8 @@
+{
+  "crop_recommendation_v1.onnx": "9769a232aebcc2a9ef873c5f59c934a641b168433e9d6613429e339a4b44775a",
+  "schema.json": "91778f373ff9c3846f4b6837a78a4a473675b6035f086a03adc09db67a6418b1",
+  "labels.json": "2b0cd603dd1adedccf2ff5f056b248872e60c49f7aceed19f26f8aeb4dc262d6",
+  "dataset": "data/processed/crop_recommendation_v1.csv",
+  "dataset_rows": 2200,
+  "version": "1.1.0"
+}

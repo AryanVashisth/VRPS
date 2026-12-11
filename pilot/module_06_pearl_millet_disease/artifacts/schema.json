@@ -1,0 +1,106 @@
+{
+  "module": "module_06_pearl_millet_disease",
+  "version": "3.0.0",
+  "task": "multiclass_classification",
+  "framework": "onnxruntime",
+  "android": {
+    "runtime": "onnxruntime-android",
+    "note": "ONNX takes the image. Open as RGB, resize to 224x224 (bilinear, no crop), /255, CHW. ImageNet normalisation is inside the graph.",
+    "input_tensor": "float32[1,3,224,224] (name 'image', values 0-1)",
+    "output_tensor": "float32[1,4] (name 'probabilities', label order below)",
+    "model_file": "disease_v3.onnx"
+  },
+  "input_type": "image",
+  "labels": [
+    {
+      "id": 0,
+      "name": "Blast",
+      "class_dir": "blast",
+      "scientific": "Pyricularia / Magnaporthe grisea"
+    },
+    {
+      "id": 1,
+      "name": "Downy mildew",
+      "class_dir": "sclerospora_graminicola",
+      "scientific": "Sclerospora graminicola"
+    },
+    {
+      "id": 2,
+      "name": "Healthy",
+      "class_dir": "healthy",
+      "scientific": "none"
+    },
+    {
+      "id": 3,
+      "name": "Rust",
+      "class_dir": "rust",
+      "scientific": "Puccinia substriata var. penicillariae"
+    }
+  ],
+  "preprocessing": {
+    "image": "EXIF-rotate, RGB, resize 224x224 bilinear, /255, HWC->CHW",
+    "bundled_in_onnx": [
+      "ImageNet mean/std normalisation",
+      "EfficientNet-B0 trunk (frozen, ImageNet)",
+      "standard scaler (folded into linear head)",
+      "logistic regression head",
+      "softmax"
+    ]
+  },
+  "train": {
+    "seed": 42,
+    "algorithm": "EfficientNet-B0 embeddings + LogisticRegression",
+    "logreg_C": 0.3,
+    "class_weight": "balanced",
+    "n_original_images": 6382,
+    "n_rows_with_aug": 6950,
+    "n_photo_groups": 2575,
+    "class_counts": {
+      "Blast (new)": 2926,
+      "Downy mildew (pesgl)": 30,
+      "Healthy (new)": 1326,
+      "Healthy (pesgl)": 41,
+      "Rust (new)": 2059
+    },
+    "augmentation": "8 fixed variants (flips, rotations, crop, autocontrast) for PESGL images only",
+    "split": "StratifiedGroupKFold(5) on original photos, fold 0 = holdout; metrics on originals only",
+    "exported_model": "head refit on all rows",
+    "pesgl_oof_confusion_downy_vs_healthy": {
+      "rows_true": [
+        "Downy mildew",
+        "Healthy"
+      ],
+      "cols_pred": [
+        "Downy mildew",
+        "Healthy"
+      ],
+      "matrix": [
+        [
+          30,
+          0
+        ],
+        [
+          0,
+          41
+        ]
+      ]
+    },
+    "dropped_from_v1": [
+      "Exserohilum leaf spot"
+    ],
+    "missing_classes": [
+      "pearl millet smut",
+      "ergot"
+    ]
+  },
+  "metrics_holdout": {
+    "accuracy": 0.9984,
+    "macro_precision": 0.9987,
+    "macro_recall": 0.9988,
+    "macro_f1": 0.9987,
+    "cv5_macro_f1_mean": 0.9983,
+    "cv5_macro_f1_std": 0.0008,
+    "onnx_sklearn_agreement": 1.0
+  },
+  "created_utc": "2026-12-10T14:22:59Z"
+}

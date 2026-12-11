@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VRPS</string>
+    <string name="home_subtitle">मिट्टी, फसल और पत्ती की जाँच। बिना इंटरनेट के चलता है।</string>
+    <string name="pilot_title">पायलट संस्करण</string>
+    <string name="pilot_banner">सलाह पर अमल करने से पहले अपने कृषि विज्ञान केंद्र (KVK) से पुष्टि करें।</string>
+
+    <string name="m1_title">मिट्टी की उर्वरता</string>
+    <string name="m1_desc">मेरी मिट्टी कितनी उपजाऊ है? (N, P, K, pH)</string>
+    <string name="m2_title">मिट्टी की नमी</string>
+    <string name="m2_desc">4 घंटे बाद कितनी नमी रहेगी</string>
+    <string name="m3_title">फसल सुझाव</string>
+    <string name="m3_desc">मेरी मिट्टी और मौसम के लिए कौन सी फसल?</string>
+    <string name="m4_title">खाद</string>
+    <string name="m4_desc">कौन सी खाद डालूँ?</string>
+    <string name="m5_title">फसल उपज</string>
+    <string name="m5_desc">प्रति हेक्टेयर अनुमानित उपज</string>
+    <string name="m6_title">पत्ती का रोग</string>
+    <string name="m6_desc">बाजरे की पत्ती की फोटो जाँचें</string>
+
+    <string name="get_result">नतीजा देखें</string>
+    <string name="clear">साफ़ करें</string>
+    <string name="back">वापस</string>
+    <string name="result">नतीजा</string>
+    <string name="confidence">भरोसा %1$d%%</string>
+    <string name="other_possibilities">अन्य संभावनाएँ</string>
+    <string name="advice">क्या करें</string>
+    <string name="how_accurate">यह कितना सही है?</string>
+    <string name="field_required">संख्या डालें</string>
+    <string name="out_of_range">मॉडल ने इस दायरे का डेटा नहीं देखा: %1$s। नतीजे को सावधानी से लें।</string>
+    <string name="error_generic">नतीजा नहीं मिला: %1$s</string>
+    <string name="working">काम चल रहा है…</string>
+    <string name="choose">चुनें</string>
+    <string name="self_test">मॉडल सेल्फ़-टेस्ट</string>
+    <string name="self_test_run">सेल्फ़-टेस्ट चलाएँ</string>
+    <string name="self_test_desc">सहेजे गए टेस्ट इनपुट छहों मॉडल में चलाकर जाँचता है कि फ़ोन वही जवाब देता है जो Python मॉडल देते हैं।</string>
+    <string name="self_test_missing">सेल्फ़-टेस्ट डेटा नहीं है। कंप्यूटर पर चलाएँ: python mobile_app/tools/make_self_test.py, फिर दोबारा बिल्ड करें।</string>
+
+    <string name="m1_hint">अपने मृदा स्वास्थ्य कार्ड (Soil Health Card) के मान डालें।</string>
+    <string name="f_n">नाइट्रोजन (N)</string>
+    <string name="f_p">फॉस्फोरस (P)</string>
+    <string name="f_k">पोटैशियम (K)</string>
+    <string name="f_ph">pH</string>
+    <string name="m1_acc">कुल मिलाकर 100 में से 98 टेस्ट नमूनों पर सही, पर लैब-जाँचे नमूनों पर लगभग 100 में 89। \"बहुत उपजाऊ\" पर सबसे कम भरोसेमंद, क्योंकि उसके नमूने कम थे।</string>
+    <string name="fert_less">कम उपजाऊ</string>
+    <string name="fert_fertile">उपजाऊ</string>
+    <string name="fert_high">बहुत उपजाऊ</string>
+    <string name="adv_fert_less">मिट्टी में पोषक तत्व कम हैं। मृदा स्वास्थ्य कार्ड पर लिखी N-P-K मात्रा डालें और कम्पोस्ट या गोबर की खाद मिलाएँ।</string>
+    <string name="adv_fert_fertile">पोषक तत्व ठीक हैं। संतुलित खाद डालते रहें और हर मौसम में जैविक खाद मिलाएँ।</string>
+    <string name="adv_fert_high">पोषक तत्व ज़्यादा हैं। अतिरिक्त खाद से पैसा जाएगा पर उपज नहीं बढ़ेगी; कम मात्रा के लिए KVK से पूछें।</string>
+
+    <string name="m2_hint">मिट्टी नमी सेंसर की रीडिंग, प्रतिशत में (जैसे 22)।</string>
+    <string name="f_now">अभी (%)</string>
+    <string name="f_15m">15 मिनट पहले (%)</string>
+    <string name="f_1h">1 घंटा पहले (%)</string>
+    <string name="f_4h">4 घंटे पहले (%)</string>
+    <string name="f_24h">24 घंटे पहले (%)</string>
+    <string name="m2_expected">4 घंटे बाद अनुमानित: %1$.1f%%</string>
+    <string name="m2_model">मॉडल: %1$.1f%%</string>
+    <string name="m2_same">अभी जितनी: %1$.1f%%</string>
+    <string name="m2_policy">4 घंटे में नमी कम बदलती है, और टेस्ट में मॉडल \"अभी जितनी\" वाले अनुमान से बेहतर नहीं था, इसलिए ऐप मौजूदा रीडिंग को ही अनुमान दिखाता है।</string>
+    <string name="m2_acc">टेस्ट में 100 में 98 बार असली मान से 1 प्रतिशत-अंक के अंदर, जो \"कोई बदलाव नहीं\" मानने के बराबर है। एक ही जगह के एक सेंसर से बना।</string>
+    <string name="m2_warnings">ये रीडिंग जाँचें</string>
+
+    <string name="m3_hint">मिट्टी के N, P, K मान (मॉडल ने N 0-140, P 5-145, K 5-205 देखा है) और स्थानीय मौसम।</string>
+    <string name="f_temp">तापमान (°C)</string>
+    <string name="f_humidity">नमी/आर्द्रता (%)</string>
+    <string name="f_rain">वर्षा (mm)</string>
+    <string name="m3_best">सबसे अच्छी फसल</string>
+    <string name="m3_acc">100 में से 99.5 टेस्ट नमूनों पर सही। डेटा एक सार्वजनिक डेटासेट है, आपके इलाके के खेत परीक्षण नहीं।</string>
+
+    <string name="f_moisture">मिट्टी की नमी (%)</string>
+    <string name="f_nitrogen">नाइट्रोजन</string>
+    <string name="f_potassium">पोटैशियम</string>
+    <string name="f_phosphorous">फॉस्फोरस</string>
+    <string name="f_soil_type">मिट्टी का प्रकार</string>
+    <string name="f_crop_type">फसल</string>
+    <string name="m4_acc">टेस्ट में 100 में 98 बार सही, पर ट्रेनिंग डेटा में केवल 99 अलग पंक्तियाँ थीं। इसे शुरुआती सुझाव मानें।</string>
+    <string name="m4_adv">अपने खेत के आकार के हिसाब से सही मात्रा KVK या दुकानदार से पूछें; मॉडल सिर्फ़ खाद का नाम बताता है।</string>
+
+    <string name="f_crop">फसल</string>
+    <string name="f_season">मौसम</string>
+    <string name="f_state">राज्य</string>
+    <string name="f_year">वर्ष</string>
+    <string name="f_area">क्षेत्रफल (हेक्टेयर)</string>
+    <string name="f_annual_rain">सालाना वर्षा (mm)</string>
+    <string name="m5_expected">अनुमानित उपज: %1$.2f प्रति हेक्टेयर</string>
+    <string name="m5_unit">इकाई सरकारी फसल आँकड़ों जैसी (ज़्यादातर फसलों में टन प्रति हेक्टेयर; नारियल में संख्या)।</string>
+    <string name="m5_unknown">यह फसल ट्रेनिंग डेटा में नहीं थी, इसलिए अनुमान मोटा है।</string>
+    <string name="m5_acc">केवल आधे मामलों में असली उपज के 20% के अंदर (बाजरे में 10 में 4)। सिर्फ़ मोटे अनुमान के लिए।</string>
+
+    <string name="m6_hint">दिन की रोशनी में एक पत्ती की फोटो लें, ताकि पत्ती फ्रेम का ज़्यादातर हिस्सा भरे।</string>
+    <string name="take_photo">फोटो लें</string>
+    <string name="from_gallery">गैलरी</string>
+    <string name="analysing">पत्ती जाँची जा रही है…</string>
+    <string name="m6_acc">ट्रेनिंग संग्रह की 100 में से 99.7 फोटो पर सही, पर असली खेतों में अभी टेस्ट नहीं हुआ। डाउनी मिल्ड्यू की केवल 30 फोटो थीं; कंडुआ (smut) और अर्गट शामिल नहीं हैं।</string>
+    <string name="dis_blast">ब्लास्ट (झुलसा)</string>
+    <string name="dis_downy">डाउनी मिल्ड्यू (हरित बाली)</string>
+    <string name="dis_healthy">स्वस्थ</string>
+    <string name="dis_rust">रतुआ (रस्ट)</string>
+    <string name="adv_blast">फफूंद रोग (Pyricularia)। ज़्यादा संक्रमित पत्तियाँ हटाएँ, अतिरिक्त नाइट्रोजन न डालें, और फफूंदनाशक छिड़काव के लिए KVK से पूछें।</string>
+    <string name="adv_downy">डाउनी मिल्ड्यू (Sclerospora graminicola)। संक्रमित पौधे जल्दी उखाड़कर नष्ट करें। अगले मौसम में उपचारित बीज और रोग-रोधी किस्म लगाएँ। KVK से पूछें।</string>
+    <string name="adv_healthy">इस पत्ती पर कोई रोग नहीं मिला। हर कुछ दिन खेत देखते रहें।</string>
+    <string name="adv_rust">फफूंद रोग (Puccinia)। कटाई के बाद संक्रमित अवशेष हटाएँ और रोग-रोधी किस्म लगाएँ। फफूंदनाशक छिड़काव के लिए KVK से पूछें।</string>
+</resources>

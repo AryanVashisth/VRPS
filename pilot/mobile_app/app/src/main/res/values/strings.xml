@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VRPS</string>
+    <string name="home_subtitle">Soil, crop and leaf checks. Works without internet.</string>
+    <string name="pilot_title">Pilot version</string>
+    <string name="pilot_banner">Check advice with your local Krishi Vigyan Kendra (KVK) before acting on it.</string>
+
+    <!-- modules -->
+    <string name="m1_title">Soil fertility</string>
+    <string name="m1_desc">How fertile is my soil? (N, P, K, pH)</string>
+    <string name="m2_title">Soil moisture</string>
+    <string name="m2_desc">Moisture expected 4 hours from now</string>
+    <string name="m3_title">Crop recommendation</string>
+    <string name="m3_desc">Which crop suits my soil and weather?</string>
+    <string name="m4_title">Fertilizer</string>
+    <string name="m4_desc">Which fertilizer should I use?</string>
+    <string name="m5_title">Crop yield</string>
+    <string name="m5_desc">Expected yield per hectare</string>
+    <string name="m6_title">Leaf disease</string>
+    <string name="m6_desc">Check a pearl millet leaf photo</string>
+
+    <!-- common -->
+    <string name="get_result">Get result</string>
+    <string name="clear">Clear</string>
+    <string name="back">Back</string>
+    <string name="result">Result</string>
+    <string name="confidence">Confidence %1$d%%</string>
+    <string name="other_possibilities">Other possibilities</string>
+    <string name="advice">What to do</string>
+    <string name="how_accurate">How accurate is this?</string>
+    <string name="field_required">Enter a number</string>
+    <string name="out_of_range">Outside what the model learned from: %1$s. Treat the result with care.</string>
+    <string name="error_generic">Could not get a result: %1$s</string>
+    <string name="working">Working…</string>
+    <string name="choose">Choose</string>
+    <string name="self_test">Model self-test</string>
+    <string name="self_test_run">Run self-test</string>
+    <string name="self_test_desc">Runs saved test inputs through all six models and checks the phone gives the same answers as the Python models.</string>
+    <string name="self_test_missing">No self-test data. On the computer run: python mobile_app/tools/make_self_test.py, then rebuild.</string>
+
+    <!-- module 1 -->
+    <string name="m1_hint">Use the values from your Soil Health Card.</string>
+    <string name="f_n">Nitrogen (N)</string>
+    <string name="f_p">Phosphorus (P)</string>
+    <string name="f_k">Potassium (K)</string>
+    <string name="f_ph">pH</string>
+    <string name="m1_acc">Correct for 98 of 100 test samples overall, but about 89 of 100 on the lab-tested samples. Least reliable for \"Highly fertile\", which had few training samples.</string>
+    <string name="fert_less">Less fertile</string>
+    <string name="fert_fertile">Fertile</string>
+    <string name="fert_high">Highly fertile</string>
+    <string name="adv_fert_less">Soil is low in nutrients. Follow the N-P-K dose on your Soil Health Card and add compost or farmyard manure.</string>
+    <string name="adv_fert_fertile">Nutrient levels are fair. Keep using balanced fertilizer and add organic matter each season.</string>
+    <string name="adv_fert_high">Nutrient levels are high. Extra fertilizer will cost money without raising yield; ask your KVK about a reduced dose.</string>
+
+    <!-- module 2 -->
+    <string name="m2_hint">Soil moisture sensor readings, in percent (for example 22).</string>
+    <string name="f_now">Now (%)</string>
+    <string name="f_15m">15 minutes ago (%)</string>
+    <string name="f_1h">1 hour ago (%)</string>
+    <string name="f_4h">4 hours ago (%)</string>
+    <string name="f_24h">24 hours ago (%)</string>
+    <string name="m2_expected">Expected in 4 hours: %1$.1f%%</string>
+    <string name="m2_model">Model: %1$.1f%%</string>
+    <string name="m2_same">Same as now: %1$.1f%%</string>
+    <string name="m2_policy">Over 4 hours moisture changes little, and the model was not better than \"same as now\" in testing, so the app shows the current reading as the expected value.</string>
+    <string name="m2_acc">Within 1 percentage point of the real value 98 times out of 100 in testing, the same as simply assuming no change. Built from one sensor at one site.</string>
+    <string name="m2_warnings">Check these readings</string>
+
+    <!-- module 3 -->
+    <string name="m3_hint">Soil N, P, K values (the model learned N 0-140, P 5-145, K 5-205) and the local weather.</string>
+    <string name="f_temp">Temperature (°C)</string>
+    <string name="f_humidity">Humidity (%)</string>
+    <string name="f_rain">Rainfall (mm)</string>
+    <string name="m3_best">Best crop</string>
+    <string name="m3_acc">Correct for 99.5 of 100 test samples. The data is a public dataset, not field trials from your area.</string>
+
+    <!-- module 4 -->
+    <string name="f_moisture">Soil moisture (%)</string>
+    <string name="f_nitrogen">Nitrogen</string>
+    <string name="f_potassium">Potassium</string>
+    <string name="f_phosphorous">Phosphorus</string>
+    <string name="f_soil_type">Soil type</string>
+    <string name="f_crop_type">Crop</string>
+    <string name="m4_acc">Correct for 98 of 100 samples in testing, but the training data had only 99 unique rows. Treat as a starting point.</string>
+    <string name="m4_adv">Ask your KVK or dealer for the right dose for your field size; the model only names the product.</string>
+
+    <!-- module 5 -->
+    <string name="f_crop">Crop</string>
+    <string name="f_season">Season</string>
+    <string name="f_state">State</string>
+    <string name="f_year">Year</string>
+    <string name="f_area">Area (hectares)</string>
+    <string name="f_annual_rain">Annual rainfall (mm)</string>
+    <string name="m5_expected">Expected yield: %1$.2f per hectare</string>
+    <string name="m5_unit">Units as in the government crop statistics (tonnes per hectare for most crops; coconut in nuts).</string>
+    <string name="m5_unknown">This crop was not in the training data, so the estimate is a rough guess.</string>
+    <string name="m5_acc">Within 20% of the real yield only about half the time (4 in 10 for bajra). Use as a rough guide only.</string>
+
+    <!-- module 6 -->
+    <string name="m6_hint">Photograph one leaf in daylight so that it fills most of the frame.</string>
+    <string name="take_photo">Take photo</string>
+    <string name="from_gallery">Gallery</string>
+    <string name="analysing">Checking the leaf…</string>
+    <string name="m6_acc">Correct for 99.7 of 100 photos from the training collections, but not yet tested in real fields. Only 30 downy mildew photos; smut and ergot are not covered.</string>
+    <string name="dis_blast">Blast</string>
+    <string name="dis_downy">Downy mildew</string>
+    <string name="dis_healthy">Healthy</string>
+    <string name="dis_rust">Rust</string>
+    <string name="adv_blast">Fungal disease (Pyricularia). Remove badly infected leaves, avoid extra nitrogen, and ask your KVK about a fungicide spray.</string>
+    <string name="adv_downy">Downy mildew (Sclerospora graminicola). Pull out and destroy infected plants early. Next season use treated seed and a resistant variety. Ask your KVK.</string>
+    <string name="adv_healthy">No disease found on this leaf. Keep checking the field every few days.</string>
+    <string name="adv_rust">Fungal disease (Puccinia). Remove infected plant debris after harvest and use a resistant variety. Ask your KVK about a fungicide spray.</string>
+</resources>
