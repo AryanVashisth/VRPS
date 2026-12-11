@@ -602,6 +602,7 @@ textarea {
   opacity: 0.45;
 }
 
+.live-box[hidden],
 .live-row[hidden],
 .live-raw[hidden] {
   display: none;
@@ -764,4 +765,60 @@ textarea {
 .result-warn ul {
   margin: 0.3rem 0 0;
   padding-left: 1.1rem;
+}
+
+/* ---------------------------------------------------------------- all predictions */
+.all-view {
+  display: grid;
+  gap: 1rem;
+}
+
+.all-view[hidden] {
+  display: none;
+}
+
+.all-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.all-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.all-card .body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.all-card .answer .value {
+  font-size: 1.35rem;
+}
+
+.all-card.is-busy .all-result {
+  opacity: 0.5;
+}
+
+.all-inputs {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.all-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.all-card .result-empty {
+  padding: 0.6rem 0.1rem;
 }

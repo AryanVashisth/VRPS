@@ -1,6 +1,8 @@
 const state = {
   modules: [],
   current: null,
+  inputs: {},  // module id -> values last typed on its page
+  results: {}, // module id -> { result, at, source } last prediction
 };
 
 const els = {
@@ -24,7 +26,13 @@ const els = {
   latency: document.getElementById("latencyChip"),
   metricsRow: document.getElementById("metricsRow"),
   schemaNote: document.getElementById("schemaNote"),
+  allView: document.getElementById("allView"),
+  allCards: document.getElementById("allCards"),
+  allRunBtn: document.getElementById("allRunBtn"),
+  allStatus: document.getElementById("allStatus"),
 };
+
+const ALL_VIEW = "__all__";
 
 function fmt(n) {
   if (n === null || n === undefined) return "—";
@@ -49,6 +57,7 @@ function pickMetrics(mod) {
 
 window.openModule = function openModule(id) {
   if (id === "overview") selectOverview();
+  else if (id === ALL_VIEW) selectAll();
   else selectModule(id);
 };
 
@@ -60,6 +69,13 @@ function renderNav() {
     <span class="meta"><span class="pill">${state.modules.length} modules</span></span>
   </button>`;
   els.list.appendChild(overviewLi);
+
+  const allLi = document.createElement("li");
+  allLi.innerHTML = `<button type="button" class="module-btn" data-id="${ALL_VIEW}" aria-current="${state.current === ALL_VIEW ? "true" : "false"}" onclick="openModule('${ALL_VIEW}')">
+    <span class="name">All predictions</span>
+    <span class="meta"><span class="pill">one page</span></span>
+  </button>`;
+  els.list.appendChild(allLi);
 
   for (const mod of state.modules) {
     const li = document.createElement("li");
@@ -90,10 +106,12 @@ function renderOverview() {
 }
 
 function selectOverview() {
+  saveCurrentInputs();
   state.current = null;
   els.overview.classList.add("active");
   els.overview.hidden = false;
   els.workGrid.hidden = true;
+  els.allView.hidden = true;
   els.title.textContent = "Pilot stack";
   els.subtitle.textContent = "Run each shipped module with the same schema the Android path will use.";
   renderNav();
@@ -103,10 +121,12 @@ function selectOverview() {
 function selectModule(id) {
   const mod = state.modules.find((m) => m.id === id);
   if (!mod) return;
+  saveCurrentInputs();
   state.current = id;
   els.overview.classList.remove("active");
   els.overview.hidden = true;
   els.workGrid.hidden = false;
+  els.allView.hidden = true;
   els.title.textContent = mod.short;
   els.subtitle.textContent = `${mod.id} · ${mod.original} · ${mod.task}`;
   els.taskPill.textContent = mod.task;
@@ -125,7 +145,7 @@ function buildForm(mod) {
 
   const order = mod.feature_order || [];
   if (!order.length && isDisease) {
-    els.formGrid.innerHTML = `<div class="field span-2"><p style="margin:0;color:var(--muted)">Upload a leaf image. Colour features are extracted with the pilot feature code before ONNX runs.</p></div>`;
+    els.formGrid.innerHTML = `<div class="field span-2"><p style="margin:0;color:var(--muted)">Upload a pearl millet leaf image. It is resized to 224x224 and sent straight to the ONNX CNN model.</p></div>`;
     return;
   }
 
@@ -141,6 +161,10 @@ function buildForm(mod) {
     els.formGrid.appendChild(wrap);
   }
   fillSample(mod);
+  for (const [k, v] of Object.entries(state.inputs[mod.id] || {})) {
+    const input = document.getElementById(`f_${k}`);
+    if (input) input.value = v;
+  }
 }
 
 function fillSample(mod) {
@@ -179,7 +203,7 @@ function renderMetrics(mod) {
   if (mod.schema?.train?.sources) honesty.push(`sources: ${(mod.schema.train.sources || []).join(", ")}`);
   if (mod.schema?.honesty) honesty.push(mod.schema.honesty);
   if (mod.id === "module_03_crop_recommendation") honesty.push("crop table has no pearl millet class");
-  if (mod.id === "module_06_pearl_millet_disease") honesty.push("partial classes; colour features; optimistic image split");
+  if (mod.id === "module_06_pearl_millet_disease") honesty.push("v3 CNN; downy mildew only 30 photos; no smut/ergot; not field-tested");
   if (mod.id === "module_05_crop_yield") honesty.push("coconut dominates all-crop MAE; check Bajra slice");
   if (mod.id === "module_04_fertilizer_recommendation") honesty.push("99 rows after dedupe; CV macro F1 is the trust metric");
   els.schemaNote.textContent = honesty.join("\n") || "schema loaded";
@@ -198,15 +222,7 @@ function showResult(result, ms, auto = false) {
   const at = new Date().toLocaleTimeString();
   els.latency.textContent = `${auto ? "live · " : ""}${at} · ${ms.toFixed(0)} ms`;
 
-  const label =
-    result.fertility ||
-    result.crop ||
-    result.fertilizer ||
-    result.disease ||
-    (result.yield_pred != null ? `${fmt(result.yield_pred)}` : null) ||
-    (result.recommended != null ? fmt(result.recommended) : null) ||
-    (result.prediction != null ? fmt(result.prediction) : null);
-
+  const label = predictionLabel(result);
   const conf = result.confidence != null ? `confidence ${fmt(result.confidence)}` : "";
   const version = result.model_version ? `v${result.model_version}` : "";
 
@@ -287,6 +303,8 @@ async function runInference(auto = false) {
       if (!res.ok) throw new Error(data.detail || "Inference failed");
     }
     showResult(data.result, performance.now() - t0, auto);
+    saveCurrentInputs();
+    recordResult(mod.id, data.result, auto ? "live on module page" : "module page");
     if (!auto && typeof formSignature === "function") live.predictedSig = formSignature().sig; // manual Predict
     els.resultView.classList.remove("is-stale");
   } catch (err) {
@@ -307,6 +325,182 @@ els.form.addEventListener("submit", (e) => {
   runInference(false);
 });
 
+function predictionLabel(result) {
+  return (
+    result.fertility ||
+    result.crop ||
+    result.fertilizer ||
+    result.disease ||
+    (result.yield_pred != null ? `${fmt(result.yield_pred)}` : null) ||
+    (result.recommended != null ? fmt(result.recommended) : null) ||
+    (result.prediction != null ? fmt(result.prediction) : null)
+  );
+}
+
+// ---------------------------------------------------------------- all predictions
+// Results only. Values are entered on each module's own page; this page shows
+// the prediction for the values last used there (sample values if never opened).
+
+const CAT_FIELDS = ["Soil Type", "Crop Type", "Crop", "Season", "State"];
+const DISEASE_ID = "module_06_pearl_millet_disease";
+
+function escapeHtml(v) {
+  return String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
+// Remember what is typed on a module page, so it survives switching pages.
+function saveCurrentInputs() {
+  const mod = state.modules.find((m) => m.id === state.current);
+  if (!mod) return;
+  const vals = {};
+  for (const name of mod.feature_order || []) {
+    const input = document.getElementById(`f_${name}`);
+    if (input) vals[name] = input.value;
+  }
+  state.inputs[mod.id] = vals;
+}
+
+function inputsFor(mod) {
+  return state.inputs[mod.id] || mod.sample || {};
+}
+
+function recordResult(modId, result, source) {
+  state.results[modId] = { result, at: Date.now(), source };
+  if (state.current === ALL_VIEW) renderAllCard(state.modules.find((m) => m.id === modId));
+}
+
+function buildAll() {
+  els.allCards.innerHTML = "";
+  for (const mod of state.modules) {
+    const card = document.createElement("div");
+    card.className = "panel all-card";
+    card.dataset.card = mod.id;
+    card.innerHTML = `
+      <header>
+        <h2>${escapeHtml(mod.short)}</h2>
+        <span class="pill ${mod.ready ? "" : "pending"}">${mod.ready ? escapeHtml(mod.task) : "pending"}</span>
+      </header>
+      <div class="body">
+        <div class="all-result"></div>
+        <div class="all-inputs"></div>
+        <div class="all-foot">
+          <span class="status-chip" data-time></span>
+          <button type="button" class="btn small">Change values</button>
+        </div>
+      </div>`;
+    card.querySelector("button").addEventListener("click", () => selectModule(mod.id));
+    els.allCards.appendChild(card);
+    renderAllCard(mod);
+  }
+}
+
+function renderAllCard(mod, error) {
+  const card = mod && els.allCards.querySelector(`[data-card="${mod.id}"]`);
+  if (!card) return;
+  const box = card.querySelector(".all-result");
+  const timeEl = card.querySelector("[data-time]");
+  const inputsEl = card.querySelector(".all-inputs");
+  const saved = state.results[mod.id];
+
+  if (mod.id === DISEASE_ID) {
+    inputsEl.textContent = "input: leaf image (upload on the module page)";
+  } else {
+    const vals = inputsFor(mod);
+    const used = Object.entries(vals).map(([k, v]) => `${k} ${v === "" ? "—" : v}`).join(" · ");
+    inputsEl.textContent = `${state.inputs[mod.id] ? "inputs" : "sample inputs"}: ${used || "—"}`;
+  }
+
+  if (error) {
+    box.innerHTML = `<div class="error">${escapeHtml(error)}</div>`;
+    timeEl.textContent = "";
+    return;
+  }
+  if (!mod.ready) {
+    box.innerHTML = `<div class="result-empty">Module not ready (missing artifacts).</div>`;
+    return;
+  }
+  if (!saved) {
+    box.innerHTML = `<div class="result-empty">${mod.id === DISEASE_ID ? "No prediction yet. Upload a leaf image on the module page." : "No prediction yet."}</div>`;
+    timeEl.textContent = "";
+    return;
+  }
+  const r = saved.result || {};
+  const conf = r.confidence != null ? `confidence ${fmt(r.confidence)}` : "";
+  const version = r.model_version ? `v${r.model_version}` : "";
+  const warn =
+    Array.isArray(r.warnings) && r.warnings.length
+      ? `<div class="result-warn"><strong>Low confidence: check inputs</strong><ul>${r.warnings.map((w) => `<li>${escapeHtml(w)}</li>`).join("")}</ul></div>`
+      : "";
+  box.innerHTML = `<div class="answer">
+      <div class="label">Prediction</div>
+      <div class="value">${escapeHtml(predictionLabel(r) ?? "see raw")}</div>
+      <div class="sub">${[conf, version].filter(Boolean).join(" · ")}</div>
+    </div>${warn}`;
+  timeEl.textContent = `${saved.source} · ${new Date(saved.at).toLocaleTimeString()}`;
+}
+
+// Re-run one module with the values from its own page. The disease module needs
+// the image, so it keeps its last result from the module page.
+async function refreshCard(mod) {
+  if (!mod.ready || mod.id === DISEASE_ID) return "skip";
+  const card = els.allCards.querySelector(`[data-card="${mod.id}"]`);
+  const vals = inputsFor(mod);
+  const features = {};
+  for (const name of mod.feature_order || []) {
+    const raw = vals[name];
+    if (raw === undefined || raw === "") {
+      renderAllCard(mod, `Missing ${name}. Fill it on the module page.`);
+      return "error";
+    }
+    features[name] = CAT_FIELDS.includes(name) ? raw : Number(raw);
+  }
+  card && card.classList.add("is-busy");
+  try {
+    const res = await fetch(`/api/infer/${mod.id}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ features }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || "Inference failed");
+    recordResult(mod.id, data.result, "refreshed");
+    renderAllCard(mod);
+    return "ok";
+  } catch (err) {
+    renderAllCard(mod, err.message || String(err));
+    return "error";
+  } finally {
+    card && card.classList.remove("is-busy");
+  }
+}
+
+async function refreshAll() {
+  els.allRunBtn.disabled = true;
+  els.allStatus.textContent = "refreshing…";
+  const outcomes = await Promise.all(state.modules.map((m) => refreshCard(m)));
+  const n = (k) => outcomes.filter((o) => o === k).length;
+  const failed = n("error") ? ` · ${n("error")} failed` : "";
+  els.allStatus.textContent = `${n("ok")} updated${failed} · ${new Date().toLocaleTimeString()}`;
+  els.allRunBtn.disabled = false;
+}
+
+function selectAll() {
+  saveCurrentInputs();
+  state.current = ALL_VIEW;
+  els.overview.classList.remove("active");
+  els.overview.hidden = true;
+  els.workGrid.hidden = true;
+  els.allView.hidden = false;
+  els.title.textContent = "All predictions";
+  els.subtitle.textContent = "Results from every module. Change values on each module's own page.";
+  buildAll();
+  renderNav();
+  if (typeof refreshLiveBox === "function" && lv.box) refreshLiveBox(); // stops live polling here
+  refreshAll();
+}
+
+els.allRunBtn.addEventListener("click", refreshAll);
+
 async function boot() {
   const [mods, health] = await Promise.all([
     fetch("/api/modules").then((r) => r.json()),
@@ -316,6 +510,7 @@ async function boot() {
   els.health.textContent = `${health.ready.length} ready · ${health.pending.length} pending`;
   renderNav();
   renderOverview();
+  if (location.hash === "#all") return selectAll(); // direct link to the one-page view
   // Open straight on Soil fertility so live NPK predictions show without any click.
   const first = state.modules.find((m) => m.id === "module_01_soil_fertility" && m.ready);
   if (first) selectModule(first.id);
@@ -714,11 +909,14 @@ function refreshLiveBox() {
   clearInterval(live.timer);
   live.timer = null;
   if (!map) {
+    // No live inputs for this module (e.g. Crop yield, Pearl millet disease).
     lv.box.hidden = true;
+    lv.box.style.display = "none";
     return;
   }
   const keys = Object.keys(map);
   lv.box.hidden = false;
+  lv.box.style.display = "";
   lv.npkRow.hidden = lv.npkRaw.hidden = !keys.includes("N");
   lv.wxRow.hidden = lv.wxRaw.hidden = !WX_KEYS.some((k) => keys.includes(k));
   document.getElementById("liveWxOnLabel").hidden = lv.wxRow.hidden;

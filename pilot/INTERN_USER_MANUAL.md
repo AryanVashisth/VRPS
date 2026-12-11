@@ -164,8 +164,8 @@ Predictions stay on your laptop (ONNX Runtime). No cloud call.
 
 ### Module 6 — Pearl millet leaf disease
 - **In:** leaf image → 30 colour features → ONNX  
-- **Out:** Healthy / Downy mildew / Exserohilum leaf spot  
-- **Careful:** small image set; missing disease archives; holdout F1 of 1.0 is not trustworthy. Use CV numbers and say “lab baseline”.
+- **Out:** Blast / Downy mildew / Healthy / Rust (v3, EfficientNet-B0 CNN)  
+- **Careful:** Downy mildew has only 30 photos; smut and ergot are not covered. Scores are lab numbers, so say “lab baseline” until it is tested on field photos.
 
 ---
 

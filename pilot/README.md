@@ -9,7 +9,7 @@ Production-leaning modules that can ship into an Android app and later plug into
 | `module_03_crop_recommendation` | #6 Crop | v1.1.0 ready | ONNX Runtime Mobile |
 | `module_04_fertilizer_recommendation` | #4 Fertilizer | v1.0.0 ready (99 rows; trust CV F1) | ONNX Runtime Mobile |
 | `module_05_crop_yield` | #5 Yield | v1.0.0 ready (report Bajra slice) | ONNX Runtime Mobile |
-| `module_06_pearl_millet_disease` | #3 Disease | v1.0.0 ready (partial classes; colour features) | ONNX after feature extract |
+| `module_06_pearl_millet_disease` | #3 Disease | v3.0.0 ready (blast, downy mildew, healthy, rust; EfficientNet-B0) | ONNX takes 224x224 image |
 
 Convention for every pilot module:
 
