@@ -1,4 +1,4 @@
-"""ONNX inference for Module 6 pearl millet leaf disease (v3, image input).
+"""ONNX inference for Module 6 millet leaf disease (v4, image input, 8 classes).
 
 The ONNX graph holds the whole model (normalisation, EfficientNet-B0, head,
 softmax). This file only resizes the photo to 224x224 and scales it to 0-1.
@@ -29,7 +29,7 @@ class PearlMilletDiseaseModel:
         art = Path(artifacts_dir) if artifacts_dir else _ART
         self.schema = json.loads((art / "schema.json").read_text())
         self.labels = {int(k): v for k, v in json.loads((art / "labels.json").read_text()).items()}
-        model_file = self.schema.get("android", {}).get("model_file", "disease_v3.onnx")
+        model_file = self.schema.get("android", {}).get("model_file", "disease_v4.onnx")
         self.session = ort.InferenceSession(str(art / model_file), providers=["CPUExecutionProvider"])
         self._input = self.session.get_inputs()[0].name
 

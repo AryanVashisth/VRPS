@@ -1,14 +1,14 @@
 {
   "module": "module_06_pearl_millet_disease",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "task": "multiclass_classification",
   "framework": "onnxruntime",
   "android": {
     "runtime": "onnxruntime-android",
     "note": "ONNX takes the image. Open as RGB, resize to 224x224 (bilinear, no crop), /255, CHW. ImageNet normalisation is inside the graph.",
     "input_tensor": "float32[1,3,224,224] (name 'image', values 0-1)",
-    "output_tensor": "float32[1,4] (name 'probabilities', label order below)",
-    "model_file": "disease_v3.onnx"
+    "output_tensor": "float32[1,8] (name 'probabilities', label order below)",
+    "model_file": "disease_v4.onnx"
   },
   "input_type": "image",
   "labels": [
@@ -16,12 +16,12 @@
       "id": 0,
       "name": "Blast",
       "class_dir": "blast",
-      "scientific": "Pyricularia / Magnaporthe grisea"
+      "scientific": "Magnaporthe grisea (Pyricularia)"
     },
     {
       "id": 1,
       "name": "Downy mildew",
-      "class_dir": "sclerospora_graminicola",
+      "class_dir": "downy_mildew",
       "scientific": "Sclerospora graminicola"
     },
     {
@@ -32,9 +32,33 @@
     },
     {
       "id": 3,
+      "name": "Mottle streak",
+      "class_dir": "mottle_streak",
+      "scientific": "virus (finger millet mottle streak)"
+    },
+    {
+      "id": 4,
       "name": "Rust",
       "class_dir": "rust",
-      "scientific": "Puccinia substriata var. penicillariae"
+      "scientific": "Puccinia substriata (pearl millet) / Uromyces eragrostidis (finger millet)"
+    },
+    {
+      "id": 5,
+      "name": "Seedling blight",
+      "class_dir": "seedling_blight",
+      "scientific": "not given by the source"
+    },
+    {
+      "id": 6,
+      "name": "Smut",
+      "class_dir": "smut",
+      "scientific": "Moesziomyces penicillariae (pearl millet)"
+    },
+    {
+      "id": 7,
+      "name": "Wilt",
+      "class_dir": "wilt",
+      "scientific": "not given by the source"
     }
   ],
   "preprocessing": {
@@ -50,57 +74,69 @@
   "train": {
     "seed": 42,
     "algorithm": "EfficientNet-B0 embeddings + LogisticRegression",
+    "dataset": "Millet Disease Image Dataset v2 (finger millet / ragi + pearl millet, 7,484 images)",
     "logreg_C": 0.3,
+    "c_chosen_on": "val macro F1",
     "class_weight": "balanced",
-    "n_original_images": 6382,
-    "n_rows_with_aug": 6950,
-    "n_photo_groups": 2575,
     "class_counts": {
-      "Blast (new)": 2926,
-      "Downy mildew (pesgl)": 30,
-      "Healthy (new)": 1326,
-      "Healthy (pesgl)": 41,
-      "Rust (new)": 2059
+      "Blast": {
+        "train": 1843,
+        "val": 440,
+        "test": 420
+      },
+      "Downy mildew": {
+        "train": 197,
+        "val": 43,
+        "test": 44
+      },
+      "Healthy": {
+        "train": 964,
+        "val": 208,
+        "test": 207
+      },
+      "Mottle streak": {
+        "train": 154,
+        "val": 42,
+        "test": 39
+      },
+      "Rust": {
+        "train": 1413,
+        "val": 308,
+        "test": 332
+      },
+      "Seedling blight": {
+        "train": 173,
+        "val": 38,
+        "test": 40
+      },
+      "Smut": {
+        "train": 230,
+        "val": 50,
+        "test": 56
+      },
+      "Wilt": {
+        "train": 171,
+        "val": 36,
+        "test": 36
+      }
     },
-    "augmentation": "8 fixed variants (flips, rotations, crop, autocontrast) for PESGL images only",
-    "split": "StratifiedGroupKFold(5) on original photos, fold 0 = holdout; metrics on originals only",
-    "exported_model": "head refit on all rows",
-    "pesgl_oof_confusion_downy_vs_healthy": {
-      "rows_true": [
-        "Downy mildew",
-        "Healthy"
-      ],
-      "cols_pred": [
-        "Downy mildew",
-        "Healthy"
-      ],
-      "matrix": [
-        [
-          30,
-          0
-        ],
-        [
-          0,
-          41
-        ]
-      ]
-    },
-    "dropped_from_v1": [
-      "Exserohilum leaf spot"
-    ],
-    "missing_classes": [
-      "pearl millet smut",
-      "ergot"
-    ]
+    "augmentation": "train only: original + mirror, rotate 90, centre crop (84%)",
+    "split": "dataset's own leak-free train/val/test split (grouped by leaf)",
+    "exported_model": "head refit on train+val, scored once on test",
+    "crops": "finger millet (ragi) and pearl millet mixed; Mottle streak, Seedling blight and Wilt are ragi web images"
   },
-  "metrics_holdout": {
-    "accuracy": 0.9984,
-    "macro_precision": 0.9987,
-    "macro_recall": 0.9988,
-    "macro_f1": 0.9987,
-    "cv5_macro_f1_mean": 0.9983,
-    "cv5_macro_f1_std": 0.0008,
+  "metrics_val": {
+    "accuracy": 0.9279,
+    "macro_precision": 0.8075,
+    "macro_recall": 0.8301,
+    "macro_f1": 0.8159
+  },
+  "metrics_test": {
+    "accuracy": 0.9779,
+    "macro_precision": 0.9354,
+    "macro_recall": 0.9285,
+    "macro_f1": 0.9247,
     "onnx_sklearn_agreement": 1.0
   },
-  "created_utc": "2026-12-10T14:22:59Z"
+  "created_utc": "2026-12-12T16:24:13Z"
 }

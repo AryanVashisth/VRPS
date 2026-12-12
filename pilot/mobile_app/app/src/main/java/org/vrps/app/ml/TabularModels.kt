@@ -22,9 +22,10 @@ class SoilFertilityModel(private val store: ModelStore) {
 class CropRecommendationModel(private val store: ModelStore) {
     private val labels = store.labels("m3")
     val ranges = listOf(
-        FeatureRange("N", 0.0, 140.0), FeatureRange("P", 5.0, 145.0), FeatureRange("K", 5.0, 205.0),
-        FeatureRange("pH", 3.5, 9.94), FeatureRange("Temperature", 8.8, 43.7),
-        FeatureRange("Humidity", 14.0, 100.0), FeatureRange("Rainfall", 20.0, 299.0),
+        // min/max of the v1.2 training data (8 millets + sorghum, 2,400 rows)
+        FeatureRange("N", 11.0, 90.0), FeatureRange("P", 8.0, 48.0), FeatureRange("K", 5.0, 50.0),
+        FeatureRange("pH", 4.6, 8.44), FeatureRange("Temperature", 17.6, 35.4),
+        FeatureRange("Humidity", 31.0, 90.2), FeatureRange("Rainfall", 176.0, 1293.0),
     )
 
     fun predict(n: Double, p: Double, k: Double, ph: Double, temp: Double, humidity: Double, rain: Double): ClassResult {

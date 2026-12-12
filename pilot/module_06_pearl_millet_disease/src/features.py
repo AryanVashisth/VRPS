@@ -1,4 +1,4 @@
-"""Image preprocessing for the Module 6 v3 CNN model.
+"""Image preprocessing for the Module 6 CNN model (v3 and v4).
 
 The ONNX model takes float32[N, 3, 224, 224] with RGB values in 0-1.
 ImageNet mean/std normalisation is inside the ONNX graph, so an app only has to:

@@ -149,8 +149,8 @@ Predictions stay on your laptop (ONNX Runtime). No cloud call.
 
 ### Module 3 — Crop recommendation
 - **In:** N, P, K, pH, Temperature, Humidity, Rainfall  
-- **Out:** one of 22 crop names  
-- **Careful:** **no pearl millet / bajra class**. Never demo this as millet advice.
+- **Out:** one of 8 crops: barnyard, finger, foxtail, kodo, little, pearl, proso millet, sorghum (v1.2, QDA)  
+- **Careful:** holdout 94.8%; about 95% is the ceiling because crops overlap in these 7 features. Foxtail and little millet are the most mixed up. Confidence is unreliable for inputs far outside the training ranges.
 
 ### Module 4 — Fertilizer name
 - **In:** weather + moisture + N/P/K + soil type + crop type  
@@ -162,10 +162,10 @@ Predictions stay on your laptop (ONNX Runtime). No cloud call.
 - **Out:** yield number from the table’s units  
 - **Careful:** coconut rows explode all-crop error. Prefer Bajra / non-coconut metrics. Rajasthan is missing from this file.
 
-### Module 6 — Pearl millet leaf disease
-- **In:** leaf image → 30 colour features → ONNX  
-- **Out:** Blast / Downy mildew / Healthy / Rust (v3, EfficientNet-B0 CNN)  
-- **Careful:** Downy mildew has only 30 photos; smut and ergot are not covered. Scores are lab numbers, so say “lab baseline” until it is tested on field photos.
+### Module 6 — Millet leaf disease (finger + pearl millet)
+- **In:** leaf image → resized to 224x224 → ONNX (EfficientNet-B0 CNN inside)  
+- **Out:** Blast / Downy mildew / Healthy / Mottle streak / Rust / Seedling blight / Smut / Wilt (v4)  
+- **Careful:** 97.8% on the test split, but Seedling blight is only 57.5% (often called Wilt or Mottle streak). The small ragi classes have about 45 distinct photos each; ergot is not covered. Scores are lab numbers, so say “lab baseline” until it is tested on field photos.
 
 ---
 

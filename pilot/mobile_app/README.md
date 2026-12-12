@@ -34,7 +34,7 @@ The ONNX models are **not copied by hand**: each build copies `*.onnx`,
 ## Self-test
 
 Home > "Model self-test" runs saved inputs through the app's own model code
-and compares with Python ONNX Runtime. It should end with `SUMMARY: 34/34 passed`.
+and compares with Python ONNX Runtime. It should end with `SUMMARY: 40/40 passed`.
 From a computer:
 ```
 adb shell am start -n org.vrps.app/.MainActivity --ez selftest true

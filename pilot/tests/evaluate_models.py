@@ -6,7 +6,9 @@ Run from the pilot folder:
 Every number is measured on rows the model did NOT train on:
 - Module 1, 2, 5: the shipped ONNX model was trained on the train split only,
   so it is run directly on the test split.
-- Module 3, 4, 6: the shipped model was refit on all rows, so testing it on any
+- Module 6: the shipped head was trained on train+val; it is scored on the
+  dataset's own leak-free test split (from cached embeddings, same weights).
+- Module 3, 4: the shipped model was refit on all rows, so testing it on any
   of them would be cheating. The same recipe is retrained on the train split
   (or per CV fold) and scored on the held-out rows. The shipped ONNX model is
   also run on all rows, reported separately as "on seen data".
@@ -25,7 +27,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from sklearn.metrics import accuracy_score, f1_score, mean_absolute_error, r2_score
-from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold, cross_val_predict, train_test_split
+from sklearn.model_selection import StratifiedKFold, cross_val_predict, train_test_split
 
 PILOT = Path(__file__).resolve().parents[1]
 if str(PILOT) not in sys.path:
@@ -97,7 +99,7 @@ def eval_module_2() -> dict:
 # ---------------------------------------------------------------- Module 3
 def eval_module_3() -> dict:
     from module_03_crop_recommendation.src.infer import CropRecommendationModel
-    from module_03_crop_recommendation.src.train import FEATURES, TARGET, make_baseline
+    from module_03_crop_recommendation.src.train import FEATURES, TARGET, make_pipeline
 
     d = PILOT / "module_03_crop_recommendation"
     data = pd.read_csv(d / "data/processed/crop_recommendation_v1.csv")
@@ -106,7 +108,7 @@ def eval_module_3() -> dict:
     X, y = data[FEATURES], data[TARGET].astype(str).map(name_to_id).to_numpy()
     X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, stratify=y, random_state=SEED)
 
-    pred = make_baseline().fit(X_tr, y_tr).predict(X_te)
+    pred = make_pipeline().fit(X_tr, y_tr).predict(X_te)
     ship = np.asarray(model.session.run(None, {model._input: X.to_numpy(np.float32)})[0]).reshape(-1)
     wrong = pd.Series([model.labels[t] for t, p in zip(y_te, pred) if t != p]).value_counts().to_dict()
     return {
@@ -182,40 +184,34 @@ def eval_module_6() -> dict:
     from module_06_pearl_millet_disease.src.infer import PearlMilletDiseaseModel
 
     d = PILOT / "module_06_pearl_millet_disease"
-    df = pd.read_csv(d / "data/processed/pearl_millet_images_v3.csv")
-    X = np.load(d / "data/cache/embeddings_v3.npz")["X"].astype(np.float32)
+    df = pd.read_csv(d / "data/processed/millet_images_v4.csv")
+    X = np.load(d / "data/cache/embeddings_v4.npz")["X"].astype(np.float32)
     assert len(X) == len(df), "embedding cache does not match the image index"
     model = PearlMilletDiseaseModel()
     C = model.schema["train"]["logreg_C"]
-    y, orig = df["label_id"].to_numpy(), (df["aug"] == 0).to_numpy()
+    y, split = df["label_id"].to_numpy(), df["split"].to_numpy()
 
-    # same photo-group folds as train.py: augmented copies never leak into the test fold
-    o = df[orig].reset_index()
-    oof = np.full(len(df), -1)
-    for tr, te in StratifiedGroupKFold(5, shuffle=True, random_state=SEED).split(o, o["label_id"], o["group"]):
-        is_te = df["group"].isin(set(o.loc[te, "group"])).to_numpy()
-        tr_idx, te_idx = np.where(~is_te)[0], np.where(is_te & orig)[0]
-        sc = StandardScaler().fit(X[tr_idx])
-        clf = LogisticRegression(C=C, class_weight="balanced", max_iter=3000, random_state=SEED)
-        clf.fit(sc.transform(X[tr_idx]), y[tr_idx])
-        oof[te_idx] = clf.predict(sc.transform(X[te_idx]))
-
-    idx = np.where(orig)[0]
-    per_class = {model.labels[c]: pct(np.mean(oof[idx][y[idx] == c] == c)) for c in sorted(model.labels)}
+    # same recipe as the shipped head (train+val, from cached embeddings); the test split is never trained on
+    trva = np.where(split != "test")[0]
+    te = np.where((split == "test") & (df["aug"] == 0).to_numpy())[0]
+    sc = StandardScaler().fit(X[trva])
+    clf = LogisticRegression(C=C, class_weight="balanced", max_iter=5000, random_state=SEED)
+    clf.fit(sc.transform(X[trva]), y[trva])
+    pred = clf.predict(sc.transform(X[te]))
+    per_class = {model.labels[c]: pct(np.mean(pred[y[te] == c] == c)) for c in sorted(model.labels)}
 
     demo = sorted((d / "data/demo_images").glob("*"))
     demo_ok = 0
     for p in demo:
         true = p.name.split("__")[0].replace("_", " ").lower()
-        got = model.predict_from_image(p)["disease"].lower()
-        demo_ok += got == true or (true == "sclerospora graminicola" and got == "downy mildew")
+        demo_ok += model.predict_from_image(p)["disease"].lower() == true
     return {
-        "module": "6 Pearl millet disease", "task": "classification (image)",
-        "tested_on": f"5-fold photo-group CV on original photos ({len(idx)} images), head retrained per fold",
-        "accuracy_pct": pct(accuracy_score(y[idx], oof[idx])),
-        "macro_f1": round(f1_score(y[idx], oof[idx], average="macro"), 4),
+        "module": "6 Millet disease", "task": "classification (image, 8 classes)",
+        "tested_on": f"dataset's leak-free test split ({len(te)} images), head trained on train+val as shipped",
+        "accuracy_pct": pct(accuracy_score(y[te], pred)),
+        "macro_f1": round(f1_score(y[te], pred, average="macro"), 4),
         "per_class_accuracy_pct": per_class,
-        "shipped_onnx_on_demo_images": f"{demo_ok}/{len(demo)} correct (demo photos were in training)",
+        "shipped_onnx_on_demo_images": f"{demo_ok}/{len(demo)} correct (test photos, picked where the model is right)",
     }
 
 

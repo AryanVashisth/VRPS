@@ -1,27 +1,50 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "holdout_enhanced": {
-    "accuracy": 0.9955,
-    "macro_precision": 0.9957,
-    "macro_recall": 0.9955,
-    "macro_f1": 0.9955,
-    "cv5_macro_f1_mean": 0.9954,
-    "cv5_macro_f1_std": 0.0025,
-    "selected_variant": "baseline_rf300",
-    "onnx_sklearn_agreement": 1.0
+    "accuracy": 0.9479,
+    "macro_precision": 0.9488,
+    "macro_recall": 0.9479,
+    "macro_f1": 0.9479,
+    "selected_variant": "qda_reg0.03",
+    "cv_accuracy_mean": 0.9488,
+    "cv_accuracy_std": 0.0114,
+    "onnx_sklearn_agreement": 1.0,
+    "onnx_max_prob_diff": 7.347411311031671e-07
   },
   "holdout_baseline": {
-    "accuracy": 0.9955,
-    "macro_precision": 0.9957,
-    "macro_recall": 0.9955,
-    "macro_f1": 0.9955,
-    "cv5_macro_f1_mean": 0.9954,
-    "cv5_macro_f1_std": 0.0025
+    "accuracy": 0.9313,
+    "macro_precision": 0.9327,
+    "macro_recall": 0.9313,
+    "macro_f1": 0.9312,
+    "cv_accuracy_mean": 0.9352,
+    "cv_accuracy_std": 0.0126
   },
   "delta": {
-    "accuracy": 0.0,
-    "macro_f1": 0.0,
-    "cv5_macro_f1_mean": 0.0
+    "accuracy": 0.0166,
+    "macro_f1": 0.0167,
+    "cv_accuracy_mean": 0.0136
   },
-  "classification_report": "              precision    recall  f1-score   support\n\n       apple      1.000     1.000     1.000        20\n      banana      1.000     1.000     1.000        20\n   blackgram      1.000     0.950     0.974        20\n    chickpea      1.000     1.000     1.000        20\n     coconut      1.000     1.000     1.000        20\n      coffee      1.000     1.000     1.000        20\n      cotton      1.000     1.000     1.000        20\n      grapes      1.000     1.000     1.000        20\n        jute      0.952     1.000     0.976        20\n kidneybeans      1.000     1.000     1.000        20\n      lentil      1.000     1.000     1.000        20\n       maize      0.952     1.000     0.976        20\n       mango      1.000     1.000     1.000        20\n   mothbeans      1.000     1.000     1.000        20\n    mungbean      1.000     1.000     1.000        20\n   muskmelon      1.000     1.000     1.000        20\n      orange      1.000     1.000     1.000        20\n      papaya      1.000     1.000     1.000        20\n  pigeonpeas      1.000     1.000     1.000        20\n pomegranate      1.000     1.000     1.000        20\n        rice      1.000     0.950     0.974        20\n  watermelon      1.000     1.000     1.000        20\n\n    accuracy                          0.995       440\n   macro avg      0.996     0.995     0.995       440\nweighted avg      0.996     0.995     0.995       440\n"
+  "cv_candidates": {
+    "rf300_baseline": {
+      "cv_accuracy_mean": 0.9352,
+      "cv_accuracy_std": 0.0126
+    },
+    "qda_reg0.03": {
+      "cv_accuracy_mean": 0.9488,
+      "cv_accuracy_std": 0.0114
+    },
+    "svc_rbf_C3_g0.1": {
+      "cv_accuracy_mean": 0.9472,
+      "cv_accuracy_std": 0.0117
+    },
+    "logreg_C1": {
+      "cv_accuracy_mean": 0.9444,
+      "cv_accuracy_std": 0.0127
+    },
+    "extratrees500": {
+      "cv_accuracy_mean": 0.9443,
+      "cv_accuracy_std": 0.0121
+    }
+  },
+  "classification_report": "                 precision    recall  f1-score   support\n\nbarnyard_millet      0.933     0.933     0.933        60\n  finger_millet      0.968     1.000     0.984        60\n foxtail_millet      0.902     0.917     0.909        60\n    kodo_millet      0.892     0.967     0.928        60\n  little_millet      0.946     0.883     0.914        60\n   pearl_millet      0.966     0.950     0.958        60\n   proso_millet      0.983     0.950     0.966        60\n        sorghum      1.000     0.983     0.992        60\n\n       accuracy                          0.948       480\n      macro avg      0.949     0.948     0.948       480\n   weighted avg      0.949     0.948     0.948       480\n"
 }

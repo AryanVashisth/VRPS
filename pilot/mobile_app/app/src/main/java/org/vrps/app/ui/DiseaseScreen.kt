@@ -38,6 +38,10 @@ fun diseaseText(label: String) = stringResource(
         "Blast" -> R.string.dis_blast
         "Downy mildew" -> R.string.dis_downy
         "Healthy" -> R.string.dis_healthy
+        "Mottle streak" -> R.string.dis_mottle
+        "Seedling blight" -> R.string.dis_seedling
+        "Smut" -> R.string.dis_smut
+        "Wilt" -> R.string.dis_wilt
         else -> R.string.dis_rust
     },
 )
@@ -47,6 +51,10 @@ fun diseaseAdvice(label: String) = when (label) {
     "Blast" -> R.string.adv_blast
     "Downy mildew" -> R.string.adv_downy
     "Healthy" -> R.string.adv_healthy
+    "Mottle streak" -> R.string.adv_mottle
+    "Seedling blight" -> R.string.adv_seedling
+    "Smut" -> R.string.adv_smut
+    "Wilt" -> R.string.adv_wilt
     else -> R.string.adv_rust
 }
 

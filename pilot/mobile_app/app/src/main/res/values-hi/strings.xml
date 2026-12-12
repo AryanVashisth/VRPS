@@ -16,7 +16,7 @@
     <string name="m5_title">फसल उपज</string>
     <string name="m5_desc">प्रति हेक्टेयर अनुमानित उपज</string>
     <string name="m6_title">पत्ती का रोग</string>
-    <string name="m6_desc">बाजरे की पत्ती की फोटो जाँचें</string>
+    <string name="m6_desc">बाजरा या रागी की पत्ती की फोटो जाँचें</string>
 
     <string name="get_result">नतीजा देखें</string>
     <string name="clear">साफ़ करें</string>
@@ -62,12 +62,12 @@
     <string name="m2_acc">टेस्ट में 100 में 98 बार असली मान से 1 प्रतिशत-अंक के अंदर, जो \"कोई बदलाव नहीं\" मानने के बराबर है। एक ही जगह के एक सेंसर से बना।</string>
     <string name="m2_warnings">ये रीडिंग जाँचें</string>
 
-    <string name="m3_hint">मिट्टी के N, P, K मान (मॉडल ने N 0-140, P 5-145, K 5-205 देखा है) और स्थानीय मौसम।</string>
+    <string name="m3_hint">मिट्टी के N, P, K मान (मॉडल ने N 11-90, P 8-48, K 5-50 देखा है) और स्थानीय मौसम (वर्षा 180-1290 मिमी)।</string>
     <string name="f_temp">तापमान (°C)</string>
     <string name="f_humidity">नमी/आर्द्रता (%)</string>
     <string name="f_rain">वर्षा (mm)</string>
     <string name="m3_best">सबसे अच्छी फसल</string>
-    <string name="m3_acc">100 में से 99.5 टेस्ट नमूनों पर सही। डेटा एक सार्वजनिक डेटासेट है, आपके इलाके के खेत परीक्षण नहीं।</string>
+    <string name="m3_acc">100 में से लगभग 95 टेस्ट नमूनों पर सही (8 मोटे अनाज और ज्वार)। कुछ फसलें मिलती-जुलती परिस्थितियों में उगती हैं, इसलिए दूसरा विकल्प भी देखें। डेटा एक सार्वजनिक डेटासेट है, आपके इलाके के खेत परीक्षण नहीं।</string>
 
     <string name="f_moisture">मिट्टी की नमी (%)</string>
     <string name="f_nitrogen">नाइट्रोजन</string>
@@ -93,7 +93,7 @@
     <string name="take_photo">फोटो लें</string>
     <string name="from_gallery">गैलरी</string>
     <string name="analysing">पत्ती जाँची जा रही है…</string>
-    <string name="m6_acc">ट्रेनिंग संग्रह की 100 में से 99.7 फोटो पर सही, पर असली खेतों में अभी टेस्ट नहीं हुआ। डाउनी मिल्ड्यू की केवल 30 फोटो थीं; कंडुआ (smut) और अर्गट शामिल नहीं हैं।</string>
+    <string name="m6_acc">टेस्ट की 100 में से 97.8 फोटो पर सही, पर असली खेतों में अभी टेस्ट नहीं हुआ। पौध झुलसा अक्सर उकठा समझ लिया जाता है; अर्गट शामिल नहीं है।</string>
     <string name="dis_blast">ब्लास्ट (झुलसा)</string>
     <string name="dis_downy">डाउनी मिल्ड्यू (हरित बाली)</string>
     <string name="dis_healthy">स्वस्थ</string>
@@ -102,4 +102,12 @@
     <string name="adv_downy">डाउनी मिल्ड्यू (Sclerospora graminicola)। संक्रमित पौधे जल्दी उखाड़कर नष्ट करें। अगले मौसम में उपचारित बीज और रोग-रोधी किस्म लगाएँ। KVK से पूछें।</string>
     <string name="adv_healthy">इस पत्ती पर कोई रोग नहीं मिला। हर कुछ दिन खेत देखते रहें।</string>
     <string name="adv_rust">फफूंद रोग (Puccinia)। कटाई के बाद संक्रमित अवशेष हटाएँ और रोग-रोधी किस्म लगाएँ। फफूंदनाशक छिड़काव के लिए KVK से पूछें।</string>
+    <string name="dis_mottle">मॉटल स्ट्रीक (धारीदार चितकबरा रोग)</string>
+    <string name="dis_seedling">पौध झुलसा (सीडलिंग ब्लाइट)</string>
+    <string name="dis_smut">कंडुआ (स्मट)</string>
+    <string name="dis_wilt">उकठा (विल्ट)</string>
+    <string name="adv_mottle">कीटों से फैलने वाला विषाणु रोग। संक्रमित पौधे उखाड़कर नष्ट करें, खरपतवार कम रखें, और रोग फैलाने वाले कीटों के नियंत्रण के लिए KVK से पूछें।</string>
+    <string name="adv_seedling">छोटे पौधे सड़ या मर रहे हैं। खेत में पानी न भरने दें, अगले मौसम में उपचारित बीज लगाएँ, और बीज या मिट्टी उपचार के लिए KVK से पूछें।</string>
+    <string name="adv_smut">बाली का फफूंद रोग। संक्रमित बालियाँ फटने से पहले तोड़कर जला दें, साफ या उपचारित बीज लगाएँ, और रोग-रोधी किस्म के लिए KVK से पूछें।</string>
+    <string name="adv_wilt">पौधे मुरझा रहे हैं या जड़ के पास सड़ रहे हैं। प्रभावित पौधे हटाकर नष्ट करें, जल निकास सुधारें, फसल चक्र अपनाएँ, और मिट्टी उपचार के लिए KVK से पूछें।</string>
 </resources>

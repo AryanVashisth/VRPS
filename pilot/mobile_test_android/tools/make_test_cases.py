@@ -26,7 +26,7 @@ MODELS = {
     "m3.onnx": "module_03_crop_recommendation/artifacts/crop_recommendation_v1.onnx",
     "m4.onnx": "module_04_fertilizer_recommendation/artifacts/model.onnx",
     "m5.onnx": "module_05_crop_yield/artifacts/model.onnx",
-    "m6.onnx": "module_06_pearl_millet_disease/artifacts/disease_v3.onnx",
+    "m6.onnx": "module_06_pearl_millet_disease/artifacts/disease_v4.onnx",
 }
 
 
@@ -69,7 +69,7 @@ def module_3() -> dict:
     d = pd.read_csv(PILOT / "module_03_crop_recommendation/data/processed/crop_recommendation_v1.csv")
     _, te = train_test_split(d, test_size=0.2, stratify=d["crop"], random_state=SEED)
     cases = []
-    for r in te[te["crop"].isin(["rice", "maize", "chickpea", "cotton", "coffee", "mango"])].groupby("crop").head(1).to_dict("records"):
+    for r in te.groupby("crop").head(1).to_dict("records"):  # one holdout row per crop
         out = m.predict_one({f: r[f] for f in m.feature_order})
         probs = [out["probabilities"][m.labels[i]] for i in range(len(m.labels))]
         cases.append({"input": [float(r[f]) for f in m.feature_order], "true": r["crop"],

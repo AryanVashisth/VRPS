@@ -42,13 +42,18 @@
   {
     "module": "3 Crop recommendation",
     "task": "classification",
-    "tested_on": "holdout 20% (440 rows), same recipe retrained on train split",
-    "accuracy_pct": 99.55,
-    "macro_f1": 0.9955,
-    "shipped_onnx_on_seen_data_pct": 100.0,
+    "tested_on": "holdout 20% (480 rows), same recipe retrained on train split",
+    "accuracy_pct": 94.79,
+    "macro_f1": 0.9479,
+    "shipped_onnx_on_seen_data_pct": 95.42,
     "wrong_guesses_by_true_crop": {
-      "blackgram": 1,
-      "rice": 1
+      "little_millet": 7,
+      "foxtail_millet": 5,
+      "barnyard_millet": 4,
+      "proso_millet": 3,
+      "pearl_millet": 3,
+      "kodo_millet": 2,
+      "sorghum": 1
     }
   },
   {
@@ -75,17 +80,21 @@
     }
   },
   {
-    "module": "6 Pearl millet disease",
-    "task": "classification (image)",
-    "tested_on": "5-fold photo-group CV on original photos (6382 images), head retrained per fold",
-    "accuracy_pct": 99.75,
-    "macro_f1": 0.9983,
+    "module": "6 Millet disease",
+    "task": "classification (image, 8 classes)",
+    "tested_on": "dataset's leak-free test split (1174 images), head trained on train+val as shipped",
+    "accuracy_pct": 97.79,
+    "macro_f1": 0.9247,
     "per_class_accuracy_pct": {
-      "Blast": 99.83,
+      "Blast": 100.0,
       "Downy mildew": 100.0,
       "Healthy": 100.0,
-      "Rust": 99.47
+      "Mottle streak": 89.74,
+      "Rust": 99.1,
+      "Seedling blight": 57.5,
+      "Smut": 96.43,
+      "Wilt": 100.0
     },
-    "shipped_onnx_on_demo_images": "10/10 correct (demo photos were in training)"
+    "shipped_onnx_on_demo_images": "16/16 correct (test photos, picked where the model is right)"
   }
 ]

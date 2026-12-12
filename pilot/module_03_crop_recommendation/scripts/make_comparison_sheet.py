@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "Current_vs_Enhanced_Comparison.xlsx"
 METRICS = json.loads((ROOT / "results" / "metrics.json").read_text(encoding="utf-8"))
 SCHEMA = json.loads((ROOT / "artifacts" / "schema.json").read_text(encoding="utf-8"))
+TOP_FEATURES = [line.split(",")[0] for line in
+                (ROOT / "results" / "feature_importance.csv").read_text(encoding="utf-8").splitlines()[1:4]]
 
 
 def style_header(cell, fill: str) -> None:
@@ -76,12 +78,12 @@ def main() -> None:
         (
             "Model pipeline",
             "Imputer + RF(300, balanced_subsample); no model selection",
-            "Candidate RF variants compared; ships best by holdout macro F1",
+            "5 model types compared by repeated CV on the train split (holdout untouched); ships QDA",
         ),
         (
             "Evaluation",
             "Print-only accuracy/report; no saved metrics or plots",
-            "Holdout + 5-fold CV, confusion matrix, feature importance, metrics.json",
+            "Holdout + 5x3 repeated CV, confusion matrix, permutation importance, metrics.json",
         ),
         (
             "Artifacts for deploy",
@@ -104,9 +106,9 @@ def main() -> None:
             f"{enhanced['macro_f1']:.2%}",
         ),
         (
-            "5-fold CV macro F1",
+            "5x3 CV accuracy (train split)",
             "Not available",
-            f"{enhanced['cv5_macro_f1_mean']:.2%} ± {enhanced['cv5_macro_f1_std']:.2%}",
+            f"{enhanced['cv_accuracy_mean']:.2%} ± {enhanced['cv_accuracy_std']:.2%}",
         ),
         (
             "ONNX ↔ sklearn agreement",
@@ -116,7 +118,7 @@ def main() -> None:
         (
             "Top features",
             "Not reported",
-            "Rainfall, Humidity, K (see results/feature_importance.csv)",
+            ", ".join(TOP_FEATURES) + " (permutation importance, results/feature_importance.csv)",
         ),
         (
             "How to rebuild",
@@ -140,8 +142,8 @@ def main() -> None:
     ws.merge_cells(f"A{note_row}:C{note_row}")
     ws[f"A{note_row}"] = (
         "Note: Accuracy was already near ceiling once real data is used "
-        f"(baseline RF recipe also {baseline['accuracy']:.2%} / CV F1 "
-        f"{baseline['cv5_macro_f1_mean']:.2%} on the same split). "
+        f"(baseline RF recipe {baseline['accuracy']:.2%} holdout / CV accuracy "
+        f"{baseline['cv_accuracy_mean']:.2%} on the same split). "
         "Selected ship variant = "
         f"{variant}. Main upgrade vs the attached project: real data + VRPS layout + "
         "saved eval artifacts + Android-ready ONNX package. Source: results/metrics.json."

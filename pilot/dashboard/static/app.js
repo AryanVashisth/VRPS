@@ -145,7 +145,7 @@ function buildForm(mod) {
 
   const order = mod.feature_order || [];
   if (!order.length && isDisease) {
-    els.formGrid.innerHTML = `<div class="field span-2"><p style="margin:0;color:var(--muted)">Upload a pearl millet leaf image. It is resized to 224x224 and sent straight to the ONNX CNN model.</p></div>`;
+    els.formGrid.innerHTML = `<div class="field span-2"><p style="margin:0;color:var(--muted)">Upload a millet leaf image (pearl or finger millet). It is resized to 224x224 and sent straight to the ONNX CNN model.</p></div>`;
     return;
   }
 
@@ -202,8 +202,8 @@ function renderMetrics(mod) {
   if (mod.schema?.recommended_policy) honesty.push(`policy: ${mod.schema.recommended_policy}`);
   if (mod.schema?.train?.sources) honesty.push(`sources: ${(mod.schema.train.sources || []).join(", ")}`);
   if (mod.schema?.honesty) honesty.push(mod.schema.honesty);
-  if (mod.id === "module_03_crop_recommendation") honesty.push("crop table has no pearl millet class");
-  if (mod.id === "module_06_pearl_millet_disease") honesty.push("v3 CNN; downy mildew only 30 photos; no smut/ergot; not field-tested");
+  if (mod.id === "module_03_crop_recommendation") honesty.push("v1.2 QDA, 8 millets + sorghum; holdout 94.8%; confidence unreliable far outside training ranges");
+  if (mod.id === "module_06_pearl_millet_disease") honesty.push("v4 CNN, 8 classes; finger millet + pearl millet photos; small classes 150-230 train photos; not field-tested");
   if (mod.id === "module_05_crop_yield") honesty.push("coconut dominates all-crop MAE; check Bajra slice");
   if (mod.id === "module_04_fertilizer_recommendation") honesty.push("99 rows after dedupe; CV macro F1 is the trust metric");
   els.schemaNote.textContent = honesty.join("\n") || "schema loaded";

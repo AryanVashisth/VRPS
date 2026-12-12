@@ -17,7 +17,7 @@
     <string name="m5_title">Crop yield</string>
     <string name="m5_desc">Expected yield per hectare</string>
     <string name="m6_title">Leaf disease</string>
-    <string name="m6_desc">Check a pearl millet leaf photo</string>
+    <string name="m6_desc">Check a millet leaf photo (pearl or finger millet)</string>
 
     <!-- common -->
     <string name="get_result">Get result</string>
@@ -67,12 +67,12 @@
     <string name="m2_warnings">Check these readings</string>
 
     <!-- module 3 -->
-    <string name="m3_hint">Soil N, P, K values (the model learned N 0-140, P 5-145, K 5-205) and the local weather.</string>
+    <string name="m3_hint">Soil N, P, K values (the model learned N 11-90, P 8-48, K 5-50) and the local weather (rainfall 180-1290 mm).</string>
     <string name="f_temp">Temperature (°C)</string>
     <string name="f_humidity">Humidity (%)</string>
     <string name="f_rain">Rainfall (mm)</string>
     <string name="m3_best">Best crop</string>
-    <string name="m3_acc">Correct for 99.5 of 100 test samples. The data is a public dataset, not field trials from your area.</string>
+    <string name="m3_acc">Correct for about 95 of 100 test samples (8 millets and sorghum). Some crops grow in similar conditions, so check the second choice too. The data is a public dataset, not field trials from your area.</string>
 
     <!-- module 4 -->
     <string name="f_moisture">Soil moisture (%)</string>
@@ -101,7 +101,7 @@
     <string name="take_photo">Take photo</string>
     <string name="from_gallery">Gallery</string>
     <string name="analysing">Checking the leaf…</string>
-    <string name="m6_acc">Correct for 99.7 of 100 photos from the training collections, but not yet tested in real fields. Only 30 downy mildew photos; smut and ergot are not covered.</string>
+    <string name="m6_acc">Correct for 97.8 of 100 test photos, but not yet tested in real fields. Seedling blight is often confused with wilt; ergot is not covered.</string>
     <string name="dis_blast">Blast</string>
     <string name="dis_downy">Downy mildew</string>
     <string name="dis_healthy">Healthy</string>
@@ -110,4 +110,12 @@
     <string name="adv_downy">Downy mildew (Sclerospora graminicola). Pull out and destroy infected plants early. Next season use treated seed and a resistant variety. Ask your KVK.</string>
     <string name="adv_healthy">No disease found on this leaf. Keep checking the field every few days.</string>
     <string name="adv_rust">Fungal disease (Puccinia). Remove infected plant debris after harvest and use a resistant variety. Ask your KVK about a fungicide spray.</string>
+    <string name="dis_mottle">Mottle streak</string>
+    <string name="dis_seedling">Seedling blight</string>
+    <string name="dis_smut">Smut</string>
+    <string name="dis_wilt">Wilt</string>
+    <string name="adv_mottle">Virus disease spread by insects. Pull out and destroy infected plants, keep weeds down, and ask your KVK about controlling the insects that spread it.</string>
+    <string name="adv_seedling">Young plants are rotting or dying. Avoid waterlogging, use treated seed next season, and ask your KVK about a seed or soil treatment.</string>
+    <string name="adv_smut">Fungal disease of the grain head. Remove and burn smutted heads before they burst, use clean or treated seed, and ask your KVK about a resistant variety.</string>
+    <string name="adv_wilt">Plants are wilting or rotting at the base. Remove and destroy affected plants, improve drainage, rotate crops, and ask your KVK about soil treatment.</string>
 </resources>

@@ -13,7 +13,7 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-/** Module 6: leaf photo -> Blast / Downy mildew / Healthy / Rust. */
+/** Module 6: leaf photo -> 8 classes (Blast, Downy mildew, Healthy, Mottle streak, Rust, Seedling blight, Smut, Wilt). */
 class DiseaseModel(private val store: ModelStore) {
     private val labels = store.labels("m6")
     private val size = 224

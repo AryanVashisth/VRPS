@@ -1,8 +1,8 @@
 {
-  "crop_recommendation_v1.onnx": "9769a232aebcc2a9ef873c5f59c934a641b168433e9d6613429e339a4b44775a",
-  "schema.json": "91778f373ff9c3846f4b6837a78a4a473675b6035f086a03adc09db67a6418b1",
-  "labels.json": "2b0cd603dd1adedccf2ff5f056b248872e60c49f7aceed19f26f8aeb4dc262d6",
+  "crop_recommendation_v1.onnx": "0f5b8e8721c7648bffffce237b2d1b504045f52fcd326cad800d4dcd04a4377a",
+  "schema.json": "0df2136f02d9ed967ae14ebda250655bca7bf2155e7046db69b041dd931677ce",
+  "labels.json": "f3db4b6632b9b2df0be447b8b6a6a705f865475e2ca4b4a490007ebff9892085",
   "dataset": "data/processed/crop_recommendation_v1.csv",
-  "dataset_rows": 2200,
-  "version": "1.1.0"
+  "dataset_rows": 2400,
+  "version": "1.2.0"
 }

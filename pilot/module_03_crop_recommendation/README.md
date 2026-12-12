@@ -29,7 +29,7 @@ python -m pip install -r requirements.txt
 python -m src.train
 ```
 
-Writes `artifacts/crop_recommendation_v1.onnx`, `results/metrics.json`, confusion matrix, and feature importance. Also refreshes `models/crop_rf.onnx` for compatibility.
+Compares 5 model types by repeated CV on the train split and ships QDA (v1.2: CV 94.9%, holdout 94.8%, vs 93.1% for the old random forest). Writes `artifacts/crop_recommendation_v1.onnx` (about 7 KB), `results/metrics.json`, confusion matrix and permutation importance. Also refreshes `models/crop_rf.onnx` (same file, old name) for compatibility. See `docs/MODULE_NOTES.md`.
 
 ## Predict
 

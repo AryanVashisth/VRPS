@@ -1,4 +1,13 @@
-"""Train crop recommender, compare baseline vs enhanced, export ONNX + metrics."""
+"""Train the crop recommender, pick a model by cross-validation, export ONNX + metrics.
+
+v1.2: candidates are compared with 5x3 repeated stratified CV on the train
+split only. The 20% holdout is scored once, after the choice, so its number is
+not tuned on. v1.1 picked the variant by holdout score.
+
+The 8 classes look like overlapping, roughly Gaussian clouds in the 7 features.
+That is why QDA (one Gaussian per crop) matches or beats the tree and kernel
+models, and its ONNX file is a few KB instead of ~15 MB for the random forest.
+"""
 
 from __future__ import annotations
 
@@ -25,7 +34,12 @@ from sklearn.metrics import (
     confusion_matrix,
     precision_recall_fscore_support,
 )
-from sklearn.model_selection import StratifiedKFold, cross_val_score, train_test_split
+from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis
+from sklearn.ensemble import ExtraTreesClassifier
+from sklearn.inspection import permutation_importance
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import RepeatedStratifiedKFold, cross_val_score, train_test_split
+from sklearn.svm import SVC
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import LabelEncoder, StandardScaler
 
@@ -39,7 +53,7 @@ MODELS = ROOT / "models"
 FEATURES = ["N", "P", "K", "pH", "Temperature", "Humidity", "Rainfall"]
 TARGET = "crop"
 SEED = 42
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 
 
 def sha256(path: Path) -> str:
@@ -102,98 +116,38 @@ def build_dataset() -> pd.DataFrame:
     return data
 
 
+CV = RepeatedStratifiedKFold(n_splits=5, n_repeats=3, random_state=SEED)
+
+
 def make_baseline() -> Pipeline:
-    """Current-version pipeline (pre-enhancement)."""
-    return Pipeline(
-        steps=[
-            ("imputer", SimpleImputer(strategy="median")),
-            (
-                "classifier",
-                RandomForestClassifier(
-                    n_estimators=300,
-                    class_weight="balanced_subsample",
-                    random_state=SEED,
-                    n_jobs=-1,
-                ),
-            ),
-        ]
-    )
+    """v1.0/v1.1 recipe, kept as the comparison baseline."""
+    return Pipeline([
+        ("imputer", SimpleImputer(strategy="median")),
+        ("classifier", RandomForestClassifier(n_estimators=300, class_weight="balanced_subsample",
+                                              random_state=SEED, n_jobs=-1)),
+    ])
 
 
-def make_enhanced_candidates() -> list[tuple[str, Pipeline]]:
-    """Incremental variants around the original RF — pick the best by holdout F1."""
-    return [
-        ("baseline_rf300", make_baseline()),
-        (
-            "imputer_rf500",
-            Pipeline(
-                [
-                    ("imputer", SimpleImputer(strategy="median")),
-                    (
-                        "classifier",
-                        RandomForestClassifier(
-                            n_estimators=500,
-                            class_weight="balanced_subsample",
-                            random_state=SEED,
-                            n_jobs=-1,
-                        ),
-                    ),
-                ]
-            ),
-        ),
-        (
-            "imputer_scaler_rf400",
-            Pipeline(
-                [
-                    ("imputer", SimpleImputer(strategy="median")),
-                    ("scaler", StandardScaler()),
-                    (
-                        "classifier",
-                        RandomForestClassifier(
-                            n_estimators=400,
-                            class_weight="balanced_subsample",
-                            random_state=SEED,
-                            n_jobs=-1,
-                        ),
-                    ),
-                ]
-            ),
-        ),
-    ]
+def make_candidates() -> dict[str, Pipeline]:
+    """All candidates are ONNX-exportable with skl2onnx. Hyper-parameters were grid-searched with CV."""
+    imp = lambda: ("imputer", SimpleImputer(strategy="median"))  # noqa: E731
+    return {
+        "rf300_baseline": make_baseline(),
+        "qda_reg0.03": Pipeline([imp(), ("classifier", QuadraticDiscriminantAnalysis(reg_param=0.03))]),
+        "svc_rbf_C3_g0.1": Pipeline([imp(), ("scaler", StandardScaler()),
+                                     ("classifier", SVC(C=3, gamma=0.1, random_state=SEED))]),
+        "logreg_C1": Pipeline([imp(), ("scaler", StandardScaler()),
+                               ("classifier", LogisticRegression(C=1, max_iter=5000))]),
+        "extratrees500": Pipeline([imp(), ("classifier", ExtraTreesClassifier(500, random_state=SEED, n_jobs=-1))]),
+    }
 
 
-def select_enhanced(X_train, y_train, X_test, y_test, label_ids: list[int]):
-    """Pick the candidate with best holdout macro F1 (CV mean as tie-break)."""
-    cv = StratifiedKFold(5, shuffle=True, random_state=SEED)
-    best = None
-    for name, pipe in make_enhanced_candidates():
-        pipe.fit(X_train, y_train)
-        pred = pipe.predict(X_test)
-        hold = _metric_bundle(y_test, pred, label_ids)
-        cv_scores = cross_val_score(
-            pipe, X_train, y_train, cv=cv, scoring="f1_macro", n_jobs=-1
-        )
-        hold["cv5_macro_f1_mean"] = round(float(cv_scores.mean()), 4)
-        hold["cv5_macro_f1_std"] = round(float(cv_scores.std()), 4)
-        record = {
-            "name": name,
-            "model": pipe,
-            "pred": pred,
-            "holdout": hold,
-            "params": pipe.named_steps["classifier"].get_params(),
-        }
-        if best is None:
-            best = record
-            continue
-        key = (hold["macro_f1"], hold["cv5_macro_f1_mean"], hold["accuracy"])
-        best_key = (
-            best["holdout"]["macro_f1"],
-            best["holdout"]["cv5_macro_f1_mean"],
-            best["holdout"]["accuracy"],
-        )
-        if key > best_key:
-            best = record
-    return best
+def make_pipeline() -> Pipeline:
+    """The shipped recipe (chosen by CV in v1.2)."""
+    return make_candidates()[SHIPPED]
+
+
+SHIPPED = "qda_reg0.03"
 
 
 def _metric_bundle(y_true, y_pred, labels: list[str]) -> dict:
@@ -215,118 +169,68 @@ def main() -> None:
 
     data = build_dataset()
     X = data[FEATURES]
-    y_raw = data[TARGET].astype(str)
-
     encoder = LabelEncoder()
-    y = encoder.fit_transform(y_raw)
+    y = encoder.fit_transform(data[TARGET].astype(str))
     class_names = list(encoder.classes_)
     label_map = {int(i): name for i, name in enumerate(class_names)}
-
-    X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=0.2, stratify=y, random_state=SEED
-    )
-
-    # --- Baseline (current version) on identical split ---
-    baseline = make_baseline()
-    baseline.fit(X_train, y_train)
-    baseline_pred = baseline.predict(X_test)
-    baseline_holdout = _metric_bundle(y_test, baseline_pred, list(range(len(class_names))))
-    baseline_cv = cross_val_score(
-        make_baseline(),
-        X,
-        y,
-        cv=StratifiedKFold(5, shuffle=True, random_state=SEED),
-        scoring="f1_macro",
-        n_jobs=-1,
-    )
-    baseline_holdout["cv5_macro_f1_mean"] = round(float(baseline_cv.mean()), 4)
-    baseline_holdout["cv5_macro_f1_std"] = round(float(baseline_cv.std()), 4)
-
-    # --- Enhanced: best of a few incremental RF variants ---
     label_ids = list(range(len(class_names)))
-    chosen = select_enhanced(X_train, y_train, X_test, y_test, label_ids)
-    model = chosen["model"]
-    pred = chosen["pred"]
-    holdout = chosen["holdout"]
-    # Full-data CV for the selected recipe (fresh clone of steps/params)
-    cv_pipe = Pipeline(list(model.steps))
-    cv_f1 = cross_val_score(
-        cv_pipe,
-        X,
-        y,
-        cv=StratifiedKFold(5, shuffle=True, random_state=SEED),
-        scoring="f1_macro",
-        n_jobs=-1,
-    )
-    holdout["cv5_macro_f1_mean"] = round(float(cv_f1.mean()), 4)
-    holdout["cv5_macro_f1_std"] = round(float(cv_f1.std()), 4)
-    holdout["selected_variant"] = chosen["name"]
-    best_params = {
-        "variant": chosen["name"],
-        "n_estimators": chosen["params"].get("n_estimators"),
-        "max_features": chosen["params"].get("max_features"),
-        "min_samples_leaf": chosen["params"].get("min_samples_leaf"),
-        "has_scaler": "scaler" in model.named_steps,
-    }
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=y, random_state=SEED)
 
-    report = classification_report(
-        y_test, pred, target_names=class_names, digits=3, zero_division=0
-    )
+    # 1) compare candidates with repeated CV on the train split only
+    cv_table = {}
+    for name, pipe in make_candidates().items():
+        s = cross_val_score(pipe, X_train, y_train, cv=CV, scoring="accuracy", n_jobs=-1)
+        cv_table[name] = {"cv_accuracy_mean": round(float(s.mean()), 4), "cv_accuracy_std": round(float(s.std()), 4)}
+        print(f"{name:18s} CV acc {s.mean():.4f} +/- {s.std():.4f}", flush=True)
+    best_cv = max(cv_table, key=lambda n: cv_table[n]["cv_accuracy_mean"])
+    print(f"best by CV: {best_cv}; shipped: {SHIPPED}")
 
-    # Confusion matrix (readable for many classes)
-    fig, ax = plt.subplots(figsize=(12, 10))
-    ConfusionMatrixDisplay(
-        confusion_matrix(y_test, pred),
-        display_labels=class_names,
-    ).plot(ax=ax, cmap="Blues", colorbar=False, xticks_rotation=90)
-    ax.set_title("Crop recommendation — enhanced holdout")
+    # 2) score the shipped recipe and the baseline once on the holdout
+    model = make_pipeline().fit(X_train, y_train)
+    pred = model.predict(X_test)
+    holdout = _metric_bundle(y_test, pred, label_ids)
+    holdout.update({"selected_variant": SHIPPED, **{f"cv_{k[3:]}": v for k, v in cv_table[SHIPPED].items()}})
+    baseline_pred = make_baseline().fit(X_train, y_train).predict(X_test)
+    baseline_holdout = _metric_bundle(y_test, baseline_pred, label_ids)
+    baseline_holdout.update({f"cv_{k[3:]}": v for k, v in cv_table["rf300_baseline"].items()})
+    report = classification_report(y_test, pred, target_names=class_names, digits=3, zero_division=0)
+
+    fig, ax = plt.subplots(figsize=(10, 8))
+    ConfusionMatrixDisplay(confusion_matrix(y_test, pred), display_labels=class_names).plot(
+        ax=ax, cmap="Blues", colorbar=False, xticks_rotation=45)
+    ax.set_title(f"Crop recommendation v{VERSION} ({SHIPPED}), holdout {len(y_test)} rows, "
+                 f"accuracy {holdout['accuracy']:.3f}")
     fig.tight_layout()
     fig.savefig(RES / "confusion_matrix.png", dpi=140)
-    plt.close()
+    plt.close(fig)
 
-    clf = model.named_steps["classifier"]
-    importance = pd.DataFrame(
-        {"feature": FEATURES, "importance": clf.feature_importances_}
-    ).sort_values("importance", ascending=False)
+    # permutation importance on the holdout (works for any model)
+    pi = permutation_importance(model, X_test, y_test, n_repeats=20, random_state=SEED, scoring="accuracy")
+    importance = pd.DataFrame({"feature": FEATURES, "importance": pi.importances_mean.round(4),
+                               "std": pi.importances_std.round(4)}).sort_values("importance", ascending=False)
     importance.to_csv(RES / "feature_importance.csv", index=False)
-
     fig, ax = plt.subplots(figsize=(7, 4))
     ax.barh(importance["feature"][::-1], importance["importance"][::-1], color="#2F6F4E")
-    ax.set_xlabel("Importance")
-    ax.set_title("Feature importance (enhanced RF)")
+    ax.set_xlabel("Accuracy drop when the feature is shuffled (holdout)")
+    ax.set_title("Permutation importance")
     fig.tight_layout()
     fig.savefig(RES / "feature_importance.png", dpi=140)
-    plt.close()
+    plt.close(fig)
 
-    # ONNX vs sklearn agreement on the holdout-fitted model
-    check_onx = convert_sklearn(
-        model,
-        initial_types=[("features", FloatTensorType([None, len(FEATURES)]))],
-        target_opset=12,
-        options={id(model.named_steps["classifier"]): {"zipmap": False}},
-    )
-    check_path = ART / "_tmp_holdout_check.onnx"
-    check_path.write_bytes(check_onx.SerializeToString())
-    check_sess = ort.InferenceSession(str(check_path), providers=["CPUExecutionProvider"])
-    check_ort = np.asarray(
-        check_sess.run(
-            None, {check_sess.get_inputs()[0].name: X_test.to_numpy(dtype=np.float32)}
-        )[0]
-    ).reshape(-1).astype(int)
-    agree = float(np.mean(check_ort == pred))
-    check_path.unlink(missing_ok=True)
-    holdout["onnx_sklearn_agreement"] = round(agree, 6)
+    def export(m: Pipeline):
+        return convert_sklearn(m, initial_types=[("features", FloatTensorType([None, len(FEATURES)]))],
+                               target_opset=15, options={"zipmap": False})
 
-    # Refit on all rows for the shipped artifact
-    model.fit(X, y)
-    onx = convert_sklearn(
-        model,
-        initial_types=[("features", FloatTensorType([None, len(FEATURES)]))],
-        target_opset=12,
-        options={id(model.named_steps["classifier"]): {"zipmap": False}},
-    )
+    # ONNX vs sklearn on the holdout, with the holdout-fitted model
+    sess = ort.InferenceSession(export(model).SerializeToString(), providers=["CPUExecutionProvider"])
+    out = sess.run(None, {sess.get_inputs()[0].name: X_test.to_numpy(dtype=np.float32)})
+    holdout["onnx_sklearn_agreement"] = round(float(np.mean(np.asarray(out[0]).reshape(-1) == pred)), 6)
+    holdout["onnx_max_prob_diff"] = float(np.abs(out[1] - model.predict_proba(X_test)).max())
+
+    # refit on all rows for the shipped artifact
+    model = make_pipeline().fit(X, y)
     onnx_path = ART / "crop_recommendation_v1.onnx"
-    onnx_path.write_bytes(onx.SerializeToString())
+    onnx_path.write_bytes(export(model).SerializeToString())
     (MODELS / "crop_rf.onnx").write_bytes(onnx_path.read_bytes())
 
     schema = {
@@ -336,71 +240,53 @@ def main() -> None:
         "framework": "onnxruntime",
         "android": {
             "runtime": "onnxruntime-android",
-            "note": "Runs on-device. No network bridge required for inference.",
+            "note": "Runs on-device. Output 0 = label (int64), output 1 = probabilities float32[1,n_classes].",
             "input_tensor": f"float32[1,{len(FEATURES)}]",
             "model_file": "crop_recommendation_v1.onnx",
         },
         "feature_order": FEATURES,
         "labels": [{"id": k, "name": v} for k, v in label_map.items()],
         "preprocessing": {
-            "missing": "median imputer fitted on train",
-            "scale": (
-                "standard scaler fitted on train"
-                if "scaler" in model.named_steps
-                else "none (tree model)"
-            ),
+            "missing": "median imputer fitted on the training rows",
+            "scale": "standard scaler" if "scaler" in model.named_steps else "none",
             "bundled_in_onnx": True,
         },
         "train": {
             "seed": SEED,
-            "algorithm": "RandomForestClassifier",
-            "best_params": best_params,
-            "class_weight": "balanced_subsample",
+            "algorithm": type(model.named_steps["classifier"]).__name__,
+            "variant": SHIPPED,
+            "selection": "5x3 repeated stratified CV accuracy on the train split; holdout scored once",
+            "cv_candidates": cv_table,
             "n_rows_total": int(len(data)),
             "n_train": int(len(X_train)),
             "n_test": int(len(X_test)),
             "n_classes": int(len(class_names)),
             "sources": sorted(data["source"].unique().tolist()),
+            "exported_model": "refit on all rows",
         },
         "metrics_holdout": holdout,
         "metrics_baseline_holdout": baseline_holdout,
         "created_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
-
     (ART / "schema.json").write_text(json.dumps(schema, indent=2), encoding="utf-8")
     (ART / "labels.json").write_text(json.dumps(label_map, indent=2), encoding="utf-8")
-    (ART / "manifest.json").write_text(
-        json.dumps(
-            {
-                "crop_recommendation_v1.onnx": sha256(onnx_path),
-                "schema.json": sha256(ART / "schema.json"),
-                "labels.json": sha256(ART / "labels.json"),
-                "dataset": "data/processed/crop_recommendation_v1.csv",
-                "dataset_rows": int(len(data)),
-                "version": VERSION,
-            },
-            indent=2,
-        ),
-        encoding="utf-8",
-    )
-
-    metrics_payload = {
+    (ART / "manifest.json").write_text(json.dumps({
+        "crop_recommendation_v1.onnx": sha256(onnx_path),
+        "schema.json": sha256(ART / "schema.json"),
+        "labels.json": sha256(ART / "labels.json"),
+        "dataset": "data/processed/crop_recommendation_v1.csv",
+        "dataset_rows": int(len(data)),
         "version": VERSION,
-        "holdout_enhanced": holdout,
-        "holdout_baseline": baseline_holdout,
-        "delta": {
-            "accuracy": round(holdout["accuracy"] - baseline_holdout["accuracy"], 4),
-            "macro_f1": round(holdout["macro_f1"] - baseline_holdout["macro_f1"], 4),
-            "cv5_macro_f1_mean": round(
-                holdout["cv5_macro_f1_mean"] - baseline_holdout["cv5_macro_f1_mean"], 4
-            ),
-        },
-        "classification_report": report,
-    }
-    (RES / "metrics.json").write_text(json.dumps(metrics_payload, indent=2), encoding="utf-8")
-    (RES / "classification_report.txt").write_text(report, encoding="utf-8")
+    }, indent=2), encoding="utf-8")
 
-    print(json.dumps({"enhanced": holdout, "baseline": baseline_holdout, "delta": metrics_payload["delta"]}, indent=2))
+    delta = {k: round(holdout[k] - baseline_holdout[k], 4) for k in ("accuracy", "macro_f1", "cv_accuracy_mean")}
+    (RES / "metrics.json").write_text(json.dumps({
+        "version": VERSION, "holdout_enhanced": holdout, "holdout_baseline": baseline_holdout,
+        "delta": delta, "cv_candidates": cv_table, "classification_report": report,
+    }, indent=2), encoding="utf-8")
+    (RES / "classification_report.txt").write_text(report, encoding="utf-8")
+    print(report)
+    print(json.dumps({"shipped": holdout, "baseline": baseline_holdout, "delta": delta}, indent=2))
 
 
 if __name__ == "__main__":
