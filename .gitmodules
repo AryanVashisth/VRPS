@@ -1,0 +1,3 @@
+[submodule "pilot/module_06_pearl_millet_disease/data/external/plantvillage"]
+	path = pilot/module_06_pearl_millet_disease/data/external/plantvillage
+	url = https://github.com/spMohanty/PlantVillage-Dataset
