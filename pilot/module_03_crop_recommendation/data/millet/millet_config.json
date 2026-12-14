@@ -1,0 +1,6 @@
+{
+  "_comment": "Site settings for MILLETIQ (Uttar Pradesh only). Leave a value null if you do not know it. irrigated: true, false or null (null = compare both rainfed and irrigated references). VRPS_SEASONAL_RAINFALL_MM / VRPS_SOIL_TYPE / VRPS_IRRIGATED environment variables override these.",
+  "seasonal_rainfall_mm": null,
+  "soil_type": null,
+  "irrigated": null
+}

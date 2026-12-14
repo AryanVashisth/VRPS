@@ -574,3 +574,34 @@ textarea {
 .manual-title { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.4rem; }
 #liveLines .line { max-width: 34rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #liveLines tr.rejected .line { color: var(--muted); }
+
+/* NPK automation page (automation.js) */
+a.btn { text-decoration: none; display: inline-flex; align-items: center; }
+.btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.btn.danger { color: var(--bad); border-color: #d9b3aa; }
+.note-line.info { color: var(--muted); }
+#histTable td, #histTable th { white-space: nowrap; font-size: 0.8rem; }
+
+/* module pages: auto-fill from live Arduino readings */
+.live-toggle { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: var(--muted); margin-left: auto; }
+.field input.from-live { border-color: #b5cfbf; background: #f3f8f5; }
+.src.weather, .src.default { color: var(--accent-ink); border-color: #e0c3a6; }
+.live-toggle[hidden], .actions .btn[hidden] { display: none; }
+.field input[readonly].from-live { cursor: default; }
+.src.NPK { color: var(--accent-ink); border-color: #e0c3a6; }
+
+/* crop recommendation: millet-focused panel */
+.millet-block { margin-bottom: 1.2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.millet-h { font-size: 0.85rem; margin: 1rem 0 0.4rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+.muted-s { color: var(--muted); font-size: 0.78rem; }
+.millet-why { margin: 0; padding-left: 1.1rem; font-size: 0.85rem; line-height: 1.5; }
+.answer.warn .value { color: var(--warn); }
+.bar { display: inline-block; width: 70px; height: 6px; background: var(--line); border-radius: 3px; vertical-align: middle; margin-right: 0.3rem; }
+.bar > span { display: block; height: 100%; background: var(--ok); border-radius: 3px; }
+.field select { width: 100%; padding: 0.45rem 0.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; font: inherit; }
+
+/* phone access box (left rail) */
+.phone-box { margin: 0.8rem 0; padding: 0.7rem 0.8rem; border: 1px solid var(--line); border-radius: 8px; font-size: 0.8rem; line-height: 1.45; }
+.phone-box b { display: block; margin-bottom: 0.25rem; }
+.phone-box a { font-family: "IBM Plex Mono", monospace; word-break: break-all; }
+.phone-box.off { color: var(--muted); }

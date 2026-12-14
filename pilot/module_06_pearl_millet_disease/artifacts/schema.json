@@ -1,100 +1,58 @@
 {
   "module": "module_06_pearl_millet_disease",
-  "version": "1.0.0",
-  "task": "multiclass_classification",
+  "version": "2.0.0",
+  "task": "image_classification_with_rejection",
   "framework": "onnxruntime",
-  "android": {
-    "runtime": "onnxruntime-android",
-    "note": "ONNX takes 30 colour features, not pixels. The app must compute the same features first.",
-    "input_tensor": "float32[1,30]",
-    "model_file": "disease_v1.onnx"
-  },
-  "feature_order": [
-    "mean_r",
-    "mean_g",
-    "mean_b",
-    "std_r",
-    "std_g",
-    "std_b",
-    "hist_r_0",
-    "hist_r_1",
-    "hist_r_2",
-    "hist_r_3",
-    "hist_r_4",
-    "hist_r_5",
-    "hist_r_6",
-    "hist_r_7",
-    "hist_g_0",
-    "hist_g_1",
-    "hist_g_2",
-    "hist_g_3",
-    "hist_g_4",
-    "hist_g_5",
-    "hist_g_6",
-    "hist_g_7",
-    "hist_b_0",
-    "hist_b_1",
-    "hist_b_2",
-    "hist_b_3",
-    "hist_b_4",
-    "hist_b_5",
-    "hist_b_6",
-    "hist_b_7"
-  ],
+  "input": "image (JPG/PNG upload)",
+  "feature_order": [],
   "labels": [
     {
       "id": 0,
-      "name": "Exserohilum leaf spot",
-      "class_dir": "exserohilum_rostratum"
+      "name": "Healthy"
     },
     {
       "id": 1,
-      "name": "Healthy",
-      "class_dir": "healthy"
+      "name": "Rust"
     },
     {
       "id": 2,
-      "name": "Downy mildew",
-      "class_dir": "sclerospora_graminicola"
+      "name": "Blast"
+    },
+    {
+      "id": 3,
+      "name": "Downy mildew"
+    },
+    {
+      "id": 4,
+      "name": "Not millet"
     }
   ],
-  "preprocessing": {
-    "image": "resize 64x64 RGB, /255, per-channel mean, std, 8-bin histogram (normalised)",
-    "model_bundled_in_onnx": [
-      "median imputer",
-      "standard scaler",
-      "random forest"
-    ],
-    "image_features_bundled_in_onnx": false
+  "outputs": {
+    "disease": "Healthy | Rust | Blast | Downy mildew | No pearl millet leaf detected | Uncertain (retake photo)"
   },
-  "train": {
-    "seed": 42,
-    "algorithm": "RandomForestClassifier",
-    "n_estimators": 200,
-    "min_samples_leaf": 3,
-    "class_weight": "balanced",
-    "n_rows_total": 80,
-    "n_train": 64,
-    "n_test": 16,
-    "class_counts": {
-      "Exserohilum leaf spot": 9,
-      "Healthy": 41,
-      "Downy mildew": 30
-    },
-    "split": "random stratified image split (no plant IDs; optimistic)",
-    "missing_classes": [
-      "pearl millet smut",
-      "pyricularia (blast)"
+  "android": {
+    "runtime": "onnxruntime-android",
+    "model_file": "disease_v2.onnx",
+    "input_tensor": "float32[1,3,224,224] RGB, /255, ImageNet mean/std",
+    "outputs": [
+      "logits[1,5]",
+      "embedding[1,1280]"
+    ],
+    "extra_files": [
+      "disease_v2.json",
+      "disease_v2_centroids.npy"
     ]
   },
-  "metrics_holdout": {
-    "accuracy": 1.0,
-    "macro_precision": 1.0,
-    "macro_recall": 1.0,
-    "macro_f1": 1.0,
-    "cv5_macro_f1_mean": 0.8837,
-    "cv5_macro_f1_std": 0.0707,
-    "onnx_sklearn_agreement": 1.0
+  "train": {
+    "sources": [
+      "Roboflow pearl millet v1 (CC BY 4.0): Healthy, Rust, Downy mildew",
+      "local field dataset ~/Documents/millet_disease_test: Rust, Blast, Healthy",
+      "negatives: Imagenette, CIFAR-10, PlantVillage (tomato, maize, potato, apple, soybean)"
+    ],
+    "backbone": "torchvision mobilenet_v3_large IMAGENET1K_V2, fine-tuned",
+    "epochs": 3,
+    "split": "grouped 70/15/15, augmented copies kept together"
   },
-  "created_utc": "2026-11-27T03:08:21Z"
+  "honesty": "Blast images come from one field dataset only; Exserohilum leaf spot, smut, ergot and other diseases are not classes. Maize leaves can look like millet (2/86 maize test images were called Healthy).",
+  "legacy_v1": "artifacts/schema_v1.json + disease_v1.onnx (colour features), src/infer_v1.py"
 }

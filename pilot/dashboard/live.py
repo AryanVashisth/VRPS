@@ -67,9 +67,11 @@ LIVE_MAP = {
         "Temperature": "Temperature", "Humidity": "Humidity", "Moisture": "Moisture",
     },
 }
-# features no sensor provides yet; entered by hand in the console
+# features no sensor provides yet; entered by hand in the console.
+# N, P, K, pH, temperature, humidity and rainfall are not here: while NPK Automation reads the
+# Arduino they are the values of its latest prediction; otherwise the sensor, pH 6.5 default
+# and the weather API (see `env`).
 MANUAL_DEFAULTS = {
-    "module_03_crop_recommendation": {"pH": 6.8, "Rainfall": 100.0},
     "module_04_fertilizer_recommendation": {"Moisture": 40.0, "Soil Type": "Loamy", "Crop Type": "Maize"},
 }
 # module 1 may leave these empty (ONNX imputer fills them); others must be complete
@@ -101,9 +103,13 @@ def _num(text: str) -> float | None:
 
 
 class LiveState:
-    def __init__(self, predict: Callable[[str, dict], dict] | None = None, log: bool = True) -> None:
+    def __init__(self, predict: Callable[[str, dict], dict] | None = None, log: bool = True,
+                 env: Callable[[], dict] | None = None) -> None:
         self.lock = threading.RLock()
         self.predict_fn = predict
+        # env() -> {name: (value, source)} fallbacks for values the sensor does not send,
+        # keyed by live variable ("ph", "Temperature", "Humidity") or feature ("Rainfall").
+        self.env_fn = env
         self.log_enabled = log
         self.reset()
 
@@ -282,19 +288,54 @@ class LiveState:
             return None, "settling"
         return st["value"], "live" if st["settled"] else "holding"
 
+    def _env(self) -> dict:
+        if not self.env_fn:
+            return {}
+        try:
+            return {k: v for k, v in self.env_fn().items() if v[0] is not None}
+        except Exception:  # noqa: BLE001  (weather down: just no fallback)
+            return {}
+
+    def inputs_for(self, module_id: str) -> dict:
+        """The features this module would get from the live values right now."""
+        with self.lock:
+            feats, meta, missing = self._inputs(module_id, time.time())
+            # reading_seq goes up with every accepted sensor line: module pages use it to run
+            # inference on a new reading only, not on every poll
+            return {"ok": not missing, "features": feats, "inputs": meta, "waiting_for": missing,
+                    "reading_seq": self.counts["accepted"]}
+
     def _inputs(self, module_id: str, now: float) -> tuple[dict, dict, list[str]]:
         mapping = LIVE_MAP[module_id]
+        env = self._env()
         feats: dict[str, Any] = {}
         meta: dict[str, dict] = {}
         missing: list[str] = []
         inv = {feat: var for var, feat in mapping.items()}
         for feat in REQUIRED[module_id]:
+            if feat in inv and env.get(inv[feat], (None, ""))[1] == "NPK Automation":
+                # NPK Automation is reading the Arduino: use exactly the values of its latest
+                # prediction, so every module with the same inputs matches it
+                if inv[feat] in NPK and self._live_value(inv[feat], now)[1] == "stale":
+                    missing.append(f"{feat} (stale)")  # sensor went quiet: do not reuse old values
+                    meta[feat] = {"value": None, "source": "stale"}
+                    continue
+                v, how = env[inv[feat]]
+                feats[feat], meta[feat] = v, {"value": v, "source": how}
+                continue
+            if feat in inv and inv[feat] in NPK and "_wait" in env:
+                missing.append(f"{feat} (waiting for NPK Automation)")
+                meta[feat] = {"value": None, "source": "waiting for NPK Automation"}
+                continue
             if feat in inv:
                 val, src = self._live_value(inv[feat], now)
                 if src == "holding":  # window is moving again: wait rather than predict on a drifting value
                     val = None
                 if val is None:
-                    if feat in self.manual.get(module_id, {}) and src == "missing":
+                    if src == "missing" and inv[feat] in env:  # sensor does not send it: pH default / weather
+                        v, how = env[inv[feat]]
+                        feats[feat], meta[feat] = v, {"value": v, "source": how}
+                    elif feat in self.manual.get(module_id, {}) and src == "missing":
                         v = self.manual[module_id][feat]  # sensor not wired yet: use the typed value
                         feats[feat], meta[feat] = v, {"value": v, "source": "manual"}
                     elif feat in OPTIONAL.get(module_id, ()):
@@ -304,6 +345,9 @@ class LiveState:
                         meta[feat] = {"value": None, "source": src}
                 else:
                     feats[feat], meta[feat] = val, {"value": val, "source": src}
+            elif feat in env:  # e.g. Rainfall from the weather API
+                v, how = env[feat]
+                feats[feat], meta[feat] = v, {"value": v, "source": how}
             elif feat in self.manual.get(module_id, {}):
                 v = self.manual[module_id][feat]
                 feats[feat], meta[feat] = v, {"value": v, "source": "manual"}
@@ -335,6 +379,14 @@ class LiveState:
         return {"ok": True, "result": result, "inputs": meta}
 
     # ---- snapshot for the UI --------------------------------------------
+    def snapshot_link(self) -> str:
+        with self.lock:
+            if self.bridge_seen == 0:
+                return "waiting"
+            if time.time() - self.bridge_seen > BRIDGE_OFFLINE_SECONDS:
+                return "offline"
+            return self.bridge.get("state") or "connected"
+
     def snapshot(self) -> dict:
         with self.lock:
             now = time.time()
@@ -346,13 +398,7 @@ class LiveState:
                     "value": st["value"], "state": state, "age_s": round(age, 1),
                     "raw": list(self.win.get(name, []))[-1] if self.win.get(name) else None,
                 }
-            bridge_age = now - self.bridge_seen if self.bridge_seen else None
-            if self.bridge_seen == 0:
-                link = "waiting"
-            elif bridge_age > BRIDGE_OFFLINE_SECONDS:
-                link = "offline"
-            else:
-                link = self.bridge.get("state") or "connected"
+            link = self.snapshot_link()
             preds = {}
             if self.predict_fn:
                 for mid in LIVE_MAP:

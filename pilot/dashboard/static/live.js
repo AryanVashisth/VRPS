@@ -23,6 +23,7 @@
 
   window.selectLive = function () {
     window.hideLive();
+    window.hideAuto && window.hideAuto();
     document.getElementById("overview").hidden = true;
     document.getElementById("overview").classList.remove("active");
     document.getElementById("workGrid").hidden = true;
@@ -99,6 +100,17 @@
             .filter(([, v]) => !v.source.startsWith("empty"))
             .map(([k, v]) => `<span class="src ${v.source.split(" ")[0]}">${esc(k)} ${esc(v.source)}</span>`)
             .join("") + (empty.length ? `<span class="src">${empty.length} fields left to the imputer</span>` : "");
+        const m = r.millet;
+        if (m) { // crop recommendation = MILLETIQ millet (Uttar Pradesh NPK references)
+          const head = m.ok ? m.recommended_name : "No millet recommendation";
+          const sub = m.ok
+            ? `match ${m.match_score} · NPK similarity ${m.npk_similarity} · cultivation ${m.cultivation_suitability}%` +
+              `${m.status === "weak_match" ? " · weak match" : ""}<br>top 3: ${esc(m.top3.map((t) => t.name.split(" (")[0] + " " + t.match_score).join(", "))}`
+            : esc(m.message);
+          return `<div class="pred"><div class="pred-name">${NAMES[mid]} (millet, UP references)</div>
+          <div class="pred-label">${esc(head)}</div><div class="pred-state">${sub}</div>
+          <div class="srcs">${inputs}</div></div>`;
+        }
         return `<div class="pred"><div class="pred-name">${NAMES[mid]}</div>
           <div class="pred-label">${esc(label)}</div><div class="pred-state">${conf}</div>
           <div class="srcs">${inputs}</div></div>`;

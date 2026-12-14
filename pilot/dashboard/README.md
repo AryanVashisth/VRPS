@@ -1,5 +1,13 @@
 # VRPS Pilot Console
 
+> **New (3 Dec 2026): NPK Automation page** (CSV upload or Arduino USB → fertility + crop predictions → history & CSV export). Open `/#auto`. Plain-language guide: [CHANGES_EXPLAINED.md](CHANGES_EXPLAINED.md).
+
+> **Phone:** `bash start_dashboard.sh --phone`, then open the printed link (e.g. http://192.168.0.196:8765/#auto) on a phone on the same Wi-Fi. See section 11 of CHANGES_EXPLAINED.md.
+
+> **New (5 Dec 2026): MILLETIQ.** The Crop Recommendation module now recommends **millets only**, ranked mainly by N, P and K against verified **Uttar Pradesh** fertilizer references (±10 mg/kg tolerance; N/P/K 30 % each, environment 10 %). See section 7 of [CHANGES_EXPLAINED.md](CHANGES_EXPLAINED.md).
+
+> **Earlier (5 Dec 2026): millet recommendation.** Ranks 8 millet varieties with a suitability score, top 3, soil and NPK analysis, and an explanation. It is shown on NPK Automation, in history and CSV exports, on the Crop Recommendation page and in the Live feed. All module pages now use NPK Automation's readings. See the section "Changes from 4–5 December 2026" in [CHANGES_EXPLAINED.md](CHANGES_EXPLAINED.md).
+
 Local dashboard that loads every pilot ONNX module and runs the same `infer.py` contracts the Android path will use. It also has a **Live feed** view that takes serial monitor output and runs the models on it automatically.
 
 ## Run
@@ -18,6 +26,8 @@ Open http://127.0.0.1:8765 and choose **Live feed** in the left rail (direct lin
 sensor board --USB--> serial_bridge.py --HTTP--> app.py + live.py --> Live feed page
                       (reads lines)              parse > gate > stabilise > predict
 ```
+
+**With the Arduino on USB you do not need the bridge.** The dashboard opens the port itself (NPK Automation), and every line it reads is also fed to the Live feed. So NPK Automation, the Live feed and the Soil fertility / Crop recommendation / Fertilizer pages all use the same readings. On those three module pages, "Use live Arduino readings" (on by default) fills N, P, K, pH, temperature, humidity and rainfall, and reruns the prediction whenever they change. Untick it to type your own values. Use `serial_bridge.py` only when the dashboard is not the program reading the board.
 
 The bridge only forwards text. All decisions (is this reading believable, is it settled, which model can run) are made in `live.py`, so a bridge restart or a dashboard restart never corrupts state.
 
@@ -65,9 +75,11 @@ A value reaches a model only after the last 5 accepted samples agree (spread wit
 
 | Model | From the live feed | Still typed on the page |
 |---|---|---|
-| Soil fertility | N, P, K (pH and EC if sent) | the other nutrients are left to the imputer |
-| Crop recommendation | N, P, K, temperature, humidity | pH, rainfall |
+| Soil fertility | N, P, K, pH (EC if sent) | the other nutrients are left to the imputer |
+| Crop recommendation | N, P, K, pH, temperature, humidity, rainfall | nothing |
 | Fertilizer | N, P, K, temperature, humidity | moisture, soil type, crop type |
+
+**NPK Automation is the single source.** While it reads the Arduino, every shared input (N, P, K, pH, temperature, humidity, rainfall) in the Live feed and on the module pages is the value from NPK Automation's latest prediction, shown as "NPK Automation". So every module with the same inputs gets identical values. Until NPK Automation's first prediction the modules wait, and if the sensor goes quiet (no reading for 30 s) they stop rather than reuse old values. Without NPK Automation (CSV mode or the serial bridge) the same fallbacks are used: the sensor values, pH 6.5 default and the weather API.
 
 A prediction appears only when every live input is settled. While a window is moving again the card says what it is waiting for instead of showing a stale answer. Each card lists where every input came from (live, manual, imputed).
 

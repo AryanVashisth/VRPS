@@ -5,3 +5,5 @@ numpy>=1.26
 onnxruntime>=1.18
 pillow>=10.0
 pyserial
+certifi  # HTTPS certificates for the weather API on macOS
+httpx  # only for running tests/ (FastAPI TestClient)

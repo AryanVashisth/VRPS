@@ -1,0 +1,118 @@
+millet: Counter({'Rust': 4507, 'Blast': 2926, 'Healthy': 2328, 'Downy mildew': 1594}) negatives: 18446 unseen: 3123
+train Counter({'Not millet': 12911, 'Rust': 3153, 'Blast': 2046, 'Healthy': 1618, 'Downy mildew': 1124})
+val Counter({'Not millet': 2767, 'Rust': 682, 'Blast': 444, 'Healthy': 348, 'Downy mildew': 238})
+test Counter({'Not millet': 2768, 'Rust': 672, 'Blast': 436, 'Healthy': 362, 'Downy mildew': 232})
+epoch 1: loss 0.576  val macro-F1 0.9584  (478s)
+epoch 2: loss 0.261  val macro-F1 0.9956  (461s)
+epoch 3: loss 0.242  val macro-F1 0.9976  (465s)
+/Users/anamikavashisth/Downloads/VRPS-pilot/pilot/module_06_pearl_millet_disease/src/train_cnn.py:341: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(model, dummy, str(art / "disease_v2.onnx"), input_names=["image"], output_names=["logits", "embedding"],
+{
+ "test_with_gate": {
+  "confusion_rows_true_cols_pred": [
+   [
+    362,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    664,
+    1,
+    0,
+    7,
+    0
+   ],
+   [
+    0,
+    0,
+    430,
+    0,
+    6,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    229,
+    3,
+    0
+   ],
+   [
+    2,
+    0,
+    0,
+    0,
+    2766,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "labels": [
+   "Healthy",
+   "Rust",
+   "Blast",
+   "Downy mildew",
+   "Not millet",
+   "Uncertain"
+  ],
+  "millet_images": 1702,
+  "millet_correct": 1685,
+  "millet_rejected_as_not_millet": 16,
+  "millet_uncertain": 0,
+  "not_millet_images": 2768,
+  "not_millet_rejected": 2766,
+  "per_source_correct": {
+   "Blast | field": "430/436",
+   "Downy mildew | roboflow": "229/232",
+   "Healthy | field": "134/134",
+   "Healthy | roboflow": "228/228",
+   "Not millet | cifar:airplane": "70/70",
+   "Not millet | cifar:automobile": "65/65",
+   "Not millet | cifar:bird": "54/54",
+   "Not millet | cifar:cat": "64/64",
+   "Not millet | cifar:deer": "66/66",
+   "Not millet | cifar:dog": "66/66",
+   "Not millet | cifar:frog": "63/63",
+   "Not millet | cifar:horse": "53/53",
+   "Not millet | cifar:ship": "48/48",
+   "Not millet | cifar:truck": "51/51",
+   "Not millet | imagenette:n01440764": "215/215",
+   "Not millet | imagenette:n02102040": "200/200",
+   "Not millet | imagenette:n02979186": "200/200",
+   "Not millet | imagenette:n03000684": "182/182",
+   "Not millet | imagenette:n03394916": "202/202",
+   "Not millet | imagenette:n03417042": "210/210",
+   "Not millet | imagenette:n03425413": "208/208",
+   "Not millet | imagenette:n03888257": "188/188",
+   "Not millet | plantvillage:Apple___healthy": "102/102",
+   "Not millet | plantvillage:Corn_(maize)___Common_rust_": "85/85",
+   "Not millet | plantvillage:Corn_(maize)___healthy": "84/86",
+   "Not millet | plantvillage:Potato___healthy": "25/25",
+   "Not millet | plantvillage:Soybean___healthy": "87/87",
+   "Not millet | plantvillage:Tomato___Late_blight": "81/81",
+   "Not millet | plantvillage:Tomato___healthy": "97/97",
+   "Rust | field": "300/303",
+   "Rust | roboflow": "364/369"
+  }
+ },
+ "unseen_objects_rejected": {
+  "imagenette:n03028079": "1350/1350",
+  "imagenette:n03445777": "1350/1350",
+  "plantvillage:Grape___healthy": "423/423"
+ },
+ "unseen_objects_wrongly_called_millet": {}
+}
+0.9988814317673378 0.9980411712584472
+exported /Users/anamikavashisth/Downloads/VRPS-pilot/pilot/module_06_pearl_millet_disease/artifacts/disease_v2.onnx

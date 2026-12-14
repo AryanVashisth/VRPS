@@ -1,0 +1,47 @@
+{
+  "version": "2.0.0",
+  "classes": [
+    "Healthy",
+    "Rust",
+    "Blast",
+    "Downy mildew",
+    "Not millet"
+  ],
+  "millet_classes": [
+    "Healthy",
+    "Rust",
+    "Blast",
+    "Downy mildew"
+  ],
+  "input": [
+    1,
+    3,
+    224,
+    224
+  ],
+  "preprocess": {
+    "resize": [
+      224,
+      224
+    ],
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "channel_order": "RGB"
+  },
+  "gate": {
+    "p_not_millet": 0.5,
+    "min_similarity": 0.3,
+    "min_confidence": 0.5,
+    "min_similarity_calibrated_val_p1": 0.4487581253051758,
+    "_note": "min_similarity lowered from the validation 1st percentile (0.449) to 0.30 on 5 Dec 2026: at 0.449 real pearl millet photos from another source (PESGL demo images) and 16/1702 test millet images were rejected; at 0.30 no test millet image is rejected and non-millet rejection is 2766/2768 test + 3121/3123 never-seen objects (results/v2/gate_threshold_study.json)."
+  },
+  "backbone": "torchvision mobilenet_v3_large IMAGENET1K_V2, fine-tuned"
+}

@@ -1,0 +1,110 @@
+{
+  "file": "data/raw/india_crop_recommendation_npk.csv",
+  "rows": 2200,
+  "classes": 22,
+  "per_class": {
+    "rice": 100,
+    "maize": 100,
+    "jute": 100,
+    "cotton": 100,
+    "coconut": 100,
+    "papaya": 100,
+    "orange": 100,
+    "apple": 100,
+    "muskmelon": 100,
+    "watermelon": 100,
+    "grapes": 100,
+    "mango": 100,
+    "banana": 100,
+    "pomegranate": 100,
+    "lentil": 100,
+    "blackgram": 100,
+    "mungbean": 100,
+    "mothbeans": 100,
+    "pigeonpeas": 100,
+    "kidneybeans": 100,
+    "chickpea": 100,
+    "coffee": 100
+  },
+  "millet_rows": 0,
+  "millet_data_csv": {
+    "rows": 2200,
+    "label_column": "Millet",
+    "labels_are_millets": false,
+    "same_rows_as_raw": true
+  },
+  "missing": {
+    "N": 0,
+    "P": 0,
+    "K": 0,
+    "temperature": 0,
+    "humidity": 0,
+    "ph": 0,
+    "rainfall": 0,
+    "label": 0
+  },
+  "exact_duplicate_rows": 0,
+  "feature_duplicates_different_label": 0,
+  "ranges": {
+    "N": [
+      0.0,
+      140.0
+    ],
+    "P": [
+      5.0,
+      145.0
+    ],
+    "K": [
+      5.0,
+      205.0
+    ],
+    "temperature": [
+      8.83,
+      43.68
+    ],
+    "humidity": [
+      14.26,
+      99.98
+    ],
+    "ph": [
+      3.5,
+      9.94
+    ],
+    "rainfall": [
+      20.21,
+      298.56
+    ]
+  },
+  "flags": {
+    "ph_outside_3.5_10": 0,
+    "humidity_outside_0_100": 0,
+    "rainfall_below_20mm": 0,
+    "temperature_below_5_or_above_45": 0,
+    "K_above_200": 94,
+    "npk_all_zero": 0
+  },
+  "rainfall_by_class_median_mm": {
+    "muskmelon": 25.0,
+    "lentil": 47.0,
+    "mungbean": 49.0,
+    "mothbeans": 51.0,
+    "watermelon": 51.0,
+    "blackgram": 68.0,
+    "grapes": 70.0,
+    "chickpea": 80.0,
+    "cotton": 80.0,
+    "maize": 83.0,
+    "mango": 95.0,
+    "banana": 105.0,
+    "kidneybeans": 107.0,
+    "pomegranate": 108.0,
+    "orange": 111.0,
+    "apple": 113.0,
+    "papaya": 139.0,
+    "pigeonpeas": 154.0,
+    "coffee": 158.0,
+    "coconut": 172.0,
+    "jute": 176.0,
+    "rice": 233.0
+  }
+}

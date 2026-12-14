@@ -1,9 +1,14 @@
 {
   "module": "module_06_pearl_millet_disease",
-  "version": "1.0.0",
-  "disease_v1.onnx": "d57a29f8cb238d75116126f383b4c25db758122cef247c20972168e05113a5c7",
-  "schema.json": "29aeb0ad1b88048354690798247e7873f93cb33d0134c569252a9ffea8653740",
-  "labels.json": "42d732a8a4c57a1974165d68e9edca0b8e8acbbc2ace4c6bf4d562f652117faa",
-  "dataset": "data/processed/pearl_millet_colour_features_v1.csv",
-  "dataset_rows": 80
+  "version": "2.0.0",
+  "disease_v2.onnx": "6e1f8d30af23a11a6ad5ab2d169c2e8974c1010f2c0e82c5fcb8dfb8ec494aa2",
+  "disease_v2.json": "4c2464c29302b6d34ac948324cd4b316aa7010a35f783d519b709f1734b50a4b",
+  "disease_v2_centroids.npy": "f888c947fa7163e072a619e6c4a9917abcc36d65ab391aff65580bfd0adf414a",
+  "schema.json": "eef0b6266780db540cc8c60967701437412655fb10a44fea7ec6da8047de8753",
+  "legacy_v1": {
+    "disease_v1.onnx": "d57a29f8cb238d75116126f383b4c25db758122cef247c20972168e05113a5c7",
+    "schema_v1.json": "29aeb0ad1b88048354690798247e7873f93cb33d0134c569252a9ffea8653740",
+    "labels.json": "42d732a8a4c57a1974165d68e9edca0b8e8acbbc2ace4c6bf4d562f652117faa"
+  },
+  "training_script": "src/train_cnn.py --mode final"
 }

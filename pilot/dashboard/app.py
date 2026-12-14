@@ -6,6 +6,7 @@ Run from this folder:
 from __future__ import annotations
 
 import json
+import os
 import sys
 import tempfile
 from pathlib import Path
@@ -105,6 +106,13 @@ def _import_infer(module_id: str):
 
 class InferBody(BaseModel):
     features: dict[str, Any] = Field(default_factory=dict)
+
+
+@app.get("/api/phone")
+def phone() -> dict:
+    """Phone access: on when started with start_dashboard.sh --phone (listens on the Wi-Fi network)."""
+    return {"enabled": os.environ.get("VRPS_PHONE") == "1", "url": os.environ.get("VRPS_PHONE_URL") or None,
+            "how": "bash ~/Downloads/VRPS-pilot/pilot/dashboard/start_dashboard.sh --phone"}
 
 
 @app.get("/api/health")
@@ -280,6 +288,45 @@ def _live_predict(module_id: str, features: dict) -> dict:
 
 live = LiveState(predict=_live_predict)
 
+# ------------------------------------------------- NPK automation (CSV + Arduino)
+# Same cached ONNX models (_live_predict) as the live feed; routes are in automation_api.py
+import logging  # noqa: E402
+
+from automation_api import build_router  # noqa: E402
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+# Every Arduino line also feeds the Live feed, so Live feed and the module pages use the same
+# NPK readings as NPK Automation.
+_auto = build_router(_live_predict, on_line=lambda text, cols: live.ingest(text, "arduino", cols))
+app.include_router(_auto)
+
+
+# every shared input (N, P, K, pH, temperature, humidity, rainfall) = NPK Automation's values
+live.env_fn = lambda: _auto.pipeline.live_env(arduino_active=_auto.reader.state != "stopped")
+
+
+def _arduino_heartbeat() -> None:
+    """Show the dashboard's own Arduino connection as the Live feed link."""
+    r = _auto.reader
+    if r.state != "stopped":
+        live.heartbeat({"source": "arduino", "port": r.port, "state": r.state,
+                        "lines_read": r.lines, "baud": r.baud})
+
+
+@app.on_event("startup")
+def _start_arduino() -> None:
+    """Open in Arduino mode so readings show as soon as the dashboard is up.
+    Set VRPS_START_MODE=csv to start in CSV mode instead."""
+    import os
+    if os.environ.get("VRPS_START_MODE", "arduino") == "arduino":
+        _auto.state["mode"] = "arduino"
+        _auto.reader.start()
+
+
+@app.on_event("shutdown")
+def _stop_arduino() -> None:
+    _auto.reader.stop()
+
 
 class IngestBody(BaseModel):
     line: str | None = None
@@ -305,7 +352,18 @@ def live_ingest(body: IngestBody) -> dict:
 
 @app.get("/api/live/state")
 def live_state() -> dict:
+    _arduino_heartbeat()
     return live.snapshot()
+
+
+@app.get("/api/live/inputs/{module_id}")
+def live_inputs(module_id: str) -> dict:
+    """Live NPK + environment features for a module page (soil fertility, crop, fertilizer)."""
+    from live import LIVE_MAP
+    if module_id not in LIVE_MAP:
+        raise HTTPException(404, f"{module_id} has no live inputs")
+    _arduino_heartbeat()
+    return {**live.inputs_for(module_id), "link": live.snapshot_link()}
 
 
 @app.post("/api/live/manual")

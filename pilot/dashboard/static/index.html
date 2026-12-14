@@ -19,9 +19,10 @@
         <span>Pilot inference console</span>
       </div>
       <ul class="module-list" id="moduleList" aria-label="Pilot modules"></ul>
+      <div class="phone-box" id="phoneBox" hidden></div>
       <div class="rail-foot">
         Local ONNX only. No cloud call for prediction.<br />
-        Start: <code>uvicorn app:app --port 8765</code>
+        Start: <code>bash start_dashboard.sh</code> (add <code>--phone</code> for phone access)
       </div>
     </aside>
 
@@ -75,6 +76,60 @@
           <div class="body"><table class="stack-table" id="liveLines"><tbody></tbody></table></div></div>
       </section>
 
+      <!-- NPK automation: CSV upload + Arduino USB -> shared pipeline -> history & export -->
+      <section class="live" id="autoPanel" hidden>
+        <div class="live-cols">
+          <div class="panel"><header><h2>A. Input source</h2><span class="pill" id="autoModePill">CSV Upload</span></header>
+            <div class="body">
+              <div class="actions" style="margin-top:0">
+                <button type="button" class="btn" id="modeCsv" onclick="autoSetMode('csv')">Upload NPK CSV</button>
+                <button type="button" class="btn" id="modeArduino" onclick="autoSetMode('arduino')">Connect Arduino Uno</button>
+              </div>
+              <p class="note-line" id="autoInputStatus"></p>
+            </div></div>
+          <div class="panel"><header><h2>B. Hardware status</h2><span class="pill" id="hwPill">stopped</span></header>
+            <div class="body"><dl class="kv" id="hwStatus"></dl></div></div>
+        </div>
+
+        <div class="panel" id="csvBox"><header><h2>CSV upload</h2><span class="pill" id="csvPill">no file</span></header>
+          <div class="body">
+            <div class="file-row"><label for="csvFile">NPK sensor CSV (needs N / P / K columns; pH, Temperature, Humidity, Rainfall, Timestamp optional)</label>
+              <input id="csvFile" type="file" accept=".csv,text/csv" onclick="this.value = null" onchange="autoUpload()" /></div>
+            <div id="csvError" class="error" hidden style="margin-top:0.85rem"></div>
+            <div id="csvPreview" hidden style="margin-top:0.85rem"></div>
+          </div></div>
+
+        <div class="live-cols">
+          <div class="panel"><header><h2>C. Sensor readings</h2></header><div class="body"><div class="metrics" id="autoSensor"></div><p class="note-line" id="autoSensorNote"></p></div></div>
+          <div class="panel"><header><h2>D. Environmental data</h2><span class="pill" id="wxPill">weather</span></header>
+            <div class="body"><div class="metrics" id="autoEnv"></div><p class="note-line" id="wxNote"></p>
+              <form class="form-grid" id="wxForm" style="margin-top:0.6rem" onsubmit="autoSetLocation(event)">
+                <div class="field"><label>Latitude</label><input id="wxLat" type="number" step="any" required /></div>
+                <div class="field"><label>Longitude</label><input id="wxLon" type="number" step="any" required /></div>
+                <div class="actions" style="margin-top:0"><button class="btn" type="submit">Set farm location</button>
+                  <button class="btn" type="button" onclick="autoRefreshWeather()">Refresh weather</button></div>
+              </form></div></div>
+        </div>
+
+        <div class="live-cols">
+          <div class="panel"><header><h2>E. Prediction results</h2></header><div class="body" id="autoResult"></div></div>
+          <div class="panel"><header><h2>F. CSV processing summary</h2></header><div class="body"><div class="metrics" id="autoSummary"></div></div></div>
+        </div>
+
+        <div class="panel"><header><h2>Prediction history &amp; export</h2><span class="pill" id="histCount">0 records</span></header>
+          <div class="body">
+            <div class="actions" style="margin-top:0">
+              <a class="btn" href="/api/auto/export/latest.csv">Download latest prediction (CSV)</a>
+              <a class="btn" href="/api/auto/export/batch.csv">Download current CSV batch results (CSV)</a>
+              <a class="btn primary" href="/api/auto/export/history.csv">Download complete prediction history (CSV)</a>
+              <button type="button" class="btn" onclick="autoLoadHistory()">View prediction history</button>
+              <button type="button" class="btn danger" onclick="autoClearHistory()">Clear history</button>
+            </div>
+            <div id="histMsg" class="note-line"></div>
+            <div style="overflow-x:auto"><table class="stack-table" id="histTable"><thead></thead><tbody></tbody></table></div>
+          </div></div>
+      </section>
+
       <section class="grid" id="workGrid" hidden>
         <div class="panel">
           <header>
@@ -91,7 +146,11 @@
               <div class="actions">
                 <button type="submit" class="btn primary" id="runBtn">Run inference</button>
                 <button type="button" class="btn" id="sampleBtn">Load sample</button>
+                <label class="live-toggle" id="liveFillRow" hidden>
+                  <input type="checkbox" id="liveFill" checked /> Use live Arduino readings
+                </label>
               </div>
+              <p class="note-line" id="liveFillNote" hidden></p>
             </form>
             <div id="formError" class="error" hidden style="margin-top:0.85rem"></div>
           </div>
@@ -122,5 +181,6 @@
   </div>
   <script src="/static/app.js"></script>
   <script src="/static/live.js"></script>
+  <script src="/static/automation.js"></script>
 </body>
 </html>

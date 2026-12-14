@@ -1,0 +1,8 @@
+millet: Counter({'Rust': 4507, 'Blast': 2926, 'Healthy': 2328, 'Downy mildew': 1594}) negatives: 19569 unseen: 2000
+train Counter({'Not millet': 13697, 'Rust': 3146, 'Blast': 2042, 'Healthy': 1620, 'Downy mildew': 1123})
+val Counter({'Not millet': 2935, 'Rust': 674, 'Blast': 448, 'Healthy': 346, 'Downy mildew': 239})
+test Counter({'Not millet': 2937, 'Rust': 687, 'Blast': 436, 'Healthy': 362, 'Downy mildew': 232})
+epoch 1: loss 0.563  val macro-F1 0.9848  (468s)
+epoch 2: loss 0.267  val macro-F1 0.9965  (682s)
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 26 leaked semaphore objects to clean up at shutdown: {'/mp-i6cfqn__', '/mp-y1vjsh28', '/mp-6eg3a7uj', '/mp-cf9kglki', '/mp-kfe44w5i', '/mp-1tx0p0a8', '/mp-8mu0l1mb', '/mp-eo3qbptl', '/mp-zdejhyv4', '/mp-vzysw970', '/mp-odneazju', '/mp-k5l316sv', '/mp-zer8b8dn', '/mp-nzkbnnyj', '/mp-9tfidc94', '/mp-pi404kwp', '/mp-aztxa7_l', '/mp-5hh28xjm', '/mp-9475bi_o', '/mp-l0pl64sl', '/mp-fn4sz3ta', '/mp-jtlu07fp', '/mp-5byc31tc', '/mp-7j3v47fw', '/mp-30jc5xx7', '/mp-caubs74i'}
+  warnings.warn(

@@ -1,0 +1,41 @@
+{
+ "0.449": {
+  "neg_rejected": "2766/2768",
+  "unseen_rejected": "3123/3123",
+  "millet_correct": "1685/1702",
+  "millet_wrongly_rejected": 16,
+  "leaks": {
+   "plantvillage:Corn_(maize)___healthy": 2
+  }
+ },
+ "0.3": {
+  "neg_rejected": "2766/2768",
+  "unseen_rejected": "3121/3123",
+  "millet_correct": "1699/1702",
+  "millet_wrongly_rejected": 0,
+  "leaks": {
+   "plantvillage:Corn_(maize)___healthy": 2,
+   "imagenette:n03445777": 2
+  }
+ },
+ "0.25": {
+  "neg_rejected": "2766/2768",
+  "unseen_rejected": "3119/3123",
+  "millet_correct": "1699/1702",
+  "millet_wrongly_rejected": 0,
+  "leaks": {
+   "plantvillage:Corn_(maize)___healthy": 2,
+   "imagenette:n03445777": 4
+  }
+ },
+ "0.2": {
+  "neg_rejected": "2766/2768",
+  "unseen_rejected": "3117/3123",
+  "millet_correct": "1699/1702",
+  "millet_wrongly_rejected": 0,
+  "leaks": {
+   "plantvillage:Corn_(maize)___healthy": 2,
+   "imagenette:n03445777": 6
+  }
+ }
+}

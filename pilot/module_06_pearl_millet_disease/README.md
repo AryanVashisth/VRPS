@@ -1,5 +1,8 @@
 # Pilot Module 6: Pearl millet leaf disease (colour features, partial classes)
 
+> **Update 5 Dec 2026: v2 is now the active model.** An image CNN predicts **Healthy, Rust, Blast, Downy mildew** and answers **"No pearl millet leaf detected"** for any other object (car, tomato, ...). Test macro-F1 0.998; see `dashboard/CHANGES_EXPLAINED.md` section 12 for data, results and limitations. Train: `python3 src/train_cnn.py --mode final`. The v1 colour model described below is kept as `src/infer_v1.py` / `artifacts/disease_v1.onnx`.
+
+
 Classifies a pearl millet leaf photo as **Exserohilum leaf spot / Healthy / Downy mildew** (*Sclerospora graminicola*) using 30 colour features and a Random Forest, exported to ONNX.
 
 **Read this first**
