@@ -1,0 +1,139 @@
+{
+  "cleaning": {
+    "rows_in_file": 14000,
+    "rows_after_dedupe": 14000
+  },
+  "tuning": {
+    "split": "5-fold CV on 80 % train split",
+    "chosen": {
+      "features": "npk",
+      "model": "logreg",
+      "C": 10.0
+    },
+    "grid": [
+      {
+        "features": "npk",
+        "model": "logreg",
+        "C": 1.0,
+        "cv5_macro_f1_mean": 0.99893,
+        "cv5_macro_f1_std": 0.00046
+      },
+      {
+        "features": "npk",
+        "model": "logreg",
+        "C": 10.0,
+        "cv5_macro_f1_mean": 0.99991,
+        "cv5_macro_f1_std": 0.00018
+      },
+      {
+        "features": "npk",
+        "model": "logreg",
+        "C": 30.0,
+        "cv5_macro_f1_mean": 0.99991,
+        "cv5_macro_f1_std": 0.00018
+      },
+      {
+        "features": "npk",
+        "model": "logreg",
+        "C": 100.0,
+        "cv5_macro_f1_mean": 0.99991,
+        "cv5_macro_f1_std": 0.00018
+      },
+      {
+        "features": "npk",
+        "model": "logreg",
+        "C": 1000.0,
+        "cv5_macro_f1_mean": 0.99991,
+        "cv5_macro_f1_std": 0.00018
+      },
+      {
+        "features": "all",
+        "model": "logreg",
+        "C": 1.0,
+        "cv5_macro_f1_mean": 0.99839,
+        "cv5_macro_f1_std": 0.00083
+      },
+      {
+        "features": "all",
+        "model": "logreg",
+        "C": 10.0,
+        "cv5_macro_f1_mean": 0.99973,
+        "cv5_macro_f1_std": 0.00036
+      },
+      {
+        "features": "all",
+        "model": "logreg",
+        "C": 30.0,
+        "cv5_macro_f1_mean": 0.99955,
+        "cv5_macro_f1_std": 0.00049
+      },
+      {
+        "features": "all",
+        "model": "logreg",
+        "C": 100.0,
+        "cv5_macro_f1_mean": 0.99955,
+        "cv5_macro_f1_std": 0.00049
+      },
+      {
+        "features": "all",
+        "model": "logreg",
+        "C": 1000.0,
+        "cv5_macro_f1_mean": 0.9992,
+        "cv5_macro_f1_std": 0.00066
+      },
+      {
+        "features": "npk",
+        "model": "rf",
+        "C": 0.0,
+        "cv5_macro_f1_mean": 0.99973,
+        "cv5_macro_f1_std": 0.00036
+      },
+      {
+        "features": "npk",
+        "model": "hgb",
+        "C": 0.0,
+        "cv5_macro_f1_mean": 0.99902,
+        "cv5_macro_f1_std": 0.00044
+      },
+      {
+        "features": "all",
+        "model": "rf",
+        "C": 0.0,
+        "cv5_macro_f1_mean": 0.98899,
+        "cv5_macro_f1_std": 0.00225
+      },
+      {
+        "features": "all",
+        "model": "hgb",
+        "C": 0.0,
+        "cv5_macro_f1_mean": 0.99893,
+        "cv5_macro_f1_std": 0.00046
+      }
+    ]
+  },
+  "cv5": {
+    "accuracy_mean": 0.9999,
+    "accuracy_std": 0.0001,
+    "macro_f1_mean": 0.9999,
+    "macro_f1_std": 0.0001,
+    "oof": {
+      "accuracy": 0.9999,
+      "macro_precision": 0.9999,
+      "macro_recall": 0.9999,
+      "macro_f1": 0.9999
+    }
+  },
+  "holdout": {
+    "n_train": 11200,
+    "n_test": 2800,
+    "accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0
+  },
+  "onnx_check_all_rows": {
+    "label_agreement": 1.0,
+    "max_abs_proba_diff": 1.201448221632706e-06
+  },
+  "classification_report_oof": "              precision    recall  f1-score   support\n\n    10-26-26      1.000     1.000     1.000      2000\n    14-35-14      1.000     1.000     1.000      2000\n    17-17-17      1.000     1.000     1.000      2000\n       20-20      1.000     1.000     1.000      2000\n       28-28      1.000     1.000     1.000      2000\n         DAP      1.000     1.000     1.000      2000\n        Urea      1.000     1.000     1.000      2000\n\n    accuracy                          1.000     14000\n   macro avg      1.000     1.000     1.000     14000\nweighted avg      1.000     1.000     1.000     14000\n"
+}

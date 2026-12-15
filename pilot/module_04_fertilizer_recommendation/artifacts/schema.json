@@ -1,0 +1,207 @@
+{
+  "module": "module_04_fertilizer_recommendation",
+  "version": "2.0.0",
+  "task": "multiclass_classification",
+  "framework": "onnxruntime",
+  "android": {
+    "runtime": "onnxruntime-android",
+    "note": "Runs on-device. No network required for inference.",
+    "model_file": "model.onnx"
+  },
+  "inputs": [
+    {
+      "name": "Temperature",
+      "onnx_input": "Temperature",
+      "dtype": "float32",
+      "shape": [
+        1,
+        1
+      ],
+      "unit": null
+    },
+    {
+      "name": "Humidity",
+      "onnx_input": "Humidity",
+      "dtype": "float32",
+      "shape": [
+        1,
+        1
+      ],
+      "unit": null
+    },
+    {
+      "name": "Moisture",
+      "onnx_input": "Moisture",
+      "dtype": "float32",
+      "shape": [
+        1,
+        1
+      ],
+      "unit": null
+    },
+    {
+      "name": "Nitrogen",
+      "onnx_input": "Nitrogen",
+      "dtype": "float32",
+      "shape": [
+        1,
+        1
+      ],
+      "unit": null
+    },
+    {
+      "name": "Potassium",
+      "onnx_input": "Potassium",
+      "dtype": "float32",
+      "shape": [
+        1,
+        1
+      ],
+      "unit": null
+    },
+    {
+      "name": "Phosphorous",
+      "onnx_input": "Phosphorous",
+      "dtype": "float32",
+      "shape": [
+        1,
+        1
+      ],
+      "unit": null
+    },
+    {
+      "name": "Soil Type",
+      "onnx_input": "Soil_Type",
+      "dtype": "string",
+      "shape": [
+        1,
+        1
+      ],
+      "allowed": [
+        "Black",
+        "Clayey",
+        "Loamy",
+        "Red",
+        "Sandy"
+      ]
+    },
+    {
+      "name": "Crop Type",
+      "onnx_input": "Crop_Type",
+      "dtype": "string",
+      "shape": [
+        1,
+        1
+      ],
+      "allowed": [
+        "Barnyard Millet",
+        "Finger Millet",
+        "Foxtail Millet",
+        "Kodo Millet",
+        "Little Millet",
+        "Pearl Millet",
+        "Proso Millet",
+        "Sorghum"
+      ]
+    }
+  ],
+  "outputs": [
+    "label (int64[1])",
+    "probabilities (float32[1,7], index = label id)"
+  ],
+  "preprocessing": {
+    "bundled_in_onnx": true,
+    "numeric": "median imputer + StandardScaler",
+    "categorical": "not used by the model",
+    "features_used": [
+      "Nitrogen",
+      "Potassium",
+      "Phosphorous"
+    ],
+    "note": "All 8 inputs are required by the ONNX graph; features not in features_used are ignored."
+  },
+  "labels": [
+    {
+      "id": 0,
+      "name": "10-26-26"
+    },
+    {
+      "id": 1,
+      "name": "14-35-14"
+    },
+    {
+      "id": 2,
+      "name": "17-17-17"
+    },
+    {
+      "id": 3,
+      "name": "20-20"
+    },
+    {
+      "id": 4,
+      "name": "28-28"
+    },
+    {
+      "id": 5,
+      "name": "DAP"
+    },
+    {
+      "id": 6,
+      "name": "Urea"
+    }
+  ],
+  "train": {
+    "seed": 42,
+    "algorithm": "LogisticRegression(C=10) on Nitrogen+Potassium+Phosphorous",
+    "dataset": "millet_fertilizer_dataset_clean.csv",
+    "n_rows": 14000,
+    "class_counts": {
+      "10-26-26": 2000,
+      "14-35-14": 2000,
+      "17-17-17": 2000,
+      "20-20": 2000,
+      "28-28": 2000,
+      "DAP": 2000,
+      "Urea": 2000
+    },
+    "cleaning": [
+      "exact duplicates dropped",
+      "whitespace stripped"
+    ],
+    "numeric_ranges": {
+      "Temperature": [
+        20.0,
+        42.0
+      ],
+      "Humidity": [
+        35.0,
+        80.0
+      ],
+      "Moisture": [
+        20.0,
+        70.0
+      ],
+      "Nitrogen": [
+        0.0,
+        53.0
+      ],
+      "Potassium": [
+        0.0,
+        24.0
+      ],
+      "Phosphorous": [
+        0.0,
+        24.0
+      ]
+    }
+  },
+  "metrics": {
+    "cv5_accuracy_mean": 0.9999,
+    "cv5_macro_f1_mean": 0.9999,
+    "cv5_macro_f1_std": 0.0001,
+    "holdout_accuracy": 1.0,
+    "holdout_macro_f1": 1.0,
+    "onnx_sklearn_agreement": 1.0
+  },
+  "created_utc": "2026-12-15T10:48:23Z"
+}

@@ -1,0 +1,14 @@
+                 precision    recall  f1-score   support
+
+barnyard_millet      0.933     0.933     0.933        60
+  finger_millet      0.968     1.000     0.984        60
+ foxtail_millet      0.902     0.917     0.909        60
+    kodo_millet      0.892     0.967     0.928        60
+  little_millet      0.946     0.883     0.914        60
+   pearl_millet      0.966     0.950     0.958        60
+   proso_millet      0.983     0.950     0.966        60
+        sorghum      1.000     0.983     0.992        60
+
+       accuracy                          0.948       480
+      macro avg      0.949     0.948     0.948       480
+   weighted avg      0.949     0.948     0.948       480

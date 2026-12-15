@@ -1,0 +1,8 @@
+{
+  "model.onnx": "efae8b383f116a7efc1480c902d5f3e4f0a12db9ef68fd167655a0c4db29412a",
+  "schema.json": "574541b7d70b969315e6c8963ce5f43ec29ab79e5fe98c2cf6db7993e9f86837",
+  "labels.json": "ea5a4f8c88ba93a669d6e8b0d19462cfe1f86c950ae4301b0184d55c4703bb73",
+  "dataset": "data/raw/millet_fertilizer_dataset_clean.csv",
+  "dataset_rows_after_dedupe": 14000,
+  "sklearn": "1.9.1"
+}

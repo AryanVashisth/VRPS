@@ -1,0 +1,8 @@
+feature,importance,std
+Rainfall,0.3227,0.0171
+Humidity,0.2459,0.0179
+Temperature,0.2353,0.0118
+pH,0.157,0.0182
+N,0.1531,0.0074
+P,0.0962,0.0107
+K,0.0459,0.0083

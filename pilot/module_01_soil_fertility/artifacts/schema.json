@@ -1,0 +1,89 @@
+{
+  "module": "module_01_soil_fertility",
+  "version": "2.0.0",
+  "task": "multiclass_classification",
+  "framework": "onnxruntime",
+  "android": {
+    "runtime": "onnxruntime-android",
+    "note": "Runs on-device. No network bridge or tunnel required for inference.",
+    "input_tensor": "float32[1,4]",
+    "model_file": "soil_fertility_v1.onnx"
+  },
+  "features": [
+    {
+      "name": "N",
+      "index": 0,
+      "dtype": "float32",
+      "source": "serial NPK sensor"
+    },
+    {
+      "name": "P",
+      "index": 1,
+      "dtype": "float32",
+      "source": "serial NPK sensor"
+    },
+    {
+      "name": "K",
+      "index": 2,
+      "dtype": "float32",
+      "source": "serial NPK sensor"
+    },
+    {
+      "name": "ph",
+      "index": 3,
+      "dtype": "float32",
+      "source": "manual"
+    }
+  ],
+  "feature_order": [
+    "N",
+    "P",
+    "K",
+    "ph"
+  ],
+  "labels": [
+    {
+      "id": 0,
+      "name": "Less Fertile"
+    },
+    {
+      "id": 1,
+      "name": "Fertile"
+    },
+    {
+      "id": 2,
+      "name": "Highly Fertile"
+    }
+  ],
+  "preprocessing": {
+    "missing": "median imputer fitted on train",
+    "scale": "standard scaler fitted on train",
+    "bundled_in_onnx": true
+  },
+  "train": {
+    "seed": 42,
+    "algorithm": "RandomForestClassifier",
+    "n_estimators": 200,
+    "max_depth": 12,
+    "min_samples_leaf": 3,
+    "class_weight": "balanced",
+    "n_rows_total": 5892,
+    "n_train": 4713,
+    "n_test": 1179,
+    "sources": [
+      "india_crop_recommendation_npk_rule",
+      "india_shc_ahmedpur_latur_mh",
+      "public_soil_fertility_labeled"
+    ]
+  },
+  "metrics_holdout": {
+    "accuracy": 0.9813,
+    "macro_precision": 0.884,
+    "macro_recall": 0.9423,
+    "macro_f1": 0.9096,
+    "cv5_macro_f1_mean": 0.8684,
+    "cv5_macro_f1_std": 0.0236,
+    "onnx_sklearn_agreement": 0.999152
+  },
+  "created_utc": "2026-12-04T06:16:23Z"
+}

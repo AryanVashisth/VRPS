@@ -1,0 +1,116 @@
+{
+  "module": "crop_recommendation",
+  "version": "1.2.0",
+  "task": "multiclass_classification",
+  "framework": "onnxruntime",
+  "android": {
+    "runtime": "onnxruntime-android",
+    "note": "Runs on-device. Output 0 = label (int64), output 1 = probabilities float32[1,n_classes].",
+    "input_tensor": "float32[1,7]",
+    "model_file": "crop_recommendation_v1.onnx"
+  },
+  "feature_order": [
+    "N",
+    "P",
+    "K",
+    "pH",
+    "Temperature",
+    "Humidity",
+    "Rainfall"
+  ],
+  "labels": [
+    {
+      "id": 0,
+      "name": "barnyard_millet"
+    },
+    {
+      "id": 1,
+      "name": "finger_millet"
+    },
+    {
+      "id": 2,
+      "name": "foxtail_millet"
+    },
+    {
+      "id": 3,
+      "name": "kodo_millet"
+    },
+    {
+      "id": 4,
+      "name": "little_millet"
+    },
+    {
+      "id": 5,
+      "name": "pearl_millet"
+    },
+    {
+      "id": 6,
+      "name": "proso_millet"
+    },
+    {
+      "id": 7,
+      "name": "sorghum"
+    }
+  ],
+  "preprocessing": {
+    "missing": "median imputer fitted on the training rows",
+    "scale": "none",
+    "bundled_in_onnx": true
+  },
+  "train": {
+    "seed": 42,
+    "algorithm": "QuadraticDiscriminantAnalysis",
+    "variant": "qda_reg0.03",
+    "selection": "5x3 repeated stratified CV accuracy on the train split; holdout scored once",
+    "cv_candidates": {
+      "rf300_baseline": {
+        "cv_accuracy_mean": 0.9352,
+        "cv_accuracy_std": 0.0126
+      },
+      "qda_reg0.03": {
+        "cv_accuracy_mean": 0.9488,
+        "cv_accuracy_std": 0.0114
+      },
+      "svc_rbf_C3_g0.1": {
+        "cv_accuracy_mean": 0.9472,
+        "cv_accuracy_std": 0.0117
+      },
+      "logreg_C1": {
+        "cv_accuracy_mean": 0.9444,
+        "cv_accuracy_std": 0.0127
+      },
+      "extratrees500": {
+        "cv_accuracy_mean": 0.9443,
+        "cv_accuracy_std": 0.0121
+      }
+    },
+    "n_rows_total": 2400,
+    "n_train": 1920,
+    "n_test": 480,
+    "n_classes": 8,
+    "sources": [
+      "india_crop_recommendation_npk"
+    ],
+    "exported_model": "refit on all rows"
+  },
+  "metrics_holdout": {
+    "accuracy": 0.9479,
+    "macro_precision": 0.9488,
+    "macro_recall": 0.9479,
+    "macro_f1": 0.9479,
+    "selected_variant": "qda_reg0.03",
+    "cv_accuracy_mean": 0.9488,
+    "cv_accuracy_std": 0.0114,
+    "onnx_sklearn_agreement": 1.0,
+    "onnx_max_prob_diff": 7.347411311031671e-07
+  },
+  "metrics_baseline_holdout": {
+    "accuracy": 0.9313,
+    "macro_precision": 0.9327,
+    "macro_recall": 0.9313,
+    "macro_f1": 0.9312,
+    "cv_accuracy_mean": 0.9352,
+    "cv_accuracy_std": 0.0126
+  },
+  "created_utc": "2026-12-12T17:41:23Z"
+}

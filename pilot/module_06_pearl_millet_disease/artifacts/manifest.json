@@ -1,0 +1,9 @@
+{
+  "module": "module_06_pearl_millet_disease",
+  "version": "5.0.0",
+  "disease_v5.onnx": "99568144b9aac122e904dc9b6a758370a4df62655a962de06dc2f0a89352ed0f",
+  "schema.json": "23b98461e9269bdbbcff1da57971b6927b68802223c0873a0c9daab1b3a031c5",
+  "labels.json": "69d7d5dcaf8e20a3ac2e6de0cbccfa9b37d1a65d8b333c7d49555d5f39d1d923",
+  "dataset": "data/processed/millet_images_v5.csv",
+  "dataset_rows": 7484
+}
