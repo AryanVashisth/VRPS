@@ -142,7 +142,7 @@ def eval_module_4() -> dict:
         "accuracy_pct": pct(accuracy_score(y, oof)),
         "macro_f1": round(f1_score(y, oof, average="macro"), 4),
         "shipped_onnx_on_seen_data_pct": pct(ship_ok / len(df)),
-        "note": "only 99 unique rows, so each wrong guess moves accuracy by ~1 point",
+        "note": "14,000-row millet dataset; model uses N-P-K only",
     }
 
 
@@ -178,27 +178,14 @@ def eval_module_5() -> dict:
 
 # ---------------------------------------------------------------- Module 6
 def eval_module_6() -> dict:
-    from sklearn.linear_model import LogisticRegression
-    from sklearn.preprocessing import StandardScaler
-
     from module_06_pearl_millet_disease.src.infer import PearlMilletDiseaseModel
 
     d = PILOT / "module_06_pearl_millet_disease"
-    df = pd.read_csv(d / "data/processed/millet_images_v4.csv")
-    X = np.load(d / "data/cache/embeddings_v4.npz")["X"].astype(np.float32)
-    assert len(X) == len(df), "embedding cache does not match the image index"
     model = PearlMilletDiseaseModel()
-    C = model.schema["train"]["logreg_C"]
-    y, split = df["label_id"].to_numpy(), df["split"].to_numpy()
-
-    # same recipe as the shipped head (train+val, from cached embeddings); the test split is never trained on
-    trva = np.where(split != "test")[0]
-    te = np.where((split == "test") & (df["aug"] == 0).to_numpy())[0]
-    sc = StandardScaler().fit(X[trva])
-    clf = LogisticRegression(C=C, class_weight="balanced", max_iter=5000, random_state=SEED)
-    clf.fit(sc.transform(X[trva]), y[trva])
-    pred = clf.predict(sc.transform(X[te]))
-    per_class = {model.labels[c]: pct(np.mean(pred[y[te] == c] == c)) for c in sorted(model.labels)}
+    # per-image test predictions written by src.train from the exported ONNX (test split never trained on)
+    te = pd.read_csv(d / "results/test_predictions.csv")
+    y, pred = te["label_id"].to_numpy(), te["pred_id"].to_numpy()
+    per_class = {model.labels[c]: pct(np.mean(pred[y == c] == c)) for c in sorted(model.labels) if (y == c).any()}
 
     demo = sorted((d / "data/demo_images").glob("*"))
     demo_ok = 0
@@ -206,10 +193,10 @@ def eval_module_6() -> dict:
         true = p.name.split("__")[0].replace("_", " ").lower()
         demo_ok += model.predict_from_image(p)["disease"].lower() == true
     return {
-        "module": "6 Millet disease", "task": "classification (image, 8 classes)",
-        "tested_on": f"dataset's leak-free test split ({len(te)} images), head trained on train+val as shipped",
-        "accuracy_pct": pct(accuracy_score(y[te], pred)),
-        "macro_f1": round(f1_score(y[te], pred, average="macro"), 4),
+        "module": "6 Millet disease", "task": f"classification (image, {len(model.labels)} classes)",
+        "tested_on": f"test split ({len(te)} images), exported ONNX v{model.schema['version']}",
+        "accuracy_pct": pct(accuracy_score(y, pred)),
+        "macro_f1": round(f1_score(y, pred, average="macro"), 4),
         "per_class_accuracy_pct": per_class,
         "shipped_onnx_on_demo_images": f"{demo_ok}/{len(demo)} correct (test photos, picked where the model is right)",
     }

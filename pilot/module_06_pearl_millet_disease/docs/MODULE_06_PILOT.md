@@ -1,12 +1,13 @@
 # Module 6 pilot: millet leaf disease
 
-Date: 12 December 2026
-Version: 4.0.0 (v3.0.0 10 December 2026, v2.0.0 colour features, v1.0.0 27 November 2026)
+Date: 13 December 2026
+Version: 5.0.0 (v4.0.0 12 December 2026, v3.0.0 10 December 2026, v2.0.0 colour features, v1.0.0 27 November 2026)
 Module id: `module_06_pearl_millet_disease`
 Path: `pilot/module_06_pearl_millet_disease/`
 
 ## Version history
 
+- **v5 (current):** ConvNeXt-V2 Nano (timm, FCMAE + ImageNet-22k weights), every layer fine-tuned, in `src/train.py`, on the same dataset and split as v4. Best epoch 4 by val macro F1. Test 94.0% / macro F1 0.903 (v4: 97.8% / 0.925), val 96.1% / 0.878 (v4: 92.8% / 0.816). Blast test recall fell to 91.0% (38 photos called Rust); Seedling blight 60.0%. A second run with EMA and layer-wise lr decay was stopped after 2 epochs and not used. The EfficientNet-B0 model (v4), `src/finetune.py`, the cached embeddings and the v4 results were removed. Classes come from the new dataset's folders. Recipe and dataset layout: `README.md`. **Everything below this list describes v4, kept as history.**
 - **v1:** Exserohilum, Healthy, Downy mildew. 80 PESGL images, colour features + Random Forest.
 - **v2:** Blast, Healthy and Rust from a new dataset, with Downy mildew from v1. Same colour features. Downy mildew and Healthy were hard to separate.
 - **v3:** Same 4 classes. EfficientNet-B0 embeddings + logistic regression, exported as one ONNX file that takes the image.
@@ -37,18 +38,18 @@ Millet Disease Image Dataset v2. Sources: Kaggle *Finger Millet (Ragi) Dataset* 
 
 `data/processed/millet_images_v4.csv` lists every row (split, image, class, augmentation id).
 
-## Preprocessing (app side), unchanged from v3
+## Preprocessing (app side), unchanged from v3 to v5
 
-Open the photo as RGB, applying the EXIF rotation. Resize to 224x224 (bilinear, no crop), divide by 255, and convert HWC to CHW. Feed `float32[1,3,224,224]` as input `image`. ImageNet mean/std normalisation is inside the graph. Code: `src/features.py` (`image_array`).
+Open the photo as RGB, applying the EXIF rotation. Resize to 224x224 (bilinear, no crop), divide by 255, and convert HWC to CHW. Feed `float32[1,3,224,224]` as input `image`. Mean/std normalisation is inside the graph. Code: `src/features.py` (`image_array`).
 
-## Model
+## Model (v4, removed)
 
 - Backbone: EfficientNet-B0 trunk + global average pool from torchvision (ImageNet weights, frozen), giving a 1280-d embedding.
 - Training rows: each train image plus 3 fixed variants (mirror, rotate 90, centre crop). Val and test use originals only.
 - Head: StandardScaler + LogisticRegression (class_weight=balanced). C was chosen on val macro F1 from 0.01 to 1.0 (picked 0.3). The final head is refit on train+val, and the scaler is folded into the linear layer.
 - Export: one ONNX file (opset 17). Output `probabilities`, `float32[1,8]`, in label-id order.
 
-## Results (test split, 1,174 images, scored once)
+## v4 results (test split, 1,174 images, scored once)
 
 | Metric | Value |
 | --- | --- |
@@ -61,7 +62,7 @@ Per-class test recall: Blast 1.000, Downy mildew 1.000, Healthy 1.000, Mottle st
 
 ## Fine-tune experiment (v4.1, not shipped)
 
-`src/finetune.py` trains all of EfficientNet-B0 on the GPU: 25 epochs, AdamW, cosine LR, class-weighted label-smoothed loss, random-crop/flip/rotate/colour augmentation, mixed precision. Best epoch by val macro F1 was 21. The result was val 0.955 / 0.841 and test 0.967 / 0.878 (accuracy / macro F1). Pooled over val + test it ties with the frozen model (accuracy 0.961 vs 0.953, macro F1 0.86 vs 0.87). It did not fix Seedling blight (test recall 0.33), and it dropped 3 Downy mildew images to Smut. The frozen model was kept. Metrics: `results/finetune_v4.1_metrics.json`.
+`src/finetune.py` trains all of EfficientNet-B0 on the GPU: 25 epochs, AdamW, cosine LR, class-weighted label-smoothed loss, random-crop/flip/rotate/colour augmentation, mixed precision. Best epoch by val macro F1 was 21. The result was val 0.955 / 0.841 and test 0.967 / 0.878 (accuracy / macro F1). Pooled over val + test it ties with the frozen model (accuracy 0.961 vs 0.953, macro F1 0.86 vs 0.87). It did not fix Seedling blight (test recall 0.33), and it dropped 3 Downy mildew images to Smut. The frozen model was kept. (Its metrics file was removed with v4.)
 
 ## Tuning experiments (12 December 2026): no reliable gain, v4.0 kept
 
@@ -85,13 +86,13 @@ Why: Seedling blight, Wilt and Mottle streak have only ~8–10 distinct photos p
 
 ## Artifacts
 
-`artifacts/`: `disease_v4.onnx` (16 MB), `schema.json`, `labels.json`, `manifest.json` (SHA-256 hashes).
-`results/`: `metrics.json`, `confusion_matrix.png` (test), `classification_report.txt` (test + val), `finetune_v4.1_metrics.json`.
+`artifacts/` (written by `python -m src.train`): `disease_v5.onnx` (about 57 MB), `schema.json`, `labels.json`, `manifest.json` (SHA-256 hashes).
+`results/`: `metrics.json`, `confusion_matrix.png` (test), `classification_report.txt` (test + val), `test_predictions.csv`.
 `data/demo_images/`: 2 test photos per class.
 
 ## Android
 
-Load `disease_v4.onnx` with `onnxruntime-android`. Apply the preprocessing above and read the 8 probabilities. The app's label and advice strings cover all 8 classes. Check parity on the demo images: the app should give the same label, with confidence within about 0.01.
+Load `disease_v5.onnx` with `onnxruntime-android`. Apply the preprocessing above and read the probabilities. The app's label and advice strings cover the 8 v4 classes; v5 uses the same 8 classes, so no app change is needed. Check parity on the demo images: the app should give the same label, with confidence within about 0.01.
 
 ## Next steps
 

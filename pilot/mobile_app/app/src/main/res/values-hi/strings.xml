@@ -67,6 +67,14 @@
     <string name="f_humidity">नमी/आर्द्रता (%)</string>
     <string name="f_rain">वर्षा (mm)</string>
     <string name="m3_best">सबसे अच्छी फसल</string>
+    <string name="crop_barnyard">सांवा (Barnyard millet)</string>
+    <string name="crop_finger">रागी / मडुआ (Finger millet)</string>
+    <string name="crop_foxtail">कंगनी / काकुन (Foxtail millet)</string>
+    <string name="crop_kodo">कोदो (Kodo millet)</string>
+    <string name="crop_little">कुटकी (Little millet)</string>
+    <string name="crop_pearl">बाजरा (Pearl millet)</string>
+    <string name="crop_proso">चीना (Proso millet)</string>
+    <string name="crop_sorghum">ज्वार (Sorghum)</string>
     <string name="m3_acc">100 में से लगभग 95 टेस्ट नमूनों पर सही (8 मोटे अनाज और ज्वार)। कुछ फसलें मिलती-जुलती परिस्थितियों में उगती हैं, इसलिए दूसरा विकल्प भी देखें। डेटा एक सार्वजनिक डेटासेट है, आपके इलाके के खेत परीक्षण नहीं।</string>
 
     <string name="f_moisture">मिट्टी की नमी (%)</string>

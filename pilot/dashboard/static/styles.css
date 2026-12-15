@@ -209,6 +209,46 @@ textarea {
   max-width: 52ch;
 }
 
+.topbar-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.lang-switch {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.lang-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.85rem;
+  cursor: pointer;
+}
+
+.lang-switch button + button {
+  border-left: 1px solid var(--line);
+}
+
+.lang-switch button[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.lang-switch button:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: -2px;
+}
+
 .status-chip {
   font-family: var(--mono);
   font-size: 0.78rem;
@@ -765,6 +805,34 @@ textarea {
 .result-warn ul {
   margin: 0.3rem 0 0;
   padding-left: 1.1rem;
+}
+
+.buy-online {
+  margin-top: 0.6rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--line, #d9d9d9);
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+}
+
+.buy-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.5rem 0;
+}
+
+.buy-links a {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+.buy-online p {
+  margin: 0;
+  font-size: 0.78rem;
+  opacity: 0.8;
 }
 
 /* ---------------------------------------------------------------- all predictions */

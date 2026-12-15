@@ -1,14 +1,15 @@
 {
   "module": "module_06_pearl_millet_disease",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "task": "multiclass_classification",
   "framework": "onnxruntime",
   "android": {
     "runtime": "onnxruntime-android",
-    "note": "ONNX takes the image. Open as RGB, resize to 224x224 (bilinear, no crop), /255, CHW. ImageNet normalisation is inside the graph.",
+    "note": "ONNX takes the image. Open as RGB, resize to 224x224 (bilinear, no crop), /255, CHW. Normalisation is inside the graph.",
     "input_tensor": "float32[1,3,224,224] (name 'image', values 0-1)",
     "output_tensor": "float32[1,8] (name 'probabilities', label order below)",
-    "model_file": "disease_v4.onnx"
+    "model_file": "disease_v5.onnx",
+    "model_size_mb": 57.3
   },
   "input_type": "image",
   "labels": [
@@ -64,20 +65,28 @@
   "preprocessing": {
     "image": "EXIF-rotate, RGB, resize 224x224 bilinear, /255, HWC->CHW",
     "bundled_in_onnx": [
-      "ImageNet mean/std normalisation",
-      "EfficientNet-B0 trunk (frozen, ImageNet)",
-      "standard scaler (folded into linear head)",
-      "logistic regression head",
+      "mean [0.485, 0.456, 0.406] / std [0.229, 0.224, 0.225] normalisation",
+      "convnextv2_nano.fcmae_ft_in22k_in1k (fine-tuned, all layers)",
+      "8-class linear head",
       "softmax"
     ]
   },
   "train": {
     "seed": 42,
-    "algorithm": "EfficientNet-B0 embeddings + LogisticRegression",
-    "dataset": "Millet Disease Image Dataset v2 (finger millet / ragi + pearl millet, 7,484 images)",
-    "logreg_C": 0.3,
-    "c_chosen_on": "val macro F1",
-    "class_weight": "balanced",
+    "algorithm": "ConvNeXt-V2 fine-tuned end to end (timm convnextv2_nano.fcmae_ft_in22k_in1k)",
+    "parameters": 14987928,
+    "dataset": "millet_disease_dataset_v2",
+    "split": "dataset's own train/val/test split",
+    "epochs_max": 30,
+    "epochs_run": 12,
+    "best_epoch": 4,
+    "batch": 32,
+    "optimizer": "AdamW, backbone lr 0.0001, head lr 0.001, wd 0.05",
+    "schedule": "2 warm-up epochs, then cosine; early stop patience 8",
+    "regularisation": "drop path 0.1, label smoothing 0.1, grad clip 1.0",
+    "loss": "cross-entropy, balanced class weights",
+    "augmentation": "train only: random resized crop (50-100%), h/v flip, rotate 90/180/270, colour jitter",
+    "mixed_precision": true,
     "class_counts": {
       "Blast": {
         "train": 1843,
@@ -120,23 +129,21 @@
         "test": 36
       }
     },
-    "augmentation": "train only: original + mirror, rotate 90, centre crop (84%)",
-    "split": "dataset's own leak-free train/val/test split (grouped by leaf)",
-    "exported_model": "head refit on train+val, scored once on test",
-    "crops": "finger millet (ragi) and pearl millet mixed; Mottle streak, Seedling blight and Wilt are ragi web images"
+    "model_selection": "best epoch by val macro F1; test scored once with the exported ONNX"
   },
   "metrics_val": {
-    "accuracy": 0.9279,
-    "macro_precision": 0.8075,
-    "macro_recall": 0.8301,
-    "macro_f1": 0.8159
+    "accuracy": 0.9605,
+    "macro_precision": 0.8763,
+    "macro_recall": 0.8899,
+    "macro_f1": 0.8778
   },
   "metrics_test": {
-    "accuracy": 0.9779,
-    "macro_precision": 0.9354,
-    "macro_recall": 0.9285,
-    "macro_f1": 0.9247,
-    "onnx_sklearn_agreement": 1.0
+    "accuracy": 0.9404,
+    "macro_precision": 0.9104,
+    "macro_recall": 0.9029,
+    "macro_f1": 0.903,
+    "onnx_torch_agreement": 1.0,
+    "onnx_torch_max_prob_diff": 1.97e-06
   },
-  "created_utc": "2026-12-12T16:24:13Z"
+  "created_utc": "2026-12-13T07:51:07Z"
 }

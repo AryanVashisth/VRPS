@@ -1,4 +1,9 @@
-"""Train Module 4 fertilizer recommender, export ONNX, write metrics and plots."""
+"""Train Module 4 fertilizer recommender (millet dataset), tune it, export ONNX, write metrics and plots.
+
+Dataset: data/raw/millet_fertilizer_dataset_clean.csv (14,000 rows, 8 millet crops, 7 fertilizers,
+2,000 rows each). Tuning (feature set x model x C) is done with 5-fold CV on the 80 % train split only;
+the 20 % holdout is scored once at the end. The shipped model is then refit on all rows.
+"""
 
 from __future__ import annotations
 
@@ -18,7 +23,8 @@ import sklearn
 from skl2onnx import convert_sklearn
 from skl2onnx.common.data_types import FloatTensorType, StringTensorType
 from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
 from sklearn.impute import SimpleImputer
 from sklearn.metrics import (
     accuracy_score,
@@ -30,10 +36,10 @@ from sklearn.metrics import (
 )
 from sklearn.model_selection import StratifiedKFold, cross_val_predict, cross_validate, train_test_split
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "data/raw/fertilizer_prediction.csv"
+RAW = ROOT / "data/raw/millet_fertilizer_dataset_clean.csv"
 ART, RES = ROOT / "artifacts", ROOT / "results"
 MODULE = "module_04_fertilizer_recommendation"
 MODEL_FILE = "model.onnx"
@@ -44,6 +50,13 @@ CATEGORICAL = ["Soil_Type", "Crop_Type"]  # shown as "Soil Type" / "Crop Type" i
 TARGET = "Fertilizer Name"
 ONNX_NAME = {c: c for c in NUMERIC + CATEGORICAL}
 DISPLAY = {c: c.replace("_", " ") for c in NUMERIC + CATEGORICAL}
+NPK = ["Nitrogen", "Potassium", "Phosphorous"]
+
+# Result of the tuning grid below (see results/metrics.json -> "tuning"). The label in this dataset is
+# set by the N-P-K values; adding weather/soil/crop only added noise (4 vs 1 out-of-fold errors).
+# The ONNX model still takes all 8 inputs so the app and dashboard stay unchanged.
+BEST = {"features": "npk", "model": "logreg", "C": 10.0}
+FEATURE_SETS = {"npk": (NPK, []), "all": (NUMERIC, CATEGORICAL)}
 
 
 def sha256(path: Path) -> str:
@@ -62,15 +75,43 @@ def load_clean() -> tuple[pd.DataFrame, dict]:
     return df, {"rows_in_file": rows_in, "rows_after_dedupe": len(df)}
 
 
-def make_pipeline() -> Pipeline:
-    prep = ColumnTransformer([
-        ("num", SimpleImputer(strategy="median"), NUMERIC),
-        ("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False), CATEGORICAL),
-    ])
-    model = RandomForestClassifier(
-        n_estimators=200, min_samples_leaf=2, class_weight="balanced", random_state=SEED, n_jobs=1,
-    )
-    return Pipeline([("prep", prep), ("model", model)])
+def make_pipeline(features: str | None = None, model: str | None = None, C: float | None = None) -> Pipeline:
+    features = features or BEST["features"]
+    model = model or BEST["model"]
+    C = BEST["C"] if C is None else C
+    num, cat = FEATURE_SETS[features]
+    steps = [("num", Pipeline([("imp", SimpleImputer(strategy="median")), ("sc", StandardScaler())]), num)]
+    if cat:
+        steps.append(("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False), cat))
+    prep = ColumnTransformer(steps, remainder="drop")
+    if model == "logreg":
+        est = LogisticRegression(C=C, max_iter=5000)
+    elif model == "rf":
+        est = RandomForestClassifier(n_estimators=300, random_state=SEED, n_jobs=-1)
+    else:
+        est = HistGradientBoostingClassifier(random_state=SEED)
+    return Pipeline([("prep", prep), ("model", est)])
+
+
+def tune(X: pd.DataFrame, y: pd.Series, cv) -> tuple[dict, list]:
+    """Grid over feature set, model and C. Scored by mean macro F1 on the train split only."""
+    grid = [{"features": f, "model": "logreg", "C": c} for f in FEATURE_SETS for c in [1.0, 10.0, 30.0, 100.0, 1000.0]]
+    grid += [{"features": f, "model": m, "C": 0.0} for f in FEATURE_SETS for m in ["rf", "hgb"]]
+    rows = []
+    for g in grid:
+        s = cross_validate(make_pipeline(**g), X, y, cv=cv, scoring="f1_macro")["test_score"]
+        rows.append({**g, "cv5_macro_f1_mean": round(float(s.mean()), 5), "cv5_macro_f1_std": round(float(s.std()), 5)})
+        print(rows[-1], flush=True)
+    # Highest mean wins; ties go to the simpler model (fewer features, then smaller C).
+    best = max(rows, key=lambda r: (r["cv5_macro_f1_mean"], r["features"] == "npk", r["model"] == "logreg", -r["C"]))
+    return {k: best[k] for k in ("features", "model", "C")}, rows
+
+
+def algo_name() -> str:
+    feats = "+".join(FEATURE_SETS[BEST["features"]][0] + FEATURE_SETS[BEST["features"]][1])
+    if BEST["model"] == "logreg":
+        return f"LogisticRegression(C={BEST['C']:g}) on {feats}"
+    return {"rf": "RandomForestClassifier(300)", "hgb": "HistGradientBoostingClassifier"}[BEST["model"]] + f" on {feats}"
 
 
 def save_confusion(y_true, y_pred, names, path: Path, title: str) -> None:
@@ -120,8 +161,14 @@ def main() -> None:
     X = df[NUMERIC + CATEGORICAL]
     y = df[TARGET].map(label_id).astype(int)
 
-    # Reported estimate: stratified 5-fold CV (n is small).
     cv = StratifiedKFold(5, shuffle=True, random_state=SEED)
+    X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, stratify=y, random_state=SEED)
+    chosen, tuning_rows = tune(X_tr, y_tr, cv)
+    if chosen != BEST:
+        print(f"NOTE: tuning picked {chosen}, BEST constant says {BEST}; using tuned choice.")
+        BEST.update(chosen)
+
+    # 5-fold CV on all rows with the chosen recipe.
     cvs = cross_validate(
         make_pipeline(), X, y, cv=cv,
         scoring={"accuracy": "accuracy", "macro_f1": "f1_macro"},
@@ -136,8 +183,7 @@ def main() -> None:
     }
     save_confusion(y, oof, names, RES / "confusion_matrix_cv.png", "Out-of-fold (5-fold) fertilizer model")
 
-    # Secondary: single stratified holdout (about 20 rows; very noisy).
-    X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, stratify=y, random_state=SEED)
+    # Holdout: 20 % (2,800 rows) never seen during tuning.
     hold = make_pipeline().fit(X_tr, y_tr)
     hold_pred = hold.predict(X_te)
     hold_metrics = {"n_train": len(X_tr), "n_test": len(X_te), **scores(y_te, hold_pred)}
@@ -164,13 +210,15 @@ def main() -> None:
     out = sess.run(None, to_onnx_frame(X, sess))
     ort_pred = np.asarray(out[0]).reshape(-1).astype(int)
     ort_proba = np.asarray(out[1])
+    assert [i.name for i in sess.get_inputs()] == [ONNX_NAME[c] for c in NUMERIC + CATEGORICAL], \
+        "ONNX must keep all 8 inputs for the app"
     sk_pred = final.predict(X)
     agreement = float(np.mean(ort_pred == sk_pred))
     max_proba_diff = float(np.abs(ort_proba - final.predict_proba(X)).max())
 
     schema = {
         "module": MODULE,
-        "version": "1.0.0",
+        "version": "2.0.0",
         "task": "multiclass_classification",
         "framework": "onnxruntime",
         "android": {
@@ -187,20 +235,26 @@ def main() -> None:
         "outputs": ["label (int64[1])", "probabilities (float32[1,7], index = label id)"],
         "preprocessing": {
             "bundled_in_onnx": True,
-            "numeric": "median imputer",
-            "categorical": "OneHotEncoder(handle_unknown=ignore)",
+            "numeric": "median imputer + StandardScaler",
+            "categorical": "OneHotEncoder(handle_unknown=ignore)" if FEATURE_SETS[BEST["features"]][1] else "not used by the model",
+            "features_used": FEATURE_SETS[BEST["features"]][0] + FEATURE_SETS[BEST["features"]][1],
+            "note": "All 8 inputs are required by the ONNX graph; features not in features_used are ignored.",
         },
         "labels": [{"id": i, "name": n} for i, n in enumerate(names)],
         "train": {
             "seed": SEED,
-            "algorithm": "RandomForestClassifier(n_estimators=200, min_samples_leaf=2, class_weight=balanced)",
+            "algorithm": algo_name(),
+            "dataset": RAW.name,
             "n_rows": int(len(df)),
             "class_counts": {n: int((df[TARGET] == n).sum()) for n in names},
-            "cleaning": ["exact duplicates dropped", "label 10/26/2026 -> 10-26-26", "Temparature -> Temperature"],
+            "cleaning": ["exact duplicates dropped", "whitespace stripped"],
+            "numeric_ranges": {c: [float(df[c].min()), float(df[c].max())] for c in NUMERIC},
         },
         "metrics": {
+            "cv5_accuracy_mean": cv_metrics["accuracy_mean"],
             "cv5_macro_f1_mean": cv_metrics["macro_f1_mean"],
             "cv5_macro_f1_std": cv_metrics["macro_f1_std"],
+            "holdout_accuracy": hold_metrics["accuracy"],
             "holdout_macro_f1": hold_metrics["macro_f1"],
             "onnx_sklearn_agreement": round(agreement, 6),
         },
@@ -212,12 +266,13 @@ def main() -> None:
         MODEL_FILE: sha256(onnx_path),
         "schema.json": sha256(ART / "schema.json"),
         "labels.json": sha256(ART / "labels.json"),
-        "dataset": "data/raw/fertilizer_prediction.csv",
+        "dataset": f"data/raw/{RAW.name}",
         "dataset_rows_after_dedupe": int(len(df)),
         "sklearn": sklearn.__version__,
     }, indent=2))
     (RES / "metrics.json").write_text(json.dumps({
         "cleaning": notes,
+        "tuning": {"split": "5-fold CV on 80 % train split", "chosen": BEST, "grid": tuning_rows},
         "cv5": cv_metrics,
         "holdout": hold_metrics,
         "onnx_check_all_rows": {"label_agreement": round(agreement, 6), "max_abs_proba_diff": max_proba_diff},

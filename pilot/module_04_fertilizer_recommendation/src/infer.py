@@ -48,7 +48,7 @@ class FertilizerModel:
 def demo() -> None:
     sample = {
         "Temperature": 29, "Humidity": 52, "Moisture": 45, "Nitrogen": 12,
-        "Potassium": 0, "Phosphorous": 36, "Soil Type": "Loamy", "Crop Type": "Sugarcane",
+        "Potassium": 0, "Phosphorous": 12, "Soil Type": "Loamy", "Crop Type": "Pearl Millet",
     }
     print(json.dumps(FertilizerModel().predict_one(sample), indent=2))
 

@@ -72,6 +72,14 @@
     <string name="f_humidity">Humidity (%)</string>
     <string name="f_rain">Rainfall (mm)</string>
     <string name="m3_best">Best crop</string>
+    <string name="crop_barnyard">Barnyard millet (सांवा)</string>
+    <string name="crop_finger">Finger millet (रागी)</string>
+    <string name="crop_foxtail">Foxtail millet (कंगनी)</string>
+    <string name="crop_kodo">Kodo millet (कोदो)</string>
+    <string name="crop_little">Little millet (कुटकी)</string>
+    <string name="crop_pearl">Pearl millet (बाजरा)</string>
+    <string name="crop_proso">Proso millet (चीना)</string>
+    <string name="crop_sorghum">Sorghum (ज्वार)</string>
     <string name="m3_acc">Correct for about 95 of 100 test samples (8 millets and sorghum). Some crops grow in similar conditions, so check the second choice too. The data is a public dataset, not field trials from your area.</string>
 
     <!-- module 4 -->

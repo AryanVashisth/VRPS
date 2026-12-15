@@ -163,9 +163,9 @@ Predictions stay on your laptop (ONNX Runtime). No cloud call.
 - **Careful:** coconut rows explode all-crop error. Prefer Bajra / non-coconut metrics. Rajasthan is missing from this file.
 
 ### Module 6 — Millet leaf disease (finger + pearl millet)
-- **In:** leaf image → resized to 224x224 → ONNX (EfficientNet-B0 CNN inside)  
-- **Out:** Blast / Downy mildew / Healthy / Mottle streak / Rust / Seedling blight / Smut / Wilt (v4)  
-- **Careful:** 97.8% on the test split, but Seedling blight is only 57.5% (often called Wilt or Mottle streak). The small ragi classes have about 45 distinct photos each; ergot is not covered. Scores are lab numbers, so say “lab baseline” until it is tested on field photos.
+- **In:** leaf image → resized to 224x224 → ONNX (ConvNeXt-V2 Nano CNN inside, v5)  
+- **Out:** Blast / Downy mildew / Healthy / Mottle streak / Rust / Seedling blight / Smut / Wilt  
+- **Careful:** 94.0% on the test split. Blast is 91% (sometimes called Rust), Seedling blight only 60% and Wilt 75%. Ergot is not covered. Scores are lab numbers, so say “lab baseline” until it is tested on field photos.
 
 ---
 

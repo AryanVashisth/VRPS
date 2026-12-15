@@ -9,7 +9,7 @@ Production-leaning modules that can ship into an Android app and later plug into
 | `module_03_crop_recommendation` | #6 Crop | v1.2.0 ready (8 millets/sorghum, QDA, holdout 94.8%) | ONNX Runtime Mobile |
 | `module_04_fertilizer_recommendation` | #4 Fertilizer | v1.0.0 ready (99 rows; trust CV F1) | ONNX Runtime Mobile |
 | `module_05_crop_yield` | #5 Yield | v1.0.0 ready (report Bajra slice) | ONNX Runtime Mobile |
-| `module_06_pearl_millet_disease` | #3 Disease | v4.0.0 ready (8 classes, finger + pearl millet; EfficientNet-B0; test acc 97.8%, seedling blight weak) | ONNX takes 224x224 image |
+| `module_06_pearl_millet_disease` | #3 Disease | v5.0.0 ready (8 classes, finger + pearl millet; ConvNeXt-V2 Nano fine-tuned; test acc 94.0%, seedling blight weak) | ONNX takes 224x224 image |
 
 Convention for every pilot module:
 

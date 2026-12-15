@@ -96,6 +96,23 @@ fun fertilityAdvice(label: String) = when (label) {
 
 fun titleCase(s: String) = s.replaceFirstChar { it.uppercase() }
 
+/** Module 3 label -> crop name in the app language (always shows the Hindi name too). */
+@Composable
+fun cropText(label: String): String {
+    val res = when (label) {
+        "barnyard_millet" -> R.string.crop_barnyard
+        "finger_millet" -> R.string.crop_finger
+        "foxtail_millet" -> R.string.crop_foxtail
+        "kodo_millet" -> R.string.crop_kodo
+        "little_millet" -> R.string.crop_little
+        "pearl_millet" -> R.string.crop_pearl
+        "proso_millet" -> R.string.crop_proso
+        "sorghum" -> R.string.crop_sorghum
+        else -> null
+    }
+    return if (res != null) stringResource(res) else titleCase(label.replace('_', ' '))
+}
+
 // ------------------------------------------------------------------ home
 @Composable
 fun HomeScreen(onOpen: (Screen) -> Unit, onSelfTest: () -> Unit) {
@@ -210,7 +227,7 @@ fun CropRecommendationScreen(vrps: Vrps, onBack: () -> Unit) {
         result?.let { r ->
             ResultCard {
                 Text(stringResource(R.string.m3_best), style = MaterialTheme.typography.labelMedium)
-                RankedResult(r.ranked) { titleCase(it) }
+                RankedResult(r.ranked) { cropText(it) }
                 OutOfRangeNote(r.outOfRange)
             }
         }

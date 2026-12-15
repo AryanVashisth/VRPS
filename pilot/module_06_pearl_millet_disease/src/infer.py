@@ -1,6 +1,6 @@
-"""ONNX inference for Module 6 millet leaf disease (v4, image input, 8 classes).
+"""ONNX inference for Module 6 millet leaf disease (v5, ConvNeXt-V2, image input).
 
-The ONNX graph holds the whole model (normalisation, EfficientNet-B0, head,
+The ONNX graph holds the whole model (normalisation, ConvNeXt-V2, head,
 softmax). This file only resizes the photo to 224x224 and scales it to 0-1.
 """
 from __future__ import annotations
@@ -29,7 +29,9 @@ class PearlMilletDiseaseModel:
         art = Path(artifacts_dir) if artifacts_dir else _ART
         self.schema = json.loads((art / "schema.json").read_text())
         self.labels = {int(k): v for k, v in json.loads((art / "labels.json").read_text()).items()}
-        model_file = self.schema.get("android", {}).get("model_file", "disease_v4.onnx")
+        model_file = self.schema.get("android", {}).get("model_file", "disease_v5.onnx")
+        if not (art / model_file).exists():
+            raise FileNotFoundError(f"{art / model_file} not found. Train it first: python -m src.train")
         self.session = ort.InferenceSession(str(art / model_file), providers=["CPUExecutionProvider"])
         self._input = self.session.get_inputs()[0].name
 
@@ -45,7 +47,7 @@ class PearlMilletDiseaseModel:
         }
 
     def predict_from_features(self, features) -> Dict:
-        raise ValueError("Module 6 v3 takes a leaf image, not a feature vector. Use predict_from_image.")
+        raise ValueError("Module 6 takes a leaf image, not a feature vector. Use predict_from_image.")
 
 
 _default: PearlMilletDiseaseModel | None = None

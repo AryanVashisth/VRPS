@@ -1,20 +1,95 @@
 {
   "test": {
-    "accuracy": 0.9779,
-    "macro_precision": 0.9354,
-    "macro_recall": 0.9285,
-    "macro_f1": 0.9247,
-    "onnx_sklearn_agreement": 1.0
+    "accuracy": 0.9404,
+    "macro_precision": 0.9104,
+    "macro_recall": 0.9029,
+    "macro_f1": 0.903,
+    "onnx_torch_agreement": 1.0,
+    "onnx_torch_max_prob_diff": 1.97e-06
   },
   "val": {
-    "accuracy": 0.9279,
-    "macro_precision": 0.8075,
-    "macro_recall": 0.8301,
-    "macro_f1": 0.8159
+    "accuracy": 0.9605,
+    "macro_precision": 0.8763,
+    "macro_recall": 0.8899,
+    "macro_f1": 0.8778
   },
-  "logreg_C": 0.3,
-  "test_classification_report": "                 precision    recall  f1-score   support\n\n          Blast      0.993     1.000     0.996       420\n   Downy mildew      1.000     1.000     1.000        44\n        Healthy      0.990     1.000     0.995       207\n  Mottle streak      0.814     0.897     0.854        39\n           Rust      1.000     0.991     0.995       332\nSeedling blight      0.920     0.575     0.708        40\n           Smut      1.000     0.964     0.982        56\n           Wilt      0.766     1.000     0.867        36\n\n       accuracy                          0.978      1174\n      macro avg      0.935     0.928     0.925      1174\n   weighted avg      0.980     0.978     0.977      1174\n",
-  "val_classification_report": "                 precision    recall  f1-score   support\n\n          Blast      0.974     0.955     0.964       440\n   Downy mildew      1.000     0.977     0.988        43\n        Healthy      0.995     0.971     0.983       208\n  Mottle streak      0.977     1.000     0.988        42\n           Rust      0.955     0.964     0.960       308\nSeedling blight      0.286     0.211     0.242        38\n           Smut      0.845     0.980     0.907        50\n           Wilt      0.429     0.583     0.494        36\n\n       accuracy                          0.928      1165\n      macro avg      0.808     0.830     0.816      1165\n   weighted avg      0.929     0.928     0.928      1165\n",
+  "best_epoch": 4,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.5852,
+      "val_acc": 0.8712,
+      "val_macro_f1": 0.7757
+    },
+    {
+      "epoch": 2,
+      "loss": 1.0514,
+      "val_acc": 0.9116,
+      "val_macro_f1": 0.7964
+    },
+    {
+      "epoch": 3,
+      "loss": 1.0073,
+      "val_acc": 0.9133,
+      "val_macro_f1": 0.8115
+    },
+    {
+      "epoch": 4,
+      "loss": 0.9777,
+      "val_acc": 0.9605,
+      "val_macro_f1": 0.8778
+    },
+    {
+      "epoch": 5,
+      "loss": 0.959,
+      "val_acc": 0.9442,
+      "val_macro_f1": 0.8159
+    },
+    {
+      "epoch": 6,
+      "loss": 0.9533,
+      "val_acc": 0.9313,
+      "val_macro_f1": 0.8028
+    },
+    {
+      "epoch": 7,
+      "loss": 0.937,
+      "val_acc": 0.9476,
+      "val_macro_f1": 0.8384
+    },
+    {
+      "epoch": 8,
+      "loss": 0.9316,
+      "val_acc": 0.9476,
+      "val_macro_f1": 0.8407
+    },
+    {
+      "epoch": 9,
+      "loss": 0.931,
+      "val_acc": 0.9202,
+      "val_macro_f1": 0.8576
+    },
+    {
+      "epoch": 10,
+      "loss": 0.9306,
+      "val_acc": 0.9545,
+      "val_macro_f1": 0.8538
+    },
+    {
+      "epoch": 11,
+      "loss": 0.9222,
+      "val_acc": 0.9579,
+      "val_macro_f1": 0.8711
+    },
+    {
+      "epoch": 12,
+      "loss": 0.924,
+      "val_acc": 0.9519,
+      "val_macro_f1": 0.8594
+    }
+  ],
+  "test_classification_report": "                 precision    recall  f1-score   support\n\n          Blast      0.979     0.910     0.943       420\n   Downy mildew      0.978     1.000     0.989        44\n        Healthy      1.000     1.000     1.000       207\n  Mottle streak      0.848     1.000     0.918        39\n           Rust      0.896     0.982     0.937       332\nSeedling blight      0.750     0.600     0.667        40\n           Smut      0.902     0.982     0.940        56\n           Wilt      0.931     0.750     0.831        36\n\n       accuracy                          0.940      1174\n      macro avg      0.910     0.903     0.903      1174\n   weighted avg      0.942     0.940     0.939      1174\n",
+  "val_classification_report": "                 precision    recall  f1-score   support\n\n          Blast      0.991     0.989     0.990       440\n   Downy mildew      1.000     1.000     1.000        43\n        Healthy      1.000     0.971     0.985       208\n  Mottle streak      0.977     1.000     0.988        42\n           Rust      0.990     0.987     0.989       308\nSeedling blight      0.600     0.395     0.476        38\n           Smut      0.893     1.000     0.943        50\n           Wilt      0.560     0.778     0.651        36\n\n       accuracy                          0.961      1165\n      macro avg      0.876     0.890     0.878      1165\n   weighted avg      0.962     0.961     0.960      1165\n",
   "test_confusion_matrix": {
     "labels": [
       "Blast",
@@ -28,11 +103,11 @@
     ],
     "rows_true_cols_pred": [
       [
-        420,
+        382,
         0,
         0,
         0,
-        0,
+        38,
         0,
         0,
         0
@@ -60,52 +135,52 @@
       [
         0,
         0,
-        2,
-        35,
         0,
-        2,
+        39,
         0,
-        0
-      ],
-      [
-        3,
-        0,
-        0,
-        0,
-        329,
         0,
         0,
         0
       ],
       [
+        5,
         0,
         0,
         0,
-        8,
+        326,
+        1,
         0,
-        23,
-        0,
-        9
+        0
       ],
       [
+        1,
         0,
         0,
+        7,
         0,
-        0,
-        0,
-        0,
-        54,
+        24,
+        6,
         2
       ],
       [
         0,
+        1,
         0,
         0,
         0,
         0,
+        55,
+        0
+      ],
+      [
+        2,
         0,
         0,
-        36
+        0,
+        0,
+        7,
+        0,
+        27
       ]
     ]
   }

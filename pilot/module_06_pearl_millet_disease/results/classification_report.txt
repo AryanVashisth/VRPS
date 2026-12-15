@@ -1,31 +1,31 @@
-Test set (head trained on train+val, C=0.3)
+Test set (exported ONNX, best epoch 4 by val macro F1)
                  precision    recall  f1-score   support
 
-          Blast      0.993     1.000     0.996       420
-   Downy mildew      1.000     1.000     1.000        44
-        Healthy      0.990     1.000     0.995       207
-  Mottle streak      0.814     0.897     0.854        39
-           Rust      1.000     0.991     0.995       332
-Seedling blight      0.920     0.575     0.708        40
-           Smut      1.000     0.964     0.982        56
-           Wilt      0.766     1.000     0.867        36
+          Blast      0.979     0.910     0.943       420
+   Downy mildew      0.978     1.000     0.989        44
+        Healthy      1.000     1.000     1.000       207
+  Mottle streak      0.848     1.000     0.918        39
+           Rust      0.896     0.982     0.937       332
+Seedling blight      0.750     0.600     0.667        40
+           Smut      0.902     0.982     0.940        56
+           Wilt      0.931     0.750     0.831        36
 
-       accuracy                          0.978      1174
-      macro avg      0.935     0.928     0.925      1174
-   weighted avg      0.980     0.978     0.977      1174
+       accuracy                          0.940      1174
+      macro avg      0.910     0.903     0.903      1174
+   weighted avg      0.942     0.940     0.939      1174
 
-Val set (head trained on train only)
+Val set
                  precision    recall  f1-score   support
 
-          Blast      0.974     0.955     0.964       440
-   Downy mildew      1.000     0.977     0.988        43
-        Healthy      0.995     0.971     0.983       208
+          Blast      0.991     0.989     0.990       440
+   Downy mildew      1.000     1.000     1.000        43
+        Healthy      1.000     0.971     0.985       208
   Mottle streak      0.977     1.000     0.988        42
-           Rust      0.955     0.964     0.960       308
-Seedling blight      0.286     0.211     0.242        38
-           Smut      0.845     0.980     0.907        50
-           Wilt      0.429     0.583     0.494        36
+           Rust      0.990     0.987     0.989       308
+Seedling blight      0.600     0.395     0.476        38
+           Smut      0.893     1.000     0.943        50
+           Wilt      0.560     0.778     0.651        36
 
-       accuracy                          0.928      1165
-      macro avg      0.808     0.830     0.816      1165
-   weighted avg      0.929     0.928     0.928      1165
+       accuracy                          0.961      1165
+      macro avg      0.876     0.890     0.878      1165
+   weighted avg      0.962     0.961     0.960      1165

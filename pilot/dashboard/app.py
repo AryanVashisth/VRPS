@@ -178,7 +178,7 @@ def _sample_for(module_id: str, schema: dict | None) -> dict:
         "module_04_fertilizer_recommendation": {
             "Temperature": 26, "Humidity": 52, "Moisture": 38,
             "Nitrogen": 37, "Potassium": 0, "Phosphorous": 0,
-            "Soil Type": "Sandy", "Crop Type": "Maize",
+            "Soil Type": "Sandy", "Crop Type": "Pearl Millet",
         },
         "module_05_crop_yield": {
             "Crop_Year": 2018, "Area": 1200.0, "Annual_Rainfall": 850.0,

@@ -43,9 +43,9 @@ class FertilizerModel(private val store: ModelStore) {
     val soilTypes: List<String> = allowed("Soil Type")
     val cropTypes: List<String> = allowed("Crop Type")
     val ranges = listOf(
-        FeatureRange("Temperature", 25.0, 38.0), FeatureRange("Humidity", 50.0, 72.0),
-        FeatureRange("Moisture", 25.0, 65.0), FeatureRange("Nitrogen", 4.0, 42.0),
-        FeatureRange("Potassium", 0.0, 19.0), FeatureRange("Phosphorous", 0.0, 42.0),
+        FeatureRange("Temperature", 20.0, 42.0), FeatureRange("Humidity", 35.0, 80.0),
+        FeatureRange("Moisture", 20.0, 70.0), FeatureRange("Nitrogen", 0.0, 53.0),
+        FeatureRange("Potassium", 0.0, 24.0), FeatureRange("Phosphorous", 0.0, 24.0),
     )
 
     private fun allowed(name: String): List<String> {

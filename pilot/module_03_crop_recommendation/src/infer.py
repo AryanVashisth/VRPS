@@ -13,6 +13,23 @@ import onnxruntime as ort
 _ROOT = Path(__file__).resolve().parents[1]
 _ART = _ROOT / "artifacts"
 
+# Hindi names for the model's labels (shown next to the English name).
+CROP_NAMES_HI: Dict[str, str] = {
+    "barnyard_millet": "सांवा",
+    "finger_millet": "रागी (मडुआ)",
+    "foxtail_millet": "कंगनी (काकुन)",
+    "kodo_millet": "कोदो",
+    "little_millet": "कुटकी",
+    "pearl_millet": "बाजरा",
+    "proso_millet": "चीना",
+    "sorghum": "ज्वार",
+}
+
+
+def crop_name_hi(label: str) -> str:
+    """Hindi name of a crop label; falls back to the label itself."""
+    return CROP_NAMES_HI.get(label, label)
+
 
 class CropRecommendationModel:
     """Pilot-ready crop recommender using artifacts/schema + ONNX."""
@@ -48,12 +65,18 @@ class CropRecommendationModel:
         probs = probs_raw[0] if probs_raw.ndim == 2 else probs_raw
         prob_map = {self.labels[i]: float(probs[i]) for i in range(len(self.labels))}
         ranked = sorted(prob_map.items(), key=lambda item: item[1], reverse=True)
+        crop = self.labels[label_id]
         return {
             "crop_id": label_id,
-            "crop": self.labels[label_id],
+            "crop": crop,
+            "crop_hi": crop_name_hi(crop),
             "confidence": float(prob_map[self.labels[label_id]]),
             "probabilities": dict(ranked),
-            "top3": [{"crop": name, "probability": prob} for name, prob in ranked[:3]],
+            "top3": [
+                {"crop": name, "crop_hi": crop_name_hi(name), "probability": prob}
+                for name, prob in ranked[:3]
+            ],
+            "names_hi": {name: crop_name_hi(name) for name, _ in ranked},
             "model_version": self.schema.get("version"),
         }
 
@@ -72,7 +95,7 @@ def demo() -> None:
         "Humidity": 82.0,
         "Rainfall": 202.9,
     }
-    print(json.dumps(model.predict_one(sample), indent=2))
+    print(json.dumps(model.predict_one(sample), indent=2, ensure_ascii=False))
 
 
 def main() -> None:
@@ -101,7 +124,7 @@ def main() -> None:
         return
 
     model = CropRecommendationModel(args.artifacts)
-    print(json.dumps(model.predict_one(values), indent=2))
+    print(json.dumps(model.predict_one(values), indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":

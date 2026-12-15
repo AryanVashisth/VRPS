@@ -26,7 +26,7 @@ MODELS = {
     "m3.onnx": "module_03_crop_recommendation/artifacts/crop_recommendation_v1.onnx",
     "m4.onnx": "module_04_fertilizer_recommendation/artifacts/model.onnx",
     "m5.onnx": "module_05_crop_yield/artifacts/model.onnx",
-    "m6.onnx": "module_06_pearl_millet_disease/artifacts/disease_v4.onnx",
+    "m6.onnx": "module_06_pearl_millet_disease/artifacts/disease_v5.onnx",
 }
 
 

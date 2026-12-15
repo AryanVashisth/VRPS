@@ -1,6 +1,6 @@
 {
   "module": "module_04_fertilizer_recommendation",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "task": "multiclass_classification",
   "framework": "onnxruntime",
   "android": {
@@ -94,17 +94,14 @@
         1
       ],
       "allowed": [
-        "Barley",
-        "Cotton",
-        "Ground Nuts",
-        "Maize",
-        "Millets",
-        "Oil seeds",
-        "Paddy",
-        "Pulses",
-        "Sugarcane",
-        "Tobacco",
-        "Wheat"
+        "Barnyard Millet",
+        "Finger Millet",
+        "Foxtail Millet",
+        "Kodo Millet",
+        "Little Millet",
+        "Pearl Millet",
+        "Proso Millet",
+        "Sorghum"
       ]
     }
   ],
@@ -114,8 +111,14 @@
   ],
   "preprocessing": {
     "bundled_in_onnx": true,
-    "numeric": "median imputer",
-    "categorical": "OneHotEncoder(handle_unknown=ignore)"
+    "numeric": "median imputer + StandardScaler",
+    "categorical": "not used by the model",
+    "features_used": [
+      "Nitrogen",
+      "Potassium",
+      "Phosphorous"
+    ],
+    "note": "All 8 inputs are required by the ONNX graph; features not in features_used are ignored."
   },
   "labels": [
     {
@@ -149,28 +152,56 @@
   ],
   "train": {
     "seed": 42,
-    "algorithm": "RandomForestClassifier(n_estimators=200, min_samples_leaf=2, class_weight=balanced)",
-    "n_rows": 99,
+    "algorithm": "LogisticRegression(C=10) on Nitrogen+Potassium+Phosphorous",
+    "dataset": "millet_fertilizer_dataset_clean.csv",
+    "n_rows": 14000,
     "class_counts": {
-      "10-26-26": 7,
-      "14-35-14": 14,
-      "17-17-17": 7,
-      "20-20": 14,
-      "28-28": 17,
-      "DAP": 18,
-      "Urea": 22
+      "10-26-26": 2000,
+      "14-35-14": 2000,
+      "17-17-17": 2000,
+      "20-20": 2000,
+      "28-28": 2000,
+      "DAP": 2000,
+      "Urea": 2000
     },
     "cleaning": [
       "exact duplicates dropped",
-      "label 10/26/2026 -> 10-26-26",
-      "Temparature -> Temperature"
-    ]
+      "whitespace stripped"
+    ],
+    "numeric_ranges": {
+      "Temperature": [
+        20.0,
+        42.0
+      ],
+      "Humidity": [
+        35.0,
+        80.0
+      ],
+      "Moisture": [
+        20.0,
+        70.0
+      ],
+      "Nitrogen": [
+        0.0,
+        53.0
+      ],
+      "Potassium": [
+        0.0,
+        24.0
+      ],
+      "Phosphorous": [
+        0.0,
+        24.0
+      ]
+    }
   },
   "metrics": {
-    "cv5_macro_f1_mean": 0.9537,
-    "cv5_macro_f1_std": 0.0642,
+    "cv5_accuracy_mean": 0.9999,
+    "cv5_macro_f1_mean": 0.9999,
+    "cv5_macro_f1_std": 0.0001,
+    "holdout_accuracy": 1.0,
     "holdout_macro_f1": 1.0,
     "onnx_sklearn_agreement": 1.0
   },
-  "created_utc": "2026-11-27T03:08:35Z"
+  "created_utc": "2026-12-15T10:48:23Z"
 }
