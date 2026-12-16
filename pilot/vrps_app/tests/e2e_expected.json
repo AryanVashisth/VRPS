@@ -1,0 +1,59 @@
+{
+ "soil": "Less Fertile",
+ "fert": "DAP",
+ "yield": {
+  "row": {
+   "District": "Jaipur",
+   "Crop_Year": 2018,
+   "Area_ha": 449220.0,
+   "Previous_Yield_kg_ha": 1454.3
+  },
+  "pred": 1362.0
+ },
+ "moist": {
+  "water_content_4h": 0.2200992852449417,
+  "persistence_4h": 0.22,
+  "recommended": 0.22,
+  "policy": "prefer_persistence_for_4h",
+  "model_version": "1.0.0"
+ },
+ "crop": {
+  "name": "Pearl millet (Bajra)",
+  "score": 100.0
+ },
+ "soil_in": {
+  "N": 17,
+  "P": 24,
+  "K": 49,
+  "ph": 6.5
+ },
+ "fert_in": {
+  "Temperature": 29,
+  "Humidity": 52,
+  "Moisture": 45,
+  "Nitrogen": 12,
+  "Potassium": 0,
+  "Phosphorous": 36,
+  "Soil Type": "Loamy",
+  "Crop Type": "Millets"
+ },
+ "moist_in": {
+  "lag_0": 0.22,
+  "lag_1": 0.22,
+  "lag_4": 0.221,
+  "lag_16": 0.218,
+  "lag_96": 0.21,
+  "mean_last_4h": 0.22,
+  "std_last_4h": 0.002,
+  "delta_1": 0.0,
+  "delta_4": -0.001
+ },
+ "crop_in": {
+  "N": 17.86,
+  "P": 3.9,
+  "K": 7.41,
+  "pH": 6.5,
+  "Temperature": 27,
+  "Humidity": 60
+ }
+}

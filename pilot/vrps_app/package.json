@@ -1,0 +1,24 @@
+{
+  "name": "vrps-field-app",
+  "version": "1.1.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "onnxruntime-web": "^1.31.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "jpeg-js": "^0.4.4",
+    "playwright": "^1.66.0"
+  },
+  "private": true
+}

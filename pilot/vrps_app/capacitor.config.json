@@ -1,0 +1,14 @@
+{
+  "appId": "in.ac.abesit.vrps.field",
+  "appName": "VRPS Field",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": false
+  }
+}

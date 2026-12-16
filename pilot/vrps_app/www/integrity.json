@@ -1,0 +1,46 @@
+{
+ "data/config.json": {
+  "sha256": "eb97c7440f0375a07b6a067f12ee32287f85a8428e46d3a682128af787de6eaf",
+  "bytes": 24448
+ },
+ "data/milletiq.json": {
+  "sha256": "80ebdf73a8bc1a45f66ff3339cbd9cf600a36491425e3d183dc8d0158b0051c4",
+  "bytes": 19872
+ },
+ "models/disease.onnx": {
+  "sha256": "6e1f8d30af23a11a6ad5ab2d169c2e8974c1010f2c0e82c5fcb8dfb8ec494aa2",
+  "bytes": 16824131
+ },
+ "models/disease_centroids.f32": {
+  "sha256": "3cf704a1c503ac603e9b5262b36b8250adfd12fcc04b9096ce6a1785ecedb0d4",
+  "bytes": 20480
+ },
+ "models/fertilizer.onnx": {
+  "sha256": "0199aaf489469446a2f04b4b1293a2f591d69fb6257f43d159e79bfe113a56da",
+  "bytes": 479022
+ },
+ "models/soil_fertility.onnx": {
+  "sha256": "212a996d68e86f2ba8ee91fab276bf18ae6e5581a499acac5efeed9bc69f13bd",
+  "bytes": 3192404
+ },
+ "models/soil_moisture.onnx": {
+  "sha256": "6024b8438f959d6f2fa17808c976e271e206eb968ae3659079d3294001f52001",
+  "bytes": 626
+ },
+ "models/yield.onnx": {
+  "sha256": "8d600c8fdcbae34b9b63d10856bc21821c42240c5978bd6d38c1f0abd222c780",
+  "bytes": 460689
+ },
+ "vendor/ort/ort-wasm-simd-threaded.mjs": {
+  "sha256": "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3",
+  "bytes": 24738
+ },
+ "vendor/ort/ort-wasm-simd-threaded.wasm": {
+  "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d",
+  "bytes": 14848852
+ },
+ "vendor/ort/ort.wasm.min.mjs": {
+  "sha256": "c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234",
+  "bytes": 53725
+ }
+}
