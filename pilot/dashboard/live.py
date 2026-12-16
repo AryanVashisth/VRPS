@@ -67,6 +67,10 @@ LIVE_MAP = {
         "Temperature": "Temperature", "Humidity": "Humidity", "Moisture": "Moisture",
     },
 }
+# Module 2 takes past readings (lags), not one live value: its inputs are built from the
+# sensor moisture history (moisture_features, set by app.py), not from LIVE_MAP.
+MOIST_ID = "module_02_soil_moisture"
+
 # features no sensor provides yet; entered by hand in the console.
 # N, P, K, pH, temperature, humidity and rainfall are not here: while NPK Automation reads the
 # Arduino they are the values of its latest prediction; otherwise the sensor, pH 6.5 default
@@ -110,6 +114,10 @@ class LiveState:
         # env() -> {name: (value, source)} fallbacks for values the sensor does not send,
         # keyed by live variable ("ph", "Temperature", "Humidity") or feature ("Rainfall").
         self.env_fn = env
+        # on_moisture(epoch, percent): store an accepted moisture reading (app.py -> moisture log)
+        self.on_moisture: Callable[[float, float], None] | None = None
+        # moisture_features() -> {"features", "missing", "slots_present"} for Module 2
+        self.moisture_features: Callable[[], dict] | None = None
         self.log_enabled = log
         self.reset()
 
@@ -225,6 +233,11 @@ class LiveState:
                 self.last_ok[name] = now
                 self._refresh(name, now)
             self.counts["accepted"] += 1
+            if "Moisture" in values and self.on_moisture:
+                try:
+                    self.on_moisture(now, float(values["Moisture"]))
+                except Exception:  # noqa: BLE001  (history is best effort; live values still work)
+                    pass
             return self._record(line, "accepted", None, now, values)
 
     def _new_site(self, area: str, values: dict) -> None:
@@ -299,11 +312,27 @@ class LiveState:
     def inputs_for(self, module_id: str) -> dict:
         """The features this module would get from the live values right now."""
         with self.lock:
+            if module_id == MOIST_ID:
+                return self._moisture_inputs()
             feats, meta, missing = self._inputs(module_id, time.time())
             # reading_seq goes up with every accepted sensor line: module pages use it to run
             # inference on a new reading only, not on every poll
             return {"ok": not missing, "features": feats, "inputs": meta, "waiting_for": missing,
                     "reading_seq": self.counts["accepted"]}
+
+    def _moisture_inputs(self) -> dict:
+        """Module 2 live inputs: lag features from real sensor moisture readings only."""
+        seq = self.counts["accepted"]
+        d = self.moisture_features() if self.moisture_features else None
+        if not d or d.get("features") is None:
+            return {"ok": False, "features": {}, "inputs": {"lag_0": {"value": None, "source": "missing"}},
+                    "waiting_for": ["a soil moisture reading from the Arduino in the last 15 min"],
+                    "reading_seq": seq}
+        meta = {k: ({"value": v, "source": "live"} if v is not None else
+                    {"value": None, "source": "empty (not enough sensor history yet)"})
+                for k, v in d["features"].items()}
+        return {"ok": True, "features": d["features"], "inputs": meta, "waiting_for": [],
+                "approx": d["missing"], "slots_present": d["slots_present"], "reading_seq": seq}
 
     def _inputs(self, module_id: str, now: float) -> tuple[dict, dict, list[str]]:
         mapping = LIVE_MAP[module_id]

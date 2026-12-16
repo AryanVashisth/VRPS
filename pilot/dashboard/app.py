@@ -6,6 +6,7 @@ Run from this folder:
 from __future__ import annotations
 
 import json
+from datetime import datetime, timezone
 import os
 import sys
 import tempfile
@@ -192,8 +193,8 @@ def _sample_for(module_id: str, schema: dict | None) -> dict:
             "Soil Type": "Sandy", "Crop Type": "Maize",
         },
         "module_05_crop_yield": {
-            "Crop_Year": 2018, "Area": 1200.0, "Annual_Rainfall": 850.0,
-            "Crop": "Bajra", "Season": "Kharif", "State": "Rajasthan",
+            "District": "Jaipur", "Crop_Year": 2018, "Area_ha": 449220.0,
+            "Previous_Yield_kg_ha": 1454.3,  # Jaipur 2017 in the ICRISAT district data
         },
         "module_06_pearl_millet_disease": {},
     }
@@ -300,6 +301,32 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name
 _auto = build_router(_live_predict, on_line=lambda text, cols: live.ingest(text, "arduino", cols))
 app.include_router(_auto)
 
+# ------------------------------------------- Module 2 live: soil moisture sensor history
+# Every accepted moisture reading from the Arduino is stored (at most one a minute) as a real
+# "sensor" observation; Module 2's live inputs (15-minute lags) are built from these readings.
+import importlib.util as _ilu  # noqa: E402
+import time as _time  # noqa: E402
+
+_spec = _ilu.spec_from_file_location("m02_manual_log", PILOT_ROOT / "module_02_soil_moisture" / "src" / "manual_log.py")
+_m02 = _ilu.module_from_spec(_spec)
+sys.modules[_spec.name] = _m02
+_spec.loader.exec_module(_m02)
+moisture_log = _m02.MoistureLog(os.environ.get("VRPS_MOISTURE_DB")
+                                or Path(__file__).resolve().parent / "data" / "moisture_log.db")
+_moist_last = {"t": 0.0}
+
+
+def _store_moisture(epoch: float, percent: float) -> None:
+    if epoch - _moist_last["t"] < 60:
+        return
+    _moist_last["t"] = epoch
+    moisture_log.add_reading(percent, observed_at=datetime.fromtimestamp(epoch, timezone.utc),
+                             source="sensor", device_id="arduino")
+
+
+live.on_moisture = _store_moisture
+live.moisture_features = lambda: moisture_log.sensor_features_live(device_id="arduino")
+
 
 # every shared input (N, P, K, pH, temperature, humidity, rainfall) = NPK Automation's values
 live.env_fn = lambda: _auto.pipeline.live_env(arduino_active=_auto.reader.state != "stopped")
@@ -359,8 +386,8 @@ def live_state() -> dict:
 @app.get("/api/live/inputs/{module_id}")
 def live_inputs(module_id: str) -> dict:
     """Live NPK + environment features for a module page (soil fertility, crop, fertilizer)."""
-    from live import LIVE_MAP
-    if module_id not in LIVE_MAP:
+    from live import LIVE_MAP, MOIST_ID
+    if module_id not in LIVE_MAP and module_id != MOIST_ID:
         raise HTTPException(404, f"{module_id} has no live inputs")
     _arduino_heartbeat()
     return {**live.inputs_for(module_id), "link": live.snapshot_link()}

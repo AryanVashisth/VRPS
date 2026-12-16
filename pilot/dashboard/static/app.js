@@ -33,11 +33,17 @@ const els = {
 // Modules that take NPK + environment: their forms fill from the same Arduino readings
 // (and pH default / weather API fallbacks) as NPK Automation and the Live feed.
 const LIVE_MODULES = new Set([
-  "module_01_soil_fertility", "module_03_crop_recommendation", "module_04_fertilizer_recommendation",
+  "module_01_soil_fertility", "module_02_soil_moisture", "module_03_crop_recommendation",
+  "module_04_fertilizer_recommendation",
 ]);
+// Soil moisture: live inputs are past readings (lags) built from the sensor's moisture history.
+const MOIST_ID = "module_02_soil_moisture";
 // Live mode ON in these modules: no Run button, inference runs by itself on each new valid
 // Arduino reading. Live mode OFF: manual inputs + Run button only.
-const AUTO_ONLY = new Set(["module_01_soil_fertility", "module_03_crop_recommendation"]);
+const AUTO_ONLY = new Set([
+  "module_01_soil_fertility", "module_02_soil_moisture", "module_03_crop_recommendation",
+  "module_04_fertilizer_recommendation",
+]);
 const FILL_SOURCES = ["live", "weather API", "default 6.5", "NPK Automation"];
 // Manual mode still fills these from the farm location's weather / NPK Automation (same values as
 // everywhere else), but only into empty fields or fields still holding the last auto-filled value.
@@ -132,6 +138,7 @@ function renderNav() {
     <span class="meta"><span class="pill">CSV · Arduino</span></span>
   </button>`;
   els.list.appendChild(autoLi);
+
 
   for (const mod of state.modules) {
     const li = document.createElement("li");
@@ -236,7 +243,7 @@ async function liveFillTick() {
     } else {
       input.classList.remove("from-live");
       // other soil nutrients: left empty for the model's imputer, exactly like NPK Automation
-      if (live.firstFill && m.source.startsWith("empty")) input.value = "";
+      if ((live.firstFill || mod.id === MOIST_ID) && m.source.startsWith("empty")) input.value = "";
     }
   }
   live.firstFill = false;
@@ -245,6 +252,9 @@ async function liveFillTick() {
   els.liveFillNote.textContent = d.ok
     ? `${link} · live: ${used.join(" · ")}. Prediction updates automatically${auto ? " on each new reading" : ""}.`
     : `${link} · waiting for ${(d.waiting_for || []).join(", ")}.`;
+  if (d.ok && d.approx && d.approx.length) {
+    els.liveFillNote.textContent += ` Not enough sensor history yet for ${d.approx.join(", ")}: left empty, filled by the model's imputer (approximate).`;
+  }
   if (auto) return autoTrigger(mod, d);
   if (!d.ok) return;
   let key;
@@ -346,7 +356,7 @@ function buildForm(mod) {
   for (const name of order) {
     const wrap = document.createElement("div");
     wrap.className = "field";
-    const isCat = ["Soil Type", "Crop Type", "Crop", "Season", "State"].includes(name);
+    const isCat = ["Soil Type", "Crop Type", "Crop", "Season", "State", "District"].includes(name);
     if (isCat) {
       wrap.innerHTML = `<label for="f_${name}">${name}</label><input id="f_${name}" name="${name}" type="text" autocomplete="off" />`;
     } else {
@@ -386,8 +396,12 @@ function readFeatures(mod) {
       features[name] = null; // optional nutrient: the model's built-in imputer fills it
       continue;
     }
+    if (raw === "" && mod.id === MOIST_ID && name !== "lag_0") {
+      features[name] = null; // not enough sensor history yet: the model's built-in imputer fills it
+      continue;
+    }
     if (raw === "") throw new Error(`Missing ${name}`);
-    const numeric = !["Soil Type", "Crop Type", "Crop", "Season", "State"].includes(name);
+    const numeric = !["Soil Type", "Crop Type", "Crop", "Season", "State", "District"].includes(name);
     features[name] = numeric ? Number(raw) : raw;
   }
   if (mod.id === CROP_ID) {
@@ -414,7 +428,7 @@ function renderMetrics(mod) {
   if (mod.schema?.honesty) honesty.push(mod.schema.honesty);
   if (mod.id === "module_03_crop_recommendation") honesty.push("crop table has no pearl millet class");
   if (mod.id === "module_06_pearl_millet_disease") honesty.push("image CNN v2: Healthy, Rust, Blast, Downy mildew; rejects non-millet images; Blast comes from one field dataset only");
-  if (mod.id === "module_05_crop_yield") honesty.push("coconut dominates all-crop MAE; check Bajra slice");
+  if (mod.id === "module_05_crop_yield") honesty.push("v2: Bajra (pearl millet) district yield in kg/ha; last year's yield is shown beside the model (almost the same test MAE)");
   if (mod.id === "module_04_fertilizer_recommendation") honesty.push("99 rows after dedupe; CV macro F1 is the trust metric");
   els.schemaNote.textContent = honesty.join("\n") || "schema loaded";
 }
@@ -436,11 +450,12 @@ function showResult(result, ms) {
     result.crop ||
     result.fertilizer ||
     result.disease ||
-    (result.yield_pred != null ? `${fmt(result.yield_pred)}` : null) ||
+    (result.yield_pred != null ? `${fmt(result.yield_pred)}${result.unit ? " " + result.unit : ""}` : null) ||
     (result.recommended != null ? fmt(result.recommended) : null) ||
     (result.prediction != null ? fmt(result.prediction) : null);
 
-  const conf = result.confidence != null ? `confidence ${fmt(result.confidence)}` : "";
+  const conf = result.confidence != null ? `confidence ${fmt(result.confidence)}`
+    : result.persistence_kg_ha != null ? `last year ${fmt(result.persistence_kg_ha)} kg/ha${result.known_district === false ? " · district not in training data" : ""}` : "";
   const version = result.model_version ? `v${result.model_version}` : "";
 
   let probs = "";
@@ -467,9 +482,37 @@ function showResult(result, ms) {
       <div class="value">${label ?? "see raw"}</div>
       <div class="sub">${[conf, version].filter(Boolean).join(" · ")}</div>
     </div>
+    ${renderBuy(result.buy)}
     ${probs}
     <pre class="note">${JSON.stringify(result, null, 2)}</pre>
   `;
+}
+
+// Fertilizer: Amazon India / Flipkart search links for the predicted product (no prices).
+const BUY_HOSTS = ["https://www.amazon.in/", "https://www.flipkart.com/"];
+function renderBuy(buy) {
+  if (!buy || !Array.isArray(buy.links)) return "";
+  const online = navigator.onLine;
+  const links = buy.links
+    .filter((l) => BUY_HOSTS.some((h) => String(l.url).startsWith(h)))
+    .map((l) => `<a class="btn buy" href="${escH(l.url)}" target="_blank" rel="noopener noreferrer"${online ? "" : ' aria-disabled="true" tabindex="-1"'}>Buy now on ${escH(l.platform)}</a>`)
+    .join("");
+  return `<div class="buy-box">
+    <div class="buy-head"><strong>Buy online:</strong> <span>${escH(buy.product)}</span> <span class="mono">(${escH(buy.grade)})</span></div>
+    <div class="buy-links">${links}</div>
+    ${online ? "" : '<p class="note-line warn">No internet connection: the buy links work again when you are online.</p>'}
+    <p class="note-line">${escH(buy.note)}</p>
+    <p class="note-line">${escH(buy.subsidy_note)}</p>
+  </div>`;
+}
+// re-draw the buy buttons when the connection changes
+for (const ev of typeof window.addEventListener === "function" ? ["online", "offline"] : []) {
+  window.addEventListener(ev, () => {
+    const box = document.querySelector("#resultView .buy-box");
+    const pre = document.querySelector("#resultView pre.note");
+    if (!box || !pre) return;
+    try { box.outerHTML = renderBuy(JSON.parse(pre.textContent).buy); } catch (e) { /* no result */ }
+  });
 }
 
 function renderDisease(r, version) {

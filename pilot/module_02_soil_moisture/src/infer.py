@@ -26,10 +26,16 @@ class SoilMoistureModel:
         missing = [f for f in self.feature_order if f not in features]
         if missing:
             raise KeyError(f"Missing features: {missing}")
-        x = np.asarray([[float(features[f]) for f in self.feature_order]], dtype=np.float32)
+        if features.get("lag_0") is None:
+            raise ValueError("lag_0 (the latest reading) is required")
+        # other lags may be None when history is incomplete: the ONNX imputer fills them
+        x = np.asarray([[np.nan if features[f] is None else float(features[f]) for f in self.feature_order]],
+                       dtype=np.float32)
         pred = float(np.asarray(self.session.run(None, {self._input: x})[0]).reshape(-1)[0])
         persistence = float(features["lag_0"])
+        imputed = [f for f in self.feature_order if features[f] is None]
         return {
+            "imputed_features": imputed,
             "water_content_4h": pred,
             "persistence_4h": persistence,
             "recommended": pred if self.schema.get("ship_model_beats_persistence") else persistence,

@@ -1,0 +1,20 @@
+{
+  "_about": "Online purchase links for each fertilizer the v1 model can recommend. Links open a SEARCH on Amazon India or Flipkart for the exact grade; they are not product pages. No prices are stored: live prices need the platforms' affiliate APIs (approved accounts and keys), and scraping their pages is against their terms. Check the grade, pack size and seller on the listing before buying.",
+  "version": "1.0.0",
+  "price_status": "not_verified",
+  "platforms": {
+    "Amazon India": "https://www.amazon.in/s?k=",
+    "Flipkart": "https://www.flipkart.com/search?q="
+  },
+  "products": {
+    "Urea": {"name": "Urea", "grade": "46-0-0", "search": "urea fertilizer 46% nitrogen"},
+    "DAP": {"name": "DAP (Di-ammonium phosphate)", "grade": "18-46-0", "search": "DAP fertilizer 18-46-0"},
+    "28-28": {"name": "NPK 28-28-0", "grade": "28-28-0", "search": "NPK 28-28-0 fertilizer"},
+    "20-20": {"name": "NPK 20-20-0", "grade": "20-20-0", "search": "NPK 20-20-0 fertilizer"},
+    "17-17-17": {"name": "NPK 17-17-17", "grade": "17-17-17", "search": "NPK 17-17-17 fertilizer"},
+    "14-35-14": {"name": "NPK 14-35-14", "grade": "14-35-14", "search": "NPK 14-35-14 fertilizer"},
+    "10-26-26": {"name": "NPK 10-26-26", "grade": "10-26-26", "search": "NPK 10-26-26 fertilizer"}
+  },
+  "note": "Price not verified. Compare price per kg and check the NPK grade on the listing before buying.",
+  "subsidy_note": "Urea and DAP are subsidised in India and sold at a controlled maximum retail price through licensed dealers and cooperatives; a dealer is usually cheaper than online listings."
+}

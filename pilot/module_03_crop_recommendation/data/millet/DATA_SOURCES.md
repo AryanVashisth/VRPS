@@ -10,6 +10,7 @@ This folder holds the data behind the millet recommendation.
 | `up_npk_reference_v1.json` | **MILLETIQ Uttar Pradesh NPK references** (verified doses, tolerance, weights, unit conversion). See `UP_NPK_REFERENCES.md`. | Real (published) + settings |
 | `sources/ecocrop_millets_extract.csv` | The unmodified FAO ECOCROP rows for the 8 species (plus sweet sorghum). | Real (database extract) |
 | `millet_config.json` | Site settings: seasonal rainfall, soil type, state, irrigated. Empty by default. | Settings |
+| `synthetic/millet_npk_synthetic_v1.csv` | **Synthetic** millet NPK dataset (16 Dec 2026): 3,000 rows generated from the verified UP doses and the ranges above, for training a model later. Not used by MILLETIQ. See `synthetic/README.md`. | **Synthetic** |
 
 ## Why there is no "real observations" table
 

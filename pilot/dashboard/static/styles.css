@@ -605,3 +605,21 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
 .phone-box b { display: block; margin-bottom: 0.25rem; }
 .phone-box a { font-family: "IBM Plex Mono", monospace; word-break: break-all; }
 .phone-box.off { color: var(--muted); }
+
+
+/* English / Hindi switch (main page) */
+.lang-switch { display: flex; align-items: center; gap: 0.4rem; margin-left: auto; }
+.lang-label { font-size: 0.8rem; color: var(--muted); margin-right: 0.2rem; }
+.lang-btn { font: inherit; font-size: 0.95rem; padding: 0.35rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; }
+.lang-btn[aria-pressed="true"] { background: var(--ok); border-color: var(--ok); color: #fff; }
+.lang-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+html[lang="hi"] body { font-family: "IBM Plex Sans", "Noto Sans Devanagari", "Kohinoor Devanagari", "Mangal", sans-serif; }
+
+/* Fertilizer: buy online */
+.buy-box { margin: 0.9rem 0; padding: 0.8rem 0.9rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+.buy-head { margin-bottom: 0.6rem; }
+.buy-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.4rem; }
+.btn.buy { background: var(--accent); border-color: var(--accent); color: #fff; text-decoration: none; font-size: 1rem; padding: 0.55rem 1rem; }
+.btn.buy:hover { background: var(--accent-ink); }
+.btn.buy[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
+.note-line.warn { color: var(--bad); }

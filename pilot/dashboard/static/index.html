@@ -39,6 +39,11 @@
         <div class="panel">
           <header>
             <h2>All modules</h2>
+            <div class="lang-switch" role="group" aria-label="Language / भाषा" data-i18n-skip>
+              <span class="lang-label">Language / भाषा</span>
+              <button type="button" class="lang-btn" data-lang="en" aria-pressed="true" onclick="setLanguage('en')">English</button>
+              <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false" onclick="setLanguage('hi')">हिन्दी</button>
+            </div>
           </header>
           <div class="body">
             <table class="stack-table" id="stackTable">
@@ -179,6 +184,7 @@
       </section>
     </main>
   </div>
+  <script src="/static/i18n.js"></script>
   <script src="/static/app.js"></script>
   <script src="/static/live.js"></script>
   <script src="/static/automation.js"></script>

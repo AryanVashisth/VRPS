@@ -1,0 +1,88 @@
+{
+  "dataset": {
+    "rows_in_file": 198,
+    "rows_after_dedupe": 99,
+    "feature_ranges": {
+      "Temperature": {
+        "min": 25,
+        "max": 38
+      },
+      "Humidity": {
+        "min": 50,
+        "max": 72
+      },
+      "Moisture": {
+        "min": 25,
+        "max": 65
+      },
+      "Nitrogen": {
+        "min": 4,
+        "max": 42
+      },
+      "Potassium": {
+        "min": 0,
+        "max": 19
+      },
+      "Phosphorous": {
+        "min": 0,
+        "max": 42
+      }
+    },
+    "categorical": [
+      "Soil_Type",
+      "Crop_Type"
+    ]
+  },
+  "repeated_cv_5x10": {
+    "npk_only": {
+      "macro_f1_mean": 1.0,
+      "macro_f1_std": 0.0,
+      "accuracy_mean": 1.0
+    },
+    "weather_moisture_only": {
+      "macro_f1_mean": 0.1685,
+      "macro_f1_std": 0.0729,
+      "accuracy_mean": 0.1953
+    },
+    "all_numeric": {
+      "macro_f1_mean": 0.9935,
+      "macro_f1_std": 0.0276,
+      "accuracy_mean": 0.997
+    }
+  },
+  "npk_tree": {
+    "depth": 6,
+    "leaves": 7,
+    "rules": "|--- P <= 4.00\n|   |--- class: Urea\n|--- P >  4.00\n|   |--- P <= 34.00\n|   |   |--- N <= 18.00\n|   |   |   |--- P <= 21.50\n|   |   |   |   |--- K <= 5.00\n|   |   |   |   |   |--- class: 20-20\n|   |   |   |   |--- K >  5.00\n|   |   |   |   |   |--- K <= 15.50\n|   |   |   |   |   |   |--- class: 17-17-17\n|   |   |   |   |   |--- K >  15.50\n|   |   |   |   |   |   |--- class: 10-26-26\n|   |   |   |--- P >  21.50\n|   |   |   |   |--- class: 14-35-14\n|   |   |--- N >  18.00\n|   |   |   |--- class: 28-28\n|   |--- P >  34.00\n|   |   |--- class: DAP\n"
+  },
+  "crop_soil_effect": {
+    "combinations": 55,
+    "distinct_outputs_at_fixed_npk": [
+      "17-17-17",
+      "20-20"
+    ]
+  },
+  "onnx_probe_cases": {
+    "N deficient (N5 P20 K20)": {
+      "fertilizer": "10-26-26",
+      "confidence": 0.608
+    },
+    "P deficient (N10 P2 K5)": {
+      "fertilizer": "20-20",
+      "confidence": 0.354
+    },
+    "P rich (N10 P60 K5)": {
+      "fertilizer": "14-35-14",
+      "confidence": 0.398
+    },
+    "sensor-scale rich soil (N250 P90 K300)": {
+      "fertilizer": "DAP",
+      "confidence": 0.234
+    },
+    "typical probe reading (N45 P30 K120)": {
+      "fertilizer": "Urea",
+      "confidence": 0.25
+    }
+  },
+  "verdict": "Scores above 95% are genuine for this dataset, but the dataset label is a 7-leaf N/P/K rule. Crop, soil type and weather carry no signal; recommendations at the edges are agronomically inverted; the N/P/K scale does not match the sensor's mg/kg. Kept as reference output only; the v2 advisor gives the primary recommendation."
+}

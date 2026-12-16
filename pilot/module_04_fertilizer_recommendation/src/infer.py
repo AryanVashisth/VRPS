@@ -4,11 +4,13 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from typing import Dict, Mapping
+from urllib.parse import quote_plus
 
 import numpy as np
 import onnxruntime as ort
 
 _ART = Path(__file__).resolve().parents[1] / "artifacts"
+_BUY = Path(__file__).resolve().parents[1] / "data" / "buy_links.json"
 
 
 class FertilizerModel:
@@ -20,6 +22,24 @@ class FertilizerModel:
         self.session = ort.InferenceSession(
             str(art / self.schema["android"]["model_file"]), providers=["CPUExecutionProvider"]
         )
+
+    @staticmethod
+    def buy_links(fertilizer: str) -> Dict[str, object] | None:
+        """Amazon India / Flipkart search links for a recommended fertilizer (no prices)."""
+        try:
+            cfg = json.loads(_BUY.read_text())
+        except (OSError, ValueError):
+            return None
+        prod = cfg["products"].get(fertilizer)
+        if not prod:
+            return None
+        q = quote_plus(prod["search"])
+        return {
+            "product": prod["name"], "grade": prod["grade"],
+            "price": None, "price_status": cfg["price_status"],
+            "links": [{"platform": name, "kind": "search", "url": base + q} for name, base in cfg["platforms"].items()],
+            "note": cfg["note"], "subsidy_note": cfg["subsidy_note"],
+        }
 
     def predict_one(self, features: Mapping[str, object]) -> Dict[str, object]:
         feed = {}
@@ -37,6 +57,7 @@ class FertilizerModel:
         p = np.asarray(probs).reshape(-1)
         prob_map = {self.labels[i]: float(p[i]) for i in range(len(self.labels))}
         return {
+            "buy": self.buy_links(self.labels[fid]),
             "fertilizer_id": fid,
             "fertilizer": self.labels[fid],
             "confidence": float(p[fid]),

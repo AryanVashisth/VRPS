@@ -1,0 +1,134 @@
+{
+  "_about": "Reference data for the Module 4 v2 fertilizer advisor. Crop doses are NOT duplicated here: they are read from module_03_crop_recommendation/data/millet/up_npk_reference_v1.json (verified Uttar Pradesh doses with page numbers). Everything below carries its source. Nothing here was invented to fill a gap: a crop without a verified method gets no method.",
+  "version": "advisor-2.1.0",
+  "verified_on": "2026-12-16",
+  "sources": {
+    "GAP2025": "Gangaiah, B. and C. Tara Satyavathi (2025). Good Agricultural Practices (GAP) Manual for Sustainable Millets Production in India. ICAR-IIMR, Hyderabad. ISBN 978-93-94673-53-3. https://www.millets.res.in/pub/2026/GAP-English.pdf",
+    "SHC": "Soil Health Card soil-test rating table (ICAR-style ratings: N <280 / 280-560 / >560 kg/ha; P <10 / 10-25 / >25 kg/ha; K <120 / 120-280 / >280 kg/ha). Other schemes use K <108 (ICAR-IVRI, neutral ammonium acetate).",
+    "FCO": "Fertiliser (Control) Order 1985, Government of India: statutory nutrient grades of straight and complex fertilizers.",
+    "PROJECT_UNITS": "Project-wide unit convention (module_03 up_npk_reference_v1.json): 1 mg/kg = 2.24 kg/ha for the 0-15 cm layer at bulk density 1.5 g/cm3; sensor P and K assumed elemental."
+  },
+  "soil_test_ratings": {
+    "source": "SHC",
+    "verification": "Limits confirmed from secondary sources on 16 Dec 2026; the primary Soil Health Card document was not read. Ratings are shown as indicative only and never change the dose.",
+    "unit": "kg/ha (available nutrient, elemental)",
+    "N": {
+      "low_below": 280,
+      "high_above": 560
+    },
+    "P": {
+      "low_below": 10,
+      "high_above": 25
+    },
+    "K": {
+      "low_below": 120,
+      "high_above": 280,
+      "note": "ICAR-IVRI uses 108 as the low limit"
+    },
+    "dose_adjustment": {
+      "Low": 1.25,
+      "Medium": 1.0,
+      "High": 0.75
+    },
+    "dose_adjustment_source": "General soil-test rule: dose +25% when the soil test is Low, -25% when High. (1) Singh, Yadav & Singh (2025), 'Efficient nutrient management technologies for increased rice productivity', Indian Farming (ICAR), 3 June 2025, p.2: 'In general, quantity of fertilizer is increased or decreased by 25% over GRD if the soil test falls into low or high category, respectively.' (2) 'Soil Chemistry, Soil Fertility & Nutrient Management' (AgriMoon e-course text), pdf p.108: 'Arbitrarily, the recommended dose of fertilizer for a crop is increased by 25% in low status and reduced by 25 % in high status.' Read from both documents on 16 Dec 2026.",
+    "dose_adjustment_caveat": "This is a general rule, not a crop- or site-calibrated STCR equation (the course text calls it arbitrary). A nutrient that is not tested keeps the standard dose; a nutrient with no dose in the schedule stays at zero."
+  },
+  "methods": {
+    "pearl_millet": {
+      "source": "GAP2025",
+      "location": "pdf p.30 'Manure and fertilizers'; soil acidity: pdf p.26 'Soil'",
+      "split": "Nitrogen in two equal splits: half as basal at sowing, half as top dressing at 20-25 days after sowing (particularly in light soils, to avoid leaching). Full P2O5 and K2O at sowing.",
+      "basal_n_fraction": 0.5,
+      "topdress_days": "20-25 days after sowing",
+      "placement": "Apply fertilizer as side dressing. Do not put it in the seed furrow or very near the seed row: pearl millet seeds are sensitive to fertilizer burn.",
+      "organic": "10-15 t/ha well-decomposed FYM or compost at summer ploughing or before sowing.",
+      "notes": [
+        "In zinc-deficient soils: 10 kg/ha zinc sulphate (ZnSO4), or 0.2% ZnSO4 foliar spray from tillering to pre-flowering.",
+        "Rainfed crop: foliar urea spray at 1-1.5% has been found advantageous.",
+        "Excess soil moisture during the vegetative phase: an additional 20 kg/ha N is recommended.",
+        "Pearl millet does not tolerate soil acidity."
+      ]
+    },
+    "proso_millet": {
+      "source": "GAP2025",
+      "location": "pdf p.104 'Manure and fertilizers'",
+      "split": "Entire P2O5 and K2O with half the N as basal at sowing; remaining N top-dressed at the first irrigation.",
+      "basal_n_fraction": 0.5,
+      "topdress_days": "at the first irrigation",
+      "placement": null,
+      "organic": "4-10 t/ha organic manure a month before sowing, if available.",
+      "notes": []
+    },
+    "barnyard_millet": {
+      "source": "GAP2025",
+      "location": "pdf p.118 'Manure and fertilizers'",
+      "split": "Under irrigation or favourable moisture: N in two equal parts, 50% basal and 50% at 25 days after sowing.",
+      "basal_n_fraction": 0.5,
+      "topdress_days": "25 days after sowing",
+      "placement": null,
+      "organic": "5-10 t/ha well-decomposed FYM about a month before sowing.",
+      "notes": [
+        "20 kg/ha K2O is particularly recommended under favourable moisture, irrigation and transplanted conditions."
+      ]
+    }
+  },
+  "products": {
+    "urea": {
+      "name": "Urea",
+      "grade": "46-0-0",
+      "N": 46,
+      "P2O5": 0,
+      "K2O": 0,
+      "bag_kg": 45,
+      "search": "urea fertilizer 46% nitrogen"
+    },
+    "dap": {
+      "name": "DAP (Di-ammonium phosphate)",
+      "grade": "18-46-0",
+      "N": 18,
+      "P2O5": 46,
+      "K2O": 0,
+      "bag_kg": 50,
+      "search": "DAP fertilizer 18-46-0"
+    },
+    "ssp": {
+      "name": "SSP (Single super phosphate)",
+      "grade": "0-16-0",
+      "N": 0,
+      "P2O5": 16,
+      "K2O": 0,
+      "bag_kg": 50,
+      "extra": "also supplies sulphur and calcium",
+      "search": "single super phosphate fertilizer 16%"
+    },
+    "mop": {
+      "name": "MOP (Muriate of potash)",
+      "grade": "0-0-60",
+      "N": 0,
+      "P2O5": 0,
+      "K2O": 60,
+      "bag_kg": 50,
+      "search": "muriate of potash MOP fertilizer 60%"
+    },
+    "znso4": {
+      "name": "Zinc sulphate (ZnSO4)",
+      "grade": "Zn",
+      "N": 0,
+      "P2O5": 0,
+      "K2O": 0,
+      "bag_kg": null,
+      "search": "zinc sulphate fertilizer agriculture"
+    }
+  },
+  "_products_note": "Nutrient grades are the statutory FCO grades. bag_kg is the common Indian bag size and is shown only as a convenience.",
+  "purchase": {
+    "platforms": [
+      "Amazon India",
+      "Flipkart"
+    ],
+    "mode": "search_links",
+    "price_status": "not_verified",
+    "note": "Live prices are not shown. Amazon and Flipkart only allow price data through their affiliate APIs (Amazon Product Advertising API, Flipkart Affiliate API), which need approved accounts and keys this project does not have. Scraping their pages is against their terms. The buttons open a search on the platform; check the grade (e.g. 18-46-0), pack size and seller before buying, and compare price per kg.",
+    "subsidy_note": "Urea, DAP and MOP are subsidised in India and sold at a controlled maximum retail price through licensed dealers and cooperatives (with Aadhaar-linked POS sale). A dealer price is usually lower than online listings."
+  }
+}

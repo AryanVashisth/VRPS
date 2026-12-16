@@ -1,0 +1,343 @@
+{
+  "dataset": "millet-npk-synthetic-v1",
+  "synthetic": true,
+  "warning": "Generated from published reference values, not field observations. A model trained on it measures agreement with the ICAR / Uttar Pradesh references, not accuracy on farms.",
+  "seed": 42,
+  "rows": 3000,
+  "rows_per_crop": 1000,
+  "test_share": 0.2,
+  "noise_sd_mg_kg": 3.0,
+  "humidity_range_pct": [
+    30.0,
+    90.0
+  ],
+  "no_target_uniform_upper_mg_kg": {
+    "N": 36.79,
+    "P": 13.9,
+    "K": 24.82
+  },
+  "tolerance_mg_kg": 10.0,
+  "features": [
+    "N",
+    "P",
+    "K",
+    "pH",
+    "Temperature",
+    "Humidity",
+    "Rainfall"
+  ],
+  "label": "crop",
+  "units": {
+    "N": "mg/kg",
+    "P": "mg/kg (elemental, assumed as in MILLETIQ)",
+    "K": "mg/kg (elemental, assumed)",
+    "pH": "pH",
+    "Temperature": "deg C",
+    "Humidity": "% RH",
+    "Rainfall": "mm per growing season"
+  },
+  "profiles": [
+    {
+      "id": "pearl_millet_rainfed",
+      "crop": "pearl_millet",
+      "condition": "rainfed",
+      "dose_kg_ha": {
+        "N": 40,
+        "P2O5": 20,
+        "K2O": 20
+      },
+      "target_mg_kg": {
+        "N": 17.86,
+        "P": 3.9,
+        "K": 7.41
+      },
+      "source": "GAP2025",
+      "location_in_source": "Table 9 (Uttar Pradesh row: 40-20-20 rainfed), pdf p.31"
+    },
+    {
+      "id": "pearl_millet_irrigated",
+      "crop": "pearl_millet",
+      "condition": "irrigated",
+      "dose_kg_ha": {
+        "N": 60,
+        "P2O5": 20,
+        "K2O": 40
+      },
+      "target_mg_kg": {
+        "N": 26.79,
+        "P": 3.9,
+        "K": 14.82
+      },
+      "source": "GAP2025",
+      "location_in_source": "Table 9 (Uttar Pradesh row: (60-20-40) irrigated), pdf p.31"
+    },
+    {
+      "id": "proso_millet_up",
+      "crop": "proso_millet",
+      "condition": "not specified",
+      "dose_kg_ha": {
+        "N": 40,
+        "P2O5": 20,
+        "K2O": 0
+      },
+      "target_mg_kg": {
+        "N": 17.86,
+        "P": 3.9,
+        "K": null
+      },
+      "source": "POP_PROSO",
+      "location_in_source": "State table (Uttar Pradesh 40:20:0), p.1"
+    },
+    {
+      "id": "barnyard_millet_up",
+      "crop": "barnyard_millet",
+      "condition": "not specified",
+      "dose_kg_ha": {
+        "N": 40,
+        "P2O5": 20,
+        "K2O": 0
+      },
+      "target_mg_kg": {
+        "N": 17.86,
+        "P": 3.9,
+        "K": null
+      },
+      "source": "POP_BARNYARD",
+      "location_in_source": "State table (Uttar Pradesh 40:20:0), p.1"
+    },
+    {
+      "id": "barnyard_millet_up_plains",
+      "crop": "barnyard_millet",
+      "condition": "UP plains",
+      "dose_kg_ha": {
+        "N": 40,
+        "P2O5": 20,
+        "K2O": 20
+      },
+      "target_mg_kg": {
+        "N": 17.86,
+        "P": 3.9,
+        "K": 7.41
+      },
+      "source": "IIMR2024",
+      "location_in_source": "State table ('Bihar, Tamil Nadu and Uttar Pradesh (Plains) 40:20:20'; 'Uttar Pradesh (Hills) 40:20:0'), pdf p.76"
+    }
+  ],
+  "environment_ranges_abs_min_opt_min_opt_max_abs_max": {
+    "pearl_millet": {
+      "temp": [
+        12.0,
+        20.0,
+        30.0,
+        42.0
+      ],
+      "rain": [
+        100.0,
+        350.0,
+        600.0,
+        1700.0
+      ],
+      "ph": [
+        4.5,
+        6.0,
+        7.0,
+        8.3
+      ]
+    },
+    "proso_millet": {
+      "temp": [
+        15.0,
+        20.0,
+        30.0,
+        45.0
+      ],
+      "rain": [
+        200.0,
+        500.0,
+        750.0,
+        1000.0
+      ],
+      "ph": [
+        5.2,
+        5.5,
+        6.5,
+        8.2
+      ]
+    },
+    "barnyard_millet": {
+      "temp": [
+        10.0,
+        27.0,
+        33.0,
+        35.0
+      ],
+      "rain": [
+        300.0,
+        300.0,
+        750.0,
+        1000.0
+      ],
+      "ph": [
+        4.8,
+        5.5,
+        6.5,
+        7.2
+      ]
+    }
+  },
+  "inputs_sha256": {
+    "up_npk_reference_v1.json": "24dcc4ff6ef28a95d5d22853b657407cf070fd87f16a9199bda23b8cabb1d8aa",
+    "millet_consolidated_v1.csv": "57022acee9a11ff32be90fa26feb9988920d151520834ed4118a4cf6cd309c9e"
+  },
+  "summary": {
+    "barnyard_millet": {
+      "rows": 1000,
+      "train": 800,
+      "test": 200,
+      "profiles": {
+        "barnyard_millet_up": 500,
+        "barnyard_millet_up_plains": 500
+      },
+      "N": {
+        "min": 8,
+        "median": 18,
+        "max": 28
+      },
+      "P": {
+        "min": 0,
+        "median": 4,
+        "max": 14
+      },
+      "K": {
+        "min": 0,
+        "median": 9,
+        "max": 25
+      },
+      "pH": {
+        "min": 4.85,
+        "median": 5.94,
+        "max": 7.13
+      },
+      "Temperature": {
+        "min": 10.7,
+        "median": 26.5,
+        "max": 34.9
+      },
+      "Humidity": {
+        "min": 30.1,
+        "median": 61.4,
+        "max": 90.0
+      },
+      "Rainfall": {
+        "min": 300,
+        "median": 596,
+        "max": 989
+      }
+    },
+    "pearl_millet": {
+      "rows": 1000,
+      "train": 800,
+      "test": 200,
+      "profiles": {
+        "pearl_millet_irrigated": 500,
+        "pearl_millet_rainfed": 500
+      },
+      "N": {
+        "min": 9,
+        "median": 22,
+        "max": 35
+      },
+      "P": {
+        "min": 0,
+        "median": 4,
+        "max": 15
+      },
+      "K": {
+        "min": 0,
+        "median": 11,
+        "max": 26
+      },
+      "pH": {
+        "min": 4.64,
+        "median": 6.46,
+        "max": 8.26
+      },
+      "Temperature": {
+        "min": 12.2,
+        "median": 25.8,
+        "max": 41.8
+      },
+      "Humidity": {
+        "min": 30.1,
+        "median": 60.4,
+        "max": 89.9
+      },
+      "Rainfall": {
+        "min": 115,
+        "median": 693,
+        "max": 1652
+      }
+    },
+    "proso_millet": {
+      "rows": 1000,
+      "train": 800,
+      "test": 200,
+      "profiles": {
+        "proso_millet_up": 1000
+      },
+      "N": {
+        "min": 8,
+        "median": 18,
+        "max": 29
+      },
+      "P": {
+        "min": 0,
+        "median": 4,
+        "max": 14
+      },
+      "K": {
+        "min": 0,
+        "median": 12,
+        "max": 25
+      },
+      "pH": {
+        "min": 5.22,
+        "median": 6.3,
+        "max": 8.15
+      },
+      "Temperature": {
+        "min": 15.4,
+        "median": 27.2,
+        "max": 44.2
+      },
+      "Humidity": {
+        "min": 30.1,
+        "median": 60.3,
+        "max": 89.9
+      },
+      "Rainfall": {
+        "min": 206,
+        "median": 608,
+        "max": 973
+      }
+    }
+  },
+  "milletiq_rule_agreement_test": {
+    "engine": "src.milletiq",
+    "test_rows": 600,
+    "agree": 291,
+    "agreement": 0.485,
+    "actual_to_predicted": {
+      "barnyard_millet -> barnyard_millet": 52,
+      "barnyard_millet -> pearl_millet": 135,
+      "barnyard_millet -> proso_millet": 13,
+      "pearl_millet -> barnyard_millet": 6,
+      "pearl_millet -> pearl_millet": 193,
+      "pearl_millet -> proso_millet": 1,
+      "proso_millet -> barnyard_millet": 25,
+      "proso_millet -> pearl_millet": 129,
+      "proso_millet -> proso_millet": 46
+    }
+  },
+  "csv_sha256": "5dc8c137ab2387d295abcbe7723a9c26505746eeb162c217b63d5df06be2a35a"
+}
