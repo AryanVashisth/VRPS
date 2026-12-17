@@ -105,13 +105,16 @@ def _supported(info: dict, g: dict) -> bool:
     return g["soil_type"] is not None and info["soil"] == "suitable"
 
 
-def context_check(context: dict | None, probabilities: dict[str, float]) -> dict:
+def context_check(context: dict | None, probabilities: dict[str, float], model_pick: str | None = None) -> dict:
+    """model_pick: the label the model shows (an SVC label can differ from the top probability)."""
     g = _given(context)
     millets = {m: {**_region(m, g), "soil": _soil(m, g["soil_type"])} for m in MILLETS}
     pick = None
     probs = {m: float(p) for m, p in (probabilities or {}).items() if m in millets}
-    if any(g.values()) and probs:
-        model_pick = max(probs, key=probs.get)
+    checkable = g["district"] or g["soil_type"]  # with only a state or a season nothing can be supported
+    if checkable and probs:
+        if model_pick not in millets:
+            model_pick = max(probs, key=probs.get)
         if _supported(millets[model_pick], g):
             pick = {"crop": model_pick, "moved": False, "reason": "fits"}
         else:

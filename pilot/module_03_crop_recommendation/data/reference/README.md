@@ -28,7 +28,7 @@ The dashboard uses these files to check the model's millet against the user's di
 
 ## millet_soils.json
 
-The suitable soil types for each millet, copied from published agronomy pages. Each millet lists its sources, with the URL and the sentence quoted. The labels are red, black, sandy, loamy, clayey and alluvial.
+The suitable soil types for each millet, quoted from one source: Gangaiah, B. and C. Tara Satyavathi (2025), *Good Agricultural Practices (GAP) Manual for Sustainable Millets Production in India*, ICAR-Indian Institute of Millets Research ([PDF](https://millets.res.in/pub/2026/GAP-English.pdf)). Each millet has the quoted "Soil" paragraph and its PDF page number. "Sandy" usually comes from "sandy loam" in the text. For proso millet the same paragraph says "coarse sands are not suited", so read sandy as sandy loam, not pure sand. The labels are red, black, sandy, loamy, clayey and alluvial.
 
 - A compound term counts for every label it names ("sandy loam" → sandy and loamy).
 - Terms outside these labels (laterite, gravelly, light soils, and so on) are kept under `other_terms` and are not mapped.

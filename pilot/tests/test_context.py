@@ -153,7 +153,8 @@ def test_pick_moves_only_on_positive_evidence(ctx):
     c = {"state": "Rajasthan", "district": "Jodhpur", "season": "kharif"}
     pick = ctx.context_check(c, _probs(foxtail_millet=0.5, barnyard_millet=0.3, pearl_millet=0.2))["pick"]
     assert pick == {"crop": "pearl_millet", "moved": True, "reason": "moved"}
-    pick = ctx.context_check({**c, "district": "Bikaner"}, _probs(foxtail_millet=0.5, barnyard_millet=0.3, pearl_millet=0.2))["pick"]
+    c2 = {"state": "Karnataka", "district": "Tumkur", "season": "kharif"}  # no pearl/foxtail records there
+    pick = ctx.context_check(c2, _probs(foxtail_millet=0.5, barnyard_millet=0.3, pearl_millet=0.2))["pick"]
     assert pick == {"crop": "foxtail_millet", "moved": False, "reason": "no_better"}
 
 
@@ -240,3 +241,17 @@ def test_gemini_prompt_includes_context(ctx):
     assert "Jodhpur" in text and "kharif" in text and "sandy" in text
     assert "grown_here_this_season" in text
     assert "Jodhpur" not in verify._prompt(features, result, check)
+
+
+# ------------------------------------------------------------ final review fixes
+def test_pick_uses_model_label_not_top_probability(ctx):
+    # SVC: the predicted label can differ from the highest probability
+    c = {"state": "Rajasthan", "district": "Jodhpur", "season": "kharif"}
+    pick = ctx.context_check(c, _probs(foxtail_millet=0.45, pearl_millet=0.40), model_pick="pearl_millet")["pick"]
+    assert pick == {"crop": "pearl_millet", "moved": False, "reason": "fits"}
+
+
+def test_no_pick_when_nothing_checkable(ctx):
+    # only a state or a season: no millet can have support, so no pick line
+    assert ctx.context_check({"state": "Rajasthan"}, _probs(pearl_millet=1.0))["pick"] is None
+    assert ctx.context_check({"season": "kharif"}, _probs(pearl_millet=1.0))["pick"] is None
