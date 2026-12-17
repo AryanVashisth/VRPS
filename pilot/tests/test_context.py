@@ -255,3 +255,36 @@ def test_no_pick_when_nothing_checkable(ctx):
     # only a state or a season: no millet can have support, so no pick line
     assert ctx.context_check({"state": "Rajasthan"}, _probs(pearl_millet=1.0))["pick"] is None
     assert ctx.context_check({"season": "kharif"}, _probs(pearl_millet=1.0))["pick"] is None
+
+
+# ------------------------------------------------------------ Gemini judges the top 3
+TOP3_RESULT = {"crop": "barnyard_millet",
+               "probabilities": _probs(barnyard_millet=0.6, little_millet=0.3, kodo_millet=0.1),
+               "top3": [{"crop": "barnyard_millet", "probability": 0.6},
+                        {"crop": "little_millet", "probability": 0.3},
+                        {"crop": "kodo_millet", "probability": 0.1}]}
+FEATS = {"N": 30, "P": 20, "K": 10, "pH": 6.0, "Temperature": 25, "Humidity": 75, "Rainfall": 800}
+
+
+def test_gemini_prompt_asks_about_all_top3():
+    import verify
+    text = verify._prompt(FEATS, TOP3_RESULT, verify.range_check(FEATS, "barnyard_millet"))
+    for crop in ("barnyard_millet", "little_millet", "kodo_millet"):
+        assert crop in text
+    assert "at least one" in text and '"also_ok"' in text
+
+
+def test_gemini_answer_keeps_only_top3_in_also_ok():
+    import verify
+    out = verify._clean_answer({"verdict": "Agree", "best_crop": "Little Millet",
+                                "also_ok": ["barnyard_millet", "pearl_millet", "little_millet", "rice"],
+                                "reason_en": "fits", "reason_hi": "ठीक"}, "m", TOP3_RESULT)
+    assert out["verdict"] == "agree"
+    assert out["best_crop"] == "little_millet"
+    assert out["also_ok"] == ["barnyard_millet"]  # in the top 3, not the best, valid labels only
+
+
+def test_gemini_answer_bad_values_fall_back():
+    import verify
+    out = verify._clean_answer({"verdict": "maybe", "best_crop": "rice", "also_ok": "x"}, "m", TOP3_RESULT)
+    assert out["verdict"] == "uncertain" and out["best_crop"] is None and out["also_ok"] == []
