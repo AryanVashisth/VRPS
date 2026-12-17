@@ -64,3 +64,18 @@ def test_committed_reference_table():
     assert set(t.season) <= {"kharif", "rabi", "zaid", "all"}
     districts = json.loads((REF / "districts.json").read_text(encoding="utf-8"))
     assert "Jodhpur" in districts["Rajasthan"]
+
+
+# ------------------------------------------------------------ Task 2: soil guidance
+def test_soils_file_valid():
+    data = json.loads((REF / "millet_soils.json").read_text(encoding="utf-8"))
+    assert set(data["labels"]) == SOILS
+    assert all(set(v) == {"en", "hi"} for v in data["labels"].values())
+    assert set(data["millets"]) == MILLETS
+    for millet, entry in data["millets"].items():
+        assert set(entry["soils"]) <= SOILS, millet
+        assert set(entry.get("less_suitable", [])) <= SOILS, millet
+        assert not set(entry["soils"]) & set(entry.get("less_suitable", [])), millet
+        assert entry["sources"], millet
+        for s in entry["sources"]:
+            assert s["url"].startswith("http") and s["quote"].strip(), millet

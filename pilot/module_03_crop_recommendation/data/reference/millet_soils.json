@@ -1,0 +1,56 @@
+{
+ "about": "Suitable soil types per millet, quoted from ICAR-IIMR's GAP manual. Mapping rule: a compound term counts for every label it names ('sandy loam' -> sandy + loamy, 'red loams' -> red + loamy, 'clays of black cotton soils' -> clayey + black); 'black cotton soil' -> black. Terms outside the 6 labels go to other_terms. A soil not named is 'not mentioned', not unsuitable. less_suitable lists soils the source names as less suitable.",
+ "source_document": "Gangaiah, B. and C. Tara Satyavathi. 2025. Good Agricultural Practices (GAP) Manual for Sustainable Millets Production in India. ICAR-Indian Institute of Millets Research, Hyderabad, pp 127.",
+ "labels": {
+  "red": {"en": "Red soil", "hi": "लाल मिट्टी"},
+  "black": {"en": "Black soil", "hi": "काली मिट्टी"},
+  "sandy": {"en": "Sandy soil", "hi": "रेतीली मिट्टी"},
+  "loamy": {"en": "Loamy soil", "hi": "दोमट मिट्टी"},
+  "clayey": {"en": "Clayey soil", "hi": "चिकनी मिट्टी"},
+  "alluvial": {"en": "Alluvial soil", "hi": "जलोढ़ मिट्टी"}
+ },
+ "millets": {
+  "pearl_millet": {
+   "soils": ["black", "alluvial", "red"],
+   "less_suitable": [],
+   "other_terms": ["light-textured soil of low inherent fertility and mild salinity", "deep, free from stones", "does not tolerate soil acidity"],
+   "sources": [{"url": "https://millets.res.in/pub/2026/GAP-English.pdf", "page": 26, "quote": "Pearl millet can be raised on a variety of soils but the crop prefers light-textured soil of low inherent fertility and mild salinity. The soil should be deep and free from stones and concretes. This crop does not tolerate soil acidity. In India, pearl millet is successfully cultivated in black cotton soil, alluvial soil and red soil."}]
+  },
+  "finger_millet": {
+   "soils": ["alluvial", "loamy"],
+   "less_suitable": ["black"],
+   "other_terms": ["porous and well-drained soils", "rocky soil less suitable", "marginal lands, pH 4.5-7.5"],
+   "sources": [{"url": "https://millets.res.in/pub/2026/GAP-English.pdf", "page": 75, "quote": "Finger millet is a versatile crop, and while it can grow on many types of soils with varying fertility levels, it favours porous and well-drained soils. Among cereals, finger millet has the highest tolerance to salinity. The most suitable soils are alluvial and loamy soils while deep black cotton soil and rocky soil are less suitable, because of poor drainage in black cotton soil and low fertility in rocky soil."}]
+  },
+  "foxtail_millet": {
+   "soils": ["sandy", "clayey", "red", "loamy", "alluvial", "black"],
+   "less_suitable": [],
+   "other_terms": ["well drained", "not saline soils", "cannot tolerate waterlogged soils", "pH 5.5-7.5"],
+   "sources": [{"url": "https://millets.res.in/pub/2026/GAP-English.pdf", "page": 88, "quote": "Foxtail millet can grow well on sandy to heavy clay soils (except saline soils) provided they are well drained, but it requires fairly fertile soils for good yields. Light soils including red loams, alluvial and black cotton soil are suitable for its cultivation. However, it cannot tolerate waterlogged soils or extreme drought."}]
+  },
+  "little_millet": {
+   "soils": ["loamy"],
+   "less_suitable": [],
+   "other_terms": ["wide range of soils including waterlogged soils", "fertile, rich in organic matter", "marginal lands"],
+   "sources": [{"url": "https://millets.res.in/pub/2026/GAP-English.pdf", "page": 96, "quote": "Little millet can be grown on a wide range of soils including waterlogged soils. Deep, loamy, fertile soils rich in organic matter are ideal. It can withstand both salinity and alkalinity to some extent."}]
+  },
+  "proso_millet": {
+   "soils": ["sandy", "loamy", "clayey", "black"],
+   "less_suitable": [],
+   "other_terms": ["heavy soils to comparatively poor soils", "coarse sands are not suited", "free from kankar", "pH 5.5-6.5"],
+   "sources": [{"url": "https://millets.res.in/pub/2026/GAP-English.pdf", "page": 103, "quote": "Proso millet can be cultivated on a wide range of soils, from heavy soils to comparatively poor soils; with variable texture, ranging from sandy loams to clays of black cotton soils. Coarse sands are not suited for proso millet cultivation. Well drained loam or sandy loam soils free from kankar (hard nodules or layers of calcium carbonate) and enriched with organic matter are ideal for proso millet cultivation."}]
+  },
+  "kodo_millet": {
+   "soils": ["loamy"],
+   "less_suitable": [],
+   "other_terms": ["gravelly and stony types", "deep, fertile, rich in organic matter", "well-drained"],
+   "sources": [{"url": "https://millets.res.in/pub/2026/GAP-English.pdf", "page": 111, "quote": "Kodo millet is grown on a variety of soils, from gravelly and stony types to loamy soils. Deep, loamy, fertile soils, rich in organic matter are ideal for optimum growth. Well-drained soils with adequate moisture supply are required for uninterrupted growth of this crop."}]
+  },
+  "barnyard_millet": {
+   "soils": ["sandy", "loamy", "red"],
+   "less_suitable": [],
+   "other_terms": ["red laterite soils", "low moisture-holding soils"],
+   "sources": [{"url": "https://millets.res.in/pub/2026/GAP-English.pdf", "page": 117, "quote": "Barnyard millet can grow well in soils with low moisture-holding ability and climates with low humidity. Hence, sandy loam soils and red laterite soils are most suitable for cultivating barnyard millet."}]
+  }
+ }
+}
