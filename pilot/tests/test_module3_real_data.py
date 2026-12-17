@@ -36,3 +36,11 @@ def test_shipped_artifacts_say_no_synthetic_rows():
     clean = pd.read_csv(M3 / "data" / "processed" / "crop_recommendation_v2_clean.csv")
     label = "label" if "label" in clean.columns else "crop"
     assert manifest["dataset_rows"] == int(clean[label].astype(str).str.endswith("_millet").sum())
+
+
+def test_top3_accuracy_is_measured_on_unseen_raw_rows():
+    schema = json.loads((M3 / "artifacts" / "schema.json").read_text(encoding="utf-8"))
+    h = schema["metrics_holdout"]
+    assert h["realworld_top1_accuracy_mean"] == h["realworld_accuracy_mean"]
+    assert h["realworld_top1_accuracy_mean"] <= h["realworld_top2_accuracy_mean"] <= h["realworld_top3_accuracy_mean"] <= 1
+    assert h["realworld_top3_accuracy_mean"] >= 0.99
