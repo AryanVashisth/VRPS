@@ -17,7 +17,9 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import context  # noqa: E402  (dashboard/context.py)
 import live  # noqa: E402  (dashboard/live.py)
+import verify  # noqa: E402  (dashboard/verify.py)
 
 PILOT_ROOT = Path(__file__).resolve().parents[1]
 STATIC = Path(__file__).resolve().parent / "static"
@@ -329,6 +331,41 @@ def live_weather(lat: float | None = None, lon: float | None = None, force: bool
         return live.fetch_weather(lat, lon, force=force)
     except Exception as exc:  # noqa: BLE001 - offline, DNS, API down
         raise HTTPException(502, f"Weather API failed: {exc}") from exc
+
+
+class VerifyBody(BaseModel):
+    features: dict[str, Any]
+    result: dict[str, Any]
+    ai: bool = False  # True: also ask Gemini (costs a free-tier request)
+    context: dict[str, Any] | None = None  # optional {state, district, season, soil_type}
+
+
+@app.get("/api/crop/context-options")
+def crop_context_options() -> dict:
+    return context.context_options()
+
+
+@app.get("/api/verify/status")
+def verify_status() -> dict:
+    return {"gemini_configured": verify.gemini_configured(), "gemini_model": verify.gemini_model()}
+
+
+@app.post("/api/verify/module_03_crop_recommendation")
+def verify_crop(body: VerifyBody) -> dict:
+    crop = body.result.get("crop")
+    if not crop:
+        raise HTTPException(400, "result.crop is missing")
+    try:
+        check = verify.range_check(body.features, crop)
+    except (KeyError, TypeError, ValueError) as exc:
+        raise HTTPException(400, f"Range check failed: {exc}") from exc
+    out: dict[str, Any] = {"range_check": check}
+    cc = context.context_check(body.context, body.result.get("probabilities") or {}, model_pick=crop) if body.context else None
+    if cc:
+        out["context_check"] = cc
+    if body.ai:
+        out["ai"] = verify.ask_gemini(body.features, body.result, check, context_check=cc)
+    return out
 
 
 @app.get("/")

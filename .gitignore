@@ -16,3 +16,7 @@ pilot/**/.history/
 ~$*
 .DS_Store
 pilot/**/data/cache/
+
+# local secrets (API keys)
+.env
+**/.env

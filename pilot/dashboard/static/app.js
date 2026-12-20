@@ -45,6 +45,13 @@ function pickMetrics(mod) {
   const m = mod.metrics || {};
   const hold = (mod.schema && mod.schema.metrics_holdout) || m.metrics_holdout || m;
   const rows = [];
+  // Module 3: the cleaned-file holdout is ~100% by construction; show the real-world check instead
+  if (hold.realworld_accuracy_mean != null) {
+    if (hold.realworld_top3_accuracy_mean != null) rows.push(["Top-3 accuracy", hold.realworld_top3_accuracy_mean]);
+    rows.push(["Top-1 accuracy", hold.realworld_accuracy_mean]);
+    if (hold.google_exact != null) rows.push(["Published cases", `${hold.google_exact}/${hold.google_cases}`]);
+    return rows;
+  }
   if (hold.macro_f1 != null) rows.push(["Macro F1", hold.macro_f1]);
   if (hold.accuracy != null) rows.push(["Accuracy", hold.accuracy]);
   if (hold.mae != null) rows.push(["MAE", hold.mae]);
@@ -170,6 +177,7 @@ function buildForm(mod) {
     }
     els.formGrid.appendChild(wrap);
   }
+  if (mod.id === CROP_MODULE) buildContextBlock();
   fillSample(mod);
   for (const [k, v] of Object.entries(state.inputs[mod.id] || {})) {
     const input = document.getElementById(`f_${k}`);
@@ -219,7 +227,7 @@ function renderMetrics(mod) {
   if (mod.schema?.recommended_policy) honesty.push(`policy: ${mod.schema.recommended_policy}`);
   if (mod.schema?.train?.sources) honesty.push(`sources: ${(mod.schema.train.sources || []).join(", ")}`);
   if (mod.schema?.honesty) honesty.push(mod.schema.honesty);
-  if (mod.id === "module_03_crop_recommendation") honesty.push("v1.2 QDA, 8 millets + sorghum; holdout 94.8%; confidence unreliable far outside training ranges");
+  if (mod.id === "module_03_crop_recommendation") honesty.push("v2.2 QDA, 7 millets, real dataset rows only (no generated rows); real-world check 93.7%; published guidance test cases: 13/20 same crop, 16/20 within a published range");
   if (mod.id === "module_06_pearl_millet_disease") honesty.push("v4 CNN, 8 classes; finger millet + pearl millet photos; small classes 150-230 train photos; not field-tested");
   if (mod.id === "module_05_crop_yield") honesty.push("coconut dominates all-crop MAE; check Bajra slice");
   if (mod.id === "module_04_fertilizer_recommendation") honesty.push("Millet dataset, 14,000 rows; model uses N-P-K only (soil, crop, weather are ignored)");
@@ -250,7 +258,8 @@ function showResult(result, ms, auto = false) {
     probs = `<dl class="kv">${entries.map(([k, v]) => `<dt>${k}${hi[k] ? ` (${hi[k]})` : ""}</dt><dd>${fmt(v)}</dd>`).join("")}</dl>`;
   }
 
-  els.resultView.innerHTML = `
+  const top3 = cropTop3Html(result, version);
+  els.resultView.innerHTML = top3 ? `${top3}${probs}<pre class="note">${JSON.stringify(result, null, 2)}</pre>` : `
     <div class="answer">
       <div class="label">${t("Prediction")}</div>
       <div class="value">${label ?? t("see raw")}</div>
@@ -275,6 +284,281 @@ function showResult(result, ms, auto = false) {
     box.append(head, ul);
     els.resultView.querySelector(".answer").after(box);
   }
+  if (state.current === CROP_MODULE && result.crop && verifyState.features) addVerifyBox(result);
+}
+
+// Module 3: show the 3 most likely millets, same size. Top-3 accuracy is measured on unseen raw rows.
+function cropTop3Html(result, version) {
+  if (state.current !== CROP_MODULE || !Array.isArray(result.top3) || result.top3.length < 2) return "";
+  const mod = state.modules.find((m) => m.id === CROP_MODULE);
+  const hold = mod?.schema?.metrics_holdout || {};
+  const pct = (v) => `${(v * 100).toFixed(1)}%`;
+  const cards = result.top3.map((r, i) => {
+    const pretty = r.crop.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+    return `<div class="top3-card"><div class="top3-rank">${i + 1}</div>
+      <div class="top3-name">${escapeHtml(LANG === "hi" && r.crop_hi ? r.crop_hi : pretty)}</div>
+      <div class="top3-en">${escapeHtml(LANG === "hi" ? pretty : r.crop_hi || "")}</div>
+      <div class="top3-prob">${t("probability")} ${pct(r.probability)}</div></div>`;
+  }).join("");
+  const acc = hold.realworld_top3_accuracy_mean != null
+    ? t("The right millet is among these 3 in {p} of unseen test rows (top-3 accuracy).", { p: pct(hold.realworld_top3_accuracy_mean) })
+    : "";
+  return `<div class="answer answer-top3">
+      <div class="label">${t("Top 3 millets for these conditions")}</div>
+      <div class="top3">${cards}</div>
+      <div class="sub">${[acc, version].filter(Boolean).join(" · ")}</div>
+    </div>`;
+}
+
+// ---------------------------------------------------------------- Module 3: result check
+// 1) published-range check (offline, runs automatically)  2) Gemini second opinion (button)
+const CROP_MODULE = "module_03_crop_recommendation";
+const verifyState = { features: null, key: null, range: null, ai: null, busyKey: null, gemini: null };
+
+function cropName(result, crop) {
+  if (!crop) return "";
+  const pretty = crop.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  const hi = result.names_hi?.[crop];
+  return LANG === "hi" && hi ? `${pretty} (${hi})` : pretty;
+}
+
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+async function addVerifyBox(result) {
+  const key = JSON.stringify([verifyState.features, result.crop, contextPayload()]);
+  if (verifyState.key !== key) Object.assign(verifyState, { key, range: null, ai: null, context: null });
+  verifyState.result = result;
+  els.resultView.querySelector(".verify-box")?.remove();
+  const box = el("div", "verify-box");
+  box.append(el("strong", null, t("Result check")));
+  const rangeLine = el("div", "verify-range", t("Checking published ranges…"));
+  const ctxArea = el("div", "verify-ctx");
+  const aiArea = el("div", "verify-ai");
+  box.append(rangeLine, ctxArea, aiArea);
+  const anchor = els.resultView.querySelector(".kv") || els.resultView.querySelector(".answer");
+  anchor.after(box);
+
+  const draw = () => {
+    rangeLine.replaceChildren();
+    const r = verifyState.range;
+    if (r) {
+      const name = cropName(result, r.crop);
+      if (r.inside) {
+        rangeLine.append(el("div", "verify-ok", "✅ " + t("All inputs are inside the published range for {crop}.", { crop: name })));
+      } else {
+        rangeLine.append(el("div", "verify-warn", "⚠️ " + t("Outside the published range for {crop}:", { crop: name })));
+        const ul = el("ul");
+        for (const o of r.outside) ul.append(el("li", null, `${t(o.feature)} ${o.value} ${o.unit} (${t("range")} ${o.low}–${o.high})`));
+        rangeLine.append(ul);
+      }
+      const fits = r.crops_fitting_all.map((c) => cropName(result, c));
+      rangeLine.append(el("div", "verify-sub", fits.length
+        ? t("Crops whose published range fits all inputs: {list}", { list: fits.join(", ") })
+        : t("No crop's published range fits all inputs.")));
+    }
+    drawContextCheck(ctxArea, result, verifyState.context);
+    aiArea.replaceChildren();
+    const ai = verifyState.ai;
+    if (ai && ai.ok) {
+      const label = {
+        agree: t("Gemini agrees: at least one of the 3 millets fits"),
+        uncertain: t("Gemini is not sure"),
+        disagree: t("Gemini disagrees: none of the 3 millets fits"),
+      }[ai.verdict];
+      aiArea.append(el("div", `verify-verdict v-${ai.verdict}`, `🤖 ${label}`));
+      if (ai.best_crop) aiArea.append(el("div", "verify-best", t("Best: {crop}", { crop: cropName(result, ai.best_crop) })));
+      if (ai.also_ok?.length) {
+        aiArea.append(el("div", "verify-sub", t("Can also be grown: {list}", { list: ai.also_ok.map((c) => cropName(result, c)).join(", ") })));
+      }
+      aiArea.append(el("div", null, (LANG === "hi" && ai.reason_hi) || ai.reason_en));
+      aiArea.append(el("div", "verify-sub", t("AI second opinion ({model}), not ground truth.", { model: ai.model })));
+    } else if (ai && !ai.ok) {
+      aiArea.append(el("div", "verify-warn", ai.error));
+    }
+    if (verifyState.gemini && !verifyState.gemini.gemini_configured) {
+      aiArea.append(el("div", "verify-sub", t("Gemini check is off: set GEMINI_API_KEY in dashboard/.env and restart.")));
+    } else if (!(ai && ai.ok)) {
+      const btn = el("button", "btn verify-btn", verifyState.busyKey === verifyState.key ? t("Asking Gemini…") : t("Ask Gemini (AI second opinion)"));
+      btn.type = "button";
+      btn.disabled = verifyState.busyKey === verifyState.key;
+      btn.addEventListener("click", () => runVerify(result, true, draw));
+      aiArea.append(btn);
+    }
+  };
+
+  draw();
+  if (!verifyState.gemini) {
+    fetch("/api/verify/status").then((r) => r.json()).then((s) => { verifyState.gemini = s; draw(); }).catch(() => {});
+  }
+  if (!verifyState.range) await runVerify(result, false, draw);
+}
+
+async function runVerify(result, ai, draw) {
+  const key = verifyState.key;
+  if (ai) { verifyState.busyKey = key; draw(); }
+  try {
+    const res = await fetch(`/api/verify/${CROP_MODULE}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ features: verifyState.features, result, ai, context: contextPayload() }),
+    });
+    const data = await res.json();
+    if (verifyState.key !== key) return; // inputs changed meanwhile
+    if (!res.ok) throw new Error(data.detail || "verify failed");
+    verifyState.range = data.range_check;
+    verifyState.context = data.context_check || null;
+    if (ai) verifyState.ai = data.ai;
+  } catch (err) {
+    if (ai) verifyState.ai = { ok: false, error: err.message || String(err) };
+  } finally {
+    if (ai && verifyState.busyKey === key) verifyState.busyKey = null;
+    if (verifyState.key === key) draw();
+  }
+}
+
+// ---------------------------------------------------------------- Module 3: field context
+// District, season and soil type. Not model inputs: they are checked against government
+// district-season records and ICAR-IIMR soil guidance (dashboard/context.py).
+const cropContext = { state: "", district: "", season: "", soil_type: "" };
+let contextOptions = null;
+const SEASON_NAMES = { kharif: "Kharif", rabi: "Rabi", zaid: "Zaid" };
+
+function contextPayload() {
+  return Object.values(cropContext).some(Boolean) ? { ...cropContext } : null;
+}
+
+async function buildContextBlock() {
+  const block = el("div", "field span-2 ctx-block");
+  els.formGrid.appendChild(block);
+  if (!contextOptions) {
+    try {
+      const res = await fetch("/api/crop/context-options");
+      if (!res.ok) throw new Error(res.statusText);
+      contextOptions = await res.json();
+    } catch {
+      block.append(el("div", "verify-sub", t("Field context is not available.")));
+      return;
+    }
+  }
+  if (block.isConnected) drawContextBlock(block);
+}
+
+function setContext(key, value) {
+  cropContext[key] = value;
+  if (key === "state") cropContext.district = "";
+  const block = els.formGrid.querySelector(".ctx-block");
+  if (block) drawContextBlock(block);
+  // re-check the shown crop result with the new context
+  if (state.current === CROP_MODULE && verifyState.result && els.resultView.querySelector(".verify-box")) {
+    addVerifyBox(verifyState.result);
+  }
+}
+
+function drawContextBlock(block) {
+  const o = contextOptions;
+  block.replaceChildren();
+  block.append(el("strong", null, t("Field context (optional)")));
+  block.append(el("div", "verify-sub", t("Not used by the model itself. Checked against government district records and ICAR-IIMR soil guidance.")));
+
+  const row = el("div", "ctx-row");
+  const mkSelect = (id, label, values, current, placeholder, onChange, disabled) => {
+    const wrap = el("label", "ctx-field");
+    wrap.append(el("span", null, label));
+    const sel = el("select");
+    sel.id = id;
+    sel.disabled = disabled;
+    sel.append(new Option(placeholder, ""));
+    for (const v of values) sel.append(new Option(v, v, false, v === current));
+    sel.addEventListener("change", () => onChange(sel.value));
+    wrap.append(sel);
+    return wrap;
+  };
+  const districts = o.states[cropContext.state] || [];
+  row.append(mkSelect("ctx_state", t("Your state"), Object.keys(o.states), cropContext.state, t("Select state"), (v) => setContext("state", v), false));
+  row.append(mkSelect("ctx_district", t("District"), districts, cropContext.district,
+    cropContext.state ? t("Select district") : t("Select a state first"), (v) => setContext("district", v), !cropContext.state));
+
+  const seasons = el("div", "ctx-field");
+  seasons.append(el("span", null, t("Season")));
+  const seasonBtns = el("div", "season-btns");
+  seasonBtns.setAttribute("role", "group");
+  for (const s of o.seasons) {
+    const b = el("button", "season-btn", t(SEASON_NAMES[s] || s));
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(cropContext.season === s));
+    b.addEventListener("click", () => setContext("season", cropContext.season === s ? "" : s));
+    seasonBtns.append(b);
+  }
+  seasons.append(seasonBtns);
+  row.append(seasons);
+  block.append(row);
+
+  // soil type: a plain dropdown like state and district, Hindi + English names
+  const soilWrap = el("label", "ctx-field");
+  soilWrap.append(el("span", null, t("Soil type")));
+  const soilSel = el("select");
+  soilSel.id = "ctx_soil";
+  soilSel.append(new Option(t("Select soil type"), ""));
+  for (const [label, names] of Object.entries(o.soils)) {
+    const text = LANG === "hi" ? `${names.hi} (${names.en})` : `${names.en} (${names.hi})`;
+    soilSel.append(new Option(text, label, false, cropContext.soil_type === label));
+  }
+  soilSel.addEventListener("change", () => setContext("soil_type", soilSel.value));
+  soilWrap.append(soilSel);
+  row.insertBefore(soilWrap, seasons);
+}
+
+const REGION_TEXT = {
+  grown_here_this_season: (i) => "✅ " + t("Grown here this season ({n} years on record)", { n: i.years_recorded }),
+  grown_here_any_season: (i) => "✅ " + t("Grown in this district ({n} years on record)", { n: i.years_recorded }),
+  grown_here_other_season: (i) => "⚠️ " + t("Grown here, but in: {list}", { list: i.seasons_here.map((s) => s === "all" ? t("Whole year") : t(SEASON_NAMES[s] || s)).join(", ") }),
+  not_recorded_here: () => "❌ " + t("Not recorded in this district"),
+  no_data_in_state: () => "– " + t("No records for this state"),
+  no_district_data: (i, given) => "– " + (given.district ? t("No district records for this millet") : t("District not given")),
+};
+const SOIL_TEXT = { // [icon, English key]
+  suitable: ["✅", "Suitable soil"],
+  less_suitable: ["⚠️", "Less suitable soil"],
+  not_mentioned: ["–", "Soil not named in guidance"],
+  not_given: ["–", "Soil not given"],
+};
+
+function drawContextCheck(area, result, cc) {
+  area.replaceChildren();
+  if (!cc) return;
+  const table = el("table", "ctx-table");
+  const head = el("tr");
+  for (const h of [t("Millet"), t("Your district and season"), t("Your soil")]) head.append(el("th", null, h));
+  table.append(head);
+  const top = (result.top3 || []).map((r) => r.crop);
+  for (const crop of top) {
+    const i = cc.millets[crop];
+    if (!i) continue;
+    const tr = el("tr");
+    const [icon, soilKey] = SOIL_TEXT[i.soil];
+    tr.append(
+      el("td", null, cropName(result, crop)),
+      el("td", null, REGION_TEXT[i.region](i, cc.given)),
+      el("td", null, `${icon} ${t(soilKey)}`),
+    );
+    table.append(tr);
+  }
+  area.append(table);
+  const p = cc.pick;
+  if (p) {
+    const text = p.reason === "moved"
+      ? t("Considering your field: {crop} (model's own pick: {model})", { crop: cropName(result, p.crop), model: cropName(result, result.crop) })
+      : p.reason === "fits"
+        ? t("The model's pick fits your field records.")
+        : t("No record supports a different millet; the model's pick stays.");
+    area.append(el("div", p.moved ? "ctx-pick moved" : "ctx-pick", "🌾 " + text));
+  }
+  area.append(el("div", "verify-sub", t("Based on government district records 1997–2015 and ICAR-IIMR soil guidance; this check has no measured accuracy.")));
 }
 
 els.sampleBtn.addEventListener("click", () => {
@@ -320,6 +604,7 @@ async function runInference(auto = false) {
       });
       data = await res.json();
       if (!res.ok) throw new Error(data.detail || t("Inference failed"));
+      if (mod.id === CROP_MODULE) verifyState.features = features;
     }
     showResult(data.result, performance.now() - t0, auto);
     saveCurrentInputs();
@@ -387,6 +672,7 @@ function buyOnlineBox(fertilizer) {
 function predictionLabel(result) {
   return (
     result.fertility ||
+    (Array.isArray(result.top3) && result.top3.length ? result.top3.map((r) => r.crop_hi ? `${r.crop} (${r.crop_hi})` : r.crop).join(" · ") : null) ||
     (result.crop && result.crop_hi ? `${result.crop} (${result.crop_hi})` : result.crop) ||
     result.fertilizer ||
     result.disease ||
