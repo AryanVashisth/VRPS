@@ -222,15 +222,23 @@ function diseaseView() {
     btn.disabled = true; btn.textContent = t('working');
     out.replaceChildren(h('p', { class: 'status', text: t('running') }));
     try {
-      const r = await rt.disease(file);
-      if (r.status === 'ok') {
+      const r = await rt.disease(file, { heatmap: true });
+      if (r.status === 'bad_photo') {
+        // the photo cannot be judged: say exactly what to fix, and predict nothing
+        remember('disease', 'retake photo', r.quality.problems.join(', '));
+        out.replaceChildren(resultCard({ tone: 'warn', pic: 'alert', kicker: t('t_disease'),
+          answer: t('photo_bad'), sub: t('photo_bad_sub'),
+          body: [lines(r.quality.problems.map((k) => t(QUALITY_TIP[k]))), qualityTable(r.quality)] }));
+      } else if (r.status === 'ok') {
         remember('disease', r.disease, pct(r.confidence));
         out.replaceChildren(resultCard({ tone: r.disease === 'Healthy' ? 'good' : 'bad', pic: r.disease === 'Healthy' ? 'check' : 'disease',
           kicker: t('t_disease'), answer: label(r.disease), sub: t('disease_conf', { pct: pct(r.confidence) }),
           body: [h('p', { class: 'advice', text: t(`advice_${r.disease}`) }),
+            heatmapBlock(r.heatmap), adviceBlock(r.advice),
             more(t('more_details'), h('h3', { text: t('disease_scores') }),
               bars(Object.entries(r.probabilities).map(([k, p]) => [label(k), p])),
-              kv([['Model', r.model_version]]), h('p', { class: 'fine', text: t('disease_note') }))] }));
+              kv([['Model', r.model_version]]), h('p', { class: 'fine', text: t('disease_note') }),
+              r.quality ? qualityTable(r.quality) : null)] }));
       } else {
         const none = r.status === 'no_millet';
         remember('disease', none ? 'Not millet' : 'uncertain', '');
@@ -251,7 +259,86 @@ function diseaseView() {
         h('label', { class: 'photo-btn' }, icon('camera', { size: 40 }), h('span', { text: t('disease_camera') }), cam),
         h('label', { class: 'photo-btn' }, icon('gallery', { size: 40 }), h('span', { text: t('disease_gallery') }), gal)),
       preview, h('div', { class: 'actions' }, btn), msg),
-    out];
+    out, riskPanel()];
+}
+
+const QUALITY_TIP = { blurred: 'q_blurred', dark: 'q_dark', bright: 'q_bright', glare: 'q_glare_tip', far: 'q_far' };
+
+// The four measurements behind a photo verdict, folded away.
+function qualityTable(q) {
+  const m = q.measurements, l = q.limits;
+  const rows = [['q_sharpness', m.sharpness, `${l.min_sharpness}+`],
+    ['q_brightness', m.brightness, `${l.min_brightness}-${l.max_brightness}`],
+    ['q_glare', m.clipping, `${l.max_clipping} max`],
+    ['q_leaf', m.leaf_share, `${l.min_leaf_share}+`]];
+  return more(t('photo_measures'), h('table', { class: 'mini' },
+    h('thead', {}, h('tr', {}, h('th', {}), h('th', { text: t('q_this') }), h('th', { text: t('q_needed') }))),
+    h('tbody', {}, rows.map(([k, v, lim]) => h('tr', {},
+      h('td', { text: t(k) }), h('td', { class: 'mono', text: String(v) }), h('td', { class: 'mono', text: lim }))))));
+}
+
+// Grad-CAM overlay: the part of the leaf that decided the answer.
+function heatmapBlock(hm) {
+  if (!hm || !hm.url) return null;
+  return h('div', { class: 'heat' },
+    h('h3', { text: t('heat_title') }),
+    h('img', { class: 'heatmap', src: hm.url, alt: t('heat_title') }),
+    h('p', { class: 'fine', text: t('heat_note') }));
+}
+
+// What the disease is and what to do, from TNAU / ICRISAT (artifacts/disease_advice.json).
+function adviceBlock(a) {
+  if (!a) return null;
+  const L = lang() === 'hi' ? 'hi' : 'en';
+  return h('div', { class: 'advice-block' },
+    h('h3', { text: t('adv_what') }),
+    h('p', { text: a[`what_${L}`] }),
+    a[`favours_${L}`] ? h('p', { class: 'fine', text: `${t('adv_favours')}: ${a[`favours_${L}`]}` }) : null,
+    h('h3', { text: t('adv_do') }),
+    lines(a[`do_${L}`] || []),
+    h('p', { class: 'fine warn-text', text: a[`disclaimer_${L}`] || '' }),
+    (a.sources || []).length ? more(t('adv_sources'),
+      h('ul', { class: 'lines' }, a.sources.map((src) => h('li', { text: src.title })))) : null);
+}
+
+// Weather-based risk for the three diseases: no photo needed.
+function riskPanel() {
+  const out = h('div');
+  const btn = h('button', { class: 'btn ghost block', type: 'button', text: t('risk_check') });
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    out.replaceChildren(h('p', { class: 'status', text: t('running') }));
+    try {
+      const hourly = await wx.hourly();
+      if (!hourly) { out.replaceChildren(h('p', { class: 'status err', text: t('risk_need_location') })); return; }
+      const r = await rt.diseaseRisk(hourly);
+      out.replaceChildren(riskCard(r));
+    } catch (err) { out.replaceChildren(errorCard(err)); }
+    finally { btn.disabled = false; }
+  });
+  return h('div', { class: 'sheet' }, h('h2', { class: 'sheet-title', text: t('risk_title') }),
+    h('p', { class: 'fine', text: t('risk_sub') }), h('div', { class: 'actions' }, btn), out);
+}
+
+function riskCard(r) {
+  if (!r || !r.available) return h('p', { class: 'status err', text: t('risk_need_location') });
+  const L = lang() === 'hi' ? 'hi' : 'en';
+  const order = { high: 0, moderate: 1, low: 2 };
+  const list = Object.entries(r.diseases).sort((a, b) => order[a[1].level] - order[b[1].level]);
+  const any = list.some(([, d]) => d.level !== 'low');
+  return h('section', { class: 'result', 'aria-live': 'polite' },
+    h('div', { class: 'result-body' },
+      any ? null : h('p', { class: 'advice', text: t('risk_none') }),
+      h('ul', { class: 'risk-list' }, list.map(([name, d]) => h('li', { class: `risk-${d.level}` },
+        h('span', { class: 'risk-name', text: d[`name_${L}`] || name }),
+        h('span', { class: `risk-pill risk-${d.level}`, text: t(`risk_${d.level}`) }),
+        h('span', { class: 'fine', text: t('risk_days', { n: d.favourable_day_count, total: r.days_in_forecast }) }),
+        h('span', { class: 'fine', text: d[`condition_${L}`] + (d.estimated ? ` (${t('risk_estimated')})` : '') }))))
+      ,
+      any ? h('p', { class: 'advice', text: t('risk_walk') }) : null,
+      h('p', { class: 'fine warn-text', text: r[`disclaimer_${L}`] || '' }),
+      more(t('risk_how'), h('p', { class: 'fine', text: r.rule[`explanation_${L}`] }),
+        h('p', { class: 'fine', text: r.rule[`caveat_${L}`] }))));
 }
 
 // Module 4: fertilizer + where to buy it

@@ -1,0 +1,199 @@
+{
+  "module": "module_05_crop_yield",
+  "version": "4.0.0",
+  "task": "regression",
+  "crop": "Millets: Bajra (pearl millet), Jowar (sorghum), Ragi (finger millet), Small millets",
+  "crops": [
+    "Bajra",
+    "Jowar",
+    "Ragi",
+    "Small millets"
+  ],
+  "seasons_by_crop": {
+    "Bajra": [
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year"
+    ],
+    "Jowar": [
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year"
+    ],
+    "Ragi": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year",
+      "Winter"
+    ],
+    "Small millets": [
+      "Autumn",
+      "Kharif",
+      "Rabi"
+    ]
+  },
+  "states": [
+    "Andhra Pradesh",
+    "Arunachal Pradesh",
+    "Assam",
+    "Bihar",
+    "Chhattisgarh",
+    "Dadra and Nagar Haveli",
+    "Daman and Diu",
+    "Delhi",
+    "Goa",
+    "Gujarat",
+    "Haryana",
+    "Himachal Pradesh",
+    "Jammu and Kashmir",
+    "Jharkhand",
+    "Karnataka",
+    "Kerala",
+    "Ladakh",
+    "Madhya Pradesh",
+    "Maharashtra",
+    "Meghalaya",
+    "Nagaland",
+    "Odisha",
+    "Puducherry",
+    "Punjab",
+    "Rajasthan",
+    "Sikkim",
+    "Tamil Nadu",
+    "Telangana",
+    "The Dadra & Nagar Haveli and Daman and Diu",
+    "Tripura",
+    "Uttar Pradesh",
+    "Uttarakhand",
+    "West Bengal"
+  ],
+  "target": {
+    "name": "Yield_kg_ha",
+    "unit": "kg/ha",
+    "note": "District yield of the chosen millet and season"
+  },
+  "framework": "onnxruntime",
+  "android": {
+    "runtime": "onnxruntime-android",
+    "model_file": "yield_v4.onnx",
+    "history_file": "history_v4.json",
+    "onnx_output": "change from the 5-year average (kg/ha); add avg5 for the yield",
+    "onnx_inputs": [
+      "avg5",
+      "prev_gap",
+      "trend5",
+      "sd5",
+      "log_area",
+      "area_ratio",
+      "rain_ratio",
+      "dry",
+      "wet",
+      "crop_season"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "Crop",
+      "type": "string",
+      "note": "Bajra, Jowar, Ragi or Small millets"
+    },
+    {
+      "name": "Season",
+      "type": "string",
+      "note": "Kharif, Rabi, Summer, ... as DES records it"
+    },
+    {
+      "name": "State",
+      "type": "string"
+    },
+    {
+      "name": "District",
+      "type": "string",
+      "note": "DES district name"
+    },
+    {
+      "name": "Crop_Year",
+      "type": "float",
+      "note": "first year of the agricultural year, e.g. 2023 for 2023-24"
+    },
+    {
+      "name": "Area_ha",
+      "type": "float",
+      "optional": true,
+      "note": "area sown to this crop in the district, ha; blank = last recorded area"
+    },
+    {
+      "name": "Season_Rain_mm",
+      "type": "float",
+      "optional": true,
+      "note": "season rain so far/expected; blank = district normal (forecast at sowing)"
+    }
+  ],
+  "optional_inputs": [
+    "Area_ha",
+    "Season_Rain_mm"
+  ],
+  "feature_order": [
+    "Crop",
+    "Season",
+    "State",
+    "District",
+    "Crop_Year",
+    "Area_ha",
+    "Season_Rain_mm"
+  ],
+  "model_features": {
+    "numeric": [
+      "avg5",
+      "prev_gap",
+      "trend5",
+      "sd5",
+      "log_area",
+      "area_ratio",
+      "rain_ratio",
+      "dry",
+      "wet"
+    ],
+    "categorical": [
+      "crop_season"
+    ],
+    "target": "yield - avg5"
+  },
+  "recommended_policy": "report_model_with_5yr_average",
+  "policy_note": "Show the model value with the district's 5-year average and last year's yield beside it. For Ragi the model is no better than the 5-year average.",
+  "honesty": "v4: millet-only district model (DES 1997-2022 + IMD rain). Test 2019-2022 MAE 250.6 kg/ha vs 5-year average 269.4 and last year 284.7. District averages, not farms; needs 3 of the previous 5 years recorded; seasonal rain adds little.",
+  "metrics_holdout": {
+    "mae": 250.6,
+    "avg5": {
+      "mae": 269.4
+    },
+    "persistence": {
+      "mae": 284.7
+    },
+    "unit": "kg/ha",
+    "test_years": [
+      2019,
+      2022
+    ],
+    "n": 2423
+  },
+  "train": {
+    "algorithm": "HistGradientBoosting [one model, all millets]",
+    "seed": 0,
+    "split": "fit (2002, 2015), validation (2016, 2018), test (2019, 2022)",
+    "shipped_model": "refit on all rows 2002-2022 after evaluation",
+    "rows": 14636,
+    "min_area_ha": 500.0,
+    "sources": [
+      "DES district APY (data.desagri.gov.in)",
+      "IMD 0.25 deg gridded rainfall"
+    ]
+  },
+  "history_last_year": 2022,
+  "onnx_vs_sklearn_max_abs_diff_kg_ha": 0.0001,
+  "created_utc": "2026-12-18T09:38:20Z"
+}

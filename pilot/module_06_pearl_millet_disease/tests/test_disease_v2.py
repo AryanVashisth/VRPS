@@ -13,7 +13,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from infer import NO_MILLET, PearlMilletDiseaseModel  # noqa: E402
+from infer import BAD_PHOTO, NO_MILLET, PearlMilletDiseaseModel  # noqa: E402
 
 HOME = Path.home()
 FIELD = HOME / "Documents/millet_disease_test/dataset"
@@ -31,11 +31,29 @@ class DiseaseV2Tests(unittest.TestCase):
         cls.m = PearlMilletDiseaseModel()
 
     def check_no_millet(self, path):
+        """A non-millet picture must never come back with a disease.
+
+        v2.2 added the photo-quality check, which runs first. A picture that is also
+        too blurred or too small to judge (every CIFAR image is a 32x32 thumbnail, and
+        objects with no leaf-coloured area fail the "leaf fills the frame" rule) is
+        answered as "retake the photo" instead of "not millet". Both answers are safe
+        and neither invents a disease, so that is what this asserts; the stricter
+        no_millet verdict is checked below on full-size photos.
+        """
+        r = self.m.predict_from_image(path)
+        self.assertIn(r["status"], ("no_millet", "bad_photo"), (path, r))
+        self.assertIn(r["disease"], (NO_MILLET, BAD_PHOTO))
+        self.assertNotEqual(r.get("millet_detected"), True)
+        self.assertEqual(r["probabilities"], {})  # no fake disease scores
+        self.assertIsNone(r["confidence"])
+
+    def check_strictly_no_millet(self, path):
+        """Full-size photo: the model must give the specific "not a millet leaf" answer."""
         r = self.m.predict_from_image(path)
         self.assertEqual(r["status"], "no_millet", (path, r))
         self.assertEqual(r["disease"], NO_MILLET)
         self.assertFalse(r["millet_detected"])
-        self.assertEqual(r["probabilities"], {})  # no fake disease scores
+        self.assertEqual(r["probabilities"], {})
         self.assertIsNone(r["confidence"])
 
     def test_output_keys_kept_for_dashboard(self):
@@ -64,6 +82,18 @@ class DiseaseV2Tests(unittest.TestCase):
             self.skipTest("negative datasets not present")
         for p in paths:
             self.check_no_millet(p)
+
+    def test_full_size_leaf_photos_of_other_crops_rejected_as_not_millet(self):
+        """Other crops' leaves, at camera resolution, get the specific not-millet answer."""
+        paths = [first(EXT / "plantvillage/raw/color/Tomato___healthy/*"),
+                 first(EXT / "plantvillage/raw/color/Grape___healthy/*"),      # never seen in training
+                 first(EXT / "plantvillage/raw/color/Potato___healthy/*"),
+                 first(EXT / "plantvillage/raw/color/Soybean___healthy/*")]
+        paths = [p for p in paths if p]
+        if not paths:
+            self.skipTest("PlantVillage not present")
+        for p in paths:
+            self.check_strictly_no_millet(p)
 
     def test_blank_and_noise_images_rejected(self):
         d = tempfile.mkdtemp()

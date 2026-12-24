@@ -761,3 +761,117 @@ The explanation on the dashboard says why, e.g. "Equally suitable as Barnyard mi
 **Files:** `src/milletiq.py` (`optimum_offset`, ranking key, explanation line), `tests/test_millet.py` (new test). History recomputed (18 proso, 3 pearl). Backup: `backup/v1.5.0_before_converted_mgkg_2026-12-06/milletiq.py.before_centrality` and `prediction_history.before_centrality.db`.
 
 **Tests:** 18 module tests, 49 dashboard tests and the frontend check passed.
+
+## 15. Crop yield: Bajra district model replaces the all-crop model (14 Dec 2026)
+
+**Before (v1):** one Random Forest for 55 crops at state level (year, area, rainfall, crop, season, state). Bajra MAE 0.67 t/ha on 85 test rows.
+
+**Now (v2):** a Bajra (pearl millet) model at district level, from the RI-01 "Yield Prediction" project: district, year, area and **last year's yield**, trained on the ICRISAT district data (260 districts, 1967-2017).
+
+| Test | v1 | v2 method | Last year's yield alone |
+|---|---|---|---|
+| v1's own table, 83 Bajra rows (t/ha) | 0.670 | 0.580 (Extra Trees), 0.664 (RF) | 0.335 |
+| Same, without 3 rows of ~17 t/ha | 0.473 | 0.341 (RF) | 0.272 |
+| District table, 2,001 rows 2007-2017 (kg/ha) | 503.7 (v1-style, no last-year input) | **311.2** (shipped) | 313.7 |
+
+**What you see on the dashboard (Crop yield page):** fields District, Crop_Year, Area_ha, Previous_Yield_kg_ha (sample: Jaipur 2018). The answer is in kg/ha, with "last year ... kg/ha" underneath. A district that is not in the data still gets an estimate, marked "district not in training data".
+
+**Honest note:** last year's yield does most of the work. The model is only slightly better than simply repeating last year on average, though it makes fewer large errors. That is why both are shown.
+
+**Files:** new `src/train.py`, `src/infer.py` (same `CropYieldModel.predict_one` call), `src/compare_v1_v2.py`, `artifacts/yield_v2.onnx` (0.46 MB), `artifacts/schema.json`, `artifacts/manifest.json`, `results/metrics.json`, `results/model_comparison_v2.csv`, `results/v1_vs_v2_comparison.json`, `data/raw/bajra_district_icrisat.csv`, `tests/test_yield_v2.py` (7 tests). Legacy v1: `src/train_v1.py`, `src/infer_v1.py`, `artifacts/yield_v1.onnx`, `artifacts/schema_v1.json`, `results/v1/`. Dashboard: `app.py` (sample input), `static/app.js` (District is a text field, unit and last-year line, honesty note).
+
+**Backup:** `backup/v1.6.0_before_yield_v2_2026-12-14/` (whole Module 5, `app.py`, `app.js`).
+
+**Tests:** 7 yield tests, 49 dashboard tests and the frontend check passed; checked through the running dashboard (Jaipur 2018 -> 1,362 kg/ha, last year 1,454).
+
+## 16. Disease page: photo check, heatmap, sourced advice and a weather warning (16 Dec 2026)
+
+The disease model is unchanged (Module 6 v2.1.0). Four things were added around it, because the model's answer alone was not enough to act on.
+
+**1. The photo is checked before the model runs.** Four measurements on the same 224x224 the model sees: sharpness (variance of the 4-neighbour Laplacian), brightness (mean grey), clipping (share of pixels >= 250, for glare) and leaf share (share of leaf-coloured pixels, for "too far away"). A photo that fails gets one instruction ("Hold the phone still and tap the leaf to focus") instead of a disease name. Limits are the 1st/99th percentile of the 11,532 millet training photos taken **per source**, keeping the most permissive value: pooled percentiles threw out 46% of the PESGL field photos, the ones that look most like a farmer's. The calibrated limits reject 209 of 11,532 training photos (1.8%), PESGL 6 of 177.
+
+Test photos that fail the check were still classified correctly (22/22), so the dataset alone cannot justify the check. The evidence is a degradation study on 120 clean test photos:
+
+| Degradation | Model correct | Check fires | Model says "no millet" |
+|---|---|---|---|
+| none | 120/120 | 0% | 0% |
+| blur radius 4 px | 101/120 | 57% | 7% |
+| blur radius 8 px | 66/120 | 99% | 43% |
+| brightness x0.15 | 84/120 | 100% | 23% |
+| brightness x0.1 | 49/120 | 100% | 40% |
+| leaf shrunk to 0.5 | 4/120 | 100% | 97% |
+
+A distant leaf is the dangerous case: accuracy collapses and the model calls it "no millet" 97% of the time, which a farmer would read as "my crop is fine". So a "far" photo is always sent back. For the other problems a confident "not millet" (p >= 0.9) is still allowed through, because 82% of non-millet objects that fail the check are confidently rejected, against 2.9% of blurred real leaves and 0% of dark ones.
+
+**2. "Where the model looked".** A Grad-CAM heatmap is drawn over the photo. The network global-average-pools before its head, so the gradient of a logit with respect to a feature map is identical at every spatial position and can be written in closed form (`d logit_c / d a_k = sum_j head.W[c,j] * hardswish'(z_j) * embed.W[j,k]`); the weights come from the ONNX file via a small cache, `artifacts/cam_weights.npz`, so there is no PyTorch, no autograd and no `onnx` package. If the heatmap cannot be drawn, the diagnosis and advice are still returned. (Fixed 17 Dec 2026: the first version read the weights with the `onnx` package, which the dashboard's environment does not have, and every photo failed with "No module named onnx". `tests/test_disease_endpoint.py` now posts real photos.) The model file gained a third output, `features` (1,960,7,7), by renaming an existing tensor; logits and the embedding are bit-identical afterwards (max difference 0.0).
+
+Whether the model reads the leaf was measured on 300 millet and 100 not-millet test photos. The outer ring is 44% of the area, so evenly spread attention would put 0.44 of the heat there; millet photos average 0.309. Blast is the most focused (top 10% of pixels hold 0.386 of the heat) and Healthy the most diffuse (0.178), which fits, since Healthy has no lesion to look at. Not-millet photos have a similar border share (0.322) but a much flatter peak (0.209).
+
+**3. Advice after the answer.** What the disease is, what favours it and what to do, with every treatment line attributed: the TNAU Agritech cumbu disease pages, the TNAU forecast for December 2026, the TNAU north-east monsoon alert of 28 October 2026, and ICRISAT Information Bulletin 89 (Thakur, Sharma & Rao 2011). Nothing is written from memory. The page lists the sources and asks the farmer to confirm doses with the local KVK.
+
+**4. Disease risk from the weather, no photo needed.** A new button counts the forecast hours that fall inside each disease's published weather window (downy mildew 85-90% RH with 20-30 C, blast above 90% RH with 25-30 C, rust nights below 20 C with dew, approximated by RH >= 90% following Sentelhas et al. 2008, *Agric. For. Meteorol.* 148:392-400), all quoted verbatim with their section references. A day counts as favourable at 6 or more such hours; 3 or more such days is "high", 1-2 "moderate", 0 "low". **Those two cut-offs are this project's reading, not the sources'**, and the page says so. The result always says the weather suits the disease, never that the disease is present.
+
+**Files:** new `module_06_pearl_millet_disease/src/quality.py`, `src/heatmap.py`, `src/risk.py`, `src/calibrate_quality.py`, `src/heatmap_study.py`, `artifacts/quality.json`, `artifacts/disease_advice.json`, `artifacts/disease_risk.json`, `results/quality.json`, `results/heatmap_study.json`, `results/heatmap_examples.png`, `tests/test_quality_heatmap_risk.py`. Changed: `src/infer.py` (`check_quality`, `explain`, `advice()`, `save_heatmap()`), `artifacts/disease_v2.onnx` (third output), `tests/test_disease_v2.py`. Dashboard: `app.py` (heatmap files served from a random 32-hex name, only 40 kept; `GET /api/disease/risk`), `static/app.js`, `static/index.html`, `static/styles.css`.
+
+**Tests:** 33 Module 6 tests (including the closed-form Grad-CAM against a numerical gradient) and 52 dashboard tests passed. Checked through the running dashboard: a photo returned a heatmap URL and advice with 4 sources, the heatmap was served as a PNG, a path-traversal request for `app.py` returned 404, and `/api/disease/risk` returned a 7-day table for the saved location.
+
+## 17. Crop yield: millet-only district model (v4) replaces the Bajra model (18 Dec 2026)
+
+**Before (v2):** Bajra only, ICRISAT district data to 2017. The user typed district, year, area and last year's yield. On its test it was barely better than simply repeating last year (MAE 311 vs 314 kg/ha).
+
+**Now (v4):** one model for **Bajra, Jowar, Ragi and Small millets**, trained on the government's district crop statistics (DES portal, 1997-98 to 2022-23, downloaded by `src/fetch_des_millets.py`) with IMD 0.25 degree gridded rainfall. It predicts the change from the district's 5-year average. Chosen on 2016-2018 among 8 candidates (Ridge, Huber, HistGradientBoosting, Extra Trees; one model for all millets or one per crop), then scored once on 2019-2022:
+
+| Test 2019-2022 (2,423 district-seasons) | MAE kg/ha |
+| --- | --- |
+| v4 HistGradientBoosting, one model for all millets | **250.6** |
+| 5-year district average | 269.4 |
+| Last year's yield | 284.7 |
+
+Bootstrap over districts: v4 minus 5-year average -18.8 kg/ha (95% CI -23.5 to -14.1). By crop (v4 / 5-year average): Bajra 271 / 292, Jowar 295 / 323, Ragi 193 / 195, Small millets 160 / 169.
+
+**What you see on the dashboard (Crop yield page):** fields Crop, Season, State, District (with suggestions from the model's records), Crop_Year, and optional Area_ha and Season_Rain_mm (sample: Bajra Kharif, Jaipur, 2023). Blank area = last recorded area; blank rain = normal rain (a forecast at sowing). The answer is in kg/ha with "5-yr average ... · last recorded ... (2022-23)" underneath; warnings (records end in 2022-23, small area, Ragi no better than the average) appear below it. Metrics row: MAE, 5-yr average MAE, Last-year MAE. A misspelt district gets "Did you mean ...".
+
+**Honest note:** the gain over the 5-year average is real but modest (about 7%), and none for Ragi. Seasonal rain totals add almost nothing. District averages, not farms.
+
+**Files:** module `src/train.py` (now v4), `src/infer.py` (now v4, same `CropYieldModel.predict_one` call), new `src/features_v4.py`, `src/fetch_des_millets.py`, `src/build_dataset_millets.py`, `artifacts/yield_v4.onnx`, `artifacts/history_v4.json`, `artifacts/schema.json`, `artifacts/manifest.json`, `results/metrics.json`, `results/v4/`, `data/raw/des_millets_district.csv`, `data/raw/des_district_coords*.csv`, `data/raw/imd_season_rain.csv`, `data/processed/millets_district_v4.csv`, `tests/test_yield_v4.py` (11 tests). Legacy v2: `src/train_v2.py`, `src/infer_v2.py`, `artifacts/schema_v2.json`, `artifacts/manifest_v2.json`, `results/v2/metrics.json`. Dashboard: `app.py` (v4 sample, `GET /api/yield/options`), `static/app.js` (suggestion lists, optional fields, result line, metrics labels, warnings). Android app: `vrps_app/scripts/build_assets.py` now reads `schema_v2.json`, so the app keeps yield v2 until its screen is changed.
+
+**Backup:** `backup/before_yield_v4_2026-12-18/` (`app.py`, `app.js`, `index.html`, the v2 module files, `build_assets.py`).
+
+**Tests:** 18 yield tests (11 v4, 7 legacy v2/v1), 52 dashboard tests and the frontend check passed. `tests/test_live_moisture.py` fails to import (`MOIST_ID` is no longer in `live.py` since its 17 Dec edit); unrelated to this change. Checked through the running dashboard: Jaipur Bajra Kharif 2023 -> 1,950 kg/ha (5-yr average 1,852, 2022-23 1,778); with 250 mm rain (46% of normal) -> 1,703 kg/ha; "Tumakuru" -> "Did you mean: Tumkur?".
+
+**Follow-up fixes (18 Dec 2026, same day):**
+- The "disease risk from the weather" box showed on every module page. Its CSS (`.risk-row { display: flex }`, from entry 16) overrode the `hidden` attribute; `styles.css` now has `.risk-row[hidden] { display: none; }`, so it appears only on the disease detection page.
+- Crop and Season on the yield page are now dropdowns: "Bajra (pearl millet)", "Jowar (sorghum)", "Ragi (finger millet)", "Small millets (kodo, kutki, foxtail ...)", and the seasons recorded for the chosen millet. Before, Crop was a text box pre-filled with Bajra, so the page looked Bajra-only.
+- The yield answer showed the crop name instead of the yield (the v4 result has a `crop` field, which the result view picked first); it now shows e.g. "756 kg/ha". Yield metrics read "250.6 kg/ha" instead of "250.6000".
+- Checked on the running dashboard with a scripted page (jsdom): risk box hidden on Crop yield and Soil fertility, shown on disease detection; Jowar Rabi, Solapur 2023 -> 756 kg/ha (5-yr average 685, 2022-23 778).
+- Browsers kept showing the old page after updates (no cache lifetime on `/`, `app.js`, `styles.css`, so they reused stale copies, and the risk box still appeared everywhere). `app.py` now sends `Cache-Control: no-cache` for the page and `/static/` files (the browser revalidates by ETag: a cheap 304 when unchanged), and `app.js` also hides the risk box with an inline style outside the disease page.
+- `live.py` was restored to its committed version: an uncommitted 17 Dec edit had removed `MOIST_ID` and the live soil-moisture code that `app.py` still uses, so every `/api/live/inputs/...` call failed with an ImportError. The removed edit is kept in `backup/before_yield_v4_2026-12-18/dashboard/live_uncommitted_2026-12-17.py`. 55 dashboard tests pass (including `test_live_moisture.py`).
+- Gappy yield records no longer end in an error. Where a millet is barely grown (e.g. Jowar Kharif in Ghaziabad: 1-40 ha, no records 2014-2016), the model's "3 of the previous 5 years" rule fails; `infer.py` now falls back to the average of the latest recorded years within 10 years (up to 5), marked `method: "recent-average fallback"` and shown as "recent average of N recorded years (model not used)". Fewer than 3 records in 10 years still gives an error, now with the latest recorded years and a hint. Ghaziabad Jowar Kharif 2018 -> 835 kg/ha (2010-2013, 2017). 21 yield tests pass.
+
+
+## 18. Crop yield v5: any year, missing years kept as gaps, "insufficient data" instead of errors (18 Dec 2026)
+
+**Why:** v4 needed 3 of the 5 years before the chosen year to be recorded, and for years after 2022-23 it reused the last records as if they were last year. Government records have gaps (e.g. Ghaziabad Jowar has no rows for 2014-2016 because DES does not publish them), so many districts gave an error, and future years such as 2028 or 2030 were not really forecast. Its fixed cut at 6,000 kg/ha also dropped genuine records (Guntur Rabi Jowar, 6-8 t/ha).
+
+**Now (v5):**
+- **Data checks** (`src/data_v5.py`): every DES row is kept and flagged: `ok`, `small_area` (<10 ha), `missing_production` (kept as missing, never 0) or `implausible` (23 rows: far above the district's own history with no same-year support from a neighbouring district, or above 12,000 kg/ha). 67 recorded zero yields stay zero. No duplicates; similar district names were checked and are different districts. Audit: `results/v5/data_audit.json`.
+- **Model** (`src/train.py`, `src/features_v5.py`): one pooled multi-horizon model for all four millets. From the records up to an origin year it predicts 1-15 years ahead, using what is actually recorded (number of records, gap, recent level, trend, state context, area, rain as % of normal). Missing years are never filled. Chosen on validation (origin 2005, targets 2006-2011) among Extra Trees, Random Forest, XGBoost, HistGradientBoosting and Ridge, then tested on rolling origins 2007/2011/2014/2018 with targets 2012-2022:
+
+| Test (36,160 predictions) | MAE kg/ha | R² | WAPE % |
+| --- | --- | --- | --- |
+| v5 Extra Trees | **357.0** | **0.556** | **27.9** |
+| Recent mean (last 5 records) | 367.8 | 0.528 | 28.8 |
+| Last usable record | 386.5 | 0.464 | 30.2 |
+| Historical mean | 397.5 | 0.466 | 31.1 |
+| Historical linear trend | 469.9 | 0.086 | 36.8 |
+
+- **Cases:** A good district records, B incomplete, C 1-2 records, D no usable district record so the state series is used (labelled "state-level evidence"; production needs an area you enter), E nothing usable in the state either, so "Insufficient data" and no number.
+- **Dashboard yield page** (same layout): the answer box, messages, a history chart (DES records as green points joined only between consecutive years, unused rows hollow red, "×" where production is not published, the estimate as an orange diamond with its 80% range in a shaded "beyond DES records" area), and a table: predicted yield, production (yield × area and where the area came from), crop and season, historical average, last record with year, difference, data available, forecast horizon, evidence case, rain, typical error for that case and horizon, and the DES record when the year is inside the records. Metrics row: MAE, Recent-mean MAE, Last-record MAE. The sample is now Jaipur Bajra Kharif 2028. `app.py` keeps one loaded yield model (the v5 ONNX is 42 MB) instead of loading it per request.
+
+**Honest note:** the overall gain over the recent mean is small (about 3%). For Jowar, Ragi and series with only 1-2 records the recent mean, shown beside the estimate, did slightly better. Long-range values follow the 1997-2022 pattern of rising yields. Known rain barely helps (356.1 vs 357.0).
+
+**Files:** module `src/data_v5.py`, `src/features_v5.py`, `src/train.py` (v5), `src/infer.py` (v5, same `CropYieldModel.predict_one`), `tests/test_yield_v5.py`, `artifacts/yield_v5.onnx`, `artifacts/history_v5.json`, `artifacts/schema.json`, `artifacts/manifest.json`, `results/metrics.json`, `results/v5/`, `data/processed/millets_district_v5.csv`. v4 moved to `src/train_v4.py`, `src/infer_v4.py`, `artifacts/schema_v4.json`, `artifacts/manifest_v4.json`, `results/v4/summary_metrics.json`. Dashboard: `app.py`, `static/app.js`, `static/styles.css`.
+
+**Backup:** `backup/before_yield_v5_2026-12-18/`.
+
+**Tests:** 63 yield tests (v5, v4, v2/v1), 55 dashboard tests and the frontend check pass. Checked on the running dashboard: Jaipur Bajra 2028 -> 2,063 kg/ha (case A), Ghaziabad Jowar Kharif 2018 -> 1,014 (case B, gaps listed), Krishna Bajra 2030 -> 2,255 (case D, state-level), Ghaziabad Ragi Rabi 2029 -> Insufficient data (case E), Solapur Jowar Rabi 2040 -> 1,214 (beyond the tested 15 years, warning, no error figure).

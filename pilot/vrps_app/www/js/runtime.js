@@ -2,7 +2,9 @@
 // before use, and runs the six pilot modules on the device. Nothing here talks to a server.
 import * as ort from '../vendor/ort/ort.wasm.min.mjs';
 import { MilletIQ } from './engine/milletiq.js';
-import { toTensorData, decide } from './engine/disease.js';
+import { toTensorData, decide, pilResizeBilinear, BAD_PHOTO } from './engine/disease.js';
+import * as qc from './engine/quality.js';
+import * as camlib from './engine/cam.js';
 
 ort.env.wasm.numThreads = 1;          // no SharedArrayBuffer / worker threads needed
 ort.env.wasm.proxy = false;
@@ -165,6 +167,7 @@ export async function milletiq(values) {
 
 // ---- Module 6: leaf disease ------------------------------------------------------------------
 let centroids = null;
+let camWeights = null;
 const MAX_SIDE = 4096;   // very large photos are scaled down first to protect phone memory
 
 // Some Android WebViews cannot decode a picker File directly with createImageBitmap,
@@ -185,10 +188,12 @@ async function decodeImage(file) {
   }
 }
 
-export async function disease(file) {
+// heatmap: true also returns a PNG data URL showing where the model looked.
+export async function disease(file, { heatmap = false } = {}) {
   if (!file || !/^image\//.test(file.type)) throw new Error('Choose a photo (JPEG or PNG)');
   if (file.size > 30 * 1024 * 1024) throw new Error('Photo is larger than 30 MB');
-  const cfg = (await config()).disease;
+  const conf = await config();
+  const cfg = conf.disease;
   if (!centroids) centroids = new Float32Array(await verified('models/disease_centroids.f32'));
   const bmp = await decodeImage(file);
   const scale = Math.min(1, MAX_SIDE / Math.max(bmp.width, bmp.height));
@@ -198,10 +203,40 @@ export async function disease(file) {
   ctx.drawImage(bmp, 0, 0, w, h);
   if (bmp.close) bmp.close(); else if (bmp.src) URL.revokeObjectURL(bmp.src);
   const rgba = ctx.getImageData(0, 0, w, h).data;
-  const x = toTensorData(rgba, w, h, cfg, 4);
+
+  // the 224x224 pixels the model sees: used for the model, the quality check and the overlay
+  const [outH, outW] = cfg.preprocess.resize;
+  const small = pilResizeBilinear(rgba, w, h, outW, outH, 4);
+  const quality = qc.check(qc.measure(small, outW, outH, 3), conf.disease_quality.limits);
+
+  const x = toTensorData(small, outW, outH, cfg, 3);
   const s = await session('disease');
-  const o = await s.run({ image: new ort.Tensor('float32', x, [1, 3, 224, 224]) });
-  return decide(Array.from(o.logits.data), Array.from(o.embedding.data), centroids, cfg);
+  const names = ['logits', 'embedding'];
+  if (heatmap && s.outputNames.includes('features')) names.push('features');
+  const o = await s.run({ image: new ort.Tensor('float32', x, [1, 3, outH, outW]) }, names);
+  const out = decide(Array.from(o.logits.data), Array.from(o.embedding.data), centroids, cfg, quality);
+
+  if (out.status === 'ok') {
+    const entry = (conf.disease_advice.diseases || {})[out.disease];
+    if (entry) {
+      const byId = Object.fromEntries((conf.disease_advice.sources || []).map((src) => [src.id, src]));
+      out.advice = { ...entry, sources: (entry.sources || []).map((i) => byId[i]).filter(Boolean),
+        disclaimer_en: conf.disease_advice.disclaimer_en, disclaimer_hi: conf.disease_advice.disclaimer_hi };
+    }
+  }
+  if (heatmap && o.features && out.status === 'ok') {
+    if (!camWeights) camWeights = camlib.parseWeights(await verified('models/cam_weights.f32'));
+    const map = camlib.cam(o.features.data, out.disease_id, camWeights);
+    out.heatmap = { url: camlib.overlayDataUrl(small, outW, outH, 3, map),
+                    border_share: Math.round(camlib.borderShare(map) * 1e4) / 1e4 };
+  }
+  return out;
+}
+
+// Weather-based risk for the three diseases. Needs the hourly forecast, no photo.
+export async function diseaseRisk(hourly) {
+  const { assess } = await import('./engine/risk.js');
+  return assess(hourly, (await config()).disease_risk);
 }
 
 // Warm the runtime in the background so the first prediction is quick.

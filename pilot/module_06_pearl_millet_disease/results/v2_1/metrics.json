@@ -1,0 +1,390 @@
+{
+  "test_raw_argmax": {
+    "accuracy": 0.9971219836174452,
+    "macro_f1": 0.9953487615262709,
+    "report": {
+      "Healthy": {
+        "precision": 0.9863013698630136,
+        "recall": 1.0,
+        "f1-score": 0.993103448275862,
+        "support": 360.0
+      },
+      "Rust": {
+        "precision": 0.9970457902511078,
+        "recall": 0.9911894273127754,
+        "f1-score": 0.9941089837997055,
+        "support": 681.0
+      },
+      "Blast": {
+        "precision": 0.9956236323851203,
+        "recall": 0.9978070175438597,
+        "f1-score": 0.9967141292442497,
+        "support": 456.0
+      },
+      "Downy mildew": {
+        "precision": 0.9882352941176471,
+        "recall": 1.0,
+        "f1-score": 0.9940828402366864,
+        "support": 252.0
+      },
+      "Not millet": {
+        "precision": 0.9996380745566413,
+        "recall": 0.9978323699421965,
+        "f1-score": 0.9987344060748509,
+        "support": 2768.0
+      },
+      "accuracy": 0.9971219836174452,
+      "macro avg": {
+        "precision": 0.993368832234706,
+        "recall": 0.9973657629597662,
+        "f1-score": 0.9953487615262709,
+        "support": 4517.0
+      },
+      "weighted avg": {
+        "precision": 0.9971429128115418,
+        "recall": 0.9971219836174452,
+        "f1-score": 0.9971248204642728,
+        "support": 4517.0
+      }
+    },
+    "confusion": [
+      [
+        360,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        675,
+        2,
+        3,
+        1
+      ],
+      [
+        0,
+        1,
+        455,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        252,
+        0
+      ],
+      [
+        5,
+        1,
+        0,
+        0,
+        2762
+      ]
+    ]
+  },
+  "test_with_gate": {
+    "confusion_rows_true_cols_pred": [
+      [
+        360,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        675,
+        2,
+        3,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        455,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        251,
+        1,
+        0
+      ],
+      [
+        5,
+        1,
+        0,
+        0,
+        2762,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "labels": [
+      "Healthy",
+      "Rust",
+      "Blast",
+      "Downy mildew",
+      "Not millet",
+      "Uncertain"
+    ],
+    "millet_images": 1749,
+    "millet_correct": 1741,
+    "millet_rejected_as_not_millet": 3,
+    "millet_uncertain": 0,
+    "not_millet_images": 2768,
+    "not_millet_rejected": 2762,
+    "per_source_correct": {
+      "Blast | field": "435/436",
+      "Blast | pesgl": "20/20",
+      "Downy mildew | pesgl": "8/9",
+      "Downy mildew | roboflow": "243/243",
+      "Healthy | field": "134/134",
+      "Healthy | pesgl": "8/8",
+      "Healthy | roboflow": "218/218",
+      "Not millet | cifar:airplane": "64/64",
+      "Not millet | cifar:automobile": "65/65",
+      "Not millet | cifar:bird": "63/63",
+      "Not millet | cifar:cat": "59/59",
+      "Not millet | cifar:deer": "73/73",
+      "Not millet | cifar:dog": "61/61",
+      "Not millet | cifar:frog": "60/60",
+      "Not millet | cifar:horse": "53/53",
+      "Not millet | cifar:ship": "49/49",
+      "Not millet | cifar:truck": "53/53",
+      "Not millet | imagenette:n01440764": "208/208",
+      "Not millet | imagenette:n02102040": "202/202",
+      "Not millet | imagenette:n02979186": "218/218",
+      "Not millet | imagenette:n03000684": "172/172",
+      "Not millet | imagenette:n03394916": "209/209",
+      "Not millet | imagenette:n03417042": "213/213",
+      "Not millet | imagenette:n03425413": "206/206",
+      "Not millet | imagenette:n03888257": "177/177",
+      "Not millet | plantvillage:Apple___healthy": "91/91",
+      "Not millet | plantvillage:Corn_(maize)___Common_rust_": "83/84",
+      "Not millet | plantvillage:Corn_(maize)___healthy": "86/91",
+      "Not millet | plantvillage:Potato___healthy": "25/25",
+      "Not millet | plantvillage:Soybean___healthy": "82/82",
+      "Not millet | plantvillage:Tomato___Late_blight": "85/85",
+      "Not millet | plantvillage:Tomato___healthy": "105/105",
+      "Rust | field": "305/308",
+      "Rust | roboflow": "370/373"
+    }
+  },
+  "unseen_objects_rejected": {
+    "imagenette:n03028079": "1350/1350",
+    "imagenette:n03445777": "1350/1350",
+    "plantvillage:Grape___healthy": "423/423"
+  },
+  "unseen_objects_wrongly_called_millet": {},
+  "extra_photos": [
+    {
+      "photo": "PESGL_DRECRO_1.jpg",
+      "what": "Exserohilum leaf spot (no class)",
+      "model_says": "Blast",
+      "similarity": 0.458
+    },
+    {
+      "photo": "PESGL_DRECRO_2.jpg",
+      "what": "Exserohilum leaf spot (no class)",
+      "model_says": "Not millet",
+      "similarity": 0.255
+    },
+    {
+      "photo": "PESGL_DRECRO_3.jpg",
+      "what": "Exserohilum leaf spot (no class)",
+      "model_says": "Not millet",
+      "similarity": 0.29
+    },
+    {
+      "photo": "PESGL_DRECRO_4.jpg",
+      "what": "Exserohilum leaf spot (no class)",
+      "model_says": "Blast",
+      "similarity": 0.337
+    },
+    {
+      "photo": "PESGL_DRECRO_5.jpg",
+      "what": "Exserohilum leaf spot (no class)",
+      "model_says": "Not millet",
+      "similarity": 0.282
+    },
+    {
+      "photo": "PESGL_DRECRO_6.jpg",
+      "what": "Exserohilum leaf spot (no class)",
+      "model_says": "Not millet",
+      "similarity": 0.182
+    },
+    {
+      "photo": "PESGL_DRECRO_7.jpg",
+      "what": "Exserohilum leaf spot (no class)",
+      "model_says": "Not millet",
+      "similarity": 0.303
+    },
+    {
+      "photo": "PESGL_DRECRO_8.jpg",
+      "what": "Exserohilum leaf spot (no class)",
+      "model_says": "Blast",
+      "similarity": 0.44
+    },
+    {
+      "photo": "PESGL_DRECRO_9.jpg",
+      "what": "Exserohilum leaf spot (no class)",
+      "model_says": "Blast",
+      "similarity": 0.431
+    },
+    {
+      "photo": "exserohilum_rostratum__PESGL_DRECRO_1.jpg",
+      "what": "demo",
+      "model_says": "Blast",
+      "similarity": 0.458
+    },
+    {
+      "photo": "exserohilum_rostratum__PESGL_DRECRO_2.jpg",
+      "what": "demo",
+      "model_says": "Not millet",
+      "similarity": 0.255
+    },
+    {
+      "photo": "healthy__PESGL_1.jpg",
+      "what": "demo",
+      "model_says": "Healthy",
+      "similarity": 0.411
+    },
+    {
+      "photo": "healthy__PESGL_10.jpg",
+      "what": "demo",
+      "model_says": "Healthy",
+      "similarity": 0.424
+    },
+    {
+      "photo": "sclerospora_graminicola__PESGL_SCLPGR_1.jpg",
+      "what": "demo",
+      "model_says": "Downy mildew",
+      "similarity": 0.356
+    },
+    {
+      "photo": "sclerospora_graminicola__PESGL_SCLPGR_10.jpg",
+      "what": "demo",
+      "model_says": "Downy mildew",
+      "similarity": 0.321
+    }
+  ],
+  "gate_threshold_study_val": {
+    "0.2": {
+      "val_millet_rejected": {
+        "field": "0/885",
+        "pesgl": "0/25",
+        "roboflow": "1/827"
+      },
+      "val_not_millet_rejected": "2763/2767"
+    },
+    "0.25": {
+      "val_millet_rejected": {
+        "field": "0/885",
+        "pesgl": "0/25",
+        "roboflow": "1/827"
+      },
+      "val_not_millet_rejected": "2763/2767"
+    },
+    "0.3": {
+      "val_millet_rejected": {
+        "field": "0/885",
+        "pesgl": "0/25",
+        "roboflow": "1/827"
+      },
+      "val_not_millet_rejected": "2763/2767"
+    },
+    "0.307": {
+      "val_millet_rejected": {
+        "field": "0/885",
+        "pesgl": "1/25",
+        "roboflow": "1/827"
+      },
+      "val_not_millet_rejected": "2763/2767"
+    },
+    "0.35": {
+      "val_millet_rejected": {
+        "field": "1/885",
+        "pesgl": "4/25",
+        "roboflow": "3/827"
+      },
+      "val_not_millet_rejected": "2764/2767"
+    },
+    "0.4": {
+      "val_millet_rejected": {
+        "field": "1/885",
+        "pesgl": "5/25",
+        "roboflow": "6/827"
+      },
+      "val_not_millet_rejected": "2764/2767"
+    },
+    "0.45": {
+      "val_millet_rejected": {
+        "field": "10/885",
+        "pesgl": "24/25",
+        "roboflow": "12/827"
+      },
+      "val_not_millet_rejected": "2764/2767"
+    }
+  },
+  "version": "2.1.0",
+  "mode": "final",
+  "epochs": 3,
+  "best_val_macro_f1": 0.9951859551608295,
+  "gate": {
+    "p_not_millet": 0.5,
+    "min_similarity": 0.30661773681640625,
+    "min_confidence": 0.5,
+    "min_similarity_rule": "lowest per-source 1st percentile of validation millet similarity",
+    "min_similarity_per_source_p1": {
+      "field": 0.44116294384002686,
+      "pesgl": 0.30661773681640625,
+      "roboflow": 0.4149235188961029
+    }
+  },
+  "split_counts": {
+    "train": {
+      "Not millet": 12911,
+      "Rust": 3145,
+      "Blast": 2118,
+      "Healthy": 1651,
+      "Downy mildew": 1132
+    },
+    "val": {
+      "Not millet": 2767,
+      "Rust": 681,
+      "Blast": 458,
+      "Healthy": 358,
+      "Downy mildew": 240
+    },
+    "test": {
+      "Not millet": 2768,
+      "Rust": 681,
+      "Blast": 456,
+      "Healthy": 360,
+      "Downy mildew": 252
+    }
+  },
+  "unseen_categories_held_out": [
+    "imagenette:n03028079",
+    "imagenette:n03445777",
+    "imagenette:n03888605",
+    "plantvillage:Grape___healthy"
+  ]
+}

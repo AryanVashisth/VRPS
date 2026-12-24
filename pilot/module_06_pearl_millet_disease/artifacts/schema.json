@@ -1,6 +1,6 @@
 {
   "module": "module_06_pearl_millet_disease",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "task": "image_classification_with_rejection",
   "framework": "onnxruntime",
   "input": "image (JPG/PNG upload)",
@@ -47,7 +47,8 @@
     "sources": [
       "Roboflow pearl millet v1 (CC BY 4.0): Healthy, Rust, Downy mildew",
       "local field dataset ~/Documents/millet_disease_test: Rust, Blast, Healthy",
-      "negatives: Imagenette, CIFAR-10, PlantVillage (tomato, maize, potato, apple, soybean)"
+      "negatives: Imagenette, CIFAR-10, PlantVillage (tomato, maize, potato, apple, soybean)",
+      "PESGL (Zenodo 10.5281/zenodo.17086194, CC BY 4.0): Healthy, Blast (Pyricularia sp.), Downy mildew (green-ear photos); near-duplicates grouped"
     ],
     "backbone": "torchvision mobilenet_v3_large IMAGENET1K_V2, fine-tuned",
     "epochs": 3,

@@ -1,0 +1,12 @@
+{
+  "yield_v2.onnx": "8d600c8fdcbae34b9b63d10856bc21821c42240c5978bd6d38c1f0abd222c780",
+  "schema.json": "101db82655be0668a9cb1917788ec244508f15d6467ab2c4ba130ea4ef94eb14",
+  "dataset": "data/raw/bajra_district_icrisat.csv",
+  "dataset_rows_used": 9979,
+  "model_bytes": 460689,
+  "sklearn": "1.9.1",
+  "legacy_v1": {
+    "yield_v1.onnx": "8e7e375bed9bc8cbe954d5617e4bca38a1655c626efd99ca2296ccff615ab36a",
+    "schema_v1.json": "d79e4318ec0d5091c966cc6f9fe1569a4f800133cfd24f8f570fa4c0d8e42552"
+  }
+}

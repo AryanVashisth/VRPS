@@ -1,0 +1,131 @@
+{
+  "ablation_test_mae_kg_ha": {
+    "All four inputs (v2)": {
+      "mae": 311.2,
+      "rmse": 468.9
+    },
+    "Without last year's yield": {
+      "mae": 432.1,
+      "rmse": 603.6
+    },
+    "Without district": {
+      "mae": 315.9,
+      "rmse": 474.8
+    },
+    "Without area": {
+      "mae": 314.7,
+      "rmse": 471.9
+    },
+    "Without year": {
+      "mae": 392.3,
+      "rmse": 572.1
+    },
+    "Last year's yield only": {
+      "mae": 377.0,
+      "rmse": 563.0
+    },
+    "Persistence (no model)": {
+      "mae": 313.7,
+      "rmse": 527.8
+    }
+  },
+  "by_test_year": {
+    "2007": {
+      "n": 187,
+      "model_mae": 253.6,
+      "persistence_mae": 275.0,
+      "mean_yield": 1120.4
+    },
+    "2008": {
+      "n": 180,
+      "model_mae": 222.0,
+      "persistence_mae": 225.3,
+      "mean_yield": 1158.8
+    },
+    "2009": {
+      "n": 180,
+      "model_mae": 248.0,
+      "persistence_mae": 266.9,
+      "mean_yield": 1031.4
+    },
+    "2010": {
+      "n": 184,
+      "model_mae": 307.6,
+      "persistence_mae": 363.9,
+      "mean_yield": 1221.5
+    },
+    "2011": {
+      "n": 183,
+      "model_mae": 277.4,
+      "persistence_mae": 236.7,
+      "mean_yield": 1313.3
+    },
+    "2012": {
+      "n": 189,
+      "model_mae": 370.4,
+      "persistence_mae": 375.7,
+      "mean_yield": 1266.5
+    },
+    "2013": {
+      "n": 190,
+      "model_mae": 324.2,
+      "persistence_mae": 336.7,
+      "mean_yield": 1282.5
+    },
+    "2014": {
+      "n": 182,
+      "model_mae": 354.0,
+      "persistence_mae": 333.1,
+      "mean_yield": 1379.0
+    },
+    "2015": {
+      "n": 169,
+      "model_mae": 310.2,
+      "persistence_mae": 261.2,
+      "mean_yield": 1239.2
+    },
+    "2016": {
+      "n": 170,
+      "model_mae": 396.6,
+      "persistence_mae": 378.9,
+      "mean_yield": 1358.1
+    },
+    "2017": {
+      "n": 187,
+      "model_mae": 361.1,
+      "persistence_mae": 391.7,
+      "mean_yield": 1379.7
+    }
+  },
+  "years_model_better": "7 of 11",
+  "by_yield_level": {
+    "Lowest 25%": {
+      "n": 501,
+      "yield_range": "0-739",
+      "model_mae": 239.4,
+      "persistence_mae": 242.7
+    },
+    "25-50%": {
+      "n": 500,
+      "yield_range": "739-1107",
+      "model_mae": 210.5,
+      "persistence_mae": 246.1
+    },
+    "50-75%": {
+      "n": 500,
+      "yield_range": "1107-1718",
+      "model_mae": 253.0,
+      "persistence_mae": 323.2
+    },
+    "Highest 25%": {
+      "n": 500,
+      "yield_range": "1719-10000",
+      "model_mae": 542.3,
+      "persistence_mae": 443.0
+    }
+  },
+  "share_of_rows_off_by_more_than_500_kg_ha": {
+    "model": 0.2039,
+    "persistence": 0.2054
+  }
+}

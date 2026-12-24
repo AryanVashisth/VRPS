@@ -1,0 +1,115 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-12-16",
+  "disclaimer_en": "Advice from published TNAU and ICRISAT material, for guidance only. Confirm the disease, the product and the dose with your local KVK or agriculture officer before spraying. Follow the label on the pack and its waiting period.",
+  "disclaimer_hi": "यह सलाह TNAU और ICRISAT की प्रकाशित सामग्री से है, केवल मार्गदर्शन के लिए। छिड़काव से पहले रोग, दवा और मात्रा अपने KVK या कृषि अधिकारी से पक्की कर लें। पैक पर लिखे निर्देश और प्रतीक्षा अवधि का पालन करें।",
+  "sources": [
+    {
+      "id": "tnau_cumbu",
+      "title": "TNAU Agritech Portal: Crop Protection, Cumbu (pearl millet) diseases",
+      "url": "https://agritech.tnau.ac.in/crop_protection/cumbu_disease/cumbu_1.html",
+      "note": "Downy mildew on cumbu_1, rust on cumbu_3. Read 16 Dec 2026."
+    },
+    {
+      "id": "tnau_dec2026",
+      "title": "TNAU Centre for Plant Protection Studies: Pest and Disease Forecast for December 2026",
+      "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2026/PDSR%20Dec%2026.pdf",
+      "note": "Cumbu section: downy mildew and blast sprays for the rabi crop. Read 16 Dec 2026."
+    },
+    {
+      "id": "tnau_ne_monsoon",
+      "title": "TNAU: Pest and Disease Alert, North East Monsoon (28 Oct 2026)",
+      "url": "https://agritech.tnau.ac.in/ta/pdf/NE%20monsoon%20alert.docx%2028.10.26%20(1).pdf",
+      "note": "Cumbu section: resistant hybrids, roguing, rust spray. Read 16 Dec 2026."
+    },
+    {
+      "id": "icrisat_ib89",
+      "title": "Thakur RP, Sharma R, Rao VP (2011). Screening Techniques for Pearl Millet Diseases. Information Bulletin No. 89. ICRISAT, Patancheru",
+      "url": "https://oar.icrisat.org/5527/",
+      "note": "Epidemiology sections: the weather conditions that favour each disease."
+    }
+  ],
+  "diseases": {
+    "Healthy": {
+      "name_en": "Healthy",
+      "name_hi": "स्वस्थ",
+      "what_en": "No disease was found on this leaf.",
+      "what_hi": "इस पत्ती पर कोई रोग नहीं मिला।",
+      "do_en": [
+        "No spray is needed for disease on this leaf.",
+        "Keep checking the field every week, especially after rain or cloudy days.",
+        "Check a few more plants in different parts of the field before deciding the whole crop is clean."
+      ],
+      "do_hi": [
+        "इस पत्ती के रोग के लिए किसी छिड़काव की जरूरत नहीं है।",
+        "खेत की जाँच हर हफ्ते करते रहें, खासकर बारिश या बादल वाले दिनों के बाद।",
+        "पूरे खेत को ठीक मानने से पहले खेत के अलग-अलग हिस्सों में कुछ और पौधे देख लें।"
+      ],
+      "sources": []
+    },
+    "Rust": {
+      "name_en": "Rust",
+      "name_hi": "रतुआ (रस्ट)",
+      "pathogen": "Puccinia substriata var. penicillariae",
+      "what_en": "Small reddish-brown to orange raised spots (pustules) on the leaves. In a bad attack the leaves dry from the tip downwards. It matters most when it comes before flowering, and it lowers both grain and fodder quality.",
+      "what_hi": "पत्तियों पर छोटे लाल-भूरे या नारंगी उभरे हुए दाने। ज्यादा फैलने पर पत्तियाँ सिरे से सूखने लगती हैं। फूल आने से पहले आने पर सबसे ज्यादा नुकसान होता है, और दाने व चारे दोनों की गुणवत्ता घटती है।",
+      "favours_en": "Clear, cool nights below 20 °C with heavy dew in the morning. In India it is worse in the post-rainy (January to April) crop, when nights are 15-20 °C and days 25-34 °C.",
+      "favours_hi": "साफ, ठंडी रातें (20 °C से कम) और सुबह भारी ओस। भारत में यह पछेती (जनवरी से अप्रैल) फसल में ज्यादा होता है, जब रातें 15-20 °C और दिन 25-34 °C के होते हैं।",
+      "do_en": [
+        "Act early. Once it reaches the top leaves the grain does not fill properly.",
+        "TNAU: at the first symptoms spray mancozeb 75% WP at 1 kg per hectare, and repeat after 10 days if needed.",
+        "TNAU also lists wettable sulphur at 2500 g per hectare as an alternative.",
+        "Remove volunteer millet plants and crop stubble nearby: the rust carries over on them."
+      ],
+      "do_hi": [
+        "जल्दी कदम उठाएँ। ऊपर की पत्तियों तक पहुँचने पर दाना ठीक से नहीं भरता।",
+        "TNAU: पहले लक्षण दिखते ही मैंकोजेब 75% WP 1 किलो प्रति हेक्टेयर छिड़कें, और जरूरत हो तो 10 दिन बाद दोहराएँ।",
+        "TNAU एक विकल्प के रूप में वेटेबल सल्फर 2500 ग्राम प्रति हेक्टेयर भी बताता है।",
+        "आसपास उगे अपने आप के बाजरा पौधे और फसल अवशेष हटाएँ: रतुआ इन्हीं पर बचा रहता है।"
+      ],
+      "sources": ["tnau_cumbu", "tnau_ne_monsoon", "icrisat_ib89"]
+    },
+    "Blast": {
+      "name_en": "Blast (Pyricularia leaf spot)",
+      "name_hi": "ब्लास्ट (पायरीकुलेरिया पत्ती धब्बा)",
+      "pathogen": "Pyricularia grisea (Magnaporthe grisea)",
+      "what_en": "Greyish, water-soaked spots on the leaves that grow into larger lesions and can join together. It has become a serious disease of dual-purpose (grain and fodder) hybrids in India.",
+      "what_hi": "पत्तियों पर भूरे-सलेटी, पानी भरे जैसे धब्बे जो बड़े होकर आपस में मिल जाते हैं। भारत में यह दोहरे उपयोग (दाना और चारा) वाले संकर बाजरा का गंभीर रोग बन गया है।",
+      "favours_en": "Humidity above 90% with temperature of 25-30 °C. It gets worse in humid weather and where the crop stands very dense.",
+      "favours_hi": "90% से ज्यादा नमी और 25-30 °C तापमान। उमस वाले मौसम में और जहाँ फसल बहुत घनी हो, वहाँ यह ज्यादा बढ़ता है।",
+      "do_en": [
+        "TNAU (December 2026 advisory): if blast symptoms are seen, spray carbendazim 50% WP at 500 g per hectare, and repeat 15 days later if needed.",
+        "Avoid a very dense crop. Space the rows so air moves through and the leaves dry.",
+        "Plough in or remove the stubble after harvest: the spores survive on it to the next crop."
+      ],
+      "do_hi": [
+        "TNAU (दिसंबर 2026 सलाह): ब्लास्ट के लक्षण दिखें तो कार्बेन्डाजिम 50% WP 500 ग्राम प्रति हेक्टेयर छिड़कें, और जरूरत हो तो 15 दिन बाद दोहराएँ।",
+        "फसल बहुत घनी न रखें। कतारों में दूरी रखें ताकि हवा चले और पत्तियाँ सूखें।",
+        "कटाई के बाद ठूँठ जोत दें या हटा दें: बीजाणु उसी पर अगली फसल तक बचे रहते हैं।"
+      ],
+      "sources": ["tnau_dec2026", "icrisat_ib89"]
+    },
+    "Downy mildew": {
+      "name_en": "Downy mildew (green ear)",
+      "name_hi": "मृदुरोमिल आसिता / डाउनी मिल्ड्यू (हरी बाली)",
+      "pathogen": "Sclerospora graminicola",
+      "what_en": "Yellowing that starts on the lower leaves and moves upward, with a white growth on the underside of the leaf, best seen in the morning. Badly infected plants stay small and the earhead can turn into a leafy 'green ear' with no grain. This is the most damaging pearl millet disease in India.",
+      "what_hi": "नीचे की पत्तियों से शुरू होकर ऊपर बढ़ता पीलापन, और पत्ती की निचली सतह पर सफेद रोएँदार परत, जो सुबह सबसे साफ दिखती है। ज्यादा ग्रस्त पौधे छोटे रह जाते हैं और बाली पत्तियों जैसी 'हरी बाली' बन जाती है जिसमें दाना नहीं होता। भारत में यह बाजरा का सबसे नुकसानदेह रोग है।",
+      "favours_en": "Relative humidity of 85-90% with temperature of 20-30 °C. The first infection happens at the seedling stage from oospores in the soil, and under good conditions one cycle from spore to spore takes about 7 days.",
+      "favours_hi": "85-90% सापेक्ष आर्द्रता और 20-30 °C तापमान। पहला संक्रमण अंकुर अवस्था में मिट्टी के ऊस्पोर से होता है, और अनुकूल मौसम में बीजाणु से बीजाणु तक का एक चक्र लगभग 7 दिन का होता है।",
+      "do_en": [
+        "Pull out and destroy infected plants up to 45 days after sowing (TNAU). Do not leave them at the field edge.",
+        "TNAU (December 2026 advisory, rabi crop): spray metalaxyl 4% + mancozeb 64% WP at 500 g per hectare, or mancozeb 75% WP at 1 kg per hectare, when symptoms are first noticed.",
+        "Use a resistant variety or hybrid next season. TNAU lists CO 7, WCC 75, CO(Cu)9, TNAU Cumbu Hybrid CO 9, and in its 2026 alert CO 10 and COH 10.",
+        "Do not keep seed from an infected field."
+      ],
+      "do_hi": [
+        "बुवाई के 45 दिन तक रोगग्रस्त पौधे उखाड़कर नष्ट करें (TNAU)। उन्हें खेत की मेड़ पर न छोड़ें।",
+        "TNAU (दिसंबर 2026 सलाह, रबी फसल): लक्षण पहली बार दिखते ही मेटालैक्सिल 4% + मैंकोजेब 64% WP 500 ग्राम प्रति हेक्टेयर, या मैंकोजेब 75% WP 1 किलो प्रति हेक्टेयर छिड़कें।",
+        "अगले मौसम में रोग-रोधी किस्म या संकर लगाएँ। TNAU ने CO 7, WCC 75, CO(Cu)9, TNAU कुम्बू हाइब्रिड CO 9, और अपनी 2026 चेतावनी में CO 10 और COH 10 बताए हैं।",
+        "रोगग्रस्त खेत का बीज अगली बार न रखें।"
+      ],
+      "sources": ["tnau_cumbu", "tnau_dec2026", "tnau_ne_monsoon", "icrisat_ib89"]
+    }
+  }
+}

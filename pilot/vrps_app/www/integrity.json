@@ -1,18 +1,22 @@
 {
  "data/config.json": {
-  "sha256": "eb97c7440f0375a07b6a067f12ee32287f85a8428e46d3a682128af787de6eaf",
-  "bytes": 24448
+  "sha256": "746de709a545f433982f2019e7f009316a28d28cf90a30ef1fb3d4266f7072f6",
+  "bytes": 47534
  },
  "data/milletiq.json": {
   "sha256": "80ebdf73a8bc1a45f66ff3339cbd9cf600a36491425e3d183dc8d0158b0051c4",
   "bytes": 19872
  },
+ "models/cam_weights.f32": {
+  "sha256": "3e5143011d3cc18a409fd6738e0673079a857a4450b3c9b62b22c6b616a55aa1",
+  "bytes": 4945920
+ },
  "models/disease.onnx": {
-  "sha256": "6e1f8d30af23a11a6ad5ab2d169c2e8974c1010f2c0e82c5fcb8dfb8ec494aa2",
-  "bytes": 16824131
+  "sha256": "efde5d9e294383f690f8bb5f0cc4b6f309288448666cdc51dcd424cf0e45bacf",
+  "bytes": 16824079
  },
  "models/disease_centroids.f32": {
-  "sha256": "3cf704a1c503ac603e9b5262b36b8250adfd12fcc04b9096ce6a1785ecedb0d4",
+  "sha256": "12d8ff10674565df19c5013fa6b3f74bfde6cecb1cc8f9fdfb390d064bcf8069",
   "bytes": 20480
  },
  "models/fertilizer.onnx": {

@@ -1,0 +1,137 @@
+{
+  "model_version": "2.0.0",
+  "mae": 311.24,
+  "bajra_mae": 311.24,
+  "unit": "kg/ha",
+  "metrics_holdout": {
+    "mae": 311.24,
+    "persistence": {
+      "mae": 313.7
+    },
+    "unit": "kg/ha"
+  },
+  "data": {
+    "rows_in_file": 10246,
+    "zero_yield_rows_kept": 300,
+    "rows_with_previous_year": 9979,
+    "districts": 260,
+    "years": [
+      1967,
+      2017
+    ]
+  },
+  "split": {
+    "train_rows": 7978,
+    "test_rows": 2001,
+    "test_years": [
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+    ],
+    "validation_years": [
+      1999,
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006
+    ]
+  },
+  "validation_for_model_choice": {
+    "Random Forest": {
+      "n": 1556,
+      "mae": 266.1,
+      "median_ae": 204.45,
+      "rmse": 358.44,
+      "r2": 0.466
+    },
+    "Extra Trees": {
+      "n": 1556,
+      "mae": 260.41,
+      "median_ae": 202.44,
+      "rmse": 348.77,
+      "r2": 0.4945
+    },
+    "Gradient Boosting": {
+      "n": 1556,
+      "mae": 254.37,
+      "median_ae": 184.42,
+      "rmse": 344.94,
+      "r2": 0.5055
+    }
+  },
+  "chosen_model": "Gradient Boosting",
+  "test": {
+    "Random Forest": {
+      "n": 2001,
+      "mae": 325.52,
+      "median_ae": 229.68,
+      "rmse": 484.75,
+      "r2": 0.4978
+    },
+    "Extra Trees": {
+      "n": 2001,
+      "mae": 329.13,
+      "median_ae": 228.37,
+      "rmse": 488.55,
+      "r2": 0.4899
+    },
+    "Gradient Boosting": {
+      "n": 2001,
+      "mae": 311.24,
+      "median_ae": 210.66,
+      "rmse": 468.92,
+      "r2": 0.5301
+    },
+    "Persistence (previous year)": {
+      "n": 2001,
+      "mae": 313.7,
+      "median_ae": 188.1,
+      "rmse": 527.83,
+      "r2": 0.4046
+    },
+    "District mean": {
+      "n": 2001,
+      "mae": 582.46,
+      "median_ae": 492.15,
+      "rmse": 764.31,
+      "r2": -0.2484
+    },
+    "v1-style RF (no previous year)": {
+      "n": 2001,
+      "mae": 503.66,
+      "median_ae": 381.32,
+      "rmse": 684.2,
+      "r2": -0.0004
+    }
+  },
+  "chosen_vs_persistence": {
+    "model_closer_share": 0.4638,
+    "persistence_closer_share": 0.5362,
+    "consecutive_year_rows": {
+      "n": 1886,
+      "mae": 307.24,
+      "median_ae": 211.18,
+      "rmse": 463.71,
+      "r2": 0.5453
+    },
+    "consecutive_year_rows_persistence": {
+      "n": 1886,
+      "mae": 306.16,
+      "median_ae": 187.19,
+      "rmse": 520.97,
+      "r2": 0.4261
+    }
+  },
+  "onnx_vs_sklearn_max_abs_diff_kg_ha": 0.0005
+}

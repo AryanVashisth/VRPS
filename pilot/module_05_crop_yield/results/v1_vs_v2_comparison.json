@@ -1,0 +1,161 @@
+{
+ "test_A_pilot_data": {
+  "bajra_test_rows_all": 85,
+  "bajra_test_rows_with_prev_year": 83,
+  "train_rows_with_prev_year": 408,
+  "v1_pilot_rf_all_85_rows": {
+   "n": 85,
+   "mae": 0.6675,
+   "median_ae": 0.4238,
+   "rmse": 1.3529,
+   "r2": 0.8055
+  },
+  "v1_pilot_rf": {
+   "n": 83,
+   "mae": 0.6698,
+   "median_ae": 0.4238,
+   "rmse": 1.3653,
+   "r2": 0.8059
+  },
+  "persistence_prev_year": {
+   "n": 83,
+   "mae": 0.3347,
+   "median_ae": 0.1392,
+   "rmse": 0.733,
+   "r2": 0.9441
+  },
+  "candidate_Random Forest": {
+   "n": 83,
+   "mae": 0.6643,
+   "median_ae": 0.1983,
+   "rmse": 1.864,
+   "r2": 0.6382
+  },
+  "candidate_Extra Trees": {
+   "n": 83,
+   "mae": 0.58,
+   "median_ae": 0.1841,
+   "rmse": 1.5845,
+   "r2": 0.7386
+  },
+  "candidate_Gradient Boosting": {
+   "n": 83,
+   "mae": 1.9099,
+   "median_ae": 0.7794,
+   "rmse": 3.5078,
+   "r2": -0.2813
+  },
+  "rows_yield_le_10": 80,
+  "v1_pilot_rf_yield_le_10": {
+   "n": 80,
+   "mae": 0.4731,
+   "median_ae": 0.4073,
+   "rmse": 0.6588,
+   "r2": 0.4063
+  },
+  "persistence_yield_le_10": {
+   "n": 80,
+   "mae": 0.2721,
+   "median_ae": 0.129,
+   "rmse": 0.439,
+   "r2": 0.7364
+  },
+  "candidate_Random Forest_yield_le_10": {
+   "n": 80,
+   "mae": 0.3407,
+   "median_ae": 0.1783,
+   "rmse": 0.4977,
+   "r2": 0.6611
+  },
+  "outlier_rows": [
+   {
+    "State": "Chhattisgarh",
+    "Season": "Whole Year",
+    "Crop_Year": 2017,
+    "Yield": 17.08227273
+   },
+   {
+    "State": "Chhattisgarh",
+    "Season": "Whole Year",
+    "Crop_Year": 2018,
+    "Yield": 17.50217391
+   },
+   {
+    "State": "Chhattisgarh",
+    "Season": "Whole Year",
+    "Crop_Year": 2019,
+    "Yield": 17.71173913
+   }
+  ]
+ },
+ "test_B_candidate_data": {
+  "bajra_rows": 10246,
+  "zero_yield_rows": 300,
+  "usable_rows": 9979,
+  "districts": 260,
+  "train_rows": 7978,
+  "test_rows": 2001,
+  "test_years": [
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017
+  ],
+  "test_prev_gap_gt1_years": 115,
+  "persistence_prev_year": {
+   "n": 2001,
+   "mae": 313.697,
+   "median_ae": 188.1,
+   "rmse": 527.8306,
+   "r2": 0.4046
+  },
+  "district_mean_baseline": {
+   "n": 2001,
+   "mae": 582.4644,
+   "median_ae": 492.152,
+   "rmse": 764.3122,
+   "r2": -0.2484
+  },
+  "candidate_Random Forest": {
+   "n": 2001,
+   "mae": 325.7055,
+   "median_ae": 229.3814,
+   "rmse": 485.0217,
+   "r2": 0.4973
+  },
+  "candidate_Extra Trees": {
+   "n": 2001,
+   "mae": 327.8048,
+   "median_ae": 229.5107,
+   "rmse": 487.4267,
+   "r2": 0.4923
+  },
+  "candidate_Gradient Boosting": {
+   "n": 2001,
+   "mae": 311.2408,
+   "median_ae": 210.6574,
+   "rmse": 468.9151,
+   "r2": 0.5301
+  },
+  "v1_style_rf_no_prev_year": {
+   "n": 2001,
+   "mae": 503.5849,
+   "median_ae": 381.3237,
+   "rmse": 684.142,
+   "r2": -0.0003
+  },
+  "validation_mae_for_model_choice": {
+   "Random Forest": 265.97,
+   "Extra Trees": 260.52,
+   "Gradient Boosting": 254.37
+  },
+  "chosen_on_validation": "Gradient Boosting"
+ }
+}

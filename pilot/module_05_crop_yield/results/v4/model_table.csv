@@ -1,0 +1,13 @@
+model,validation_mae,test_n,test_mae,test_median_ae,test_rmse,test_r2,test_mae_pct_of_mean
+"HistGradientBoosting [one model, all millets] at sowing (normal rain)",,2423,247.6,164.7,378.4,0.78,17.4
+"HistGradientBoosting [one model, all millets]",312.9,2423,250.6,162.3,382.6,0.775,17.6
+"Extra Trees [one model, all millets]",314.5,2423,253.1,163.8,381.4,0.776,17.8
+Extra Trees [one model per crop],316.3,2423,254.2,167.7,381.1,0.776,17.9
+"Huber (linear, robust) [one model, all millets]",313.7,2423,254.7,165.5,381.4,0.776,17.9
+"Huber (linear, robust) [one model per crop]",315.5,2423,254.8,172.8,380.2,0.777,17.9
+"Ridge (linear) [one model, all millets]",315.8,2423,259.3,175.9,383.0,0.774,18.3
+HistGradientBoosting [one model per crop],314.8,2423,259.5,172.0,388.8,0.767,18.3
+Ridge (linear) [one model per crop],317.6,2423,259.7,181.3,382.3,0.775,18.3
+5-year average,320.1,2423,269.4,178.6,403.6,0.749,19.0
+Last year's yield,374.6,2423,284.7,179.9,440.5,0.701,20.1
+District mean (all earlier years),371.1,2423,363.4,272.6,505.2,0.607,25.6

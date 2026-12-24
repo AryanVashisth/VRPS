@@ -1,0 +1,346 @@
+{
+  "photos_measured": 11532,
+  "percentiles_used": {
+    "low": 1.0,
+    "high": 99.0
+  },
+  "rule": "per-source percentile, most permissive kept",
+  "per_source_percentiles": {
+    "field": {
+      "n": 5869,
+      "sharpness_p1": 48.14,
+      "brightness_p1": 73.35,
+      "brightness_p99": 167.58,
+      "clipping_p99": 0.0198,
+      "leaf_share_p1": 0.636
+    },
+    "pesgl": {
+      "n": 177,
+      "sharpness_p1": 13.8,
+      "brightness_p1": 91.73,
+      "brightness_p99": 163.38,
+      "clipping_p99": 0.1505,
+      "leaf_share_p1": 0.301
+    },
+    "roboflow": {
+      "n": 5486,
+      "sharpness_p1": 59.59,
+      "brightness_p1": 74.42,
+      "brightness_p99": 174.74,
+      "clipping_p99": 0.0442,
+      "leaf_share_p1": 0.4329
+    }
+  },
+  "limits": {
+    "min_sharpness": 13.8,
+    "min_brightness": 73.35,
+    "max_brightness": 174.74,
+    "max_clipping": 0.1505,
+    "min_leaf_share": 0.301
+  },
+  "training_photos_rejected_by_rule": {
+    "blurred": "2/11532 (0.0%)",
+    "dark": "109/11532 (0.9%)",
+    "bright": "80/11532 (0.7%)",
+    "glare": "23/11532 (0.2%)",
+    "far": "12/11532 (0.1%)"
+  },
+  "training_photos_rejected_by_any_rule": "209/11532",
+  "rejected_per_source": {
+    "field": "84/5869",
+    "pesgl": "6/177",
+    "roboflow": "119/5486"
+  },
+  "distribution": {
+    "sharpness": {
+      "0": 13.78,
+      "1": 48.6434,
+      "5": 87.5855,
+      "25": 162.67,
+      "50": 230.675,
+      "75": 325.095,
+      "95": 679.7455,
+      "99": 1246.9353,
+      "100": 5939.07
+    },
+    "brightness": {
+      "0": 36.79,
+      "1": 73.9296,
+      "5": 93.26,
+      "25": 111.42,
+      "50": 124.74,
+      "75": 137.8725,
+      "95": 158.5745,
+      "99": 172.2666,
+      "100": 206.84
+    },
+    "clipping": {
+      "0": 0.0,
+      "1": 0.0,
+      "5": 0.0,
+      "25": 0.0,
+      "50": 0.0,
+      "75": 0.0005,
+      "95": 0.0131,
+      "99": 0.0437,
+      "100": 0.2707
+    },
+    "leaf_share": {
+      "0": 0.148,
+      "1": 0.5277,
+      "5": 0.6977,
+      "25": 0.8619,
+      "50": 0.9367,
+      "75": 0.965,
+      "95": 0.996,
+      "99": 0.9998,
+      "100": 1.0
+    }
+  },
+  "synthetic_bad_photos": {
+    "original": {
+      "ok": true,
+      "problems": [],
+      "measurements": {
+        "sharpness": 636.16,
+        "brightness": 121.42,
+        "clipping": 0.0039,
+        "leaf_share": 0.9199
+      }
+    },
+    "blurred": {
+      "ok": false,
+      "problems": [
+        "blurred"
+      ],
+      "measurements": {
+        "sharpness": 9.43,
+        "brightness": 121.27,
+        "clipping": 0.0,
+        "leaf_share": 0.9428
+      }
+    },
+    "dark": {
+      "ok": false,
+      "problems": [
+        "dark",
+        "far"
+      ],
+      "measurements": {
+        "sharpness": 16.04,
+        "brightness": 17.76,
+        "clipping": 0.0,
+        "leaf_share": 0.0001
+      }
+    },
+    "bright": {
+      "ok": false,
+      "problems": [
+        "bright",
+        "glare"
+      ],
+      "measurements": {
+        "sharpness": 1009.35,
+        "brightness": 221.37,
+        "clipping": 0.7406,
+        "leaf_share": 0.5454
+      }
+    },
+    "far_away": {
+      "ok": false,
+      "problems": [
+        "far"
+      ],
+      "measurements": {
+        "sharpness": 76.83,
+        "brightness": 120.89,
+        "clipping": 0.0,
+        "leaf_share": 0.0269
+      }
+    }
+  },
+  "model_accuracy_by_quality": {
+    "pass": {
+      "correct": 1719,
+      "photos": 1727,
+      "accuracy": 0.9954
+    },
+    "fail": {
+      "correct": 22,
+      "photos": 22,
+      "accuracy": 1.0
+    },
+    "by_problem": {
+      "blurred": {
+        "correct": 2,
+        "photos": 2,
+        "accuracy": 1.0
+      },
+      "bright": {
+        "correct": 4,
+        "photos": 4,
+        "accuracy": 1.0
+      },
+      "dark": {
+        "correct": 15,
+        "photos": 15,
+        "accuracy": 1.0
+      },
+      "glare": {
+        "correct": 1,
+        "photos": 1,
+        "accuracy": 1.0
+      }
+    }
+  },
+  "degradation_study": {
+    "photos": 120,
+    "note": "started from test photos that pass the check",
+    "blur_radius_px": [
+      {
+        "value": 0,
+        "photos": 120,
+        "model_correct": 1.0,
+        "quality_check_fired": 0.0,
+        "model_said_no_millet": 0.0
+      },
+      {
+        "value": 1,
+        "photos": 120,
+        "model_correct": 1.0,
+        "quality_check_fired": 0.017,
+        "model_said_no_millet": 0.0
+      },
+      {
+        "value": 2,
+        "photos": 120,
+        "model_correct": 0.992,
+        "quality_check_fired": 0.367,
+        "model_said_no_millet": 0.0
+      },
+      {
+        "value": 3,
+        "photos": 120,
+        "model_correct": 0.933,
+        "quality_check_fired": 0.408,
+        "model_said_no_millet": 0.017
+      },
+      {
+        "value": 4,
+        "photos": 120,
+        "model_correct": 0.842,
+        "quality_check_fired": 0.567,
+        "model_said_no_millet": 0.067
+      },
+      {
+        "value": 6,
+        "photos": 120,
+        "model_correct": 0.625,
+        "quality_check_fired": 0.983,
+        "model_said_no_millet": 0.358
+      },
+      {
+        "value": 8,
+        "photos": 120,
+        "model_correct": 0.55,
+        "quality_check_fired": 0.992,
+        "model_said_no_millet": 0.433
+      }
+    ],
+    "brightness_factor": [
+      {
+        "value": 1.0,
+        "photos": 120,
+        "model_correct": 1.0,
+        "quality_check_fired": 0.0,
+        "model_said_no_millet": 0.0
+      },
+      {
+        "value": 0.6,
+        "photos": 120,
+        "model_correct": 0.992,
+        "quality_check_fired": 0.5,
+        "model_said_no_millet": 0.0
+      },
+      {
+        "value": 0.4,
+        "photos": 120,
+        "model_correct": 1.0,
+        "quality_check_fired": 1.0,
+        "model_said_no_millet": 0.0
+      },
+      {
+        "value": 0.3,
+        "photos": 120,
+        "model_correct": 0.967,
+        "quality_check_fired": 1.0,
+        "model_said_no_millet": 0.008
+      },
+      {
+        "value": 0.2,
+        "photos": 120,
+        "model_correct": 0.875,
+        "quality_check_fired": 1.0,
+        "model_said_no_millet": 0.075
+      },
+      {
+        "value": 0.15,
+        "photos": 120,
+        "model_correct": 0.7,
+        "quality_check_fired": 1.0,
+        "model_said_no_millet": 0.233
+      },
+      {
+        "value": 0.1,
+        "photos": 120,
+        "model_correct": 0.408,
+        "quality_check_fired": 1.0,
+        "model_said_no_millet": 0.4
+      }
+    ],
+    "leaf_shrink_factor": [
+      {
+        "value": 1.0,
+        "photos": 120,
+        "model_correct": 1.0,
+        "quality_check_fired": 0.0,
+        "model_said_no_millet": 0.0
+      },
+      {
+        "value": 0.5,
+        "photos": 120,
+        "model_correct": 0.033,
+        "quality_check_fired": 1.0,
+        "model_said_no_millet": 0.967
+      },
+      {
+        "value": 0.35,
+        "photos": 120,
+        "model_correct": 0.0,
+        "quality_check_fired": 1.0,
+        "model_said_no_millet": 1.0
+      },
+      {
+        "value": 0.25,
+        "photos": 120,
+        "model_correct": 0.0,
+        "quality_check_fired": 1.0,
+        "model_said_no_millet": 1.0
+      },
+      {
+        "value": 0.15,
+        "photos": 120,
+        "model_correct": 0.0,
+        "quality_check_fired": 1.0,
+        "model_said_no_millet": 1.0
+      },
+      {
+        "value": 0.1,
+        "photos": 120,
+        "model_correct": 0.0,
+        "quality_check_fired": 1.0,
+        "model_said_no_millet": 1.0
+      }
+    ]
+  }
+}

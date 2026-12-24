@@ -1,162 +1,396 @@
 {
   "module": "module_05_crop_yield",
-  "version": "1.0.0",
+  "version": "5.0.0",
   "task": "regression",
+  "crop": "Millets: Bajra (pearl millet), Jowar (sorghum), Ragi (finger millet), Small millets",
+  "crops": [
+    "Bajra",
+    "Jowar",
+    "Ragi",
+    "Small millets"
+  ],
+  "seasons_by_crop": {
+    "Bajra": [
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year"
+    ],
+    "Jowar": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year"
+    ],
+    "Ragi": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year",
+      "Winter"
+    ],
+    "Small millets": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year"
+    ]
+  },
   "target": {
-    "name": "Yield",
-    "note": "Recorded yield (Production / Area) in the source table's units"
+    "name": "Yield_kg_ha",
+    "unit": "kg/ha"
   },
   "framework": "onnxruntime",
   "android": {
     "runtime": "onnxruntime-android",
-    "note": "Runs on-device. No network required for inference.",
-    "model_file": "model.onnx",
-    "input_tensor": "float32[1,6]"
+    "model_file": "yield_v5.onnx",
+    "history_file": "history_v5.json",
+    "onnx_inputs": [
+      "h",
+      "n_obs",
+      "gap",
+      "last_y",
+      "mean_k",
+      "sd_k",
+      "last_minus_mean",
+      "trend",
+      "trend_step",
+      "long_mean",
+      "span",
+      "st_mean",
+      "st_trend",
+      "st_n",
+      "st_gap",
+      "rel_level",
+      "log_area",
+      "is_state",
+      "rain_ratio",
+      "dry",
+      "wet",
+      "crop_season"
+    ],
+    "onnx_output": "change from the series' recent mean (kg/ha); add the recent mean for the yield"
   },
+  "inputs": [
+    {
+      "name": "Crop",
+      "type": "string"
+    },
+    {
+      "name": "Season",
+      "type": "string"
+    },
+    {
+      "name": "State",
+      "type": "string"
+    },
+    {
+      "name": "District",
+      "type": "string"
+    },
+    {
+      "name": "Crop_Year",
+      "type": "float",
+      "note": "any year from 1998; years after the records are forecasts"
+    },
+    {
+      "name": "Area_ha",
+      "type": "float",
+      "optional": true,
+      "note": "for total production only; blank = last recorded district area"
+    },
+    {
+      "name": "Season_Rain_mm",
+      "type": "float",
+      "optional": true,
+      "note": "this season's rain if known; blank = normal rain (never invented)"
+    }
+  ],
+  "optional_inputs": [
+    "Area_ha",
+    "Season_Rain_mm"
+  ],
   "feature_order": [
-    "Crop_Year",
-    "Area",
-    "Annual_Rainfall",
-    "Crop_code",
-    "Season_code",
-    "State_code"
-  ],
-  "numeric_features": [
-    "Crop_Year",
-    "Area",
-    "Annual_Rainfall"
-  ],
-  "categorical_features": [
     "Crop",
     "Season",
-    "State"
+    "State",
+    "District",
+    "Crop_Year",
+    "Area_ha",
+    "Season_Rain_mm"
   ],
-  "categorical_encoding": {
-    "type": "integer_codes_outside_onnx",
-    "fit_on": "Crop_Year <= 2016",
-    "unknown_code": -1,
-    "strip_whitespace": true,
-    "maps": {
-      "Crop": {
-        "Arecanut": 0,
-        "Arhar/Tur": 1,
-        "Bajra": 2,
-        "Banana": 3,
-        "Barley": 4,
-        "Black pepper": 5,
-        "Cardamom": 6,
-        "Cashewnut": 7,
-        "Castor seed": 8,
-        "Coconut": 9,
-        "Coriander": 10,
-        "Cotton(lint)": 11,
-        "Cowpea(Lobia)": 12,
-        "Dry chillies": 13,
-        "Garlic": 14,
-        "Ginger": 15,
-        "Gram": 16,
-        "Groundnut": 17,
-        "Guar seed": 18,
-        "Horse-gram": 19,
-        "Jowar": 20,
-        "Jute": 21,
-        "Khesari": 22,
-        "Linseed": 23,
-        "Maize": 24,
-        "Masoor": 25,
-        "Mesta": 26,
-        "Moong(Green Gram)": 27,
-        "Moth": 28,
-        "Niger seed": 29,
-        "Oilseeds total": 30,
-        "Onion": 31,
-        "Other  Rabi pulses": 32,
-        "Other Cereals": 33,
-        "Other Kharif pulses": 34,
-        "Other Summer Pulses": 35,
-        "Peas & beans (Pulses)": 36,
-        "Potato": 37,
-        "Ragi": 38,
-        "Rapeseed &Mustard": 39,
-        "Rice": 40,
-        "Safflower": 41,
-        "Sannhamp": 42,
-        "Sesamum": 43,
-        "Small millets": 44,
-        "Soyabean": 45,
-        "Sugarcane": 46,
-        "Sunflower": 47,
-        "Sweet potato": 48,
-        "Tapioca": 49,
-        "Tobacco": 50,
-        "Turmeric": 51,
-        "Urad": 52,
-        "Wheat": 53,
-        "other oilseeds": 54
-      },
-      "Season": {
-        "Autumn": 0,
-        "Kharif": 1,
-        "Rabi": 2,
-        "Summer": 3,
-        "Whole Year": 4,
-        "Winter": 5
-      },
-      "State": {
-        "Andhra Pradesh": 0,
-        "Arunachal Pradesh": 1,
-        "Assam": 2,
-        "Bihar": 3,
-        "Chhattisgarh": 4,
-        "Delhi": 5,
-        "Goa": 6,
-        "Gujarat": 7,
-        "Haryana": 8,
-        "Himachal Pradesh": 9,
-        "Jammu and Kashmir": 10,
-        "Jharkhand": 11,
-        "Karnataka": 12,
-        "Kerala": 13,
-        "Madhya Pradesh": 14,
-        "Maharashtra": 15,
-        "Manipur": 16,
-        "Meghalaya": 17,
-        "Mizoram": 18,
-        "Nagaland": 19,
-        "Odisha": 20,
-        "Puducherry": 21,
-        "Punjab": 22,
-        "Sikkim": 23,
-        "Tamil Nadu": 24,
-        "Telangana": 25,
-        "Tripura": 26,
-        "Uttar Pradesh": 27,
-        "Uttarakhand": 28,
-        "West Bengal": 29
-      }
+  "model_features": {
+    "numeric": [
+      "h",
+      "n_obs",
+      "gap",
+      "last_y",
+      "mean_k",
+      "sd_k",
+      "last_minus_mean",
+      "trend",
+      "trend_step",
+      "long_mean",
+      "span",
+      "st_mean",
+      "st_trend",
+      "st_n",
+      "st_gap",
+      "rel_level",
+      "log_area",
+      "is_state",
+      "rain_ratio",
+      "dry",
+      "wet"
+    ],
+    "categorical": [
+      "crop_season"
+    ],
+    "target": "yield - recent mean"
+  },
+  "lookback_years": 15,
+  "max_tested_horizon": 15,
+  "data_end_year": 2022,
+  "data_start_year": 1997,
+  "recommended_policy": "show_model_with_recent_mean_and_last_record",
+  "honesty": "v5: pooled multi-horizon model on DES district records 1997-2022 with gaps kept as gaps. Rolling-origin test MAE 357.0 kg/ha vs recent mean 367.8, last record 386.5, historical mean 397.5, trend 469.9. Error grows with horizon; district averages, not farms.",
+  "metrics_holdout": {
+    "mae": 357.0,
+    "recent_mean": {
+      "mae": 367.8
+    },
+    "persistence": {
+      "mae": 386.5
+    },
+    "hist_mean": {
+      "mae": 397.5
+    },
+    "trend": {
+      "mae": 469.9
+    },
+    "r2": 0.556,
+    "wape_pct": 27.9,
+    "n": 36160,
+    "unit": "kg/ha",
+    "note": "rolling-origin test (origins 2007, 2011, 2014, 2018; targets 2012-2022), forecast mode"
+  },
+  "reliability": [
+    {
+      "evidence": "district, 10+ records",
+      "horizon": "1 year",
+      "n": 2477,
+      "mae": 260.2,
+      "median_abs_error": 175.5,
+      "wape_pct": 22.4,
+      "ratio_p10": 0.569,
+      "ratio_p90": 1.334
+    },
+    {
+      "evidence": "district, 10+ records",
+      "horizon": "2-3 years",
+      "n": 4787,
+      "mae": 284.0,
+      "median_abs_error": 197.3,
+      "wape_pct": 23.0,
+      "ratio_p10": 0.609,
+      "ratio_p90": 1.413
+    },
+    {
+      "evidence": "district, 10+ records",
+      "horizon": "4-6 years",
+      "n": 6604,
+      "mae": 329.7,
+      "median_abs_error": 237.2,
+      "wape_pct": 26.6,
+      "ratio_p10": 0.547,
+      "ratio_p90": 1.412
+    },
+    {
+      "evidence": "district, 10+ records",
+      "horizon": "7-10 years",
+      "n": 6785,
+      "mae": 358.0,
+      "median_abs_error": 261.9,
+      "wape_pct": 28.1,
+      "ratio_p10": 0.534,
+      "ratio_p90": 1.424
+    },
+    {
+      "evidence": "district, 10+ records",
+      "horizon": "11-15 years",
+      "n": 3590,
+      "mae": 371.7,
+      "median_abs_error": 282.0,
+      "wape_pct": 27.5,
+      "ratio_p10": 0.583,
+      "ratio_p90": 1.518
+    },
+    {
+      "evidence": "district, 3-9 records",
+      "horizon": "1 year",
+      "n": 756,
+      "mae": 274.6,
+      "median_abs_error": 170.8,
+      "wape_pct": 19.6,
+      "ratio_p10": 0.627,
+      "ratio_p90": 1.331
+    },
+    {
+      "evidence": "district, 3-9 records",
+      "horizon": "2-3 years",
+      "n": 1498,
+      "mae": 410.8,
+      "median_abs_error": 243.2,
+      "wape_pct": 28.8,
+      "ratio_p10": 0.547,
+      "ratio_p90": 1.462
+    },
+    {
+      "evidence": "district, 3-9 records",
+      "horizon": "4-6 years",
+      "n": 2382,
+      "mae": 370.6,
+      "median_abs_error": 224.4,
+      "wape_pct": 28.4,
+      "ratio_p10": 0.566,
+      "ratio_p90": 1.529
+    },
+    {
+      "evidence": "district, 3-9 records",
+      "horizon": "7-10 years",
+      "n": 2571,
+      "mae": 426.8,
+      "median_abs_error": 252.6,
+      "wape_pct": 33.3,
+      "ratio_p10": 0.558,
+      "ratio_p90": 1.793
+    },
+    {
+      "evidence": "district, 3-9 records",
+      "horizon": "11-15 years",
+      "n": 1741,
+      "mae": 429.0,
+      "median_abs_error": 253.1,
+      "wape_pct": 33.9,
+      "ratio_p10": 0.629,
+      "ratio_p90": 1.951
+    },
+    {
+      "evidence": "district, 1-2 records",
+      "horizon": "1 year",
+      "n": 281,
+      "mae": 218.2,
+      "median_abs_error": 135.6,
+      "wape_pct": 20.5,
+      "ratio_p10": 0.695,
+      "ratio_p90": 1.358
+    },
+    {
+      "evidence": "district, 1-2 records",
+      "horizon": "2-3 years",
+      "n": 570,
+      "mae": 475.6,
+      "median_abs_error": 274.9,
+      "wape_pct": 31.6,
+      "ratio_p10": 0.608,
+      "ratio_p90": 1.742
+    },
+    {
+      "evidence": "district, 1-2 records",
+      "horizon": "4-6 years",
+      "n": 756,
+      "mae": 502.1,
+      "median_abs_error": 285.3,
+      "wape_pct": 36.6,
+      "ratio_p10": 0.454,
+      "ratio_p90": 1.703
+    },
+    {
+      "evidence": "district, 1-2 records",
+      "horizon": "7-10 years",
+      "n": 876,
+      "mae": 539.8,
+      "median_abs_error": 317.7,
+      "wape_pct": 39.4,
+      "ratio_p10": 0.47,
+      "ratio_p90": 1.775
+    },
+    {
+      "evidence": "district, 1-2 records",
+      "horizon": "11-15 years",
+      "n": 486,
+      "mae": 475.8,
+      "median_abs_error": 299.0,
+      "wape_pct": 40.3,
+      "ratio_p10": 0.525,
+      "ratio_p90": 1.853
+    },
+    {
+      "evidence": "state evidence only",
+      "horizon": "1 year",
+      "n": 3514,
+      "mae": 340.8,
+      "median_abs_error": 225.6,
+      "wape_pct": 28.3,
+      "ratio_p10": 0.501,
+      "ratio_p90": 1.407
+    },
+    {
+      "evidence": "state evidence only",
+      "horizon": "2-3 years",
+      "n": 6855,
+      "mae": 397.8,
+      "median_abs_error": 257.8,
+      "wape_pct": 30.7,
+      "ratio_p10": 0.53,
+      "ratio_p90": 1.525
+    },
+    {
+      "evidence": "state evidence only",
+      "horizon": "4-6 years",
+      "n": 9742,
+      "mae": 401.0,
+      "median_abs_error": 271.7,
+      "wape_pct": 31.7,
+      "ratio_p10": 0.496,
+      "ratio_p90": 1.515
+    },
+    {
+      "evidence": "state evidence only",
+      "horizon": "7-10 years",
+      "n": 10232,
+      "mae": 428.8,
+      "median_abs_error": 287.3,
+      "wape_pct": 33.4,
+      "ratio_p10": 0.501,
+      "ratio_p90": 1.611
+    },
+    {
+      "evidence": "state evidence only",
+      "horizon": "11-15 years",
+      "n": 5817,
+      "mae": 430.2,
+      "median_abs_error": 298.7,
+      "wape_pct": 32.8,
+      "ratio_p10": 0.547,
+      "ratio_p90": 1.764
     }
-  },
-  "preprocessing": {
-    "bundled_in_onnx": false,
-    "note": "Apply category maps from this file before calling ONNX; no scaling needed."
-  },
-  "excluded_features": [
-    "Production (leaks Yield)",
-    "Fertilizer",
-    "Pesticide"
   ],
   "train": {
-    "seed": 42,
-    "algorithm": "RandomForestRegressor(n_estimators=100, max_depth=16, min_samples_leaf=5)",
-    "split": "train Crop_Year <= 2016, test later",
-    "n_train": 16440,
-    "n_test": 3249,
-    "trained_on": "train split only (shipped model has not seen test years)"
+    "algorithm": "Extra Trees",
+    "seed": 0,
+    "validation": "origin 2005, targets (2006, 2011)",
+    "test": "origins (2007, 2011, 2014, 2018), targets >= 2012",
+    "examples": 296600,
+    "shipped_model": "refit on all examples after testing",
+    "sources": [
+      "DES district APY (data.desagri.gov.in)",
+      "IMD 0.25 deg gridded rainfall"
+    ]
   },
-  "metrics": {
-    "mae_all": 11.7404,
-    "mae_excluding_coconut": 1.463,
-    "mae_bajra": 0.6675
-  },
-  "created_utc": "2026-11-27T03:09:17Z"
+  "onnx_vs_sklearn_max_abs_diff_kg_ha": 0.0003,
+  "created_utc": "2026-12-18T10:19:22Z"
 }

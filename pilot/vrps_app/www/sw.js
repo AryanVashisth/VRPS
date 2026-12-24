@@ -3,7 +3,8 @@
 // file changes (it is derived from integrity.json), so updates replace old files.
 const SHELL = ['./', './index.html', './css/app.css', './js/app.js', './js/runtime.js', './js/weather.js', './js/i18n.js', './js/icons.js',
   './fonts/Mukta-Regular.ttf', './fonts/Mukta-SemiBold.ttf', './fonts/Mukta-ExtraBold.ttf',
-  './js/engine/milletiq.js', './js/engine/disease.js', './manifest.webmanifest', './integrity.json',
+  './js/engine/milletiq.js', './js/engine/disease.js', './js/engine/quality.js', './js/engine/cam.js',
+  './js/engine/risk.js', './manifest.webmanifest', './integrity.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 async function cacheName() {

@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "limits": {
+    "min_sharpness": 13.8,
+    "min_brightness": 73.35,
+    "max_brightness": 174.74,
+    "max_clipping": 0.1505,
+    "min_leaf_share": 0.301
+  },
+  "rule": "each limit is the 1.0th/99.0th percentile of the millet training photos, taken per photo source; the most permissive source value is kept",
+  "photos_measured": 11532
+}

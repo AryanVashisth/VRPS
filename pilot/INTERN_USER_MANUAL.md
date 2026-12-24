@@ -166,15 +166,16 @@ Full detail, formats and rules: `dashboard/README.md`. Share the CSVs in `dashbo
 - **Out:** fertilizer product name (Urea, DAP, grades, …)  
 - **Careful:** only 99 clean rows. This is not a Soil Health Card dose (kg/ha) engine.
 
-### Module 5 — Crop yield
-- **In:** year, area, rainfall, crop, season, state  
-- **Out:** yield number from the table’s units  
-- **Careful:** coconut rows explode all-crop error. Prefer Bajra / non-coconut metrics. Rajasthan is missing from this file.
+### Module 5 — Millet district yield (v5, 18 Dec 2026)
+- **In:** crop (Bajra, Jowar, Ragi, Small millets), season, state, district, **any year** (e.g. 2028, 2030, 2035); optional area (ha) and season rain (mm)  
+- **Out:** district yield in kg/ha with production, the historical average and last record from the DES data, how many years are recorded or missing, how far ahead the forecast is, the typical error for that case, messages, and a chart (record gaps stay gaps; the forecast is an orange diamond in a shaded "beyond DES records" area). When there is no usable record for the crop and season in the district or the state, it answers "Insufficient data" instead of a number.  
+- **Careful:** test (2012-2022, 1-15 years ahead) MAE 357 kg/ha vs 368 for the recent 5-record mean and 387 for the last record. For Jowar, Ragi and districts with only 1-2 records the recent mean did slightly better. "Case D" answers use state-level evidence, not the district. Long-range values follow the 1997-2022 rising trend. District averages, not farms. Old models kept: v4 `src/infer_v4.py`, v2 Bajra `src/infer_v2.py` (still used by the Android app), v1 `src/infer_v1.py`.
 
-### Module 6 — Pearl millet leaf disease
-- **In:** leaf image → 30 colour features → ONNX  
-- **Out:** Healthy / Downy mildew / Exserohilum leaf spot  
-- **Careful:** small image set; missing disease archives; holdout F1 of 1.0 is not trustworthy. Use CV numbers and say “lab baseline”.
+### Module 6 — Pearl millet leaf disease (v2.2.0)
+- **In:** leaf photo → 224×224 → MobileNetV3 CNN (ONNX)  
+- **Out:** Healthy / Rust / Blast / Downy mildew, or “no pearl millet leaf detected”, or “photo not clear enough” with the reason  
+- **Also:** a Grad-CAM heatmap (`python -m src.infer --heatmap --explain`, written to `results/heatmaps/`), treatment advice from TNAU and ICRISAT with every line sourced (`artifacts/disease_advice.json`), and a weather-only risk check (`src/risk.py`)  
+- **Careful:** the photo check comes first — a leaf that fills too little of the frame is always sent back, because the model then says “no millet” 97% of the time instead of being wrong out loud. The weather risk says the weather suits the disease, never that the disease is present, and its 6-hour / 3-day cut-offs are ours, not the sources’. Exserohilum leaf spot has no class. The old colour model is `src/infer_v1.py`.
 
 ---
 

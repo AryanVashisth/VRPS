@@ -5,6 +5,16 @@
 
 export const NO_MILLET = 'No pearl millet leaf detected';
 export const UNCERTAIN = 'Uncertain (retake photo)';
+export const BAD_PHOTO = 'Photo not clear enough';
+
+// What to tell the farmer for each photo fault (same wording as quality.py::MESSAGES).
+export const PHOTO_ADVICE = {
+  blurred: 'The photo is blurred. Hold the phone still, tap the screen on the leaf to focus, and take it again.',
+  dark: 'The photo is too dark. Take it in daylight, or move out of the shadow.',
+  bright: 'The photo is too bright. Keep the sun behind you, not behind the leaf.',
+  glare: 'Strong glare or reflection on the leaf. Move slightly so the sunlight does not fall straight on it.',
+  far: 'The leaf is too small in the photo. Move closer so one leaf fills most of the frame.',
+};
 
 const PRECISION_BITS = 32 - 8 - 2;
 const ONE = 2 ** PRECISION_BITS;
@@ -102,8 +112,8 @@ export function toTensorData(rgb, w, h, cfg, stride = 3) {
 
 const r4 = (x) => Math.round(x * 1e4) / 1e4;
 
-// Same decision rule as infer.py.
-export function decide(logits, emb, centroids, cfg) {
+// Same decision rule as infer.py, including the photo-quality step.
+export function decide(logits, emb, centroids, cfg, quality = null) {
   const classes = cfg.classes, millet = cfg.millet_classes, gate = cfg.gate;
   const mx = Math.max(...logits);
   const ex = logits.map((z) => Math.exp(z - mx));
@@ -123,6 +133,19 @@ export function decide(logits, emb, centroids, cfg) {
   const mps = mpRaw.reduce((a, b) => a + b, 0);
   const mp = mpRaw.map((v) => v / mps);
   const base = { model_version: cfg.version, p_not_millet: r4(pNot), millet_similarity: r4(sim) };
+  if (quality) base.quality = quality;
+  // A bad photo is reported as a bad photo, unless the model is very sure this is not a
+  // millet leaf at all and the fault is not "far" -- see the note in infer.py.
+  if (quality && !quality.ok) {
+    const sureNotMillet = pNot >= (gate.override_bad_photo_p_not ?? 0.9);
+    if (quality.problems.includes('far') || !sureNotMillet) {
+      const advice = quality.problems.map((k) => PHOTO_ADVICE[k]).filter(Boolean);
+      return { ...base, disease_id: -3, disease: BAD_PHOTO, status: 'bad_photo', millet_detected: null,
+        confidence: null, probabilities: {}, quality: { ...quality, advice },
+        message: `This photo is not clear enough to judge. ${advice.join(' ')}` };
+    }
+  }
+
   // Fail safe: any non-finite score (corrupt model output or centroid file) means "no millet", never a disease.
   const broken = !Number.isFinite(sim) || !p.every(Number.isFinite);
   if (broken || argmax === nm || pNot >= gate.p_not_millet || sim < gate.min_similarity) {

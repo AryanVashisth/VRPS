@@ -8,8 +8,13 @@ from __future__ import annotations
 import json
 from datetime import datetime, timezone
 import os
+import re
+import ssl
 import sys
 import tempfile
+import urllib.parse
+import urllib.request
+import uuid
 from pathlib import Path
 from typing import Any
 
@@ -23,6 +28,16 @@ from live import LiveState  # noqa: E402
 
 PILOT_ROOT = Path(__file__).resolve().parents[1]
 STATIC = Path(__file__).resolve().parent / "static"
+HEATMAP_DIR = Path(tempfile.gettempdir()) / "vrps_disease_heatmaps"
+OPEN_METEO = os.environ.get("VRPS_WEATHER_URL", "https://api.open-meteo.com/v1/forecast")
+
+
+def _ssl_ctx() -> ssl.SSLContext:
+    try:
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except ImportError:
+        return ssl.create_default_context()
 
 MODULE_DIRS = {
     "module_01_soil_fertility": PILOT_ROOT / "module_01_soil_fertility",
@@ -68,6 +83,17 @@ DISPLAY = {
 
 app = FastAPI(title="VRPS Pilot Console", version="0.1.0")
 _loaders: dict[str, Any] = {}
+
+
+@app.middleware("http")
+async def _revalidate_page_files(request, call_next):
+    """The page, app.js and styles.css carry no cache lifetime, so browsers kept serving old copies after
+    an update. no-cache makes the browser check the ETag every time (a cheap 304 when nothing changed)."""
+    response = await call_next(request)
+    path = request.url.path
+    if path == "/" or path.startswith("/static/"):
+        response.headers["Cache-Control"] = "no-cache"
+    return response
 
 
 def _load_schema(module_id: str) -> dict | None:
@@ -193,8 +219,9 @@ def _sample_for(module_id: str, schema: dict | None) -> dict:
             "Soil Type": "Sandy", "Crop Type": "Maize",
         },
         "module_05_crop_yield": {
-            "District": "Jaipur", "Crop_Year": 2018, "Area_ha": 449220.0,
-            "Previous_Yield_kg_ha": 1454.3,  # Jaipur 2017 in the ICRISAT district data
+            # v5: any year; the district's records come from the module's history file; area and rain may stay blank
+            "Crop": "Bajra", "Season": "Kharif", "State": "Rajasthan", "District": "Jaipur", "Crop_Year": 2028,
+            "Area_ha": "", "Season_Rain_mm": "",
         },
         "module_06_pearl_millet_disease": {},
     }
@@ -230,8 +257,7 @@ def infer(module_id: str, body: InferBody) -> dict:
             model = Model()
             return {"ok": True, "result": model.predict_one(body.features)}
         if module_id == "module_05_crop_yield":
-            Model = getattr(mod, "YieldModel", None) or getattr(mod, "CropYieldModel", None)
-            model = Model()
+            model = _yield_model(mod)
             return {"ok": True, "result": model.predict_one(body.features)}
         if module_id == "module_06_pearl_millet_disease":
             Model = getattr(mod, "DiseaseModel", None) or getattr(mod, "PearlMilletDiseaseModel", None)
@@ -248,6 +274,29 @@ def infer(module_id: str, body: InferBody) -> dict:
     raise HTTPException(404, module_id)
 
 
+_YIELD_CACHE: dict = {}
+
+
+def _yield_model(mod):
+    """One loaded yield model per infer module (v5's ONNX is ~40 MB: load once, not per request)."""
+    key = id(mod)
+    if key not in _YIELD_CACHE:
+        Model = getattr(mod, "YieldModel", None) or getattr(mod, "CropYieldModel", None)
+        _YIELD_CACHE.clear()
+        _YIELD_CACHE[key] = Model()
+    return _YIELD_CACHE[key]
+
+
+@app.get("/api/yield/options")
+def yield_options() -> dict:
+    """Crops, seasons and districts the yield model has records for (form suggestions)."""
+    mod = _import_infer("module_05_crop_yield")
+    model = _yield_model(mod)
+    if not hasattr(model, "options"):
+        return {"ok": False, "options": None}
+    return {"ok": True, "options": model.options()}
+
+
 @app.post("/api/infer/{module_id}/image")
 async def infer_image(module_id: str, file: UploadFile = File(...)) -> dict:
     if module_id != "module_06_pearl_millet_disease":
@@ -260,13 +309,65 @@ async def infer_image(module_id: str, file: UploadFile = File(...)) -> dict:
     with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as tmp:
         tmp.write(await file.read())
         path = tmp.name
+    heat = HEATMAP_DIR / f"{uuid.uuid4().hex}.png"
     try:
-        result = model.predict_from_image(path)
+        HEATMAP_DIR.mkdir(parents=True, exist_ok=True)
+        _prune_heatmaps()
+        result = model.predict_from_image(path, explain=True, heatmap_path=heat)
+        if result.get("heatmap"):
+            # serve by name only; the folder is not browsable
+            result["heatmap"]["url"] = f"/api/disease/heatmap/{heat.name}"
+            result["heatmap"].pop("path", None)
+        elif heat.exists():
+            heat.unlink()
         return {"ok": True, "result": result}
     except Exception as exc:  # noqa: BLE001
+        heat.unlink(missing_ok=True)
         raise HTTPException(400, f"Image inference failed: {exc}") from exc
     finally:
         Path(path).unlink(missing_ok=True)
+
+
+@app.get("/api/disease/heatmap/{name}")
+def disease_heatmap(name: str) -> FileResponse:
+    """Serve one generated heatmap. The name must be a plain hex filename."""
+    if not re.fullmatch(r"[0-9a-f]{32}\.png", name):
+        raise HTTPException(404, "not found")
+    p = HEATMAP_DIR / name
+    if not p.exists():
+        raise HTTPException(404, "not found")
+    return FileResponse(p, media_type="image/png")
+
+
+def _prune_heatmaps(keep: int = 40) -> None:
+    """Keep only the newest few overlays; they are a view, not a record."""
+    files = sorted(HEATMAP_DIR.glob("*.png"), key=lambda p: p.stat().st_mtime, reverse=True)
+    for p in files[keep:]:
+        p.unlink(missing_ok=True)
+
+
+@app.get("/api/disease/risk")
+def disease_risk(days: int = 7) -> dict:
+    """Weather-based disease risk for the saved farm location. No photo needed."""
+    sys.path.insert(0, str(MODULE_DIRS["module_06_pearl_millet_disease"] / "src"))
+    import risk as risk_mod  # noqa: PLC0415
+
+    from weather import Weather  # noqa: PLC0415
+    loc = Weather().location      # same saved farm location the rest of the dashboard uses
+    if loc is None:
+        return {"ok": False, "reason": "No farm location set. Set it on the Weather panel.", "risk": None}
+    days = max(1, min(int(days), 16))
+    query = urllib.parse.urlencode({
+        "latitude": loc["lat"], "longitude": loc["lon"],
+        "hourly": "temperature_2m,relative_humidity_2m,precipitation",
+        "forecast_days": days, "timezone": "auto",
+    })
+    try:
+        with urllib.request.urlopen(f"{OPEN_METEO}?{query}", timeout=10, context=_ssl_ctx()) as resp:
+            raw = json.loads(resp.read())
+    except Exception as exc:  # noqa: BLE001
+        return {"ok": False, "reason": f"Weather service not reachable: {exc}", "risk": None}
+    return {"ok": True, "location": loc, "risk": risk_mod.assess(raw.get("hourly", {}))}
 
 
 # ---------------------------------------------------------------- live feed
@@ -330,6 +431,53 @@ live.moisture_features = lambda: moisture_log.sensor_features_live(device_id="ar
 
 # every shared input (N, P, K, pH, temperature, humidity, rainfall) = NPK Automation's values
 live.env_fn = lambda: _auto.pipeline.live_env(arduino_active=_auto.reader.state != "stopped")
+
+# ------------------------------------------- Module 6 crop health (history, forecast, treatment, alerts ...)
+# Reuses the same disease model, farm location / weather, NPK readings (NPK Automation + its history),
+# moisture log (Module 2) and yield model (Module 5) as the other pages: no second sensor feed.
+from crop_health_api import build_router as _build_health  # noqa: E402
+
+_disease_cache: dict = {}
+
+
+def _disease_model():
+    """One loaded disease model for the crop-health routes (the ONNX session is reused)."""
+    if "m" not in _disease_cache:
+        mod = _import_infer("module_06_pearl_millet_disease")
+        _disease_cache["m"] = (getattr(mod, "DiseaseModel", None) or getattr(mod, "PearlMilletDiseaseModel"))()
+    return _disease_cache["m"]
+
+
+def _yield_predict(features: dict) -> dict:
+    return _yield_model(_import_infer("module_05_crop_yield")).predict_one(features)
+
+
+_health = _build_health(_disease_model, weather=_auto.pipeline.weather, pipeline=_auto.pipeline,
+                        history=_auto.pipeline.history, moisture_log=moisture_log, yield_predict=_yield_predict)
+app.include_router(_health)
+
+# ------------------------------------------- Mandi & Market Rates, schemes banner, disease care card
+from market_api import build_router as _build_market  # noqa: E402
+
+app.include_router(_build_market())
+
+
+@app.on_event("startup")
+def _start_health_sync() -> None:
+    """Send queued community reports / expert requests when an integration is configured."""
+    if not (os.environ.get("VRPS_COMMUNITY_URL") or os.environ.get("VRPS_EXPERT_WEBHOOK")):
+        return
+    import threading
+
+    def loop() -> None:
+        while True:
+            try:
+                _health.sync()
+            except Exception as exc:  # noqa: BLE001
+                logging.getLogger("vrps.health").warning("sync failed: %s", exc)
+            _time.sleep(300)
+
+    threading.Thread(target=loop, daemon=True, name="health-sync").start()
 
 
 def _arduino_heartbeat() -> None:

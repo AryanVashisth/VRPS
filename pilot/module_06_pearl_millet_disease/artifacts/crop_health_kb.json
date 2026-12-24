@@ -1,0 +1,626 @@
+{
+ "version": "1.0.0",
+ "updated": "2026-12-18",
+ "note": "Every agronomic statement here is quoted or closely paraphrased from a named source read on 18 Dec 2026, except items marked \"basis\": \"project_estimate\", which are this project's reading and are labelled as such in the app. Nothing here is a validated forecast.",
+ "sources": {
+  "icrisat_ib89": {
+   "title": "Thakur RP, Sharma R, Rao VP (2011). Screening Techniques for Pearl Millet Diseases. Information Bulletin No. 89. ICRISAT, Patancheru",
+   "url": "https://oar.icrisat.org/5527/"
+  },
+  "tnau_cumbu_dm": {
+   "title": "TNAU Agritech: Cumbu downy mildew",
+   "url": "https://agritech.tnau.ac.in/crop_protection/cumbu_disease/cumbu_1.html"
+  },
+  "tnau_cumbu_ergot": {
+   "title": "TNAU Agritech: Cumbu ergot",
+   "url": "https://agritech.tnau.ac.in/crop_protection/cumbu_disease/cumbu_2.html"
+  },
+  "tnau_cumbu_rust": {
+   "title": "TNAU Agritech: Cumbu rust",
+   "url": "https://agritech.tnau.ac.in/crop_protection/cumbu_disease/cumbu_3.html"
+  },
+  "tnau_dec2026": {
+   "title": "TNAU CPPS: Pest and Disease Forecast for December 2026",
+   "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2026/PDSR%20Dec%2026.pdf"
+  },
+  "tnau_safe_use": {
+   "title": "TNAU Agritech: Safe use of pesticides",
+   "url": "https://agritech.tnau.ac.in/crop_protection/crop_prot_pesticides_safe%20use%20of%20pesticides.html"
+  },
+  "tnau_n": {
+   "title": "TNAU Agritech: Cumbu nitrogen deficiency",
+   "url": "https://agritech.tnau.ac.in/agriculture/plant_nutri/cumbu_nitro.html"
+  },
+  "tnau_p": {
+   "title": "TNAU Agritech: Cumbu phosphorus deficiency",
+   "url": "https://agritech.tnau.ac.in/agriculture/plant_nutri/cumbu_phos.html"
+  },
+  "tnau_k": {
+   "title": "TNAU Agritech: Cumbu potassium deficiency",
+   "url": "https://agritech.tnau.ac.in/agriculture/plant_nutri/cumbu_potassium.html"
+  },
+  "tnau_zn": {
+   "title": "TNAU Agritech: Cumbu zinc deficiency",
+   "url": "https://agritech.tnau.ac.in/agriculture/plant_nutri/cumbu_zinc.html"
+  },
+  "tnau_fe": {
+   "title": "TNAU Agritech: Cumbu iron deficiency",
+   "url": "https://agritech.tnau.ac.in/agriculture/plant_nutri/cumbu_iron.html"
+  },
+  "tnau_nutri_general": {
+   "title": "TNAU Agritech: Mineral nutrition, deficiency symptoms",
+   "url": "https://agritech.tnau.ac.in/agriculture/agri_min_nutri_def_symptoms.html"
+  },
+  "tnau_shootfly": {
+   "title": "TNAU Agritech: Cumbu shoot fly",
+   "url": "https://agritech.tnau.ac.in/crop_protection/cumbu/crop_prot_crop_insectpest%20_cereals_cumbu_1.html"
+  },
+  "tnau_stemborer": {
+   "title": "TNAU Agritech: Cumbu stem borer",
+   "url": "https://agritech.tnau.ac.in/crop_protection/cumbu/crop_prot_crop_insectpest%20_cereals_cumbu_2.html"
+  },
+  "tnau_pinkborer": {
+   "title": "TNAU Agritech: Cumbu pink stem borer",
+   "url": "https://agritech.tnau.ac.in/crop_protection/cumbu/crop_prot_crop_insectpest%20_cereals_cumbu_3.html"
+  },
+  "tnau_midge": {
+   "title": "TNAU Agritech: Cumbu grain midge",
+   "url": "https://agritech.tnau.ac.in/crop_protection/cumbu/crop_prot_crop_insectpest%20_cereals_cumbu_4.html"
+  },
+  "tnau_stinkbug": {
+   "title": "TNAU Agritech: Cumbu stink bug",
+   "url": "https://agritech.tnau.ac.in/crop_protection/cumbu/crop_prot_crop_insectpest%20_cereals_cumbu_5.html"
+  },
+  "fao56": {
+   "title": "FAO Irrigation and Drainage Paper 56 (soil water limits, used by Module 2)",
+   "url": "https://www.fao.org/3/x0490e/x0490e00.htm"
+  },
+  "wilson1996": {
+   "title": "Wilson JP, Hanna WW, Gascho GJ (1996). Pearl Millet Grain Yield Loss from Rust Infection. Journal of Production Agriculture",
+   "url": "https://doi.org/10.2134/jpa1996.0543",
+   "note": "Tifton, Georgia, 1992-1994. Read via the AGRIS record, 18 Dec 2026."
+  },
+  "mallik2021": {
+   "title": "Mallik M, Singh SP, Prakash G et al. (2021). Inheritance and allelic relationship of foliar blast resistance gene(s) in pearl millet. Indian Journal of Agricultural Sciences 91(2):287-91",
+   "url": "https://epubs.icar.org.in/index.php/IJAgS/article/download/111640/43775/338540",
+   "note": "Quotes Chandra et al. 2017 for the blast loss figure. Read 18 Dec 2026."
+  },
+  "das2023": {
+   "title": "Das IK, Palanna KB, Rajesh G (2023). Disease management for improved millet production. Indian Farming 73(01):67-70",
+   "url": "https://epubs.icar.org.in/index.php/IndFarm/article/download/132580/49107/348434",
+   "note": "ICAR-IIMR. Ergot loss in pearl millet hybrids. Read 18 Dec 2026."
+  }
+ },
+ "categories": {
+  "fungal": {
+   "en": "Fungal disease",
+   "hi": "फफूंद रोग"
+  },
+  "bacterial": {
+   "en": "Bacterial disease",
+   "hi": "जीवाणु रोग"
+  },
+  "viral": {
+   "en": "Viral disease",
+   "hi": "विषाणु रोग"
+  },
+  "pest": {
+   "en": "Pest damage",
+   "hi": "कीट क्षति"
+  },
+  "nutrient": {
+   "en": "Nutrient deficiency",
+   "hi": "पोषक तत्व की कमी"
+  },
+  "environmental": {
+   "en": "Environmental stress",
+   "hi": "मौसम/पानी का तनाव"
+  },
+  "unknown": {
+   "en": "Unknown or inconclusive",
+   "hi": "पक्का नहीं कहा जा सकता"
+  }
+ },
+ "model_classes": {
+  "Rust": {
+   "category": "fungal",
+   "note_en": "Rust is caused by the fungus Puccinia substriata.",
+   "source": "icrisat_ib89"
+  },
+  "Blast": {
+   "category": "fungal",
+   "note_en": "Blast is caused by the fungus Pyricularia grisea.",
+   "source": "icrisat_ib89"
+  },
+  "Downy mildew": {
+   "category": "fungal",
+   "note_en": "Downy mildew is caused by Sclerospora graminicola, an oomycete (a fungus-like organism, grouped with fungal diseases here).",
+   "source": "icrisat_ib89"
+  },
+  "Healthy": {
+   "category": null
+  }
+ },
+ "disease_facts": {
+  "Downy mildew": {
+   "cycle_days": 7,
+   "cycle_quote": "On a susceptible host, under favorable weather and inoculum conditions, infection to disease development period (spore to spore) is about 7 days.",
+   "spread_en": "Spores on infected leaves are blown by wind and rain splash to nearby plants (secondary infection). Oospores in dead leaf tissue fall into the soil and infect the next crop.",
+   "stage_en": "Primary infection happens at the seedling stage from oospores in the soil; systemic symptoms start as chlorosis on the second leaf. Panicles of infected plants develop green-ear.",
+   "untreated_en": "Infected plants keep producing spores for nearby plants. Badly infected seedlings die, and severely infected plants are stunted and do not produce panicles (green ear, no grain).",
+   "treated_en": "Pulling out infected plants up to 45 days after sowing removes the spore source near healthy plants (TNAU). A spray at first symptoms is listed by TNAU for the rabi crop.",
+   "yield_loss_en": "20-40% grain yield losses annually worldwide; can be much higher where a susceptible cultivar is grown repeatedly in the same field.",
+   "yield_basis": "per_plant_tillers",
+   "yield_basis_en": "ICRISAT scores each plant 1-5 (1 none, 2 = 20%, 3 = 50%, 4 = 80% of productive tillers infected, 5 = all tillers infected or plant killed); productivity loss per plant runs from 0 (score 1) to 100% (score 5). Disease severity (%) = sum((score-1) x plants) / (4 x all plants) x 100.",
+   "sources": [
+    "icrisat_ib89",
+    "tnau_cumbu_dm"
+   ],
+   "loss_pct_max": 40,
+   "loss_quote": "causes 20-40% grain yield losses annually worldwide (Singh 1995; Hash et al. 1999), and sometimes it could be much higher where a susceptible cultivar is repeatedly grown in the same field",
+   "loss_sources": [
+    "icrisat_ib89"
+   ]
+  },
+  "Blast": {
+   "cycle_days": null,
+   "spread_en": "The fungus sporulates heavily in leaf lesions; spores spread with wind and splashing rain and survive in stubble to infect the next crop.",
+   "stage_en": "Foliar disease; severe on dual-purpose hybrids. Worse in humid weather with dense plant stands.",
+   "untreated_en": "Lesions grow and join, covering large areas of the leaf; on a susceptible variety the foliage looks burnt. Severely infected plants produce no grain or a few shrivelled grains.",
+   "treated_en": "TNAU lists a carbendazim spray when symptoms are seen, repeated after 15 days if needed. Wider spacing helps leaves dry.",
+   "yield_loss_en": "Published figure: yield loss up to 80% (about 800 kg/ha) in a severe attack. Blast causes chronic losses of grain and forage, and leaf blast is negatively correlated with yield.",
+   "yield_basis": null,
+   "sources": [
+    "icrisat_ib89",
+    "tnau_dec2026"
+   ],
+   "loss_pct_max": 80,
+   "loss_quote": "It can cause yield loss up to 80% amounting to 800 kg/ha (Chandra et al. 2017)",
+   "loss_sources": [
+    "mallik2021",
+    "icrisat_ib89"
+   ]
+  },
+  "Rust": {
+   "cycle_days": null,
+   "spread_en": "Spores germinate in morning dew; clear cool nights below 20 C with dew favour infection. More severe in the post-rainy season crop.",
+   "stage_en": "Substantial losses in grain yield and fodder quality may occur when infection occurs before flowering.",
+   "untreated_en": "In a bad attack the leaves dry from the tip downward; if it reaches the top leaves before flowering the grain does not fill properly.",
+   "treated_en": "TNAU lists a mancozeb spray at first symptoms, repeated after 10 days if needed, and removing volunteer millet plants that carry the rust.",
+   "yield_loss_en": "Measured at Tifton, Georgia (1992-94): losses begin once rust severity passes about 50% of leaf area; in a severe late-planted season the unsprayed crop lost 76% of grain yield. Losses are largest when infection comes before flowering (ICRISAT).",
+   "yield_basis": null,
+   "sources": [
+    "icrisat_ib89",
+    "tnau_cumbu_rust"
+   ],
+   "loss_pct_max": 76,
+   "loss_threshold_pct": 50,
+   "loss_quote": "Regression equations suggest that yield losses occur when disease severity exceeds 50%",
+   "loss_sources": [
+    "wilson1996",
+    "icrisat_ib89"
+   ]
+  },
+  "Ergot": {
+   "not_in_model": true,
+   "symptom_en": "Cream to pink sticky droplets (honeydew) ooze from infected florets on the earhead; within 10-15 days they dry into dark brown to black sclerotia in place of grains.",
+   "weather_en": "Relative humidity above 80% and 20-30 C during flowering (TNAU); overcast skies and drizzle at flowering (ICRISAT).",
+   "yield_loss_en": "The percentage of florets infected is directly related to grain yield loss in a panicle; ICAR-IIMR reports 50-70% loss in pearl millet hybrids depending on severity. Sclerotia are toxic: do not feed contaminated grain to people or cattle.",
+   "manage_en": "TNAU lists carbendazim 500 g or mancozeb 1000 g per ha when 5-10% of flowers have opened and again at 50% flowering.",
+   "sources": [
+    "tnau_cumbu_ergot",
+    "icrisat_ib89",
+    "das2023"
+   ]
+  },
+  "Smut": {
+   "not_in_model": true,
+   "symptom_en": "Green, shining sori in place of grains on the earhead; they turn brown and burst to release black spore balls.",
+   "weather_en": "High relative humidity (80-95%) and 25-35 C at flowering.",
+   "yield_loss_en": "Estimated grain yield loss 5-20%, higher under favourable conditions.",
+   "sources": [
+    "icrisat_ib89"
+   ]
+  }
+ },
+ "nutrients": {
+  "N": {
+   "name_en": "Nitrogen",
+   "name_hi": "नाइट्रोजन",
+   "leaves": "not stated by source",
+   "symptom_en": "Stunted, spindly plants; pale yellow or deep yellow colour near the tips and margins that progresses toward the base.",
+   "fix_en": "TNAU: foliar spray of urea 1% or DAP 2%.",
+   "source": "tnau_n",
+   "cues": [
+    "yellow_tips",
+    "yellowing_older",
+    "stunted",
+    "uniform_pale"
+   ]
+  },
+  "P": {
+   "name_en": "Phosphorus",
+   "name_hi": "फॉस्फोरस",
+   "leaves": "older (general page)",
+   "symptom_en": "Stunted, spindly plants with dark green leaves with dark red colouring; leaves erect and leathery; grain filling inhibited.",
+   "fix_en": "TNAU: foliar spray of DAP 2%, 2-3 sprays.",
+   "source": "tnau_p",
+   "cues": [
+    "purple_red",
+    "stunted"
+   ]
+  },
+  "K": {
+   "name_en": "Potassium",
+   "name_hi": "पोटैशियम",
+   "leaves": "older",
+   "symptom_en": "First seen in older leaves: irregular dead (necrotic) patterns mixed with red pigmentation; streaks between veins from tips and margins toward the base.",
+   "fix_en": "TNAU: foliar spray of KCl 1%.",
+   "source": "tnau_k",
+   "cues": [
+    "margin_scorch",
+    "yellowing_older",
+    "purple_red"
+   ]
+  },
+  "Zn": {
+   "name_en": "Zinc",
+   "name_hi": "जिंक",
+   "leaves": "younger",
+   "symptom_en": "First in younger leaves: emerging leaves uniformly pale green; chlorosis from the base toward the tip; bleached white patches; older leaves with yellow stripes between veins.",
+   "fix_en": "TNAU: soil application of ZnSO4 20-25 kg/ha or foliar spray of ZnSO4 0.5%.",
+   "source": "tnau_zn",
+   "cues": [
+    "young_pale",
+    "white_patches",
+    "interveinal"
+   ]
+  },
+  "Fe": {
+   "name_en": "Iron",
+   "name_hi": "आयरन",
+   "leaves": "newly emerging",
+   "symptom_en": "First in newly emerging leaves: tissue between veins turns pale yellow while veins stay green; leaves can turn uniformly yellow or white.",
+   "fix_en": "TNAU: soil application of 20-25 kg FeSO4 or foliar spray of 1% FeSO4 at weekly interval.",
+   "source": "tnau_fe",
+   "cues": [
+    "young_pale",
+    "interveinal",
+    "white_patches"
+   ]
+  },
+  "_caveat_en": "TNAU: visual evaluation of nutrient stress should be used only as a supplement to other diagnostic techniques (i.e., soil and plant analysis).",
+  "_caveat_source": "tnau_nutri_general"
+ },
+ "pests": {
+  "shoot_fly": {
+   "name_en": "Shoot fly (Atherigona approximata)",
+   "name_hi": "तना मक्खी (शूट फ्लाई)",
+   "stages": [
+    "seedling",
+    "vegetative"
+   ],
+   "symptom_en": "Young plants dry up (dead heart); earheads with chaffy grains at the tip.",
+   "cultural_en": "Plough soon after harvest and destroy stubbles; TNAU low-cost fish meal trap 12/ha.",
+   "source": "tnau_shootfly",
+   "cues": [
+    "dead_heart"
+   ]
+  },
+  "stem_borer": {
+   "name_en": "Stem borer (Chilo partellus)",
+   "name_hi": "तना छेदक",
+   "stages": [
+    "vegetative",
+    "tillering",
+    "booting"
+   ],
+   "symptom_en": "Central shoot withers and dries (dead heart); red mining in the midrib; bore holes on the stem near nodes; parallel shot holes on tender folded leaves.",
+   "cultural_en": "Collect and burn stubbles after harvest to destroy resting borers; light trap till midnight for moths.",
+   "source": "tnau_stemborer",
+   "cues": [
+    "dead_heart",
+    "holes",
+    "midrib_mining"
+   ]
+  },
+  "pink_borer": {
+   "name_en": "Pink stem borer (Sesamia inferens)",
+   "name_hi": "गुलाबी तना छेदक",
+   "stages": [
+    "vegetative",
+    "tillering"
+   ],
+   "symptom_en": "Central shoots dry and produce dead hearts.",
+   "cultural_en": "Not listed by the source.",
+   "source": "tnau_pinkborer",
+   "cues": [
+    "dead_heart"
+   ]
+  },
+  "grain_midge": {
+   "name_en": "Grain midge (Geromyia penniseti)",
+   "name_hi": "दाना मिज",
+   "stages": [
+    "flowering"
+   ],
+   "symptom_en": "Grainless glumes with a white pupal case attached to the tip of the spikelet.",
+   "cultural_en": "Not listed by the source (TNAU lists a dust at 50% flowering).",
+   "source": "tnau_midge",
+   "cues": [
+    "empty_grain"
+   ]
+  },
+  "stink_bug": {
+   "name_en": "Stink bug (Nezara viridula)",
+   "name_hi": "गंधी बग",
+   "stages": [
+    "grain_filling"
+   ],
+   "symptom_en": "Grains become chaffy or spotted black and shrivelled; a stinking smell from the bug.",
+   "cultural_en": "Not listed by the source.",
+   "source": "tnau_stinkbug",
+   "cues": [
+    "empty_grain",
+    "insects_seen"
+   ]
+  }
+ },
+ "stages": {
+  "basis": "project_estimate",
+  "basis_en": "Day ranges are this project's approximation for an ~85-day variety, scaled to the days-to-maturity you enter. They are anchored to ICRISAT IB89, which scores downy mildew at 30 days after emergence (\"pre-booting/flowering stage\") and 60 days (\"soft-dough stage\"), and to TNAU's 45-day limit for roguing downy mildew. They are not a published stage table: correct the stage by looking at the crop.",
+  "reference_duration_days": 85,
+  "list": [
+   {
+    "id": "sowing",
+    "name_en": "Sowing and establishment",
+    "name_hi": "बुवाई और जमाव",
+    "from": 0,
+    "to": 7,
+    "diseases": [
+     "Downy mildew"
+    ],
+    "pests": [],
+    "watch_en": "Even emergence. Downy mildew infection starts in seedlings from oospores in the soil.",
+    "nutrient_en": "Moisture for germination. Visual nutrient symptoms are not reliable yet.",
+    "prevent_en": "Use a resistant variety or hybrid; do not sow seed from a field that had downy mildew (TNAU)."
+   },
+   {
+    "id": "seedling",
+    "name_en": "Seedling",
+    "name_hi": "अंकुर अवस्था",
+    "from": 7,
+    "to": 15,
+    "diseases": [
+     "Downy mildew"
+    ],
+    "pests": [
+     "shoot_fly"
+    ],
+    "watch_en": "Chlorosis on the second leaf onward and white growth under the leaf in the morning (downy mildew). Dried central shoot = dead heart (shoot fly).",
+    "nutrient_en": "Pale emerging leaves can be zinc or iron deficiency (TNAU) - confirm with a soil test.",
+    "prevent_en": "Pull out and destroy downy mildew plants (TNAU: up to 45 days after sowing). Fish meal traps for shoot fly (TNAU)."
+   },
+   {
+    "id": "vegetative",
+    "name_en": "Vegetative growth",
+    "name_hi": "बढ़वार अवस्था",
+    "from": 15,
+    "to": 22,
+    "diseases": [
+     "Downy mildew",
+     "Blast",
+     "Rust"
+    ],
+    "pests": [
+     "shoot_fly",
+     "stem_borer",
+     "pink_borer"
+    ],
+    "watch_en": "Grey water-soaked spots (blast), orange pustules (rust), dead hearts and shot holes in folded leaves (stem borer).",
+    "nutrient_en": "Yellowing from leaf tips toward the base can be nitrogen deficiency (TNAU).",
+    "prevent_en": "Keep roguing downy mildew plants. Avoid a very dense stand so leaves dry (blast)."
+   },
+   {
+    "id": "tillering",
+    "name_en": "Tillering",
+    "name_hi": "कल्ले निकलना",
+    "from": 22,
+    "to": 30,
+    "diseases": [
+     "Downy mildew",
+     "Blast",
+     "Rust"
+    ],
+    "pests": [
+     "stem_borer",
+     "pink_borer"
+    ],
+    "watch_en": "Same as vegetative; count infected tillers for downy mildew.",
+    "nutrient_en": "Older-leaf margin scorch with red streaks can be potassium deficiency (TNAU).",
+    "prevent_en": "Rust before flowering causes the biggest losses (ICRISAT): act at first pustules."
+   },
+   {
+    "id": "booting",
+    "name_en": "Booting",
+    "name_hi": "गभोट अवस्था",
+    "from": 30,
+    "to": 40,
+    "diseases": [
+     "Rust",
+     "Blast",
+     "Downy mildew"
+    ],
+    "pests": [
+     "stem_borer"
+    ],
+    "watch_en": "ICRISAT's first downy mildew count is at 30 days (pre-booting). Rust on upper leaves now matters most.",
+    "nutrient_en": "Moisture stress at this stage affects the earhead (check the moisture reading).",
+    "prevent_en": "Protect the top leaves from rust and blast."
+   },
+   {
+    "id": "flowering",
+    "name_en": "Flowering",
+    "name_hi": "फूल आना",
+    "from": 40,
+    "to": 50,
+    "diseases": [
+     "Ergot",
+     "Smut",
+     "Downy mildew"
+    ],
+    "pests": [
+     "grain_midge"
+    ],
+    "watch_en": "Pink sticky honeydew on florets (ergot); green shining sori in place of grains (smut); green ear (downy mildew).",
+    "nutrient_en": "Avoid water stress during flowering.",
+    "prevent_en": "Ergot and smut are favoured by humid, drizzly weather at flowering (ICRISAT). TNAU's ergot spray timing is 5-10% flowering and again at 50%."
+   },
+   {
+    "id": "grain_filling",
+    "name_en": "Grain filling",
+    "name_hi": "दाना भरना",
+    "from": 50,
+    "to": 75,
+    "diseases": [
+     "Ergot",
+     "Smut"
+    ],
+    "pests": [
+     "stink_bug"
+    ],
+    "watch_en": "Black sclerotia among grains (ergot); chaffy or black-spotted shrivelled grains (stink bug). ICRISAT's second downy mildew count is at 60 days (soft dough).",
+    "nutrient_en": "Phosphorus deficiency inhibits grain filling (TNAU).",
+    "prevent_en": "Check the pre-harvest waiting period on any product label before spraying now."
+   },
+   {
+    "id": "maturity",
+    "name_en": "Maturity and harvesting",
+    "name_hi": "पकना और कटाई",
+    "from": 75,
+    "to": 90,
+    "diseases": [
+     "Ergot"
+    ],
+    "pests": [],
+    "watch_en": "Ergot sclerotia mixed with grain are toxic: separate them before use.",
+    "nutrient_en": "-",
+    "prevent_en": "Remove or plough in stubble after harvest: blast spores and stem borers survive on it (ICRISAT, TNAU)."
+   }
+  ]
+ },
+ "treatments": {
+  "note_en": "Doses are exactly as published by TNAU for cumbu (per hectare). The app converts them to your field size only. The pre-harvest interval and whether the product label lists pearl millet are NOT given by these sources: read the label, and ask your KVK if the label does not list bajra/pearl millet.",
+  "products": {
+   "mancozeb_75wp": {
+    "name": "Mancozeb 75% WP",
+    "dose_per_ha": 1000,
+    "unit": "g",
+    "diseases": [
+     "Rust",
+     "Downy mildew",
+     "Ergot"
+    ],
+    "repeat_en": {
+     "Rust": "repeat after 10 days if needed",
+     "Ergot": "at 5-10% flowering and again at 50% flowering"
+    },
+    "sources": [
+     "tnau_cumbu_rust",
+     "tnau_cumbu_dm",
+     "tnau_dec2026",
+     "tnau_cumbu_ergot"
+    ],
+    "type": "chemical"
+   },
+   "sulphur_wp": {
+    "name": "Wettable sulphur",
+    "dose_per_ha": 2500,
+    "unit": "g",
+    "diseases": [
+     "Rust"
+    ],
+    "sources": [
+     "tnau_cumbu_rust"
+    ],
+    "type": "chemical"
+   },
+   "carbendazim_50wp": {
+    "name": "Carbendazim 50% WP",
+    "dose_per_ha": 500,
+    "unit": "g",
+    "diseases": [
+     "Blast",
+     "Ergot"
+    ],
+    "repeat_en": {
+     "Blast": "repeat 15 days later if needed",
+     "Ergot": "at 5-10% flowering and again at 50% flowering"
+    },
+    "sources": [
+     "tnau_dec2026",
+     "tnau_cumbu_ergot"
+    ],
+    "type": "chemical"
+   },
+   "metalaxyl_mancozeb": {
+    "name": "Metalaxyl 4% + Mancozeb 64% WP",
+    "dose_per_ha": 500,
+    "unit": "g",
+    "diseases": [
+     "Downy mildew"
+    ],
+    "sources": [
+     "tnau_cumbu_dm",
+     "tnau_dec2026"
+    ],
+    "type": "chemical"
+   }
+  },
+  "non_chemical": {
+   "Downy mildew": [
+    "Pull out and destroy infected plants up to 45 days after sowing; do not leave them at the field edge (TNAU).",
+    "Use a resistant variety next season; do not keep seed from an infected field (TNAU)."
+   ],
+   "Blast": [
+    "Avoid a very dense crop so air moves and leaves dry (ICRISAT).",
+    "Plough in or remove stubble after harvest (ICRISAT)."
+   ],
+   "Rust": [
+    "Remove volunteer millet plants and stubble nearby (TNAU)."
+   ],
+   "Ergot": [
+    "Separate sclerotia from harvested grain; they carry the disease to the next crop (ICRISAT)."
+   ]
+  },
+  "biological_en": "No biological product for these diseases is listed in the sources this app uses. Ask your KVK before using one.",
+  "ppe_en": [
+   "Read the label and follow its precautions.",
+   "Do not spray in high wind, high temperature or rain (TNAU).",
+   "Never spray when the wind blows toward grazing livestock or pastures (TNAU).",
+   "Start at the downwind edge and move upwind so you walk into unsprayed area (TNAU)."
+  ],
+  "ppe_source": "tnau_safe_use",
+  "water_volume_en": "The TNAU pages give product per hectare, not water per hectare. Use the spray volume on the product label."
+ },
+ "spray": {
+  "basis_en": "TNAU gives the rule only in words: \"Do not spray in high wind, high temperature and rain.\" The numbers below are this project's settings for turning that rule into Suitable / Caution / Not recommended. They are not from a label. The product label always overrides them.",
+  "source": "tnau_safe_use",
+  "basis": "project_estimate",
+  "limits": {
+   "wind_caution_kmh": 10,
+   "wind_stop_kmh": 15,
+   "rain_prob_caution": 40,
+   "rain_prob_stop": 70,
+   "rain_mm_stop": 0.5,
+   "temp_caution_c": 32,
+   "temp_stop_c": 35,
+   "hours_after_rain_free": 6
+  }
+ },
+ "yield_rule": {
+  "basis": "project",
+  "basis_en": "The published figures above are the loss in a SEVERE attack. To turn the severity measured in your photo into a range, this app scales that maximum by the share of leaf area with symptoms, and widens the range to half-to-full of that value. For rust the source states losses begin only above 50% severity, so below that the app reports little or no expected loss instead of a number. This scaling is the project's own reading, not a published dose-response curve, and it has not been validated against field records.",
+  "downy_mildew_en": "Downy mildew is different: ICRISAT's 1-5 plant score gives loss directly from the share of infected tillers, so when you count plants that method is used instead of the image scaling."
+ }
+}

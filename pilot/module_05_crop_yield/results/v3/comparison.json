@@ -1,0 +1,965 @@
+{
+ "data": {
+  "rows": 6843,
+  "districts": 242,
+  "states": 17,
+  "years": [
+   1981,
+   2017
+  ],
+  "fit_years": [
+   1981,
+   2003
+  ],
+  "validation_years": [
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009
+  ],
+  "test_years": [
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017
+  ],
+  "rows_fit": 4393,
+  "rows_val": 1089,
+  "rows_test": 1361
+ },
+ "baselines": {
+  "Last year's yield (persistence)": {
+   "n": 1361,
+   "mae": 324.8,
+   "rmse": 562.2,
+   "r2": 0.376
+  },
+  "5-year district average": {
+   "n": 1361,
+   "mae": 300.3,
+   "rmse": 471.2,
+   "r2": 0.561
+  },
+  "District mean": {
+   "n": 1361,
+   "mae": 548.9,
+   "rmse": 725.1,
+   "r2": -0.039
+  }
+ },
+ "sets": {
+  "A v1 inputs (state, year, area, annual rain)": {
+   "categorical": [
+    "State"
+   ],
+   "numeric": [
+    "Crop_Year",
+    "Area_ha",
+    "Annual_Rain_mm"
+   ],
+   "target": "level",
+   "validation": {
+    "Random Forest": {
+     "n": 1089,
+     "mae": 315.2,
+     "rmse": 424.8,
+     "r2": 0.415
+    },
+    "Extra Trees": {
+     "n": 1089,
+     "mae": 321.0,
+     "rmse": 431.9,
+     "r2": 0.395
+    },
+    "Gradient Boosting": {
+     "n": 1089,
+     "mae": 341.6,
+     "rmse": 445.7,
+     "r2": 0.355
+    }
+   },
+   "chosen": "Random Forest",
+   "validation_mae": 315.2,
+   "test_season_weather": {
+    "n": 1361,
+    "mae": 435.2,
+    "rmse": 608.6,
+    "r2": 0.268
+   },
+   "test_at_sowing": {
+    "n": 1361,
+    "mae": 447.4,
+    "rmse": 613.4,
+    "r2": 0.257
+   }
+  },
+  "B v2 inputs (district, year, area, last year)": {
+   "categorical": [
+    "District"
+   ],
+   "numeric": [
+    "Crop_Year",
+    "Area_ha",
+    "Prev_Yield"
+   ],
+   "target": "level",
+   "validation": {
+    "Random Forest": {
+     "n": 1089,
+     "mae": 306.6,
+     "rmse": 411.0,
+     "r2": 0.452
+    },
+    "Extra Trees": {
+     "n": 1089,
+     "mae": 282.3,
+     "rmse": 381.7,
+     "r2": 0.527
+    },
+    "Gradient Boosting": {
+     "n": 1089,
+     "mae": 294.2,
+     "rmse": 391.3,
+     "r2": 0.503
+    }
+   },
+   "chosen": "Extra Trees",
+   "validation_mae": 282.3,
+   "test_season_weather": {
+    "n": 1361,
+    "mae": 346.1,
+    "rmse": 520.6,
+    "r2": 0.464
+   }
+  },
+  "B v2 inputs (district, year, area, last year) [predict change]": {
+   "categorical": [
+    "District"
+   ],
+   "numeric": [
+    "Crop_Year",
+    "Area_ha",
+    "Prev_Yield"
+   ],
+   "target": "change",
+   "validation": {
+    "Random Forest": {
+     "n": 1089,
+     "mae": 319.3,
+     "rmse": 428.7,
+     "r2": 0.404
+    },
+    "Extra Trees": {
+     "n": 1089,
+     "mae": 272.6,
+     "rmse": 373.7,
+     "r2": 0.547
+    },
+    "Gradient Boosting": {
+     "n": 1089,
+     "mae": 301.4,
+     "rmse": 397.4,
+     "r2": 0.487
+    }
+   },
+   "chosen": "Extra Trees",
+   "validation_mae": 272.6,
+   "test_season_weather": {
+    "n": 1361,
+    "mae": 342.5,
+    "rmse": 547.8,
+    "r2": 0.407
+   }
+  },
+  "C v2 + annual rain": {
+   "categorical": [
+    "District"
+   ],
+   "numeric": [
+    "Crop_Year",
+    "Area_ha",
+    "Prev_Yield",
+    "Annual_Rain_mm"
+   ],
+   "target": "level",
+   "validation": {
+    "Random Forest": {
+     "n": 1089,
+     "mae": 289.1,
+     "rmse": 383.4,
+     "r2": 0.523
+    },
+    "Extra Trees": {
+     "n": 1089,
+     "mae": 276.3,
+     "rmse": 369.9,
+     "r2": 0.556
+    },
+    "Gradient Boosting": {
+     "n": 1089,
+     "mae": 279.6,
+     "rmse": 371.6,
+     "r2": 0.552
+    }
+   },
+   "chosen": "Extra Trees",
+   "validation_mae": 276.3,
+   "test_season_weather": {
+    "n": 1361,
+    "mae": 335.8,
+    "rmse": 508.3,
+    "r2": 0.49
+   },
+   "test_at_sowing": {
+    "n": 1361,
+    "mae": 341.7,
+    "rmse": 515.4,
+    "r2": 0.475
+   }
+  },
+  "C v2 + annual rain [predict change]": {
+   "categorical": [
+    "District"
+   ],
+   "numeric": [
+    "Crop_Year",
+    "Area_ha",
+    "Prev_Yield",
+    "Annual_Rain_mm"
+   ],
+   "target": "change",
+   "validation": {
+    "Random Forest": {
+     "n": 1089,
+     "mae": 299.8,
+     "rmse": 394.6,
+     "r2": 0.495
+    },
+    "Extra Trees": {
+     "n": 1089,
+     "mae": 263.5,
+     "rmse": 359.2,
+     "r2": 0.581
+    },
+    "Gradient Boosting": {
+     "n": 1089,
+     "mae": 286.9,
+     "rmse": 376.2,
+     "r2": 0.541
+    }
+   },
+   "chosen": "Extra Trees",
+   "validation_mae": 263.5,
+   "test_season_weather": {
+    "n": 1361,
+    "mae": 331.7,
+    "rmse": 535.8,
+    "r2": 0.433
+   },
+   "test_at_sowing": {
+    "n": 1361,
+    "mae": 335.7,
+    "rmse": 540.0,
+    "r2": 0.424
+   }
+  },
+  "D v2 + Kharif rain and temperature": {
+   "categorical": [
+    "District"
+   ],
+   "numeric": [
+    "Crop_Year",
+    "Area_ha",
+    "Prev_Yield",
+    "Kharif_Rain_mm",
+    "Kharif_Tmean_C"
+   ],
+   "target": "level",
+   "validation": {
+    "Random Forest": {
+     "n": 1089,
+     "mae": 291.4,
+     "rmse": 400.7,
+     "r2": 0.479
+    },
+    "Extra Trees": {
+     "n": 1089,
+     "mae": 271.2,
+     "rmse": 371.7,
+     "r2": 0.552
+    },
+    "Gradient Boosting": {
+     "n": 1089,
+     "mae": 287.2,
+     "rmse": 392.4,
+     "r2": 0.5
+    }
+   },
+   "chosen": "Extra Trees",
+   "validation_mae": 271.2,
+   "test_season_weather": {
+    "n": 1361,
+    "mae": 335.2,
+    "rmse": 508.5,
+    "r2": 0.489
+   },
+   "test_at_sowing": {
+    "n": 1361,
+    "mae": 339.7,
+    "rmse": 512.0,
+    "r2": 0.482
+   }
+  },
+  "D v2 + Kharif rain and temperature [predict change]": {
+   "categorical": [
+    "District"
+   ],
+   "numeric": [
+    "Crop_Year",
+    "Area_ha",
+    "Prev_Yield",
+    "Kharif_Rain_mm",
+    "Kharif_Tmean_C"
+   ],
+   "target": "change",
+   "validation": {
+    "Random Forest": {
+     "n": 1089,
+     "mae": 294.3,
+     "rmse": 400.7,
+     "r2": 0.479
+    },
+    "Extra Trees": {
+     "n": 1089,
+     "mae": 258.0,
+     "rmse": 360.4,
+     "r2": 0.579
+    },
+    "Gradient Boosting": {
+     "n": 1089,
+     "mae": 277.6,
+     "rmse": 382.3,
+     "r2": 0.526
+    }
+   },
+   "chosen": "Extra Trees",
+   "validation_mae": 258.0,
+   "test_season_weather": {
+    "n": 1361,
+    "mae": 332.0,
+    "rmse": 536.9,
+    "r2": 0.43
+   },
+   "test_at_sowing": {
+    "n": 1361,
+    "mae": 336.3,
+    "rmse": 539.3,
+    "r2": 0.425
+   }
+  },
+  "E D + rain vs normal": {
+   "categorical": [
+    "District"
+   ],
+   "numeric": [
+    "Crop_Year",
+    "Area_ha",
+    "Prev_Yield",
+    "Kharif_Rain_mm",
+    "Kharif_Tmean_C",
+    "Rain_vs_Normal"
+   ],
+   "target": "level",
+   "validation": {
+    "Random Forest": {
+     "n": 1089,
+     "mae": 292.3,
+     "rmse": 397.2,
+     "r2": 0.488
+    },
+    "Extra Trees": {
+     "n": 1089,
+     "mae": 272.6,
+     "rmse": 373.9,
+     "r2": 0.546
+    },
+    "Gradient Boosting": {
+     "n": 1089,
+     "mae": 297.2,
+     "rmse": 402.0,
+     "r2": 0.476
+    }
+   },
+   "chosen": "Extra Trees",
+   "validation_mae": 272.6,
+   "test_season_weather": {
+    "n": 1361,
+    "mae": 331.4,
+    "rmse": 503.1,
+    "r2": 0.5
+   },
+   "test_at_sowing": {
+    "n": 1361,
+    "mae": 340.5,
+    "rmse": 512.4,
+    "r2": 0.481
+   }
+  },
+  "E D + rain vs normal [predict change]": {
+   "categorical": [
+    "District"
+   ],
+   "numeric": [
+    "Crop_Year",
+    "Area_ha",
+    "Prev_Yield",
+    "Kharif_Rain_mm",
+    "Kharif_Tmean_C",
+    "Rain_vs_Normal"
+   ],
+   "target": "change",
+   "validation": {
+    "Random Forest": {
+     "n": 1089,
+     "mae": 294.7,
+     "rmse": 399.8,
+     "r2": 0.481
+    },
+    "Extra Trees": {
+     "n": 1089,
+     "mae": 264.6,
+     "rmse": 366.3,
+     "r2": 0.565
+    },
+    "Gradient Boosting": {
+     "n": 1089,
+     "mae": 287.9,
+     "rmse": 388.7,
+     "r2": 0.51
+    }
+   },
+   "chosen": "Extra Trees",
+   "validation_mae": 264.6,
+   "test_season_weather": {
+    "n": 1361,
+    "mae": 329.1,
+    "rmse": 534.6,
+    "r2": 0.435
+   },
+   "test_at_sowing": {
+    "n": 1361,
+    "mae": 337.7,
+    "rmse": 540.7,
+    "r2": 0.422
+   }
+  },
+  "F E + state": {
+   "categorical": [
+    "District",
+    "State"
+   ],
+   "numeric": [
+    "Crop_Year",
+    "Area_ha",
+    "Prev_Yield",
+    "Kharif_Rain_mm",
+    "Kharif_Tmean_C",
+    "Rain_vs_Normal"
+   ],
+   "target": "level",
+   "validation": {
+    "Random Forest": {
+     "n": 1089,
+     "mae": 280.9,
+     "rmse": 386.1,
+     "r2": 0.516
+    },
+    "Extra Trees": {
+     "n": 1089,
+     "mae": 264.6,
+     "rmse": 367.0,
+     "r2": 0.563
+    },
+    "Gradient Boosting": {
+     "n": 1089,
+     "mae": 290.0,
+     "rmse": 388.9,
+     "r2": 0.509
+    }
+   },
+   "chosen": "Extra Trees",
+   "validation_mae": 264.6,
+   "test_season_weather": {
+    "n": 1361,
+    "mae": 331.5,
+    "rmse": 497.3,
+    "r2": 0.511
+   },
+   "test_at_sowing": {
+    "n": 1361,
+    "mae": 343.2,
+    "rmse": 506.7,
+    "r2": 0.493
+   }
+  },
+  "F E + state [predict change]": {
+   "categorical": [
+    "District",
+    "State"
+   ],
+   "numeric": [
+    "Crop_Year",
+    "Area_ha",
+    "Prev_Yield",
+    "Kharif_Rain_mm",
+    "Kharif_Tmean_C",
+    "Rain_vs_Normal"
+   ],
+   "target": "change",
+   "validation": {
+    "Random Forest": {
+     "n": 1089,
+     "mae": 288.6,
+     "rmse": 394.4,
+     "r2": 0.495
+    },
+    "Extra Trees": {
+     "n": 1089,
+     "mae": 259.6,
+     "rmse": 361.4,
+     "r2": 0.576
+    },
+    "Gradient Boosting": {
+     "n": 1089,
+     "mae": 279.1,
+     "rmse": 378.1,
+     "r2": 0.536
+    }
+   },
+   "chosen": "Extra Trees",
+   "validation_mae": 259.6,
+   "test_season_weather": {
+    "n": 1361,
+    "mae": 329.3,
+    "rmse": 529.7,
+    "r2": 0.446
+   },
+   "test_at_sowing": {
+    "n": 1361,
+    "mae": 343.7,
+    "rmse": 538.1,
+    "r2": 0.428
+   }
+  },
+  "G v1 + v2 (no weather) + state": {
+   "categorical": [
+    "District",
+    "State"
+   ],
+   "numeric": [
+    "Crop_Year",
+    "Area_ha",
+    "Prev_Yield"
+   ],
+   "target": "level",
+   "validation": {
+    "Random Forest": {
+     "n": 1089,
+     "mae": 282.5,
+     "rmse": 395.7,
+     "r2": 0.492
+    },
+    "Extra Trees": {
+     "n": 1089,
+     "mae": 270.4,
+     "rmse": 382.9,
+     "r2": 0.524
+    },
+    "Gradient Boosting": {
+     "n": 1089,
+     "mae": 277.2,
+     "rmse": 377.8,
+     "r2": 0.537
+    }
+   },
+   "chosen": "Extra Trees",
+   "validation_mae": 270.4,
+   "test_season_weather": {
+    "n": 1361,
+    "mae": 355.3,
+    "rmse": 520.4,
+    "r2": 0.465
+   }
+  },
+  "G v1 + v2 (no weather) + state [predict change]": {
+   "categorical": [
+    "District",
+    "State"
+   ],
+   "numeric": [
+    "Crop_Year",
+    "Area_ha",
+    "Prev_Yield"
+   ],
+   "target": "change",
+   "validation": {
+    "Random Forest": {
+     "n": 1089,
+     "mae": 302.1,
+     "rmse": 414.1,
+     "r2": 0.444
+    },
+    "Extra Trees": {
+     "n": 1089,
+     "mae": 252.2,
+     "rmse": 359.4,
+     "r2": 0.581
+    },
+    "Gradient Boosting": {
+     "n": 1089,
+     "mae": 278.8,
+     "rmse": 380.5,
+     "r2": 0.53
+    }
+   },
+   "chosen": "Extra Trees",
+   "validation_mae": 252.2,
+   "test_season_weather": {
+    "n": 1361,
+    "mae": 357.9,
+    "rmse": 553.1,
+    "r2": 0.396
+   }
+  },
+  "H trees: v2 + 5-year average + weather anomalies": {
+   "categorical": [
+    "District"
+   ],
+   "numeric": [
+    "Crop_Year",
+    "Area_ha",
+    "Prev_Yield",
+    "Recent5",
+    "Prev_dev",
+    "Rain_anom",
+    "T_anom"
+   ],
+   "target": "level",
+   "validation": {
+    "Random Forest": {
+     "n": 1089,
+     "mae": 254.6,
+     "rmse": 357.2,
+     "r2": 0.586
+    },
+    "Extra Trees": {
+     "n": 1089,
+     "mae": 240.3,
+     "rmse": 338.8,
+     "r2": 0.628
+    },
+    "Gradient Boosting": {
+     "n": 1089,
+     "mae": 255.3,
+     "rmse": 350.4,
+     "r2": 0.602
+    }
+   },
+   "chosen": "Extra Trees",
+   "validation_mae": 240.3,
+   "test_season_weather": {
+    "n": 1361,
+    "mae": 304.9,
+    "rmse": 471.8,
+    "r2": 0.56
+   },
+   "test_at_sowing": {
+    "n": 1361,
+    "mae": 311.3,
+    "rmse": 476.6,
+    "r2": 0.551
+   }
+  },
+  "H trees: v2 + 5-year average + weather anomalies [predict change]": {
+   "categorical": [
+    "District"
+   ],
+   "numeric": [
+    "Crop_Year",
+    "Area_ha",
+    "Prev_Yield",
+    "Recent5",
+    "Prev_dev",
+    "Rain_anom",
+    "T_anom"
+   ],
+   "target": "change",
+   "validation": {
+    "Random Forest": {
+     "n": 1089,
+     "mae": 239.9,
+     "rmse": 336.5,
+     "r2": 0.633
+    },
+    "Extra Trees": {
+     "n": 1089,
+     "mae": 231.2,
+     "rmse": 327.0,
+     "r2": 0.653
+    },
+    "Gradient Boosting": {
+     "n": 1089,
+     "mae": 247.9,
+     "rmse": 346.5,
+     "r2": 0.61
+    }
+   },
+   "chosen": "Extra Trees",
+   "validation_mae": 231.2,
+   "test_season_weather": {
+    "n": 1361,
+    "mae": 303.6,
+    "rmse": 502.5,
+    "r2": 0.501
+   },
+   "test_at_sowing": {
+    "n": 1361,
+    "mae": 308.7,
+    "rmse": 507.4,
+    "r2": 0.491
+   }
+  },
+  "L1 linear: pull back to 5-year average": {
+   "categorical": [],
+   "numeric": [
+    "Prev_dev"
+   ],
+   "target": "change",
+   "validation": {
+    "Ridge": {
+     "n": 1089,
+     "mae": 206.2,
+     "rmse": 302.8,
+     "r2": 0.702
+    },
+    "Huber": {
+     "n": 1089,
+     "mae": 206.6,
+     "rmse": 303.4,
+     "r2": 0.701
+    }
+   },
+   "chosen": "Ridge",
+   "validation_mae": 206.2,
+   "test_season_weather": {
+    "n": 1361,
+    "mae": 284.8,
+    "rmse": 460.4,
+    "r2": 0.581
+   },
+   "coefficients": {
+    "Prev_dev": -0.819
+   }
+  },
+  "L2 linear: L1 + Kharif rain vs normal": {
+   "categorical": [],
+   "numeric": [
+    "Prev_dev",
+    "Rain_anom"
+   ],
+   "target": "change",
+   "validation": {
+    "Ridge": {
+     "n": 1089,
+     "mae": 205.1,
+     "rmse": 299.8,
+     "r2": 0.708
+    },
+    "Huber": {
+     "n": 1089,
+     "mae": 205.2,
+     "rmse": 300.2,
+     "r2": 0.707
+    }
+   },
+   "chosen": "Ridge",
+   "validation_mae": 205.1,
+   "test_season_weather": {
+    "n": 1361,
+    "mae": 281.8,
+    "rmse": 455.3,
+    "r2": 0.591
+   },
+   "coefficients": {
+    "Prev_dev": -0.815,
+    "Rain_anom": 146.521
+   },
+   "test_at_sowing": {
+    "n": 1361,
+    "mae": 284.7,
+    "rmse": 460.5,
+    "r2": 0.581
+   }
+  },
+  "L3 linear: L2 + Kharif temperature vs normal": {
+   "categorical": [],
+   "numeric": [
+    "Prev_dev",
+    "Rain_anom",
+    "T_anom"
+   ],
+   "target": "change",
+   "validation": {
+    "Ridge": {
+     "n": 1089,
+     "mae": 203.5,
+     "rmse": 298.4,
+     "r2": 0.711
+    },
+    "Huber": {
+     "n": 1089,
+     "mae": 203.7,
+     "rmse": 299.0,
+     "r2": 0.71
+    }
+   },
+   "chosen": "Ridge",
+   "validation_mae": 203.5,
+   "test_season_weather": {
+    "n": 1361,
+    "mae": 283.2,
+    "rmse": 456.5,
+    "r2": 0.588
+   },
+   "coefficients": {
+    "Prev_dev": -0.817,
+    "Rain_anom": 90.764,
+    "T_anom": -32.169
+   },
+   "test_at_sowing": {
+    "n": 1361,
+    "mae": 284.7,
+    "rmse": 460.4,
+    "r2": 0.581
+   }
+  }
+ },
+ "winner_by_validation": "L3 linear: L2 + Kharif temperature vs normal",
+ "bootstrap_by_year": {
+  "winner_minus_v2": {
+   "diff_mae": -62.9,
+   "ci95": [
+    -81.5,
+    -40.7
+   ]
+  },
+  "winner_minus_persistence": {
+   "diff_mae": -41.6,
+   "ci95": [
+    -67.2,
+    -14.5
+   ]
+  },
+  "winner_minus_5yr_average": {
+   "diff_mae": -17.1,
+   "ci95": [
+    -28.8,
+    -6.7
+   ]
+  },
+  "v2_minus_persistence": {
+   "diff_mae": 21.2,
+   "ci95": [
+    -0.0,
+    41.7
+   ]
+  }
+ },
+ "by_test_year": {
+  "2010": {
+   "winner": 275.6,
+   "v2": 329.4,
+   "persistence": 361.3,
+   "avg5": 301.5,
+   "n": 170
+  },
+  "2011": {
+   "winner": 213.7,
+   "v2": 286.8,
+   "persistence": 232.6,
+   "avg5": 265.0,
+   "n": 175
+  },
+  "2012": {
+   "winner": 324.1,
+   "v2": 353.9,
+   "persistence": 358.3,
+   "avg5": 338.3,
+   "n": 174
+  },
+  "2013": {
+   "winner": 267.2,
+   "v2": 339.0,
+   "persistence": 319.3,
+   "avg5": 284.3,
+   "n": 179
+  },
+  "2014": {
+   "winner": 301.8,
+   "v2": 378.0,
+   "persistence": 315.6,
+   "avg5": 320.5,
+   "n": 174
+  },
+  "2015": {
+   "winner": 286.0,
+   "v2": 290.0,
+   "persistence": 256.8,
+   "avg5": 293.9,
+   "n": 163
+  },
+  "2016": {
+   "winner": 322.4,
+   "v2": 423.6,
+   "persistence": 379.5,
+   "avg5": 327.7,
+   "n": 164
+  },
+  "2017": {
+   "winner": 277.4,
+   "v2": 370.6,
+   "persistence": 379.6,
+   "avg5": 271.2,
+   "n": 162
+  }
+ },
+ "by_season_rain": {
+  "dry (<80% of normal)": {
+   "n": 181,
+   "winner": 350.1,
+   "v2": 389.4,
+   "persistence": 409.1,
+   "avg5": 352.7
+  },
+  "normal (80-120%)": {
+   "n": 628,
+   "winner": 285.5,
+   "v2": 338.7,
+   "persistence": 303.6,
+   "avg5": 301.0
+  },
+  "wet (>120%)": {
+   "n": 552,
+   "winner": 258.7,
+   "v2": 340.2,
+   "persistence": 321.4,
+   "avg5": 282.3
+  }
+ }
+}

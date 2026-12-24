@@ -1,47 +1,53 @@
 {
-  "version": "2.0.0",
-  "classes": [
-    "Healthy",
-    "Rust",
-    "Blast",
-    "Downy mildew",
-    "Not millet"
+ "version": "2.1.0",
+ "classes": [
+  "Healthy",
+  "Rust",
+  "Blast",
+  "Downy mildew",
+  "Not millet"
+ ],
+ "millet_classes": [
+  "Healthy",
+  "Rust",
+  "Blast",
+  "Downy mildew"
+ ],
+ "input": [
+  1,
+  3,
+  224,
+  224
+ ],
+ "preprocess": {
+  "resize": [
+   224,
+   224
   ],
-  "millet_classes": [
-    "Healthy",
-    "Rust",
-    "Blast",
-    "Downy mildew"
+  "mean": [
+   0.485,
+   0.456,
+   0.406
   ],
-  "input": [
-    1,
-    3,
-    224,
-    224
+  "std": [
+   0.229,
+   0.224,
+   0.225
   ],
-  "preprocess": {
-    "resize": [
-      224,
-      224
-    ],
-    "mean": [
-      0.485,
-      0.456,
-      0.406
-    ],
-    "std": [
-      0.229,
-      0.224,
-      0.225
-    ],
-    "channel_order": "RGB"
+  "channel_order": "RGB"
+ },
+ "gate": {
+  "p_not_millet": 0.5,
+  "min_similarity": 0.1,
+  "min_confidence": 0.5,
+  "min_similarity_rule": "lowest per-source 1st percentile of validation millet similarity",
+  "min_similarity_per_source_p1": {
+   "field": 0.44116294384002686,
+   "pesgl": 0.30661773681640625,
+   "roboflow": 0.4149235188961029
   },
-  "gate": {
-    "p_not_millet": 0.5,
-    "min_similarity": 0.3,
-    "min_confidence": 0.5,
-    "min_similarity_calibrated_val_p1": 0.4487581253051758,
-    "_note": "min_similarity lowered from the validation 1st percentile (0.449) to 0.30 on 5 Dec 2026: at 0.449 real pearl millet photos from another source (PESGL demo images) and 16/1702 test millet images were rejected; at 0.30 no test millet image is rejected and non-millet rejection is 2766/2768 test + 3121/3123 never-seen objects (results/v2/gate_threshold_study.json)."
-  },
-  "backbone": "torchvision mobilenet_v3_large IMAGENET1K_V2, fine-tuned"
+  "_note": "v2.1.0 (16 Dec 2026): min_similarity = 0.307, the lowest per-source 1st percentile of validation millet similarity (field 0.441, Roboflow 0.415, PESGL 0.307). v2.0.0's note claimed the PESGL demo photos passed at 0.30; they did not (3 of the 4 healthy/downy-mildew demo photos were rejected). v2.1 trains on PESGL photos (Zenodo 17086194): all 4 are now accepted and correctly labelled. Validation/test numbers: results/v2_1/metrics.json.",
+  "_loosened": "18 Dec 2026: min_similarity 0.30661773681640625 -> 0.1, p_not_millet 0.5 -> 0.5. Farmers reported real leaves rejected as 'not millet'. The old value was the lowest per-source 1st percentile of validation millet similarity, measured on the three sources the model trained on, so a photo from any other phone sat below it. Chosen from results/gate_calibration.json (src/calibrate_gate.py), which also reports what the looser gate lets through."
+ },
+ "backbone": "torchvision mobilenet_v3_large IMAGENET1K_V2, fine-tuned"
 }

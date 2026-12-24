@@ -198,3 +198,20 @@ ul.lines li { margin: 4px 0; }
 .places button:active { border-color: var(--neel); }
 .section-title { margin: 0 0 10px; font-size: 19px; font-weight: 800; }
 .reading-val { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* ---- v2.2: photo quality, heatmap, advice, weather risk ---- */
+img.heatmap { display: block; width: 100%; max-width: 320px; border-radius: 12px; margin: 8px 0; }
+.heat h3, .advice-block h3 { font-size: 1rem; margin: 14px 0 6px; }
+.advice-block { margin-top: 6px; }
+.warn-text { color: #8a4b1f; }
+table.mini { width: 100%; border-collapse: collapse; font-size: .9rem; margin-top: 6px; }
+table.mini th, table.mini td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line, #e2e7df); }
+table.mini td.mono { font-variant-numeric: tabular-nums; }
+.risk-list { list-style: none; margin: 4px 0 10px; padding: 0; }
+.risk-list li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 10px 0; border-bottom: 1px solid var(--line, #e2e7df); }
+.risk-list .risk-name { font-weight: 600; }
+.risk-list .fine { grid-column: 1 / -1; }
+.risk-pill { justify-self: end; padding: 2px 10px; border-radius: 999px; font-size: .85rem; font-weight: 600; }
+.risk-pill.risk-high { background: #f6d6cc; color: #8a2b0f; }
+.risk-pill.risk-moderate { background: #f7eccb; color: #7a5a10; }
+.risk-pill.risk-low { background: #dcecd8; color: #2f6b45; }

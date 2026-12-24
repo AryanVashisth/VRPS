@@ -37,7 +37,7 @@ def main() -> None:
         d.mkdir(parents=True)
 
     s1, s2, s4, s5 = (load(M1 / "schema.json"), load(M2 / "schema.json"), load(M4 / "schema.json"),
-                      load(M5 / "schema.json"))
+                      load(M5 / "schema_v2.json"))  # app stays on yield v2 until its screen is updated for v4
     copies = {
         "soil_fertility.onnx": M1 / s1["android"]["model_file"],
         "soil_moisture.onnx": M2 / s2["android"]["model_file"],
@@ -48,6 +48,17 @@ def main() -> None:
     for name, src in copies.items():
         shutil.copyfile(src, MODELS / name)
     np.load(M6 / "disease_v2_centroids.npy").astype("<f4").tofile(MODELS / "disease_centroids.f32")
+
+    # Grad-CAM needs embed.0.weight/bias and head.weight. They come from module 6's
+    # cam_weights.npz, which heatmap.py refuses if it no longer matches disease_v2.onnx,
+    # so the phone can never explain the model with another model's weights.
+    spec = importlib.util.spec_from_file_location("vrps_heatmap", PILOT / "module_06_pearl_millet_disease/src/heatmap.py")
+    hm = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(hm)
+    cw = hm.CamWeights(M6 / "disease_v2.onnx")
+    with open(MODELS / "cam_weights.f32", "wb") as f:
+        for arr in (cw.embed_w, cw.embed_b, cw.head_w):
+            f.write(np.ascontiguousarray(arr, dtype="<f4").tobytes())
 
     # MilletIQ: reference JSON + EcoCrop ranges (numbers parsed as in src/millet.py)
     with open(M3 / "data/millet/millet_consolidated_v1.csv", newline="", encoding="utf-8") as f:
@@ -76,6 +87,11 @@ def main() -> None:
                   "last_observed": s5["last_observed"], "policy_note": s5["policy_note"], "honesty": s5["honesty"],
                   "metrics": s5["metrics_holdout"]},
         "disease": load(M6 / "disease_v2.json"),
+        # photo-quality limits and the advice/risk text: same files the Python module uses
+        "disease_quality": load(M6 / "artifacts/quality.json") if (M6 / "artifacts/quality.json").exists()
+            else load(M6 / "quality.json"),
+        "disease_advice": load(M6 / "disease_advice.json"),
+        "disease_risk": load(M6 / "disease_risk.json"),
         # Amazon India / Flipkart SEARCH links per fertilizer (no prices: none can be verified)
         "buy_links": load(PILOT / "module_04_fertilizer_recommendation/data/buy_links.json"),
         # Soil moisture: persistence error at 4 h on real readings, FAO-56 soil limits (dashboard manual_log)

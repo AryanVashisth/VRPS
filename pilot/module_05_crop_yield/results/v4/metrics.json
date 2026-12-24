@@ -1,0 +1,436 @@
+{
+ "model_version": "4.0.0",
+ "unit": "kg/ha",
+ "chosen_on_validation": "HistGradientBoosting [one model, all millets]",
+ "data": {
+  "source": "DES district APY (data.desagri.gov.in) + IMD 0.25 deg gridded rain",
+  "crops": [
+   "Bajra",
+   "Jowar",
+   "Ragi",
+   "Small millets"
+  ],
+  "rows_used": 14636,
+  "series": 1187,
+  "districts": 476,
+  "rows_by_crop": {
+   "Jowar": 5687,
+   "Bajra": 4301,
+   "Small millets": 2569,
+   "Ragi": 2079
+  },
+  "min_area_ha": 500.0,
+  "rows_with_rain": 14628,
+  "fit_years": [
+   2002,
+   2015
+  ],
+  "validation_years": [
+   2016,
+   2018
+  ],
+  "test_years": [
+   2019,
+   2022
+  ],
+  "rows_fit": 9249,
+  "rows_val": 1848,
+  "rows_test": 2423
+ },
+ "validation": {
+  "Ridge (linear) [one model, all millets]": {
+   "n": 1848,
+   "mae": 315.8,
+   "median_ae": 202.1,
+   "rmse": 482.0,
+   "r2": 0.64,
+   "mae_pct_of_mean": 24.4
+  },
+  "Ridge (linear) [one model per crop]": {
+   "n": 1848,
+   "mae": 317.6,
+   "median_ae": 201.8,
+   "rmse": 487.1,
+   "r2": 0.632,
+   "mae_pct_of_mean": 24.5
+  },
+  "Huber (linear, robust) [one model, all millets]": {
+   "n": 1848,
+   "mae": 313.7,
+   "median_ae": 197.5,
+   "rmse": 485.8,
+   "r2": 0.634,
+   "mae_pct_of_mean": 24.2
+  },
+  "Huber (linear, robust) [one model per crop]": {
+   "n": 1848,
+   "mae": 315.5,
+   "median_ae": 201.0,
+   "rmse": 488.1,
+   "r2": 0.63,
+   "mae_pct_of_mean": 24.4
+  },
+  "HistGradientBoosting [one model, all millets]": {
+   "n": 1848,
+   "mae": 312.9,
+   "median_ae": 196.5,
+   "rmse": 486.2,
+   "r2": 0.633,
+   "mae_pct_of_mean": 24.2
+  },
+  "HistGradientBoosting [one model per crop]": {
+   "n": 1848,
+   "mae": 314.8,
+   "median_ae": 202.8,
+   "rmse": 485.0,
+   "r2": 0.635,
+   "mae_pct_of_mean": 24.3
+  },
+  "Extra Trees [one model, all millets]": {
+   "n": 1848,
+   "mae": 314.5,
+   "median_ae": 201.1,
+   "rmse": 484.4,
+   "r2": 0.636,
+   "mae_pct_of_mean": 24.3
+  },
+  "Extra Trees [one model per crop]": {
+   "n": 1848,
+   "mae": 316.3,
+   "median_ae": 203.7,
+   "rmse": 488.3,
+   "r2": 0.63,
+   "mae_pct_of_mean": 24.4
+  },
+  "Last year's yield": {
+   "n": 1848,
+   "mae": 374.6,
+   "median_ae": 222.6,
+   "rmse": 588.6,
+   "r2": 0.463,
+   "mae_pct_of_mean": 28.9
+  },
+  "5-year average": {
+   "n": 1848,
+   "mae": 320.1,
+   "median_ae": 200.6,
+   "rmse": 492.5,
+   "r2": 0.624,
+   "mae_pct_of_mean": 24.7
+  },
+  "District mean (all earlier years)": {
+   "n": 1848,
+   "mae": 371.1,
+   "median_ae": 241.4,
+   "rmse": 553.9,
+   "r2": 0.524,
+   "mae_pct_of_mean": 28.6
+  }
+ },
+ "test": {
+  "Ridge (linear) [one model, all millets]": {
+   "n": 2423,
+   "mae": 259.3,
+   "median_ae": 175.9,
+   "rmse": 383.0,
+   "r2": 0.774,
+   "mae_pct_of_mean": 18.3
+  },
+  "Ridge (linear) [one model per crop]": {
+   "n": 2423,
+   "mae": 259.7,
+   "median_ae": 181.3,
+   "rmse": 382.3,
+   "r2": 0.775,
+   "mae_pct_of_mean": 18.3
+  },
+  "Huber (linear, robust) [one model, all millets]": {
+   "n": 2423,
+   "mae": 254.7,
+   "median_ae": 165.5,
+   "rmse": 381.4,
+   "r2": 0.776,
+   "mae_pct_of_mean": 17.9
+  },
+  "Huber (linear, robust) [one model per crop]": {
+   "n": 2423,
+   "mae": 254.8,
+   "median_ae": 172.8,
+   "rmse": 380.2,
+   "r2": 0.777,
+   "mae_pct_of_mean": 17.9
+  },
+  "HistGradientBoosting [one model, all millets]": {
+   "n": 2423,
+   "mae": 250.6,
+   "median_ae": 162.3,
+   "rmse": 382.6,
+   "r2": 0.775,
+   "mae_pct_of_mean": 17.6
+  },
+  "HistGradientBoosting [one model per crop]": {
+   "n": 2423,
+   "mae": 259.5,
+   "median_ae": 172.0,
+   "rmse": 388.8,
+   "r2": 0.767,
+   "mae_pct_of_mean": 18.3
+  },
+  "Extra Trees [one model, all millets]": {
+   "n": 2423,
+   "mae": 253.1,
+   "median_ae": 163.8,
+   "rmse": 381.4,
+   "r2": 0.776,
+   "mae_pct_of_mean": 17.8
+  },
+  "Extra Trees [one model per crop]": {
+   "n": 2423,
+   "mae": 254.2,
+   "median_ae": 167.7,
+   "rmse": 381.1,
+   "r2": 0.776,
+   "mae_pct_of_mean": 17.9
+  },
+  "Last year's yield": {
+   "n": 2423,
+   "mae": 284.7,
+   "median_ae": 179.9,
+   "rmse": 440.5,
+   "r2": 0.701,
+   "mae_pct_of_mean": 20.1
+  },
+  "5-year average": {
+   "n": 2423,
+   "mae": 269.4,
+   "median_ae": 178.6,
+   "rmse": 403.6,
+   "r2": 0.749,
+   "mae_pct_of_mean": 19.0
+  },
+  "District mean (all earlier years)": {
+   "n": 2423,
+   "mae": 363.4,
+   "median_ae": 272.6,
+   "rmse": 505.2,
+   "r2": 0.607,
+   "mae_pct_of_mean": 25.6
+  },
+  "HistGradientBoosting [one model, all millets] at sowing (normal rain)": {
+   "n": 2423,
+   "mae": 247.6,
+   "median_ae": 164.7,
+   "rmse": 378.4,
+   "r2": 0.78,
+   "mae_pct_of_mean": 17.4
+  }
+ },
+ "test_by_crop": {
+  "Bajra": {
+   "n": 741,
+   "mean_yield": 1823.0,
+   "model": {
+    "n": 741,
+    "mae": 270.7,
+    "median_ae": 189.8,
+    "rmse": 381.3,
+    "r2": 0.777,
+    "mae_pct_of_mean": 14.8
+   },
+   "last_year": {
+    "n": 741,
+    "mae": 315.9,
+    "median_ae": 220.9,
+    "rmse": 453.2,
+    "r2": 0.686,
+    "mae_pct_of_mean": 17.3
+   },
+   "avg5": {
+    "n": 741,
+    "mae": 291.5,
+    "median_ae": 211.8,
+    "rmse": 406.8,
+    "r2": 0.747,
+    "mae_pct_of_mean": 16.0
+   },
+   "at_sowing": {
+    "n": 741,
+    "mae": 265.5,
+    "median_ae": 194.4,
+    "rmse": 375.4,
+    "r2": 0.784,
+    "mae_pct_of_mean": 14.6
+   }
+  },
+  "Jowar": {
+   "n": 926,
+   "mean_yield": 1260.0,
+   "model": {
+    "n": 926,
+    "mae": 294.8,
+    "median_ae": 193.9,
+    "rmse": 451.1,
+    "r2": 0.58,
+    "mae_pct_of_mean": 23.4
+   },
+   "last_year": {
+    "n": 926,
+    "mae": 330.1,
+    "median_ae": 219.9,
+    "rmse": 509.3,
+    "r2": 0.464,
+    "mae_pct_of_mean": 26.2
+   },
+   "avg5": {
+    "n": 926,
+    "mae": 323.1,
+    "median_ae": 230.4,
+    "rmse": 476.9,
+    "r2": 0.53,
+    "mae_pct_of_mean": 25.6
+   },
+   "at_sowing": {
+    "n": 926,
+    "mae": 293.7,
+    "median_ae": 195.0,
+    "rmse": 448.2,
+    "r2": 0.585,
+    "mae_pct_of_mean": 23.3
+   }
+  },
+  "Ragi": {
+   "n": 374,
+   "mean_yield": 1532.0,
+   "model": {
+    "n": 374,
+    "mae": 193.4,
+    "median_ae": 115.8,
+    "rmse": 284.9,
+    "r2": 0.903,
+    "mae_pct_of_mean": 12.6
+   },
+   "last_year": {
+    "n": 374,
+    "mae": 211.8,
+    "median_ae": 133.2,
+    "rmse": 313.8,
+    "r2": 0.883,
+    "mae_pct_of_mean": 13.8
+   },
+   "avg5": {
+    "n": 374,
+    "mae": 194.6,
+    "median_ae": 128.2,
+    "rmse": 286.9,
+    "r2": 0.902,
+    "mae_pct_of_mean": 12.7
+   },
+   "at_sowing": {
+    "n": 374,
+    "mae": 189.1,
+    "median_ae": 114.7,
+    "rmse": 277.8,
+    "r2": 0.908,
+    "mae_pct_of_mean": 12.3
+   }
+  },
+  "Small millets": {
+   "n": 382,
+   "mean_yield": 916.0,
+   "model": {
+    "n": 382,
+    "mae": 160.3,
+    "median_ae": 79.6,
+    "rmse": 271.6,
+    "r2": 0.651,
+    "mae_pct_of_mean": 17.5
+   },
+   "last_year": {
+    "n": 382,
+    "mae": 185.7,
+    "median_ae": 85.2,
+    "rmse": 327.7,
+    "r2": 0.492,
+    "mae_pct_of_mean": 20.3
+   },
+   "avg5": {
+    "n": 382,
+    "mae": 169.2,
+    "median_ae": 84.9,
+    "rmse": 283.3,
+    "r2": 0.62,
+    "mae_pct_of_mean": 18.5
+   },
+   "at_sowing": {
+    "n": 382,
+    "mae": 158.3,
+    "median_ae": 76.0,
+    "rmse": 269.1,
+    "r2": 0.657,
+    "mae_pct_of_mean": 17.3
+   }
+  }
+ },
+ "test_by_year": {
+  "2019": {
+   "n": 626,
+   "model": 261.5,
+   "last_year": 329.1,
+   "avg5": 274.1
+  },
+  "2020": {
+   "n": 611,
+   "model": 278.2,
+   "last_year": 285.9,
+   "avg5": 313.5
+  },
+  "2021": {
+   "n": 600,
+   "model": 232.6,
+   "last_year": 292.8,
+   "avg5": 245.2
+  },
+  "2022": {
+   "n": 586,
+   "model": 228.6,
+   "last_year": 227.8,
+   "avg5": 242.9
+  }
+ },
+ "test_by_season_rain": {
+  "dry (<80% of normal)": {
+   "n": 321,
+   "model": 258.0,
+   "last_year": 267.7,
+   "avg5": 268.8
+  },
+  "normal": {
+   "n": 1121,
+   "model": 239.0,
+   "last_year": 281.9,
+   "avg5": 258.3
+  },
+  "wet (>120%)": {
+   "n": 981,
+   "model": 261.4,
+   "last_year": 293.5,
+   "avg5": 282.1
+  }
+ },
+ "bootstrap_by_district": {
+  "model_minus_avg5": {
+   "diff_mae": -18.8,
+   "ci95": [
+    -23.5,
+    -14.1
+   ]
+  },
+  "model_minus_last_year": {
+   "diff_mae": -34.1,
+   "ci95": [
+    -42.7,
+    -25.0
+   ]
+  }
+ }
+}

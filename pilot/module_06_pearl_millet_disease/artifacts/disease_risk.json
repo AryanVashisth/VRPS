@@ -1,0 +1,56 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-12-16",
+  "disclaimer_en": "A weather warning only. It says the conditions suit the disease, not that the disease is present. Walk the field and look at the leaves before you spray.",
+  "disclaimer_hi": "यह केवल मौसम की चेतावनी है। इसका मतलब है कि मौसम रोग के अनुकूल है, यह नहीं कि रोग लग चुका है। छिड़काव से पहले खेत में जाकर पत्तियाँ देखें।",
+  "source": {
+    "title": "Thakur RP, Sharma R, Rao VP (2011). Screening Techniques for Pearl Millet Diseases. Information Bulletin No. 89. ICRISAT, Patancheru 502 324, India",
+    "url": "https://oar.icrisat.org/5527/",
+    "read_on": "2026-12-16"
+  },
+  "rule": {
+    "favourable_hours_per_day": 6,
+    "high_days": 3,
+    "explanation_en": "A day counts as favourable when at least 6 of its forecast hours fall inside the published window for that disease. 3 or more such days in the forecast = high, 1-2 = moderate, 0 = low.",
+    "explanation_hi": "जिस दिन कम से कम 6 घंटे उस रोग की प्रकाशित सीमा के भीतर हों, वह दिन अनुकूल गिना जाता है। पूर्वानुमान में 3 या ज्यादा ऐसे दिन = अधिक, 1-2 = मध्यम, 0 = कम।",
+    "caveat_en": "The 6-hour and 3-day cut-offs are this project's reading of the published conditions, not numbers given in the source. They have not been validated against field disease records.",
+    "caveat_hi": "6 घंटे और 3 दिन की सीमा इस परियोजना की व्याख्या है, स्रोत में दी गई संख्या नहीं। इन्हें खेत के रोग आँकड़ों से जाँचा नहीं गया है।"
+  },
+  "diseases": {
+    "Downy mildew": {
+      "name_en": "Downy mildew",
+      "name_hi": "मृदुरोमिल आसिता (डाउनी मिल्ड्यू)",
+      "condition_en": "humidity 85-90% with temperature 20-30 C",
+      "condition_hi": "85-90% आर्द्रता और 20-30 C तापमान",
+      "quote": "Disease development is favored by high relative humidity (85-90% RH) and moderate temperature (20-30 C)",
+      "source_section": "Information Bulletin 89, section 2.4 Epidemiology",
+      "window": {"rh_min": 85, "temp_min": 20, "temp_max": 30}
+    },
+    "Blast": {
+      "name_en": "Blast",
+      "name_hi": "ब्लास्ट",
+      "condition_en": "humidity above 90% with temperature 25-30 C",
+      "condition_hi": "90% से ऊपर आर्द्रता और 25-30 C तापमान",
+      "quote": "Prevalence of high humidity (>90% RH) and moderate temperature (25-30C) favors infection and disease development",
+      "source_section": "Information Bulletin 89, section 3 (Pyricularia leaf spot or blast)",
+      "window": {"rh_min": 90, "temp_min": 25, "temp_max": 30}
+    },
+    "Rust": {
+      "name_en": "Rust",
+      "name_hi": "रतुआ (रस्ट)",
+      "condition_en": "cool nights below 20 C with dew, estimated from humidity at or above 90%",
+      "condition_hi": "20 C से ठंडी रातें और ओस, जो 90% या अधिक आर्द्रता से अनुमानित है",
+      "quote": "Clear, cool nights (<20C) and dew formation favor infection and rust development",
+      "source_section": "Information Bulletin 89, section 4.4 Epidemiology",
+      "window": {
+        "rh_min": 90,
+        "temp_min": -10,
+        "temp_max": 20,
+        "night_only": true,
+        "night_from_hour": 20,
+        "night_to_hour": 8,
+        "estimated_proxy": "Open-Meteo does not report dew or leaf wetness, so hours with RH >= 90% are used as the dew proxy. Sentelhas PC, Marta AA, Orlandini S, Santos EA, Gillespie TJ, Gleason ML (2008), Suitability of relative humidity as an estimator of leaf wetness duration, Agricultural and Forest Meteorology 148(3):392-400, found the RH >= 90% threshold the best performing of the simple estimators tested."
+      }
+    }
+  }
+}

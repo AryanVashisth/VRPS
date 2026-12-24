@@ -7,3 +7,4 @@ pillow>=10.0
 pyserial
 certifi  # HTTPS certificates for the weather API on macOS
 httpx  # only for running tests/ (FastAPI TestClient)
+anthropic  # optional: conversational crop-health assistant (needs ANTHROPIC_API_KEY); without it the keyword assistant answers

@@ -1,8 +1,11 @@
 {
-  "model.onnx": "8e7e375bed9bc8cbe954d5617e4bca38a1655c626efd99ca2296ccff615ab36a",
-  "schema.json": "9729d5b75ccffbe034b1a93b351ac2241c336e51b7f4e0a489be41680954b621",
-  "dataset": "data/raw/crop_yield.csv",
-  "dataset_rows_used": 19689,
-  "model_bytes": 9593986,
-  "sklearn": "1.9.1"
+  "yield_v5.onnx": "15e8ec1a3ce8fc7b4d111416541228cf40520b9f298232a6720ebbe93b366b8f",
+  "schema.json": "b694ca850049a4f3fd30db765b94fd46b2b25c0892935dea23ab7a7eedcf5df9",
+  "history_v5.json": "fb9c29b16d34e30d15aa660eb1bb52ed9e4c1cbb67eab598af5101151417895e",
+  "model_bytes": 41739874,
+  "dataset": "data/processed/millets_district_v5.csv",
+  "legacy": {
+    "schema_v4.json": "334ed9545e1ff9920e1c0bb5e7b309dd6a34f0450b48ca650589be2655dfe088",
+    "schema_v2.json": "101db82655be0668a9cb1917788ec244508f15d6467ab2c4ba130ea4ef94eb14"
+  }
 }

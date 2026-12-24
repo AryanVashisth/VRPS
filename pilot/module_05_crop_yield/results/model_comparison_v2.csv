@@ -1,0 +1,7 @@
+model,n,mae,median_ae,rmse,r2
+Random Forest,2001,325.52,229.68,484.75,0.4978
+Extra Trees,2001,329.13,228.37,488.55,0.4899
+Gradient Boosting,2001,311.24,210.66,468.92,0.5301
+Persistence (previous year),2001,313.7,188.1,527.83,0.4046
+District mean,2001,582.46,492.15,764.31,-0.2484
+v1-style RF (no previous year),2001,503.66,381.32,684.2,-0.0004

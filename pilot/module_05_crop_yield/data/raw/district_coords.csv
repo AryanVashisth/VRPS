@@ -1,0 +1,268 @@
+Dist_Code,State,District,lat,lon,source,match
+1,Chhattisgarh,Durg,21.1915,81.2762,open-meteo geocoding,"Durg (PPL, Durg district)"
+3,Chhattisgarh,Raipur,21.2333,81.6333,open-meteo geocoding,"Raipur (PPLA, Raipur district)"
+4,Chhattisgarh,Bilaspur,22.08,82.1554,open-meteo geocoding,"Bilāspur (PPL, Bilāspur District)"
+5,Chhattisgarh,Raigarh,21.8976,83.3966,open-meteo geocoding,"Raigarh (PPL, Raigarh district)"
+6,Chhattisgarh,Surguja,23.12,83.2,manual,Ambikapur (Surguja HQ; geocoder gave a village in Korba)
+7,Madhya Pradesh,Jabalpur,23.167,79.9501,open-meteo geocoding,"Jabalpur (PPL, Jabalpur district)"
+8,Madhya Pradesh,Balaghat,21.8156,80.1885,open-meteo geocoding,"Bālāghāt (PPL, Bālāghāt District)"
+9,Madhya Pradesh,Chhindwara,22.057,78.9396,open-meteo geocoding,"Chhindwāra (PPL, Chhindwara)"
+10,Madhya Pradesh,Narsinghpur,22.9494,79.1836,open-meteo geocoding,"Narsimhapur (PPL, Narsinghpur)"
+11,Madhya Pradesh,Seoni / Shivani,22.09,79.55,manual,Seoni (district HQ)
+13,Madhya Pradesh,Sagar,23.8388,78.7387,open-meteo geocoding,"Saugor (PPL, Sagar)"
+14,Madhya Pradesh,Damoh,23.8331,79.4419,open-meteo geocoding,"Damoh (PPL, Damoh)"
+15,Madhya Pradesh,Tikamgarh,24.7433,78.8306,open-meteo geocoding,"Tīkamgarh (PPL, Tikamgarh)"
+16,Madhya Pradesh,Chhatarpur,24.9177,79.5887,open-meteo geocoding,"Chhatarpur (PPL, Chhatarpur)"
+17,Madhya Pradesh,Panna,24.7209,80.1877,open-meteo geocoding,"Panna (PPL, Panna)"
+18,Madhya Pradesh,Rewa,24.5326,81.2923,open-meteo geocoding,"Rewa (PPL, Rewa)"
+19,Madhya Pradesh,Sidhi,24.4038,81.8795,open-meteo geocoding,"Sidhi (PPL, Sidhi)"
+20,Madhya Pradesh,Satna,24.5773,80.8272,open-meteo geocoding,"Satna (PPL, Satna)"
+21,Madhya Pradesh,Shahdol,23.2936,81.3619,open-meteo geocoding,"Shahdol (PPL, Shahdol)"
+22,Madhya Pradesh,Gwalior,26.2298,78.1734,open-meteo geocoding,"Gwalior (PPL, Gwalior District)"
+23,Madhya Pradesh,Shivpuri,25.4238,77.6622,open-meteo geocoding,"Shivpuri (PPL, Shivpuri)"
+24,Madhya Pradesh,Guna,24.6469,77.3113,open-meteo geocoding,"Guna (PPL, Guna)"
+25,Madhya Pradesh,Datia,25.6731,78.4591,open-meteo geocoding,"Datia (PPL, Datia)"
+26,Madhya Pradesh,Morena,26.4989,77.9953,open-meteo geocoding,"Morena (PPL, Morena)"
+27,Madhya Pradesh,Bhind,26.5667,78.7873,open-meteo geocoding,"Bhind (PPL, Bhind)"
+28,Madhya Pradesh,Indore,22.7179,75.8333,open-meteo geocoding,"Indore (PPL, Indore district)"
+29,Madhya Pradesh,Ratlam,23.3303,75.0403,open-meteo geocoding,"Ratlām (PPL, Ratlam)"
+30,Madhya Pradesh,Ujjain,23.1824,75.7764,open-meteo geocoding,"Ujjain (PPL, Ujjain district)"
+31,Madhya Pradesh,Mandsaur,24.0718,75.0699,open-meteo geocoding,"Mandsaur (PPL, Mandasor District)"
+32,Madhya Pradesh,Dewas,22.9658,76.0553,open-meteo geocoding,"Dewas (PPL, Dewas district)"
+33,Madhya Pradesh,Dhar,22.5937,75.2977,open-meteo geocoding,"Dhār (PPL, Dhar)"
+34,Madhya Pradesh,Jhabua,22.7677,74.5909,open-meteo geocoding,"Jhābua (PPL, Jhabua)"
+35,Madhya Pradesh,Khargone / West Nimar,21.82,75.61,manual,Khargone (district HQ)
+36,Madhya Pradesh,Khandwa / East Nimar,21.83,76.35,manual,Khandwa (district HQ)
+37,Madhya Pradesh,Sehore,23.2,77.0833,open-meteo geocoding,"Sehore (PPL, Sehore)"
+38,Madhya Pradesh,Raisen,23.3303,77.7811,open-meteo geocoding,"Raisen (PPL, Raisen)"
+39,Madhya Pradesh,Vidisha,23.526,77.8109,open-meteo geocoding,"Vidisha (PPL, Vidisha)"
+40,Madhya Pradesh,Betul,21.9006,77.9023,open-meteo geocoding,"Betūl (PPL, Betūl District)"
+41,Madhya Pradesh,Rajgarh,24.0083,76.7325,open-meteo geocoding,"Rājgarh (PPL, Rajgarh)"
+42,Madhya Pradesh,Shajapur,23.4264,76.2777,open-meteo geocoding,"Shājāpur (PPL, Shājāpur District)"
+43,Madhya Pradesh,Hoshangabad,22.75,77.72,manual,Hoshangabad (district HQ)
+44,Andhra Pradesh,Srikakulam,18.2989,83.8975,open-meteo geocoding,"Srikakulam (PPL, Srikakulam district)"
+45,Andhra Pradesh,Visakhapatnam,17.6801,83.2016,open-meteo geocoding,"Visakhapatnam (PPLA2, Visakhapatanam)"
+46,Andhra Pradesh,East Godavari,16.96,82.24,manual,Kakinada (East Godavari HQ)
+47,Andhra Pradesh,West Godavari,16.7131,81.1044,open-meteo geocoding,"Eluru (PPLA2, Eluru)"
+48,Andhra Pradesh,Krishna,16.17,81.13,manual,Machilipatnam (Krishna HQ)
+49,Andhra Pradesh,Guntur,16.2997,80.4573,open-meteo geocoding,"Guntur (PPL, Guntūr District)"
+50,Andhra Pradesh,S.P.S. Nellore,14.44,79.99,manual,Nellore (district HQ)
+51,Andhra Pradesh,Kurnool,15.8289,78.036,open-meteo geocoding,"Kurnool (PPL, Kurnool district)"
+52,Andhra Pradesh,Ananthapur,14.68,77.6,manual,Anantapur (district HQ)
+53,Andhra Pradesh,Kadapa YSR,14.47,78.82,manual,Kadapa (district HQ)
+54,Andhra Pradesh,Chittoor,13.2105,79.0956,open-meteo geocoding,"Chittoor (PPLA2, Chittoor)"
+55,Telangana,Hyderabad,17.384,78.4564,open-meteo geocoding,"Hyderabad (PPLA, Hyderabad District)"
+56,Telangana,Nizamabad,18.6715,78.0988,open-meteo geocoding,"Nizāmābād (PPL, Nizamabad District)"
+57,Telangana,Medak,18.0453,78.2608,open-meteo geocoding,"Medak (PPL, Medak District)"
+58,Telangana,Mahabubnagar,16.74,78.0,manual,Mahabubnagar (district HQ)
+59,Telangana,Nalgonda,17.0544,79.2671,open-meteo geocoding,"Nalgonda (PPL, Nalgonda District)"
+60,Telangana,Warangal,18.0,79.5833,open-meteo geocoding,"Warangal (PPLA2, Hanamkonda)"
+61,Telangana,Khammam,17.2477,80.1437,open-meteo geocoding,"Khammam (PPL, Khammam district)"
+62,Telangana,Karimnagar,18.4392,79.1286,open-meteo geocoding,"Karīmnagar (PPLA2, Karīmngar District)"
+63,Telangana,Adilabad,19.672,78.5359,open-meteo geocoding,"Adilabad (PPL, Adilabad District)"
+64,Karnataka,Bangalore,12.97,77.59,manual,Bengaluru (district HQ)
+65,Karnataka,Kolar,13.1377,78.13,open-meteo geocoding,"Kolār (PPL, Kolar district)"
+66,Karnataka,Tumkur,13.3414,77.1022,open-meteo geocoding,"Tumakuru (PPL, Tumkūr)"
+67,Karnataka,Mysore,12.3,76.64,manual,Mysuru (district HQ; geocoder gave a road in Bengaluru)
+68,Karnataka,Mandya,12.5223,76.8975,open-meteo geocoding,"Mandya (PPL, Mandya)"
+69,Karnataka,Hassan,13.0071,76.0962,open-meteo geocoding,"Hassan (PPL, Hassan)"
+70,Karnataka,Shimoge,13.93,75.57,manual,Shivamogga (district HQ)
+71,Karnataka,Chickmagalur,13.32,75.77,manual,Chikkamagaluru (district HQ)
+72,Karnataka,Chitradurga,14.2226,76.4004,open-meteo geocoding,"Chitradurga (PPL, Chitradurga district)"
+73,Karnataka,Bellary,15.14,76.92,manual,Ballari (district HQ; geocoder gave a road in Bengaluru)
+74,Karnataka,Dharwad,15.4601,75.0078,open-meteo geocoding,"Dharwad (PPL, Dharwad district)"
+75,Karnataka,Belgaum,15.8593,74.6183,open-meteo geocoding,"Belgaum Airport (AIRP, Belgaum district)"
+76,Karnataka,Bijapur / Vijayapura,16.83,75.71,manual,Vijayapura (district HQ)
+77,Karnataka,Bidar,17.908,77.5152,open-meteo geocoding,"Bidar (PPL, Bīdar District)"
+78,Karnataka,Raichur,16.2055,77.3557,open-meteo geocoding,"Rāichūr (PPL, Raichur district)"
+79,Karnataka,Gulbarga / Kalaburagi,17.33,76.83,manual,Kalaburagi (district HQ)
+83,Tamil Nadu,Chengalpattu MGR / Kanchipuram,12.8,79.8,manual,Kanchipuram / Chengalpattu (district HQ area)
+84,Tamil Nadu,South Arcot / Cuddalore,11.75,79.75,manual,Cuddalore (district HQ)
+85,Tamil Nadu,North Arcot / Vellore,12.92,79.13,manual,Vellore (district HQ)
+86,Tamil Nadu,Salem,11.6538,78.1554,open-meteo geocoding,"Salem (PPL, Salem district)"
+87,Tamil Nadu,Coimbatore,11.0055,76.9661,open-meteo geocoding,"Coimbatore (PPL, Coimbatore district)"
+88,Tamil Nadu,Tiruchirapalli / Trichy,10.79,78.7,manual,Tiruchirappalli (district HQ)
+89,Tamil Nadu,Thanjavur,10.7852,79.1391,open-meteo geocoding,"Thanjavur (PPL, Thanjavur)"
+90,Tamil Nadu,Madurai,9.919,78.1195,open-meteo geocoding,"Madurai (PPLA2, Madurai)"
+91,Tamil Nadu,Ramananthapuram,9.37,78.83,manual,Ramanathapuram (district HQ)
+92,Tamil Nadu,Thirunelveli,8.71,77.76,manual,Tirunelveli (district HQ)
+93,Tamil Nadu,The Nilgiris,11.41,76.7,manual,Udhagamandalam (Nilgiris HQ)
+94,Tamil Nadu,Kanyakumari,8.18,77.41,manual,Nagercoil (Kanyakumari HQ)
+99,Maharashtra,Nasik,20.3316,73.8943,open-meteo geocoding,"Vani (PPL, Nashik)"
+100,Maharashtra,Dhule,20.9013,74.7774,open-meteo geocoding,"Dhule (PPLA2, Dhule district)"
+101,Maharashtra,Jalgaon,21.0029,75.566,open-meteo geocoding,"Jalgaon (PPL, Jalgaon)"
+102,Maharashtra,Ahmednagar,19.09,74.74,manual,Ahmednagar (district HQ)
+103,Maharashtra,Pune,18.5196,73.8554,open-meteo geocoding,"Pune (PPL, Pune)"
+104,Maharashtra,Satara,17.6859,73.9933,open-meteo geocoding,"Satara (PPL, Satara)"
+105,Maharashtra,Sangli,16.8544,74.5642,open-meteo geocoding,"Sangli (PPL, Sangli)"
+106,Maharashtra,Solapur,17.6715,75.9104,open-meteo geocoding,"Solapur (PPL, Sholāpur District)"
+107,Maharashtra,Kolhapur,16.6956,74.2317,open-meteo geocoding,"Kolhāpur (PPL, Kolhapur)"
+108,Maharashtra,Aurangabad,19.8776,75.3423,open-meteo geocoding,"Aurangabad (PPLA2, Aurangabad District)"
+109,Maharashtra,Parbhani,19.2686,76.7708,open-meteo geocoding,"Parbhani (PPL, Parbhani District)"
+110,Maharashtra,Beed,18.9892,75.7563,open-meteo geocoding,"Beed (PPLA3, Beed District)"
+111,Maharashtra,Nanded,19.1602,77.315,open-meteo geocoding,"Nanded (PPL, Nanded District)"
+112,Maharashtra,Osmanabad,18.2799,76.0563,open-meteo geocoding,"Osmanabad Airport (AIRP, Osmanabad District)"
+113,Maharashtra,Buldhana,20.53,76.18,manual,Buldhana (district HQ)
+114,Maharashtra,Akola,20.7096,76.9981,open-meteo geocoding,"Akola (PPL, Akola district)"
+115,Maharashtra,Amarawati,20.93,77.75,manual,Amravati (district HQ)
+116,Maharashtra,Yeotmal,20.3932,78.132,open-meteo geocoding,"Yavatmal (PPL, Yavatmal District)"
+117,Maharashtra,Wardha,20.7393,78.5978,open-meteo geocoding,"Wardha (PPL, Wardha district)"
+118,Maharashtra,Nagpur,21.1463,79.0849,open-meteo geocoding,"Nagpur (PPLA2, Nagpur)"
+119,Maharashtra,Bhandara,21.1682,79.6488,open-meteo geocoding,"Bhandāra (PPL, Bhandara district)"
+120,Maharashtra,Chandrapur,19.9508,79.2952,open-meteo geocoding,"Chandrapur (PPL, Chandrapur)"
+121,Gujarat,Ahmedabad,23.0258,72.5873,open-meteo geocoding,"Ahmedabad (PPL, Ahmadābād District)"
+122,Gujarat,Amreli,21.5998,71.2117,open-meteo geocoding,"Amreli (PPLA2, Amreli district)"
+123,Gujarat,Banaskantha,24.17,72.43,manual,Palanpur (Banaskantha HQ)
+124,Gujarat,Bharuch,21.6948,72.9805,open-meteo geocoding,"Bharūch (PPL, Bharūch District)"
+125,Gujarat,Vadodara / Baroda,22.31,73.18,manual,Vadodara (district HQ)
+126,Gujarat,Bhavnagar,21.7629,72.1533,open-meteo geocoding,"Bhavnagar (PPL, Bhavnagar)"
+127,Gujarat,Valsad,20.6101,72.9343,open-meteo geocoding,"Valsād (PPLA2, Bulsar District)"
+129,Gujarat,Jamnagar,22.4729,70.0667,open-meteo geocoding,"Jamnagar (PPL, Jamnagar)"
+130,Gujarat,Junagadh,21.5197,70.4598,open-meteo geocoding,"Jūnāgadh (PPL, Jūnāgadh District)"
+131,Gujarat,Kheda,22.7522,72.6853,open-meteo geocoding,"Kheda (PPL, Kheda district)"
+132,Gujarat,Kutch,23.25,69.67,manual,Bhuj (Kutch HQ)
+133,Gujarat,Mehsana,23.5986,72.3847,open-meteo geocoding,"Mahesāna (PPL, Mehsāna District)"
+134,Gujarat,Panchmahal,22.78,73.61,manual,Godhra (Panchmahal HQ)
+135,Gujarat,Rajkot,22.2916,70.7932,open-meteo geocoding,"Rajkot (PPL, Rajkot)"
+136,Gujarat,Sabarkantha,23.6,72.97,manual,Himmatnagar (Sabarkantha HQ)
+137,Gujarat,Surat,21.1959,72.8302,open-meteo geocoding,"Surat (PPLA2, Surat District)"
+138,Gujarat,Surendranagar,22.7271,71.6486,open-meteo geocoding,"Surendranagar (PPL, Surendranagar)"
+139,Rajasthan,Ajmer,26.4521,74.6387,open-meteo geocoding,"Ajmer (PPL, Ajmer)"
+140,Rajasthan,Alwar,27.5625,76.625,open-meteo geocoding,"Alwar (PPL, Alwar)"
+141,Rajasthan,Banswara,23.5411,74.4425,open-meteo geocoding,"Bānswāra (PPL, Banswara)"
+142,Rajasthan,Barmer,25.7457,71.3921,open-meteo geocoding,"Bārmer (PPL, Bārmer District)"
+143,Rajasthan,Bharatpur,27.2173,77.4901,open-meteo geocoding,"Bharatpur (PPL, Bharatpur)"
+144,Rajasthan,Bhilwara,25.3471,74.6408,open-meteo geocoding,"Bhilwara (PPL, Bhīlwāra District)"
+145,Rajasthan,Bikaner,28.0176,73.3149,open-meteo geocoding,"Bikaner (PPL, Bīkāner District)"
+146,Rajasthan,Bundi,25.4385,75.6373,open-meteo geocoding,"Būndi (PPL, Bundi District)"
+147,Rajasthan,Chittorgarh,24.8896,74.624,open-meteo geocoding,"Chittorgarh (PPL, Chittorgarh)"
+148,Rajasthan,Churu,28.3041,74.9672,open-meteo geocoding,"Chūru (PPL, Churu)"
+149,Rajasthan,Dungarpur,23.8431,73.7147,open-meteo geocoding,"Dūngarpur (PPL, Dungarpur)"
+150,Rajasthan,Ganganagar,29.9,73.88,manual,Sri Ganganagar (district HQ)
+151,Rajasthan,Jaipur,26.9196,75.7878,open-meteo geocoding,"Jaipur (PPLA, Jaipur)"
+152,Rajasthan,Jaisalmer,26.9176,70.9039,open-meteo geocoding,"Jaisalmer (PPL, Jaisalmer)"
+153,Rajasthan,Jalore,25.3456,72.6156,open-meteo geocoding,"Jalor (PPL, Jalore)"
+154,Rajasthan,Jhalawar,24.5963,76.165,open-meteo geocoding,"Jhālāwār (PPL, Jhalawar)"
+155,Rajasthan,Jhunjhunu,28.1256,75.398,open-meteo geocoding,"Jhunjhunūn (PPL, Jhunjhunu)"
+156,Rajasthan,Jodhpur,26.2684,73.0059,open-meteo geocoding,"Jodhpur (PPL, Jodhpur)"
+157,Rajasthan,Kota,25.1825,75.8391,open-meteo geocoding,"Kota (PPL, Kota District)"
+158,Rajasthan,Nagaur,27.202,73.7339,open-meteo geocoding,"Nāgaur (PPL, Nagaur)"
+159,Rajasthan,Pali,25.7728,73.3234,open-meteo geocoding,"Pāli (PPL, Pāli)"
+160,Rajasthan,Swami Madhopur,26.02,76.35,manual,Sawai Madhopur (district HQ)
+161,Rajasthan,Sikar,27.6121,75.14,open-meteo geocoding,"Sīkar (PPL, Sikar)"
+162,Rajasthan,Sirohi,24.8884,72.8479,open-meteo geocoding,"Sirohi (PPL, Sirohi)"
+163,Rajasthan,Tonk,26.1664,75.7882,open-meteo geocoding,"Tonk (PPL, Tonk)"
+164,Rajasthan,Udaipur,24.5858,73.7135,open-meteo geocoding,"Udaipur (PPL, Udaipur District)"
+165,Punjab,Gurdaspur,32.0393,75.4032,open-meteo geocoding,"Gurdaspur (PPL, Gurdaspur district)"
+166,Punjab,Amritsar,31.6223,74.8753,open-meteo geocoding,"Amritsar (PPL, Amritsar)"
+167,Punjab,Kapurthala,31.3801,75.3811,open-meteo geocoding,"Kapurthala Town (PPL, Kapurthala district)"
+168,Punjab,Jalandhar,31.3256,75.5792,open-meteo geocoding,"Jalandhar (PPL, Jalandhar District)"
+169,Punjab,Hoshiarpur,31.5372,75.9127,open-meteo geocoding,"Hoshiārpur (PPLA2, Hoshiarpur district)"
+170,Punjab,Roopnagar / Ropar,30.97,76.53,manual,Rupnagar (district HQ)
+171,Punjab,Ludhiana,30.912,75.8538,open-meteo geocoding,"Ludhiana (PPL, Ludhiana district)"
+172,Punjab,Ferozpur,30.92,74.61,manual,Firozpur (district HQ)
+174,Punjab,Bhatinda,30.21,74.95,manual,Bathinda (district HQ)
+175,Punjab,Sangrur,30.2451,75.8449,open-meteo geocoding,"Sangrur (PPL, Sangrur District)"
+176,Punjab,Patiala,30.3362,76.3922,open-meteo geocoding,"Patiāla (PPL, Patiala district)"
+177,Haryana,Hissar,29.1539,75.7229,open-meteo geocoding,"Hisar (PPL, Hissār District)"
+180,Haryana,Gurgaon,28.46,77.03,manual,Gurugram (district HQ)
+181,Haryana,Jind,29.3158,76.315,open-meteo geocoding,"Jīnd (PPL, Jind)"
+182,Haryana,Mahendragarh / Narnaul,28.04,76.11,manual,Narnaul (Mahendragarh HQ)
+183,Haryana,Ambala,30.361,76.7978,open-meteo geocoding,"Ambāla (PPL, Ambala)"
+184,Haryana,Karnal,29.692,76.9845,open-meteo geocoding,"Karnāl (PPL, Karnāl District)"
+186,Haryana,Rohtak,28.8945,76.5892,open-meteo geocoding,"Rohtak (PPL, Rohtak)"
+189,Uttar Pradesh,Saharanpur,29.9679,77.5452,open-meteo geocoding,"Sahāranpur (PPL, Sahāranpur District)"
+190,Uttar Pradesh,Muzaffarnagar,29.4709,77.7033,open-meteo geocoding,"Muzaffarnagar (PPLA2, Muzaffarnagar district)"
+191,Uttar Pradesh,Meerut,28.98,77.7064,open-meteo geocoding,"Meerut (PPL, Meerut)"
+192,Uttar Pradesh,Buland Shahar,28.41,77.85,manual,Bulandshahr (district HQ)
+194,Uttar Pradesh,Aligarh,27.8815,78.0746,open-meteo geocoding,"Aligarh (PPL, Alīgarh District)"
+195,Uttar Pradesh,Mathura,27.5035,77.6722,open-meteo geocoding,"Mathura (PPL, Mathura district)"
+196,Uttar Pradesh,Agra,27.1833,78.0167,open-meteo geocoding,"Agra (PPLA2, Agra)"
+197,Uttar Pradesh,Mainpuri,27.2286,79.0288,open-meteo geocoding,"Mainpuri (PPL, Mainpuri district)"
+198,Uttar Pradesh,Etah,27.5588,78.6569,open-meteo geocoding,"Etah (PPL, Etah district)"
+199,Uttar Pradesh,Bareilly,28.3668,79.4317,open-meteo geocoding,"Bareilly (PPL, Bareilly district)"
+200,Uttar Pradesh,Budaun,28.0381,79.1267,open-meteo geocoding,"Budaun (PPL, Budaun district)"
+201,Uttar Pradesh,Moradabad,28.8389,78.7768,open-meteo geocoding,"Morādābād (PPLA2, Moradabad)"
+202,Uttar Pradesh,Shahjahanpur,27.8817,79.9092,open-meteo geocoding,"Shahjahanpur (PPL, Shāhjahānpur District)"
+203,Uttar Pradesh,Pilibhit,28.6312,79.8044,open-meteo geocoding,"Pīlibhīt (PPL, Pilibhit District)"
+204,Uttar Pradesh,Rampur,28.8101,79.027,open-meteo geocoding,"Rāmpur (PPL, Rampur)"
+205,Uttar Pradesh,Bijnor,29.373,78.1364,open-meteo geocoding,"Bijnor (PPL, Bijnor district)"
+206,Uttar Pradesh,Farrukhabad,27.3913,79.5793,open-meteo geocoding,"Farrukhābād (PPL, Farrukhābād District)"
+207,Uttar Pradesh,Etawah,26.7762,79.0213,open-meteo geocoding,"Etāwah (PPL, Etāwah District)"
+208,Uttar Pradesh,Kanpur,26.4652,80.3498,open-meteo geocoding,"Kanpur (PPL, Kanpur Nagar)"
+209,Uttar Pradesh,Fatehpur,25.9277,80.8127,open-meteo geocoding,"Fatehpur (PPL, Fatehpur District)"
+210,Uttar Pradesh,Allahabad,25.44,81.85,manual,Prayagraj (Allahabad HQ)
+211,Uttar Pradesh,Jhansi,25.4589,78.5799,open-meteo geocoding,"Jhānsi (PPL, Jhānsi District)"
+213,Uttar Pradesh,Jalaun,26.1451,79.3366,open-meteo geocoding,"Jālaun (PPL, Jalaun)"
+214,Uttar Pradesh,Hamirpur,25.9553,80.1484,open-meteo geocoding,"Hamīrpur (PPL, Hamirpur)"
+215,Uttar Pradesh,Banda,25.4776,80.3349,open-meteo geocoding,"Bānda (PPL, Bānda District)"
+216,Uttar Pradesh,Varanasi,25.3167,83.0104,open-meteo geocoding,"Varanasi (PPL, Varanasi)"
+217,Uttar Pradesh,Mirzpur,25.15,82.57,manual,Mirzapur (district HQ)
+218,Uttar Pradesh,Jaunpur,25.7536,82.6869,open-meteo geocoding,"Jaunpur (PPL, Jaunpur district)"
+219,Uttar Pradesh,Ghazipur,25.5833,83.5853,open-meteo geocoding,"Ghazīpur (PPL, Ghazipur)"
+220,Uttar Pradesh,Ballia,25.76,84.15,manual,Ballia (district HQ; geocoder gave a place in Bareilly)
+221,Uttar Pradesh,Gorakhpur,26.7663,83.3689,open-meteo geocoding,"Gorakhpur (PPL, Gorakhpur District)"
+222,Uttar Pradesh,Deoria,26.5017,83.7794,open-meteo geocoding,"Deoria (PPL, Deoria)"
+223,Uttar Pradesh,Basti,26.7882,82.7162,open-meteo geocoding,"Basti (PPL, Basti district)"
+224,Uttar Pradesh,Azamgarh,26.0683,83.1836,open-meteo geocoding,"Azamgarh (PPLA2, Azamgarh District)"
+225,Uttar Pradesh,Lucknow,26.8393,80.9231,open-meteo geocoding,"Lucknow (PPLA, Lucknow)"
+226,Uttar Pradesh,Unnao,26.5471,80.4878,open-meteo geocoding,"Unnāo (PPL, Unao District)"
+227,Uttar Pradesh,Rae-Bareily,26.23,81.23,manual,Rae Bareli (district HQ)
+228,Uttar Pradesh,Sitapur,27.5619,80.6826,open-meteo geocoding,"Sītāpur (PPL, Sītāpur District)"
+229,Uttar Pradesh,Hardoi,27.3949,80.1316,open-meteo geocoding,"Hardoī (PPL, Hardoi district)"
+230,Uttar Pradesh,Kheri,27.9035,80.7975,open-meteo geocoding,"Kheri (PPL, Kheri)"
+231,Uttar Pradesh,Faizabad,26.7755,82.1502,open-meteo geocoding,"Faizabad (PPL, Ayodhya)"
+232,Uttar Pradesh,Gonda,27.13,81.96,manual,Gonda (district HQ; geocoder gave a place in Aligarh)
+233,Uttar Pradesh,Bahraich,27.5743,81.5947,open-meteo geocoding,"Bahraich (PPL, Bahraich district)"
+234,Uttar Pradesh,Sultanpur,26.2579,82.0727,open-meteo geocoding,"Sultānpur (PPL, Sultānpur District)"
+235,Uttar Pradesh,Pratapgarh,25.8951,81.9424,open-meteo geocoding,"Pratāpgarh (PPL, Partabgarh District)"
+236,Uttar Pradesh,Barabanki,26.93,81.19,manual,Barabanki (district HQ)
+237,Uttarakhand,Nainital,29.3974,79.4469,open-meteo geocoding,"Nainital (PPL, Nainital)"
+241,Uttarakhand,Uttar Kashi,30.73,78.44,manual,Uttarkashi (district HQ)
+242,Uttarakhand,Tehri Garhwal,30.3909,78.4803,open-meteo geocoding,"Tehri (PPL, Tehri Garhwal)"
+626,Himachal Pradesh,Bilashpur,31.34,76.76,manual,Bilaspur HP (district HQ)
+627,Himachal Pradesh,Chamba,32.5553,76.1265,open-meteo geocoding,"Chamba (PPL, Chamba)"
+629,Himachal Pradesh,Kangra,32.0913,76.2627,open-meteo geocoding,"Kangra (PPL, Kāngra District)"
+630,Himachal Pradesh,Kinnaur,31.521,78.3628,open-meteo geocoding,"Kailāsh (MT, Kinnaur district)"
+633,Himachal Pradesh,Solan,30.9091,77.1087,open-meteo geocoding,"Solan (PPL, Solan)"
+634,Himachal Pradesh,Mandi,31.7119,76.9327,open-meteo geocoding,"Mandi (PPL, Mandi)"
+635,Himachal Pradesh,Shimla,31.1044,77.1666,open-meteo geocoding,"Shimla (PPLA, Shimla district)"
+636,Himachal Pradesh,Sirmaur,30.56,77.3,manual,Nahan (Sirmaur HQ)
+701,Orissa,Balasore,21.4927,86.9335,open-meteo geocoding,"Balasore (PPL, Balasore District)"
+702,Orissa,Bolangir,20.7042,83.4903,open-meteo geocoding,"Balāngīr (PPL, Balangir)"
+703,Orissa,Cuttack,20.465,85.8793,open-meteo geocoding,"Cuttack (PPL, Cuttack District)"
+704,Orissa,Dhenkanal,20.6574,85.5969,open-meteo geocoding,"Dhenkānāl (PPL, Dhenkānāl District)"
+705,Orissa,Ganjam,19.3115,84.7929,open-meteo geocoding,"Brahmapur (PPL, Ganjam)"
+706,Orissa,Kalahandi,19.91,83.17,manual,Bhawanipatna (Kalahandi HQ; geocoder gave a place in Nayagarh)
+707,Orissa,Keonjhar,21.6318,85.5969,open-meteo geocoding,"Keonjhargarh (PPL, Kendujhar)"
+708,Orissa,Koraput,18.812,82.7105,open-meteo geocoding,"Koraput (PPL, Koraput District)"
+709,Orissa,Mayurbhanja,21.94,86.73,manual,Baripada (Mayurbhanj HQ)
+710,Orissa,Phulbani ( Kandhamal ),20.47,84.23,manual,Phulbani (Kandhamal HQ)
+711,Orissa,Puri,19.7982,85.8249,open-meteo geocoding,"Puri (PPL, Puri)"
+712,Orissa,Sambalpur,21.4653,83.9757,open-meteo geocoding,"Sambalpur (PPL, Sambalpur District)"
+713,Orissa,Sundargarh,22.12,84.04,manual,Sundargarh (district HQ)
+804,West Bengal,Murshidabad,24.1839,88.2717,open-meteo geocoding,"Murshidābād (PPL, Murshidabad District)"
+805,West Bengal,Burdwan,23.2557,87.8569,open-meteo geocoding,"Bardhaman (PPL, Purba Bardhaman)"
+806,West Bengal,Birbhum,23.91,87.53,manual,Suri (Birbhum HQ)
+807,West Bengal,Bankura,23.2324,87.0716,open-meteo geocoding,"Bānkura (PPL, Bānkura District)"
+810,West Bengal,Hooghly,22.9088,88.3967,open-meteo geocoding,"Hugli (PPL, Hooghly)"
+816,West Bengal,Cooch Behar,26.3254,89.4451,open-meteo geocoding,"Koch Bihār (PPL, Cooch Behar)"
+817,West Bengal,Purulia,23.3306,86.363,open-meteo geocoding,"Puruliya (PPL, Purulia)"
+818,West Bengal,Midnapur,22.42,87.32,manual,Medinipur (Midnapur HQ)
+901,Bihar,Champaran,26.65,84.92,manual,Motihari (Champaran HQ)
+902,Bihar,Muzaffarpur,26.1226,85.3906,open-meteo geocoding,"Muzaffarpur (PPL, Muzaffarpur district)"
+903,Bihar,Darbhanga,26.1522,85.8971,open-meteo geocoding,"Darbhanga (PPL, Darbhanga district)"
+904,Bihar,Saharsa,25.875,86.5961,open-meteo geocoding,"Saharsa (PPL, Saharsa)"
+905,Bihar,Purnea,25.78,87.47,open-meteo geocoding,"Purnea (PPL, Purnia)"
+906,Bihar,Saran,25.78,84.73,manual,Chhapra (Saran HQ; geocoder gave a place in Jamui)
+907,Bihar,Patna,25.5941,85.1356,open-meteo geocoding,"Patna (PPLA, Patna district)"
+908,Bihar,Mungair,25.38,86.47,manual,Munger (district HQ)
+909,Bihar,Bhagalpur,25.2445,86.9718,open-meteo geocoding,"Bhagalpur (PPL, Bhāgalpur District)"
+910,Jharkhand,Santhal Paragana / Dumka,24.27,87.25,manual,Dumka (Santhal Paragana HQ)
+911,Bihar,Shahabad (now part of Bhojpur district),25.56,84.66,manual,Arrah (Shahabad HQ)
+912,Bihar,Gaya,24.7969,85.0038,open-meteo geocoding,"Gaya (PPL, Gaya District)"
+913,Jharkhand,Hazaribagh,23.9924,85.3616,open-meteo geocoding,"Hazaribagh (PPL, Hazāribāgh District)"
+914,Jharkhand,Dhanbad,23.7976,86.4299,open-meteo geocoding,"Dhanbad (PPLA2, Dhanbad District)"
+915,Jharkhand,Palamau,24.03,84.07,manual,Daltonganj (Palamau HQ)
+916,Jharkhand,Ranchi,23.3432,85.3094,open-meteo geocoding,"Ranchi (PPLA, Rānchī District)"
+917,Jharkhand,Singhbhum,22.55,85.81,manual,Chaibasa (Singhbhum HQ)

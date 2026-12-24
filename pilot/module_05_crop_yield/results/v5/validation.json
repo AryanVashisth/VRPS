@@ -1,0 +1,82 @@
+{
+ "chosen": "Extra Trees",
+ "origin": 2005,
+ "targets": [
+  2006,
+  2011
+ ],
+ "scores": {
+  "HistGradientBoosting": {
+   "n": 6359,
+   "mae": 268.8,
+   "rmse": 418.0,
+   "r2": 0.588,
+   "wape_pct": 24.8,
+   "mape_pct_nonzero_actuals": 56.7
+  },
+  "Extra Trees": {
+   "n": 6359,
+   "mae": 261.3,
+   "rmse": 401.9,
+   "r2": 0.619,
+   "wape_pct": 24.1,
+   "mape_pct_nonzero_actuals": 62.0
+  },
+  "Random Forest": {
+   "n": 6359,
+   "mae": 262.8,
+   "rmse": 403.5,
+   "r2": 0.616,
+   "wape_pct": 24.2,
+   "mape_pct_nonzero_actuals": 61.8
+  },
+  "Ridge (linear)": {
+   "n": 6359,
+   "mae": 285.9,
+   "rmse": 410.2,
+   "r2": 0.603,
+   "wape_pct": 26.4,
+   "mape_pct_nonzero_actuals": 77.6
+  },
+  "XGBoost": {
+   "n": 6359,
+   "mae": 265.1,
+   "rmse": 405.7,
+   "r2": 0.612,
+   "wape_pct": 24.4,
+   "mape_pct_nonzero_actuals": 57.7
+  },
+  "Last usable record": {
+   "n": 6359,
+   "mae": 292.1,
+   "rmse": 439.3,
+   "r2": 0.545,
+   "wape_pct": 26.9,
+   "mape_pct_nonzero_actuals": 53.9
+  },
+  "Historical mean": {
+   "n": 6359,
+   "mae": 292.0,
+   "rmse": 454.4,
+   "r2": 0.513,
+   "wape_pct": 26.9,
+   "mape_pct_nonzero_actuals": 52.0
+  },
+  "Recent mean (last 5 records)": {
+   "n": 6359,
+   "mae": 287.3,
+   "rmse": 437.3,
+   "r2": 0.549,
+   "wape_pct": 26.5,
+   "mape_pct_nonzero_actuals": 54.1
+  },
+  "Historical linear trend": {
+   "n": 6359,
+   "mae": 350.7,
+   "rmse": 521.9,
+   "r2": 0.358,
+   "wape_pct": 32.3,
+   "mape_pct_nonzero_actuals": 68.5
+  }
+ }
+}

@@ -39,7 +39,11 @@ export function saveLocation(lat, lon, name) {
   return loc;
 }
 
-export function clearLocation() { localStorage.removeItem(KEY); localStorage.removeItem(CACHE_KEY); }
+export function clearLocation() {
+  localStorage.removeItem(KEY);
+  localStorage.removeItem(CACHE_KEY);
+  localStorage.removeItem('vrps.weather.hourly');
+}
 
 export async function searchPlace(q) {
   const name = String(q || '').trim().slice(0, 60);
@@ -90,5 +94,24 @@ export async function current({ force = false } = {}) {
   const data = { temperature_c: temp, humidity_pct: hum, rainfall_mm: rain, observed_at: cur.time || null,
     location: loc.name, rainfall_note: `total of the last ${RAIN_DAYS} days` };
   localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), lat: loc.lat, lon: loc.lon, data }));
+  return data;
+}
+
+// Hourly forecast for the disease risk check. Returns null when no farm location is set.
+// Cached for the same 15 minutes as current(), under its own key.
+const HOURLY_KEY = 'vrps.weather.hourly';
+export async function hourly({ days = 7, force = false } = {}) {
+  const loc = savedLocation();
+  if (!loc) return null;
+  if (!force) {
+    try {
+      const c = JSON.parse(localStorage.getItem(HOURLY_KEY) || 'null');
+      if (c && Date.now() - c.at < FRESH_MS && c.lat === loc.lat && c.lon === loc.lon && c.days === days) return c.data;
+    } catch { /* ignore */ }
+  }
+  const url = `${FORECAST}?${new URLSearchParams({ latitude: String(loc.lat), longitude: String(loc.lon),
+    hourly: 'temperature_2m,relative_humidity_2m,precipitation', forecast_days: String(days), timezone: 'auto' })}`;
+  const data = (await getJSON(url)).hourly || null;
+  if (data) localStorage.setItem(HOURLY_KEY, JSON.stringify({ at: Date.now(), lat: loc.lat, lon: loc.lon, days, data }));
   return data;
 }

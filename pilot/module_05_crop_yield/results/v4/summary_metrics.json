@@ -1,0 +1,65 @@
+{
+  "model_version": "4.0.0",
+  "unit": "kg/ha",
+  "mae": 250.6,
+  "bajra_mae": 270.7,
+  "metrics_holdout": {
+    "mae": 250.6,
+    "avg5": {
+      "mae": 269.4
+    },
+    "persistence": {
+      "mae": 284.7
+    },
+    "unit": "kg/ha",
+    "test_years": [
+      2019,
+      2022
+    ],
+    "n": 2423
+  },
+  "chosen_model": "HistGradientBoosting [one model, all millets]",
+  "mae_by_crop": {
+    "Bajra": 270.7,
+    "Jowar": 294.8,
+    "Ragi": 193.4,
+    "Small millets": 160.3
+  },
+  "data": {
+    "source": "DES district APY (data.desagri.gov.in) + IMD 0.25 deg gridded rain",
+    "crops": [
+      "Bajra",
+      "Jowar",
+      "Ragi",
+      "Small millets"
+    ],
+    "rows_used": 14636,
+    "series": 1187,
+    "districts": 476,
+    "rows_by_crop": {
+      "Jowar": 5687,
+      "Bajra": 4301,
+      "Small millets": 2569,
+      "Ragi": 2079
+    },
+    "min_area_ha": 500.0,
+    "rows_with_rain": 14628,
+    "fit_years": [
+      2002,
+      2015
+    ],
+    "validation_years": [
+      2016,
+      2018
+    ],
+    "test_years": [
+      2019,
+      2022
+    ],
+    "rows_fit": 9249,
+    "rows_val": 1848,
+    "rows_test": 2423
+  },
+  "details": "results/v4/metrics.json",
+  "onnx_vs_sklearn_max_abs_diff_kg_ha": 0.0001
+}

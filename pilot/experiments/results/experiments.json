@@ -1,0 +1,692 @@
+{
+ "E1": {
+  "npk": {
+   "lines": 212,
+   "accepted": 155,
+   "rejected": {
+    "device_flag": 57
+   }
+  },
+  "dht": {
+   "lines": 481,
+   "accepted": 454,
+   "rejected": {
+    "spike": 14,
+    "holdoff": 13
+   }
+  },
+  "total_lines": 693,
+  "total_rejected": 84,
+  "site_medians_after_gate": {
+   "Herbal garden": {
+    "N": 12.0,
+    "P": 16.0,
+    "K": 35.0,
+    "n": 31
+   },
+   "Temple opp side": {
+    "N": 14.0,
+    "P": 20.0,
+    "K": 41.5,
+    "n": 26
+   },
+   "Red stairs": {
+    "N": 43.0,
+    "P": 61.0,
+    "K": 122.0,
+    "n": 24
+   },
+   "Infront of A block": {
+    "N": 18.0,
+    "P": 26.0,
+    "K": 52.0,
+    "n": 29
+   },
+   "Temple inside": {
+    "N": 21.0,
+    "P": 30.0,
+    "K": 61.0,
+    "n": 17
+   },
+   "C block": {
+    "N": 21.0,
+    "P": 30.0,
+    "K": 61.0,
+    "n": 28
+   }
+  },
+  "median_P_over_N": 1.43,
+  "median_K_over_N": 2.88
+ },
+ "E2": [
+  {
+   "case": "C block",
+   "scenario": "dry (Dec): 22 C, 60 % RH, 0.2 mm",
+   "N": 21.0,
+   "P": 30.0,
+   "K": 61.0,
+   "old_crop": "muskmelon",
+   "old_conf": 0.5066667199134827,
+   "new_millet": "Proso millet",
+   "new_match": 56.5,
+   "new_status": "recommended"
+  },
+  {
+   "case": "C block",
+   "scenario": "monsoon: 30 C, 80 % RH, 100 mm",
+   "N": 21.0,
+   "P": 30.0,
+   "K": 61.0,
+   "old_crop": "pomegranate",
+   "old_conf": 0.32333335280418396,
+   "new_millet": "Barnyard millet (Sanwa)",
+   "new_match": 56.5,
+   "new_status": "recommended"
+  },
+  {
+   "case": "Herbal garden",
+   "scenario": "dry (Dec): 22 C, 60 % RH, 0.2 mm",
+   "N": 12.0,
+   "P": 16.0,
+   "K": 35.0,
+   "old_crop": "muskmelon",
+   "old_conf": 0.5000000596046448,
+   "new_millet": "Proso millet",
+   "new_match": 60.4,
+   "new_status": "recommended"
+  },
+  {
+   "case": "Herbal garden",
+   "scenario": "monsoon: 30 C, 80 % RH, 100 mm",
+   "N": 12.0,
+   "P": 16.0,
+   "K": 35.0,
+   "old_crop": "pomegranate",
+   "old_conf": 0.2800000309944153,
+   "new_millet": "Barnyard millet (Sanwa)",
+   "new_match": 60.4,
+   "new_status": "recommended"
+  },
+  {
+   "case": "Infront of A block",
+   "scenario": "dry (Dec): 22 C, 60 % RH, 0.2 mm",
+   "N": 18.0,
+   "P": 26.0,
+   "K": 52.0,
+   "old_crop": "muskmelon",
+   "old_conf": 0.5066667199134827,
+   "new_millet": "Proso millet",
+   "new_match": 64.9,
+   "new_status": "recommended"
+  },
+  {
+   "case": "Infront of A block",
+   "scenario": "monsoon: 30 C, 80 % RH, 100 mm",
+   "N": 18.0,
+   "P": 26.0,
+   "K": 52.0,
+   "old_crop": "pomegranate",
+   "old_conf": 0.32333335280418396,
+   "new_millet": "Barnyard millet (Sanwa)",
+   "new_match": 64.9,
+   "new_status": "recommended"
+  },
+  {
+   "case": "Red stairs",
+   "scenario": "dry (Dec): 22 C, 60 % RH, 0.2 mm",
+   "N": 43.0,
+   "P": 61.0,
+   "K": 122.0,
+   "old_crop": "muskmelon",
+   "old_conf": 0.4033333659172058,
+   "new_millet": "Pearl millet (Bajra)",
+   "new_match": 23.3,
+   "new_status": "weak_match"
+  },
+  {
+   "case": "Red stairs",
+   "scenario": "monsoon: 30 C, 80 % RH, 100 mm",
+   "N": 43.0,
+   "P": 61.0,
+   "K": 122.0,
+   "old_crop": "papaya",
+   "old_conf": 0.393333375453949,
+   "new_millet": "Pearl millet (Bajra)",
+   "new_match": 23.3,
+   "new_status": "weak_match"
+  },
+  {
+   "case": "Temple inside",
+   "scenario": "dry (Dec): 22 C, 60 % RH, 0.2 mm",
+   "N": 21.0,
+   "P": 30.0,
+   "K": 61.0,
+   "old_crop": "muskmelon",
+   "old_conf": 0.5066667199134827,
+   "new_millet": "Proso millet",
+   "new_match": 56.5,
+   "new_status": "recommended"
+  },
+  {
+   "case": "Temple inside",
+   "scenario": "monsoon: 30 C, 80 % RH, 100 mm",
+   "N": 21.0,
+   "P": 30.0,
+   "K": 61.0,
+   "old_crop": "pomegranate",
+   "old_conf": 0.32333335280418396,
+   "new_millet": "Barnyard millet (Sanwa)",
+   "new_match": 56.5,
+   "new_status": "recommended"
+  },
+  {
+   "case": "Temple opp side",
+   "scenario": "dry (Dec): 22 C, 60 % RH, 0.2 mm",
+   "N": 14.0,
+   "P": 20.0,
+   "K": 41.5,
+   "old_crop": "muskmelon",
+   "old_conf": 0.5033333897590637,
+   "new_millet": "Proso millet",
+   "new_match": 60.3,
+   "new_status": "recommended"
+  },
+  {
+   "case": "Temple opp side",
+   "scenario": "monsoon: 30 C, 80 % RH, 100 mm",
+   "N": 14.0,
+   "P": 20.0,
+   "K": 41.5,
+   "old_crop": "pomegranate",
+   "old_conf": 0.3600000739097595,
+   "new_millet": "Barnyard millet (Sanwa)",
+   "new_match": 60.3,
+   "new_status": "recommended"
+  },
+  {
+   "case": "Reference: pearl rainfed (18/4/7)",
+   "scenario": "dry (Dec): 22 C, 60 % RH, 0.2 mm",
+   "N": 17.86,
+   "P": 3.9,
+   "K": 7.41,
+   "old_crop": "muskmelon",
+   "old_conf": 0.4800000488758087,
+   "new_millet": "Pearl millet (Bajra)",
+   "new_match": 100.0,
+   "new_status": "recommended"
+  },
+  {
+   "case": "Reference: pearl rainfed (18/4/7)",
+   "scenario": "monsoon: 30 C, 80 % RH, 100 mm",
+   "N": 17.86,
+   "P": 3.9,
+   "K": 7.41,
+   "old_crop": "orange",
+   "old_conf": 0.7400001883506775,
+   "new_millet": "Pearl millet (Bajra)",
+   "new_match": 100.0,
+   "new_status": "recommended"
+  },
+  {
+   "case": "Reference: pearl irrigated (27/4/15)",
+   "scenario": "dry (Dec): 22 C, 60 % RH, 0.2 mm",
+   "N": 26.79,
+   "P": 3.9,
+   "K": 14.82,
+   "old_crop": "muskmelon",
+   "old_conf": 0.48333337903022766,
+   "new_millet": "Pearl millet (Bajra)",
+   "new_match": 100.0,
+   "new_status": "recommended"
+  },
+  {
+   "case": "Reference: pearl irrigated (27/4/15)",
+   "scenario": "monsoon: 30 C, 80 % RH, 100 mm",
+   "N": 26.79,
+   "P": 3.9,
+   "K": 14.82,
+   "old_crop": "orange",
+   "old_conf": 0.6500000357627869,
+   "new_millet": "Pearl millet (Bajra)",
+   "new_match": 100.0,
+   "new_status": "recommended"
+  }
+ ],
+ "E3": {
+  "pesgl": [
+   {
+    "image": "exserohilum_rostratum__PESGL_DRECRO_1.jpg",
+    "truth": "exserohilum rostratum",
+    "v1": "Exserohilum leaf spot",
+    "v1_conf": 0.8392279744148254,
+    "v2": "No pearl millet leaf detected",
+    "v2_status": "no_millet",
+    "v2_conf": null
+   },
+   {
+    "image": "exserohilum_rostratum__PESGL_DRECRO_2.jpg",
+    "truth": "exserohilum rostratum",
+    "v1": "Exserohilum leaf spot",
+    "v1_conf": 0.8776349425315857,
+    "v2": "Rust",
+    "v2_status": "ok",
+    "v2_conf": 0.802
+   },
+   {
+    "image": "healthy__PESGL_1.jpg",
+    "truth": "healthy",
+    "v1": "Healthy",
+    "v1_conf": 0.9962499737739563,
+    "v2": "Healthy",
+    "v2_status": "ok",
+    "v2_conf": 0.9622
+   },
+   {
+    "image": "healthy__PESGL_10.jpg",
+    "truth": "healthy",
+    "v1": "Healthy",
+    "v1_conf": 0.8885713815689087,
+    "v2": "No pearl millet leaf detected",
+    "v2_status": "no_millet",
+    "v2_conf": null
+   },
+   {
+    "image": "sclerospora_graminicola__PESGL_SCLPGR_1.jpg",
+    "truth": "sclerospora graminicola",
+    "v1": "Downy mildew",
+    "v1_conf": 0.9798451066017151,
+    "v2": "No pearl millet leaf detected",
+    "v2_status": "no_millet",
+    "v2_conf": null
+   },
+   {
+    "image": "sclerospora_graminicola__PESGL_SCLPGR_10.jpg",
+    "truth": "sclerospora graminicola",
+    "v1": "Downy mildew",
+    "v1_conf": 0.9405554533004761,
+    "v2": "No pearl millet leaf detected",
+    "v2_status": "no_millet",
+    "v2_conf": null
+   }
+  ],
+  "v1_metrics": {
+   "holdout": {
+    "accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "cv5_macro_f1_mean": 0.8837,
+    "cv5_macro_f1_std": 0.0707,
+    "onnx_sklearn_agreement": 1.0
+   },
+   "classification_report": "                       precision    recall  f1-score   support\n\nExserohilum leaf spot      1.000     1.000     1.000         2\n              Healthy      1.000     1.000     1.000         8\n         Downy mildew      1.000     1.000     1.000         6\n\n             accuracy                          1.000        16\n            macro avg      1.000     1.000     1.000        16\n         weighted avg      1.000     1.000     1.000        16\n"
+  },
+  "v2_metrics": {
+   "holdout": {
+    "accuracy": 0.9989,
+    "macro_f1": 0.998
+   },
+   "per_class_f1": {
+    "Healthy": 0.9972,
+    "Rust": 0.9978,
+    "Blast": 0.9977,
+    "Downy mildew": 0.9978,
+    "Not millet": 0.9996
+   },
+   "with_rejection_gate": {
+    "millet_test_correct": "1699/1702",
+    "millet_wrongly_rejected": 0,
+    "not_millet_test_rejected": "2766/2768",
+    "never_seen_objects_rejected": "3121/3123",
+    "never_seen_categories": [
+     "church (Imagenette)",
+     "golf ball (Imagenette)",
+     "grape leaves (PlantVillage)"
+    ]
+   },
+   "model_version": "2.0.0",
+   "details": "results/v2/metrics.json"
+  },
+  "gate_study": {
+   "0.449": {
+    "neg_rejected": "2766/2768",
+    "unseen_rejected": "3123/3123",
+    "millet_correct": "1685/1702",
+    "millet_wrongly_rejected": 16,
+    "leaks": {
+     "plantvillage:Corn_(maize)___healthy": 2
+    }
+   },
+   "0.3": {
+    "neg_rejected": "2766/2768",
+    "unseen_rejected": "3121/3123",
+    "millet_correct": "1699/1702",
+    "millet_wrongly_rejected": 0,
+    "leaks": {
+     "plantvillage:Corn_(maize)___healthy": 2,
+     "imagenette:n03445777": 2
+    }
+   },
+   "0.25": {
+    "neg_rejected": "2766/2768",
+    "unseen_rejected": "3119/3123",
+    "millet_correct": "1699/1702",
+    "millet_wrongly_rejected": 0,
+    "leaks": {
+     "plantvillage:Corn_(maize)___healthy": 2,
+     "imagenette:n03445777": 4
+    }
+   },
+   "0.2": {
+    "neg_rejected": "2766/2768",
+    "unseen_rejected": "3117/3123",
+    "millet_correct": "1699/1702",
+    "millet_wrongly_rejected": 0,
+    "leaks": {
+     "plantvillage:Corn_(maize)___healthy": 2,
+     "imagenette:n03445777": 6
+    }
+   }
+  }
+ },
+ "E4": {
+  "v2": {
+   "model_version": "2.0.0",
+   "mae": 311.24,
+   "bajra_mae": 311.24,
+   "unit": "kg/ha",
+   "metrics_holdout": {
+    "mae": 311.24,
+    "persistence": {
+     "mae": 313.7
+    },
+    "unit": "kg/ha"
+   },
+   "data": {
+    "rows_in_file": 10246,
+    "zero_yield_rows_kept": 300,
+    "rows_with_previous_year": 9979,
+    "districts": 260,
+    "years": [
+     1967,
+     2017
+    ]
+   },
+   "split": {
+    "train_rows": 7978,
+    "test_rows": 2001,
+    "test_years": [
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017
+    ],
+    "validation_years": [
+     1999,
+     2000,
+     2001,
+     2002,
+     2003,
+     2004,
+     2005,
+     2006
+    ]
+   },
+   "validation_for_model_choice": {
+    "Random Forest": {
+     "n": 1556,
+     "mae": 266.1,
+     "median_ae": 204.45,
+     "rmse": 358.44,
+     "r2": 0.466
+    },
+    "Extra Trees": {
+     "n": 1556,
+     "mae": 260.41,
+     "median_ae": 202.44,
+     "rmse": 348.77,
+     "r2": 0.4945
+    },
+    "Gradient Boosting": {
+     "n": 1556,
+     "mae": 254.37,
+     "median_ae": 184.42,
+     "rmse": 344.94,
+     "r2": 0.5055
+    }
+   },
+   "chosen_model": "Gradient Boosting",
+   "test": {
+    "Random Forest": {
+     "n": 2001,
+     "mae": 325.52,
+     "median_ae": 229.68,
+     "rmse": 484.75,
+     "r2": 0.4978
+    },
+    "Extra Trees": {
+     "n": 2001,
+     "mae": 329.13,
+     "median_ae": 228.37,
+     "rmse": 488.55,
+     "r2": 0.4899
+    },
+    "Gradient Boosting": {
+     "n": 2001,
+     "mae": 311.24,
+     "median_ae": 210.66,
+     "rmse": 468.92,
+     "r2": 0.5301
+    },
+    "Persistence (previous year)": {
+     "n": 2001,
+     "mae": 313.7,
+     "median_ae": 188.1,
+     "rmse": 527.83,
+     "r2": 0.4046
+    },
+    "District mean": {
+     "n": 2001,
+     "mae": 582.46,
+     "median_ae": 492.15,
+     "rmse": 764.31,
+     "r2": -0.2484
+    },
+    "v1-style RF (no previous year)": {
+     "n": 2001,
+     "mae": 503.66,
+     "median_ae": 381.32,
+     "rmse": 684.2,
+     "r2": -0.0004
+    }
+   },
+   "chosen_vs_persistence": {
+    "model_closer_share": 0.4638,
+    "persistence_closer_share": 0.5362,
+    "consecutive_year_rows": {
+     "n": 1886,
+     "mae": 307.24,
+     "median_ae": 211.18,
+     "rmse": 463.71,
+     "r2": 0.5453
+    },
+    "consecutive_year_rows_persistence": {
+     "n": 1886,
+     "mae": 306.16,
+     "median_ae": 187.19,
+     "rmse": 520.97,
+     "r2": 0.4261
+    }
+   },
+   "onnx_vs_sklearn_max_abs_diff_kg_ha": 0.0005
+  },
+  "compare": {
+   "test_A_pilot_data": {
+    "bajra_test_rows_all": 85,
+    "bajra_test_rows_with_prev_year": 83,
+    "train_rows_with_prev_year": 408,
+    "v1_pilot_rf_all_85_rows": {
+     "n": 85,
+     "mae": 0.6675,
+     "median_ae": 0.4238,
+     "rmse": 1.3529,
+     "r2": 0.8055
+    },
+    "v1_pilot_rf": {
+     "n": 83,
+     "mae": 0.6698,
+     "median_ae": 0.4238,
+     "rmse": 1.3653,
+     "r2": 0.8059
+    },
+    "persistence_prev_year": {
+     "n": 83,
+     "mae": 0.3347,
+     "median_ae": 0.1392,
+     "rmse": 0.733,
+     "r2": 0.9441
+    },
+    "candidate_Random Forest": {
+     "n": 83,
+     "mae": 0.6643,
+     "median_ae": 0.1983,
+     "rmse": 1.864,
+     "r2": 0.6382
+    },
+    "candidate_Extra Trees": {
+     "n": 83,
+     "mae": 0.58,
+     "median_ae": 0.1841,
+     "rmse": 1.5845,
+     "r2": 0.7386
+    },
+    "candidate_Gradient Boosting": {
+     "n": 83,
+     "mae": 1.9099,
+     "median_ae": 0.7794,
+     "rmse": 3.5078,
+     "r2": -0.2813
+    },
+    "rows_yield_le_10": 80,
+    "v1_pilot_rf_yield_le_10": {
+     "n": 80,
+     "mae": 0.4731,
+     "median_ae": 0.4073,
+     "rmse": 0.6588,
+     "r2": 0.4063
+    },
+    "persistence_yield_le_10": {
+     "n": 80,
+     "mae": 0.2721,
+     "median_ae": 0.129,
+     "rmse": 0.439,
+     "r2": 0.7364
+    },
+    "candidate_Random Forest_yield_le_10": {
+     "n": 80,
+     "mae": 0.3407,
+     "median_ae": 0.1783,
+     "rmse": 0.4977,
+     "r2": 0.6611
+    },
+    "outlier_rows": [
+     {
+      "State": "Chhattisgarh",
+      "Season": "Whole Year",
+      "Crop_Year": 2017,
+      "Yield": 17.08227273
+     },
+     {
+      "State": "Chhattisgarh",
+      "Season": "Whole Year",
+      "Crop_Year": 2018,
+      "Yield": 17.50217391
+     },
+     {
+      "State": "Chhattisgarh",
+      "Season": "Whole Year",
+      "Crop_Year": 2019,
+      "Yield": 17.71173913
+     }
+    ]
+   },
+   "test_B_candidate_data": {
+    "bajra_rows": 10246,
+    "zero_yield_rows": 300,
+    "usable_rows": 9979,
+    "districts": 260,
+    "train_rows": 7978,
+    "test_rows": 2001,
+    "test_years": [
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017
+    ],
+    "test_prev_gap_gt1_years": 115,
+    "persistence_prev_year": {
+     "n": 2001,
+     "mae": 313.697,
+     "median_ae": 188.1,
+     "rmse": 527.8306,
+     "r2": 0.4046
+    },
+    "district_mean_baseline": {
+     "n": 2001,
+     "mae": 582.4644,
+     "median_ae": 492.152,
+     "rmse": 764.3122,
+     "r2": -0.2484
+    },
+    "candidate_Random Forest": {
+     "n": 2001,
+     "mae": 325.7055,
+     "median_ae": 229.3814,
+     "rmse": 485.0217,
+     "r2": 0.4973
+    },
+    "candidate_Extra Trees": {
+     "n": 2001,
+     "mae": 327.8048,
+     "median_ae": 229.5107,
+     "rmse": 487.4267,
+     "r2": 0.4923
+    },
+    "candidate_Gradient Boosting": {
+     "n": 2001,
+     "mae": 311.2408,
+     "median_ae": 210.6574,
+     "rmse": 468.9151,
+     "r2": 0.5301
+    },
+    "v1_style_rf_no_prev_year": {
+     "n": 2001,
+     "mae": 503.5849,
+     "median_ae": 381.3237,
+     "rmse": 684.142,
+     "r2": -0.0003
+    },
+    "validation_mae_for_model_choice": {
+     "Random Forest": 265.97,
+     "Extra Trees": 260.52,
+     "Gradient Boosting": 254.37
+    },
+    "chosen_on_validation": "Gradient Boosting"
+   }
+  }
+ }
+}

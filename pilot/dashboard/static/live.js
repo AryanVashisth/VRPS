@@ -23,6 +23,7 @@
 
   window.selectLive = function () {
     window.hideLive();
+    window.hideMarket && window.hideMarket();
     window.hideAuto && window.hideAuto();
     document.getElementById("overview").hidden = true;
     document.getElementById("overview").classList.remove("active");

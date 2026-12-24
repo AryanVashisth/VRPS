@@ -33,8 +33,33 @@ class SoilFertilityModel:
         missing = [f for f in self.feature_order if f not in features]
         if missing:
             raise KeyError(f"Missing features: {missing}")
-        row = [float(features[f]) if features[f] is not None else np.nan for f in self.feature_order]
+        row = []
+        for f in self.feature_order:
+            raw = features[f]
+            if raw is None or (isinstance(raw, str) and not raw.strip()):
+                row.append(np.nan)  # empty: the in-model median imputer fills it
+                continue
+            try:
+                v = float(raw)
+            except (TypeError, ValueError):
+                raise ValueError(f"{f} must be a number, got {raw!r}") from None
+            if np.isnan(v):
+                row.append(np.nan)
+                continue
+            if not np.isfinite(v) or v < 0:
+                raise ValueError(f"{f} must be a finite number >= 0, got {raw!r}")
+            if f == "ph" and v > 14:
+                raise ValueError(f"ph must be between 0 and 14, got {raw!r}")
+            row.append(v)
         return np.asarray([row], dtype=np.float32)
+
+    def _outside_training_range(self, x: np.ndarray) -> List[str]:
+        rng = self.schema.get("training_range", {})
+        out = []
+        for f, v in zip(self.feature_order, x[0]):
+            if f in rng and not np.isnan(v) and not (rng[f][0] <= v <= rng[f][1]):
+                out.append(f)
+        return out
 
     def predict_one(self, features: Mapping[str, float]) -> Dict[str, Union[int, str, float, Dict[str, float]]]:
         x = self._vector(features)
@@ -51,6 +76,9 @@ class SoilFertilityModel:
             "fertility": self.labels[label],
             "confidence": float(max(prob_map.values())),
             "probabilities": prob_map,
+            "imputed": [f for f, v in zip(self.feature_order, x[0]) if np.isnan(v)],
+            # tree models treat a value beyond the training data like the nearest training value
+            "outside_training_range": self._outside_training_range(x),
             "model_version": self.schema["version"],
         }
 

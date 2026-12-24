@@ -1,0 +1,11 @@
+              precision    recall  f1-score   support
+
+     Healthy     0.9863    1.0000    0.9931       360
+        Rust     0.9970    0.9912    0.9941       681
+       Blast     0.9956    0.9978    0.9967       456
+Downy mildew     0.9882    1.0000    0.9941       252
+  Not millet     0.9996    0.9978    0.9987      2768
+
+    accuracy                         0.9971      4517
+   macro avg     0.9934    0.9974    0.9953      4517
+weighted avg     0.9971    0.9971    0.9971      4517

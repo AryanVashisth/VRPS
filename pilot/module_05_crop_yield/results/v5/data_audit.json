@@ -1,0 +1,460 @@
+{
+ "rows": 35273,
+ "duplicate_rows": 0,
+ "flags": {
+  "ok": 31449,
+  "small_area": 3500,
+  "missing_production": 301,
+  "implausible": 23
+ },
+ "recorded_zero_yield_rows_kept": 67,
+ "units": {
+  "published_yield_t_ha_vs_production_over_area_mismatch_rows": 1,
+  "checked_rows": 34972,
+  "yield_used": "Production_t / Area_ha * 1000 (kg/ha)"
+ },
+ "implausible_rows": [
+  {
+   "Crop": "Bajra",
+   "Season": "Kharif",
+   "State": "Himachal Pradesh",
+   "District": "Kangra",
+   "Crop_Year": 2020,
+   "Area_ha": 157.0,
+   "Production_t": 870.0,
+   "Yield_kg_ha": 5541.4,
+   "series_median_other_years": 554.4
+  },
+  {
+   "Crop": "Bajra",
+   "Season": "Kharif",
+   "State": "Himachal Pradesh",
+   "District": "Solan",
+   "Crop_Year": 2020,
+   "Area_ha": 11.0,
+   "Production_t": 60.0,
+   "Yield_kg_ha": 5454.5,
+   "series_median_other_years": 547.7
+  },
+  {
+   "Crop": "Bajra",
+   "Season": "Kharif",
+   "State": "Nagaland",
+   "District": "Dimapur",
+   "Crop_Year": 2002,
+   "Area_ha": 330.0,
+   "Production_t": 1430.0,
+   "Yield_kg_ha": 4333.3,
+   "series_median_other_years": 1000.0
+  },
+  {
+   "Crop": "Bajra",
+   "Season": "Whole Year",
+   "State": "Tamil Nadu",
+   "District": "Coimbatore",
+   "Crop_Year": 2008,
+   "Area_ha": 111.0,
+   "Production_t": 1548.0,
+   "Yield_kg_ha": 13945.9,
+   "series_median_other_years": 1707.0
+  },
+  {
+   "Crop": "Bajra",
+   "Season": "Whole Year",
+   "State": "Tamil Nadu",
+   "District": "Perambalur",
+   "Crop_Year": 2008,
+   "Area_ha": 63.0,
+   "Production_t": 991.0,
+   "Yield_kg_ha": 15730.2,
+   "series_median_other_years": 1233.0
+  },
+  {
+   "Crop": "Jowar",
+   "Season": "Kharif",
+   "State": "Maharashtra",
+   "District": "Kolhapur",
+   "Crop_Year": 1997,
+   "Area_ha": 16000.0,
+   "Production_t": 233100.0,
+   "Yield_kg_ha": 14568.8,
+   "series_median_other_years": 1816.8
+  },
+  {
+   "Crop": "Jowar",
+   "Season": "Kharif",
+   "State": "Uttar Pradesh",
+   "District": "Bulandshahr",
+   "Crop_Year": 2002,
+   "Area_ha": 29.0,
+   "Production_t": 271.0,
+   "Yield_kg_ha": 9344.8,
+   "series_median_other_years": 805.0
+  },
+  {
+   "Crop": "Jowar",
+   "Season": "Kharif",
+   "State": "West Bengal",
+   "District": "Bankura",
+   "Crop_Year": 2002,
+   "Area_ha": 44.0,
+   "Production_t": 230.0,
+   "Yield_kg_ha": 5227.3,
+   "series_median_other_years": 551.5
+  },
+  {
+   "Crop": "Ragi",
+   "Season": "Autumn",
+   "State": "Jharkhand",
+   "District": "Jamtara",
+   "Crop_Year": 2013,
+   "Area_ha": 103.0,
+   "Production_t": 778.0,
+   "Yield_kg_ha": 7553.4,
+   "series_median_other_years": 780.5
+  },
+  {
+   "Crop": "Ragi",
+   "Season": "Kharif",
+   "State": "Chhattisgarh",
+   "District": "Surajpur",
+   "Crop_Year": 2011,
+   "Area_ha": 16.0,
+   "Production_t": 73.0,
+   "Yield_kg_ha": 4562.5,
+   "series_median_other_years": 268.9
+  },
+  {
+   "Crop": "Small millets",
+   "Season": "Kharif",
+   "State": "Bihar",
+   "District": "Saran",
+   "Crop_Year": 1997,
+   "Area_ha": 101.0,
+   "Production_t": 1030.0,
+   "Yield_kg_ha": 10198.0,
+   "series_median_other_years": 760.2
+  },
+  {
+   "Crop": "Small millets",
+   "Season": "Kharif",
+   "State": "Chhattisgarh",
+   "District": "Raigarh",
+   "Crop_Year": 2006,
+   "Area_ha": 362.0,
+   "Production_t": 5936.0,
+   "Yield_kg_ha": 16397.8,
+   "series_median_other_years": 278.8
+  },
+  {
+   "Crop": "Small millets",
+   "Season": "Kharif",
+   "State": "Chhattisgarh",
+   "District": "Surguja",
+   "Crop_Year": 2017,
+   "Area_ha": 23.0,
+   "Production_t": 351.0,
+   "Yield_kg_ha": 15260.9,
+   "series_median_other_years": 236.2
+  },
+  {
+   "Crop": "Small millets",
+   "Season": "Kharif",
+   "State": "Jammu and Kashmir",
+   "District": "Kathua",
+   "Crop_Year": 2003,
+   "Area_ha": 26.0,
+   "Production_t": 130.0,
+   "Yield_kg_ha": 5000.0,
+   "series_median_other_years": 418.8
+  },
+  {
+   "Crop": "Small millets",
+   "Season": "Kharif",
+   "State": "Madhya Pradesh",
+   "District": "Jabalpur",
+   "Crop_Year": 2005,
+   "Area_ha": 28.0,
+   "Production_t": 134.0,
+   "Yield_kg_ha": 4785.7,
+   "series_median_other_years": 392.8
+  },
+  {
+   "Crop": "Small millets",
+   "Season": "Kharif",
+   "State": "Madhya Pradesh",
+   "District": "Khandwa",
+   "Crop_Year": 2016,
+   "Area_ha": 1000.0,
+   "Production_t": 5000.0,
+   "Yield_kg_ha": 5000.0,
+   "series_median_other_years": 235.1
+  },
+  {
+   "Crop": "Small millets",
+   "Season": "Kharif",
+   "State": "Sikkim",
+   "District": "Gangtok",
+   "Crop_Year": 2005,
+   "Area_ha": 1000.0,
+   "Production_t": 8800.0,
+   "Yield_kg_ha": 8800.0,
+   "series_median_other_years": 989.3
+  },
+  {
+   "Crop": "Small millets",
+   "Season": "Kharif",
+   "State": "Tamil Nadu",
+   "District": "Ramanathapuram",
+   "Crop_Year": 2008,
+   "Area_ha": 52.0,
+   "Production_t": 384.0,
+   "Yield_kg_ha": 7384.6,
+   "series_median_other_years": 563.8
+  },
+  {
+   "Crop": "Small millets",
+   "Season": "Kharif",
+   "State": "Tamil Nadu",
+   "District": "Sivaganga",
+   "Crop_Year": 2003,
+   "Area_ha": 56.0,
+   "Production_t": 796.0,
+   "Yield_kg_ha": 14214.3,
+   "series_median_other_years": 600.0
+  },
+  {
+   "Crop": "Small millets",
+   "Season": "Kharif",
+   "State": "Tamil Nadu",
+   "District": "The nilgiris",
+   "Crop_Year": 2003,
+   "Area_ha": 12.0,
+   "Production_t": 260.0,
+   "Yield_kg_ha": 21666.7,
+   "series_median_other_years": NaN
+  },
+  {
+   "Crop": "Small millets",
+   "Season": "Kharif",
+   "State": "Tamil Nadu",
+   "District": "Theni",
+   "Crop_Year": 2003,
+   "Area_ha": 135.0,
+   "Production_t": 2126.0,
+   "Yield_kg_ha": 15748.1,
+   "series_median_other_years": 942.7
+  },
+  {
+   "Crop": "Small millets",
+   "Season": "Kharif",
+   "State": "Tamil Nadu",
+   "District": "Thoothukudi",
+   "Crop_Year": 2008,
+   "Area_ha": 22.0,
+   "Production_t": 374.0,
+   "Yield_kg_ha": 17000.0,
+   "series_median_other_years": 584.2
+  },
+  {
+   "Crop": "Small millets",
+   "Season": "Kharif",
+   "State": "Uttar Pradesh",
+   "District": "Kushi nagar",
+   "Crop_Year": 2001,
+   "Area_ha": 18.0,
+   "Production_t": 140.0,
+   "Yield_kg_ha": 7777.8,
+   "series_median_other_years": 666.7
+  }
+ ],
+ "series": {
+  "count": 2830,
+  "with_missing_years_inside_span": 1333,
+  "single_year_series": 518,
+  "by_usable_years": {
+   "(0, 1]": 518,
+   "(1, 2]": 265,
+   "(19, 40]": 759,
+   "(2, 4]": 254,
+   "(4, 9]": 482,
+   "(9, 19]": 552
+  }
+ },
+ "years": [
+  1997,
+  2022
+ ],
+ "similar_district_names_same_state": [
+  {
+   "state": "Andhra Pradesh",
+   "a": "East godavari",
+   "b": "West godavari",
+   "years_both_reported": 23
+  },
+  {
+   "state": "Arunachal Pradesh",
+   "a": "Dibang valley",
+   "b": "Lower dibang valley",
+   "years_both_reported": 20
+  },
+  {
+   "state": "Arunachal Pradesh",
+   "a": "East kameng",
+   "b": "West kameng",
+   "years_both_reported": 25
+  },
+  {
+   "state": "Arunachal Pradesh",
+   "a": "East siang",
+   "b": "West siang",
+   "years_both_reported": 25
+  },
+  {
+   "state": "Arunachal Pradesh",
+   "a": "Lower subansiri",
+   "b": "Upper subansiri",
+   "years_both_reported": 25
+  },
+  {
+   "state": "Assam",
+   "a": "Karbi anglong",
+   "b": "West karbi anglong",
+   "years_both_reported": 3
+  },
+  {
+   "state": "Chhattisgarh",
+   "a": "Bijapur",
+   "b": "Bilaspur",
+   "years_both_reported": 17
+  },
+  {
+   "state": "Chhattisgarh",
+   "a": "Korba",
+   "b": "Korea",
+   "years_both_reported": 24
+  },
+  {
+   "state": "Jharkhand",
+   "a": "East singhbum",
+   "b": "West singhbhum",
+   "years_both_reported": 11
+  },
+  {
+   "state": "Maharashtra",
+   "a": "Kolhapur",
+   "b": "Solapur",
+   "years_both_reported": 26
+  },
+  {
+   "state": "Meghalaya",
+   "a": "East garo hills",
+   "b": "South garo hills",
+   "years_both_reported": 24
+  },
+  {
+   "state": "Meghalaya",
+   "a": "East garo hills",
+   "b": "West garo hills",
+   "years_both_reported": 24
+  },
+  {
+   "state": "Meghalaya",
+   "a": "East jaintia hills",
+   "b": "West jaintia hills",
+   "years_both_reported": 0
+  },
+  {
+   "state": "Meghalaya",
+   "a": "East khasi hills",
+   "b": "West khasi hills",
+   "years_both_reported": 24
+  },
+  {
+   "state": "Meghalaya",
+   "a": "North garo hills",
+   "b": "South garo hills",
+   "years_both_reported": 9
+  },
+  {
+   "state": "Meghalaya",
+   "a": "South garo hills",
+   "b": "South west garo hills",
+   "years_both_reported": 9
+  },
+  {
+   "state": "Meghalaya",
+   "a": "South garo hills",
+   "b": "West garo hills",
+   "years_both_reported": 24
+  },
+  {
+   "state": "Meghalaya",
+   "a": "South west garo hills",
+   "b": "South west khasi hills",
+   "years_both_reported": 9
+  },
+  {
+   "state": "Meghalaya",
+   "a": "South west garo hills",
+   "b": "West garo hills",
+   "years_both_reported": 9
+  },
+  {
+   "state": "Meghalaya",
+   "a": "South west khasi hills",
+   "b": "West khasi hills",
+   "years_both_reported": 9
+  },
+  {
+   "state": "Tamil Nadu",
+   "a": "Thiruvallur",
+   "b": "Thiruvarur",
+   "years_both_reported": 11
+  },
+  {
+   "state": "Telangana",
+   "a": "Rangareddi",
+   "b": "Sangareddy",
+   "years_both_reported": 7
+  },
+  {
+   "state": "Tripura",
+   "a": "North tripura",
+   "b": "South tripura",
+   "years_both_reported": 7
+  },
+  {
+   "state": "Tripura",
+   "a": "South tripura",
+   "b": "West tripura",
+   "years_both_reported": 7
+  },
+  {
+   "state": "Uttar Pradesh",
+   "a": "Balrampur",
+   "b": "Rampur",
+   "years_both_reported": 25
+  },
+  {
+   "state": "Uttar Pradesh",
+   "a": "Etah",
+   "b": "Etawah",
+   "years_both_reported": 26
+  },
+  {
+   "state": "Uttar Pradesh",
+   "a": "Faizabad",
+   "b": "Firozabad",
+   "years_both_reported": 26
+  },
+  {
+   "state": "Uttar Pradesh",
+   "a": "Saharanpur",
+   "b": "Shahjahanpur",
+   "years_both_reported": 19
+  }
+ ],
+ "similar_names_note": "All pairs are distinct districts (e.g. East/West Godavari); none merged.",
+ "rows_with_rain": 33888
+}

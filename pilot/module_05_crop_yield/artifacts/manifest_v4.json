@@ -1,0 +1,16 @@
+{
+  "yield_v4.onnx": "526ca29f3ea7e2783ff14a31389ff98046a49ce0cb4c25fc682385360f8cd377",
+  "schema.json": "334ed9545e1ff9920e1c0bb5e7b309dd6a34f0450b48ca650589be2655dfe088",
+  "history_v4.json": "b8a03d2c889cc853d50a4017a276ddd37ca7d497829f217845c450b848b9aa04",
+  "model_bytes": 361225,
+  "dataset": "data/processed/millets_district_v4.csv",
+  "rows_used": 14636,
+  "legacy_v2": {
+    "yield_v2.onnx": "8d600c8fdcbae34b9b63d10856bc21821c42240c5978bd6d38c1f0abd222c780",
+    "schema_v2.json": "101db82655be0668a9cb1917788ec244508f15d6467ab2c4ba130ea4ef94eb14"
+  },
+  "legacy_v1": {
+    "yield_v1.onnx": "8e7e375bed9bc8cbe954d5617e4bca38a1655c626efd99ca2296ccff615ab36a",
+    "schema_v1.json": "d79e4318ec0d5091c966cc6f9fe1569a4f800133cfd24f8f570fa4c0d8e42552"
+  }
+}

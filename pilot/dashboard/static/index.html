@@ -36,6 +36,11 @@
       </div>
 
       <section class="overview active" id="overview">
+        <!-- Government schemes for farmers (market.js, /api/schemes): official links only -->
+        <div class="scheme-strip" id="schemeStrip" aria-label="Government schemes for farmers" hidden>
+          <div class="scheme-head"><strong>Government schemes for farmers</strong><span class="scheme-meta" id="schemeMeta"></span></div>
+          <div class="scheme-row" id="schemeRow" data-i18n-skip></div>
+        </div>
         <div class="panel">
           <header>
             <h2>All modules</h2>
@@ -58,6 +63,7 @@
               </thead>
               <tbody></tbody>
             </table>
+            <div class="actions"><button type="button" class="btn primary" onclick="openModule('market')">Mandi &amp; Market Rates →</button></div>
           </div>
         </div>
       </section>
@@ -147,6 +153,21 @@
               <div class="file-row" id="imageRow" hidden>
                 <label for="leafImage">Leaf image (disease module)</label>
                 <input id="leafImage" type="file" accept="image/*" />
+                <div class="cam-actions">
+                  <button type="button" class="btn" id="camBtn">Camera with photo guide</button>
+                  <label class="btn" for="leafCapture">Phone camera</label>
+                  <input id="leafCapture" type="file" accept="image/*" capture="environment" hidden />
+                </div>
+                <ul class="photo-tips">
+                  <li>One leaf fills most of the frame; include the spots.</li>
+                  <li>Daylight, no strong shadow or glare; hold still.</li>
+                  <li>For white growth (downy mildew) also photograph the underside of the leaf in the morning.</li>
+                </ul>
+              </div>
+              <div class="risk-row" id="riskRow" hidden>
+                <button type="button" class="btn" id="riskBtn">Disease risk from weather</button>
+                <span class="muted-s">No photo needed: uses the forecast for the saved farm location.</span>
+                <div id="riskOut"></div>
               </div>
               <div class="actions">
                 <button type="submit" class="btn primary" id="runBtn">Run inference</button>
@@ -182,11 +203,50 @@
           </div>
         </div>
       </section>
+
+      <!-- Mandi & Market Rates (market.js): live Agmarknet prices, MSP, fertilizer MRP, seed sources -->
+      <section class="live market" id="marketPanel" hidden>
+        <nav class="hx-tabs" role="tablist" aria-label="Market sections" id="mkTabs">
+          <button role="tab" data-tab="mandi" aria-selected="true">Anaj Mandi Rates</button>
+          <button role="tab" data-tab="fert" aria-selected="false">Fertilizer Rates</button>
+          <button role="tab" data-tab="seed" aria-selected="false">Seed Rates</button>
+        </nav>
+        <div class="panel" id="mkMandi">
+          <header><h2>Mandi prices (per quintal)</h2><span class="pill" id="mkPill">live</span></header>
+          <div class="body">
+            <form class="form-grid mk-filters" id="mkForm">
+              <div class="field"><label for="mkCrop">Crop</label><select id="mkCrop"></select></div>
+              <div class="field"><label for="mkState">State</label><select id="mkState"></select></div>
+              <div class="field"><label for="mkDate">Date</label><input id="mkDate" type="date" /></div>
+              <div class="field"><label for="mkDistrict">District / mandi</label><select id="mkDistrict"><option value="">All districts</option></select></div>
+              <div class="actions" style="margin-top:0"><button class="btn primary" type="submit">Show prices</button></div>
+            </form>
+            <div id="mkOut" style="margin-top:0.85rem"></div>
+          </div>
+        </div>
+        <div class="panel" id="mkFert" hidden><header><h2>Fertilizer rates</h2></header><div class="body" id="mkFertOut"></div></div>
+        <div class="panel" id="mkSeed" hidden><header><h2>Seed rates</h2></header><div class="body" id="mkSeedOut"></div></div>
+      </section>
+
+      <dialog id="camDialog" class="cam-dialog">
+        <div class="cam-wrap">
+          <video id="camVideo" playsinline muted></video>
+          <div class="cam-guide" id="camGuide">Starting camera…</div>
+          <canvas id="camCanvas" width="224" height="224" hidden></canvas>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn primary" id="camShoot" disabled>Take photo</button>
+          <button type="button" class="btn" id="camClose">Close</button>
+        </div>
+        <p class="note-line info">The live check uses the same four photo measurements and limits as the model's photo check. The photo is checked again on the server after you take it.</p>
+      </dialog>
     </main>
   </div>
   <script src="/static/i18n.js"></script>
   <script src="/static/app.js"></script>
   <script src="/static/live.js"></script>
   <script src="/static/automation.js"></script>
+  <script src="/static/camera.js"></script>
+  <script src="/static/market.js"></script>
 </body>
 </html>

@@ -1,0 +1,41 @@
+group,model,n,mae,rmse,r2,wape_pct,mape_pct_nonzero_actuals
+horizon 1 year,Model,3514,259.9,377.2,0.767,21.6,36.9
+horizon 1 year,Last usable record,3514,272.2,428.1,0.7,22.6,33.0
+horizon 1 year,Historical mean,3514,304.3,447.7,0.672,25.3,34.1
+horizon 1 year,Recent mean (last 5 records),3514,264.1,389.4,0.752,21.9,32.7
+horizon 1 year,Historical linear trend,3514,287.6,448.0,0.672,23.9,35.5
+horizon 2-3 years,Model,6855,327.6,500.9,0.624,25.2,55.9
+horizon 2-3 years,Last usable record,6855,352.2,558.4,0.533,27.1,52.1
+horizon 2-3 years,Historical mean,6855,371.2,551.0,0.545,28.6,46.3
+horizon 2-3 years,Recent mean (last 5 records),6855,332.7,507.6,0.614,25.6,49.3
+horizon 2-3 years,Historical linear trend,6855,374.3,595.8,0.468,28.8,54.3
+horizon 4-6 years,Model,9742,353.1,525.4,0.568,27.9,58.2
+horizon 4-6 years,Last usable record,9742,377.3,570.3,0.491,29.8,51.9
+horizon 4-6 years,Historical mean,9742,380.8,562.5,0.505,30.1,46.7
+horizon 4-6 years,Recent mean (last 5 records),9742,350.6,526.4,0.566,27.7,46.9
+horizon 4-6 years,Historical linear trend,9742,434.0,697.7,0.238,34.3,58.1
+horizon 7-10 years,Model,10232,390.8,571.6,0.481,30.4,59.2
+horizon 7-10 years,Last usable record,10232,414.1,609.5,0.41,32.3,49.4
+horizon 7-10 years,Historical mean,10232,420.4,604.8,0.419,32.7,46.3
+horizon 7-10 years,Recent mean (last 5 records),10232,395.2,576.4,0.473,30.8,47.0
+horizon 7-10 years,Historical linear trend,10232,529.4,845.5,-0.135,41.2,62.0
+horizon 11-15 years,Model,5817,397.5,572.3,0.45,30.3,48.2
+horizon 11-15 years,Last usable record,5817,462.6,658.5,0.272,35.3,47.5
+horizon 11-15 years,Historical mean,5817,472.7,671.1,0.244,36.1,45.4
+horizon 11-15 years,Recent mean (last 5 records),5817,452.5,644.3,0.303,34.5,44.9
+horizon 11-15 years,Historical linear trend,5817,648.2,991.5,-0.65,49.4,64.8
+"evidence district, 10+ records",Model,24243,327.7,461.2,0.592,26.1,57.1
+"evidence district, 10+ records",Last usable record,24243,362.3,522.3,0.477,28.8,50.7
+"evidence district, 10+ records",Historical mean,24243,378.9,535.8,0.45,30.2,46.2
+"evidence district, 10+ records",Recent mean (last 5 records),24243,335.7,478.1,0.562,26.7,47.0
+"evidence district, 10+ records",Historical linear trend,24243,401.0,635.4,0.226,31.9,55.7
+"evidence district, 3-9 records",Model,8948,396.7,618.1,0.539,30.1,45.2
+"evidence district, 3-9 records",Last usable record,8948,427.4,687.0,0.43,32.4,42.4
+"evidence district, 3-9 records",Historical mean,8948,426.8,658.9,0.476,32.4,40.7
+"evidence district, 3-9 records",Recent mean (last 5 records),8948,423.5,659.0,0.476,32.1,40.9
+"evidence district, 3-9 records",Historical linear trend,8948,659.3,1043.3,-0.314,50.0,64.4
+"evidence district, 1-2 records",Model,2969,477.0,729.8,0.434,35.7,59.6
+"evidence district, 1-2 records",Last usable record,2969,460.9,695.3,0.487,34.5,51.3
+"evidence district, 1-2 records",Historical mean,2969,461.5,683.2,0.504,34.6,49.5
+"evidence district, 1-2 records",Recent mean (last 5 records),2969,461.5,683.2,0.504,34.6,49.5
+"evidence district, 1-2 records",Historical linear trend,2969,461.7,683.1,0.504,34.6,49.9

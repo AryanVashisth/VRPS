@@ -141,5 +141,56 @@
     "cv5_macro_f1_std": 0.0072,
     "onnx_sklearn_agreement": 1.0
   },
-  "created_utc": "2026-11-14T14:03:29Z"
+  "created_utc": "2026-11-14T14:03:29Z",
+  "training_range": {
+    "N": [
+      0.0,
+      1050.0
+    ],
+    "P": [
+      0.037,
+      1074.0
+    ],
+    "K": [
+      0.0,
+      5872.25
+    ],
+    "ph": [
+      3.5048,
+      10.05
+    ],
+    "ec": [
+      0.021,
+      7.76
+    ],
+    "oc": [
+      0.0,
+      35.0
+    ],
+    "S": [
+      0.0,
+      773.0
+    ],
+    "zn": [
+      0.01,
+      528.0
+    ],
+    "fe": [
+      0.06,
+      63.6
+    ],
+    "cu": [
+      0.09,
+      3.02
+    ],
+    "Mn": [
+      0.0,
+      31.0
+    ],
+    "B": [
+      0.06,
+      946.0
+    ]
+  },
+  "valid_range_note": "Inputs must be finite and >= 0; ph must be 0-14. Values outside training_range are still predicted but flagged (tree models treat them like the nearest training value)."
 }

@@ -1,0 +1,2 @@
+# Per-photo heatmap images written by `python -m src.infer --heatmap`
+results/heatmaps/

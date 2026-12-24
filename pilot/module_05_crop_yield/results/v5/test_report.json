@@ -1,0 +1,838 @@
+{
+ "overall_district": {
+  "Model": {
+   "n": 36160,
+   "mae": 357.0,
+   "rmse": 530.0,
+   "r2": 0.556,
+   "wape_pct": 27.9,
+   "mape_pct_nonzero_actuals": 54.4
+  },
+  "Last usable record": {
+   "n": 36160,
+   "mae": 386.5,
+   "rmse": 582.6,
+   "r2": 0.464,
+   "wape_pct": 30.2,
+   "mape_pct_nonzero_actuals": 48.7
+  },
+  "Historical mean": {
+   "n": 36160,
+   "mae": 397.5,
+   "rmse": 581.6,
+   "r2": 0.466,
+   "wape_pct": 31.1,
+   "mape_pct_nonzero_actuals": 45.1
+  },
+  "Recent mean (last 5 records)": {
+   "n": 36160,
+   "mae": 367.8,
+   "rmse": 546.8,
+   "r2": 0.528,
+   "wape_pct": 28.8,
+   "mape_pct_nonzero_actuals": 45.7
+  },
+  "Historical linear trend": {
+   "n": 36160,
+   "mae": 469.9,
+   "rmse": 760.5,
+   "r2": 0.086,
+   "wape_pct": 36.8,
+   "mape_pct_nonzero_actuals": 57.4
+  }
+ },
+ "overall_district_area_500ha_plus": {
+  "Model": {
+   "n": 20799,
+   "mae": 372.7,
+   "rmse": 544.1,
+   "r2": 0.54,
+   "wape_pct": 28.4,
+   "mape_pct_nonzero_actuals": 64.7
+  },
+  "Last usable record": {
+   "n": 20799,
+   "mae": 401.7,
+   "rmse": 592.9,
+   "r2": 0.454,
+   "wape_pct": 30.6,
+   "mape_pct_nonzero_actuals": 56.3
+  },
+  "Historical mean": {
+   "n": 20799,
+   "mae": 418.2,
+   "rmse": 595.4,
+   "r2": 0.449,
+   "wape_pct": 31.9,
+   "mape_pct_nonzero_actuals": 51.7
+  },
+  "Recent mean (last 5 records)": {
+   "n": 20799,
+   "mae": 378.2,
+   "rmse": 550.0,
+   "r2": 0.53,
+   "wape_pct": 28.8,
+   "mape_pct_nonzero_actuals": 52.8
+  },
+  "Historical linear trend": {
+   "n": 20799,
+   "mae": 471.9,
+   "rmse": 764.6,
+   "r2": 0.091,
+   "wape_pct": 36.0,
+   "mape_pct_nonzero_actuals": 64.0
+  }
+ },
+ "known_rain_district": {
+  "n": 36160,
+  "mae": 356.1,
+  "rmse": 529.5,
+  "r2": 0.557,
+  "wape_pct": 27.9,
+  "mape_pct_nonzero_actuals": 54.2
+ },
+ "by_horizon": {
+  "1 year": {
+   "Model": {
+    "n": 3514,
+    "mae": 259.9,
+    "rmse": 377.2,
+    "r2": 0.767,
+    "wape_pct": 21.6,
+    "mape_pct_nonzero_actuals": 36.9
+   },
+   "Last usable record": {
+    "n": 3514,
+    "mae": 272.2,
+    "rmse": 428.1,
+    "r2": 0.7,
+    "wape_pct": 22.6,
+    "mape_pct_nonzero_actuals": 33.0
+   },
+   "Historical mean": {
+    "n": 3514,
+    "mae": 304.3,
+    "rmse": 447.7,
+    "r2": 0.672,
+    "wape_pct": 25.3,
+    "mape_pct_nonzero_actuals": 34.1
+   },
+   "Recent mean (last 5 records)": {
+    "n": 3514,
+    "mae": 264.1,
+    "rmse": 389.4,
+    "r2": 0.752,
+    "wape_pct": 21.9,
+    "mape_pct_nonzero_actuals": 32.7
+   },
+   "Historical linear trend": {
+    "n": 3514,
+    "mae": 287.6,
+    "rmse": 448.0,
+    "r2": 0.672,
+    "wape_pct": 23.9,
+    "mape_pct_nonzero_actuals": 35.5
+   }
+  },
+  "2-3 years": {
+   "Model": {
+    "n": 6855,
+    "mae": 327.6,
+    "rmse": 500.9,
+    "r2": 0.624,
+    "wape_pct": 25.2,
+    "mape_pct_nonzero_actuals": 55.9
+   },
+   "Last usable record": {
+    "n": 6855,
+    "mae": 352.2,
+    "rmse": 558.4,
+    "r2": 0.533,
+    "wape_pct": 27.1,
+    "mape_pct_nonzero_actuals": 52.1
+   },
+   "Historical mean": {
+    "n": 6855,
+    "mae": 371.2,
+    "rmse": 551.0,
+    "r2": 0.545,
+    "wape_pct": 28.6,
+    "mape_pct_nonzero_actuals": 46.3
+   },
+   "Recent mean (last 5 records)": {
+    "n": 6855,
+    "mae": 332.7,
+    "rmse": 507.6,
+    "r2": 0.614,
+    "wape_pct": 25.6,
+    "mape_pct_nonzero_actuals": 49.3
+   },
+   "Historical linear trend": {
+    "n": 6855,
+    "mae": 374.3,
+    "rmse": 595.8,
+    "r2": 0.468,
+    "wape_pct": 28.8,
+    "mape_pct_nonzero_actuals": 54.3
+   }
+  },
+  "4-6 years": {
+   "Model": {
+    "n": 9742,
+    "mae": 353.1,
+    "rmse": 525.4,
+    "r2": 0.568,
+    "wape_pct": 27.9,
+    "mape_pct_nonzero_actuals": 58.2
+   },
+   "Last usable record": {
+    "n": 9742,
+    "mae": 377.3,
+    "rmse": 570.3,
+    "r2": 0.491,
+    "wape_pct": 29.8,
+    "mape_pct_nonzero_actuals": 51.9
+   },
+   "Historical mean": {
+    "n": 9742,
+    "mae": 380.8,
+    "rmse": 562.5,
+    "r2": 0.505,
+    "wape_pct": 30.1,
+    "mape_pct_nonzero_actuals": 46.7
+   },
+   "Recent mean (last 5 records)": {
+    "n": 9742,
+    "mae": 350.6,
+    "rmse": 526.4,
+    "r2": 0.566,
+    "wape_pct": 27.7,
+    "mape_pct_nonzero_actuals": 46.9
+   },
+   "Historical linear trend": {
+    "n": 9742,
+    "mae": 434.0,
+    "rmse": 697.7,
+    "r2": 0.238,
+    "wape_pct": 34.3,
+    "mape_pct_nonzero_actuals": 58.1
+   }
+  },
+  "7-10 years": {
+   "Model": {
+    "n": 10232,
+    "mae": 390.8,
+    "rmse": 571.6,
+    "r2": 0.481,
+    "wape_pct": 30.4,
+    "mape_pct_nonzero_actuals": 59.2
+   },
+   "Last usable record": {
+    "n": 10232,
+    "mae": 414.1,
+    "rmse": 609.5,
+    "r2": 0.41,
+    "wape_pct": 32.3,
+    "mape_pct_nonzero_actuals": 49.4
+   },
+   "Historical mean": {
+    "n": 10232,
+    "mae": 420.4,
+    "rmse": 604.8,
+    "r2": 0.419,
+    "wape_pct": 32.7,
+    "mape_pct_nonzero_actuals": 46.3
+   },
+   "Recent mean (last 5 records)": {
+    "n": 10232,
+    "mae": 395.2,
+    "rmse": 576.4,
+    "r2": 0.473,
+    "wape_pct": 30.8,
+    "mape_pct_nonzero_actuals": 47.0
+   },
+   "Historical linear trend": {
+    "n": 10232,
+    "mae": 529.4,
+    "rmse": 845.5,
+    "r2": -0.135,
+    "wape_pct": 41.2,
+    "mape_pct_nonzero_actuals": 62.0
+   }
+  },
+  "11-15 years": {
+   "Model": {
+    "n": 5817,
+    "mae": 397.5,
+    "rmse": 572.3,
+    "r2": 0.45,
+    "wape_pct": 30.3,
+    "mape_pct_nonzero_actuals": 48.2
+   },
+   "Last usable record": {
+    "n": 5817,
+    "mae": 462.6,
+    "rmse": 658.5,
+    "r2": 0.272,
+    "wape_pct": 35.3,
+    "mape_pct_nonzero_actuals": 47.5
+   },
+   "Historical mean": {
+    "n": 5817,
+    "mae": 472.7,
+    "rmse": 671.1,
+    "r2": 0.244,
+    "wape_pct": 36.1,
+    "mape_pct_nonzero_actuals": 45.4
+   },
+   "Recent mean (last 5 records)": {
+    "n": 5817,
+    "mae": 452.5,
+    "rmse": 644.3,
+    "r2": 0.303,
+    "wape_pct": 34.5,
+    "mape_pct_nonzero_actuals": 44.9
+   },
+   "Historical linear trend": {
+    "n": 5817,
+    "mae": 648.2,
+    "rmse": 991.5,
+    "r2": -0.65,
+    "wape_pct": 49.4,
+    "mape_pct_nonzero_actuals": 64.8
+   }
+  }
+ },
+ "by_evidence": {
+  "district, 10+ records": {
+   "Model": {
+    "n": 24243,
+    "mae": 327.7,
+    "rmse": 461.2,
+    "r2": 0.592,
+    "wape_pct": 26.1,
+    "mape_pct_nonzero_actuals": 57.1
+   },
+   "Last usable record": {
+    "n": 24243,
+    "mae": 362.3,
+    "rmse": 522.3,
+    "r2": 0.477,
+    "wape_pct": 28.8,
+    "mape_pct_nonzero_actuals": 50.7
+   },
+   "Historical mean": {
+    "n": 24243,
+    "mae": 378.9,
+    "rmse": 535.8,
+    "r2": 0.45,
+    "wape_pct": 30.2,
+    "mape_pct_nonzero_actuals": 46.2
+   },
+   "Recent mean (last 5 records)": {
+    "n": 24243,
+    "mae": 335.7,
+    "rmse": 478.1,
+    "r2": 0.562,
+    "wape_pct": 26.7,
+    "mape_pct_nonzero_actuals": 47.0
+   },
+   "Historical linear trend": {
+    "n": 24243,
+    "mae": 401.0,
+    "rmse": 635.4,
+    "r2": 0.226,
+    "wape_pct": 31.9,
+    "mape_pct_nonzero_actuals": 55.7
+   }
+  },
+  "district, 3-9 records": {
+   "Model": {
+    "n": 8948,
+    "mae": 396.7,
+    "rmse": 618.1,
+    "r2": 0.539,
+    "wape_pct": 30.1,
+    "mape_pct_nonzero_actuals": 45.2
+   },
+   "Last usable record": {
+    "n": 8948,
+    "mae": 427.4,
+    "rmse": 687.0,
+    "r2": 0.43,
+    "wape_pct": 32.4,
+    "mape_pct_nonzero_actuals": 42.4
+   },
+   "Historical mean": {
+    "n": 8948,
+    "mae": 426.8,
+    "rmse": 658.9,
+    "r2": 0.476,
+    "wape_pct": 32.4,
+    "mape_pct_nonzero_actuals": 40.7
+   },
+   "Recent mean (last 5 records)": {
+    "n": 8948,
+    "mae": 423.5,
+    "rmse": 659.0,
+    "r2": 0.476,
+    "wape_pct": 32.1,
+    "mape_pct_nonzero_actuals": 40.9
+   },
+   "Historical linear trend": {
+    "n": 8948,
+    "mae": 659.3,
+    "rmse": 1043.3,
+    "r2": -0.314,
+    "wape_pct": 50.0,
+    "mape_pct_nonzero_actuals": 64.4
+   }
+  },
+  "district, 1-2 records": {
+   "Model": {
+    "n": 2969,
+    "mae": 477.0,
+    "rmse": 729.8,
+    "r2": 0.434,
+    "wape_pct": 35.7,
+    "mape_pct_nonzero_actuals": 59.6
+   },
+   "Last usable record": {
+    "n": 2969,
+    "mae": 460.9,
+    "rmse": 695.3,
+    "r2": 0.487,
+    "wape_pct": 34.5,
+    "mape_pct_nonzero_actuals": 51.3
+   },
+   "Historical mean": {
+    "n": 2969,
+    "mae": 461.5,
+    "rmse": 683.2,
+    "r2": 0.504,
+    "wape_pct": 34.6,
+    "mape_pct_nonzero_actuals": 49.5
+   },
+   "Recent mean (last 5 records)": {
+    "n": 2969,
+    "mae": 461.5,
+    "rmse": 683.2,
+    "r2": 0.504,
+    "wape_pct": 34.6,
+    "mape_pct_nonzero_actuals": 49.5
+   },
+   "Historical linear trend": {
+    "n": 2969,
+    "mae": 461.7,
+    "rmse": 683.1,
+    "r2": 0.504,
+    "wape_pct": 34.6,
+    "mape_pct_nonzero_actuals": 49.9
+   }
+  }
+ },
+ "by_crop": {
+  "Bajra": {
+   "Model": {
+    "n": 9995,
+    "mae": 397.9,
+    "rmse": 547.6,
+    "r2": 0.565,
+    "wape_pct": 24.6,
+    "mape_pct_nonzero_actuals": 71.1
+   },
+   "Last usable record": {
+    "n": 9995,
+    "mae": 449.0,
+    "rmse": 641.9,
+    "r2": 0.403,
+    "wape_pct": 27.8,
+    "mape_pct_nonzero_actuals": 59.9
+   },
+   "Historical mean": {
+    "n": 9995,
+    "mae": 512.5,
+    "rmse": 681.6,
+    "r2": 0.327,
+    "wape_pct": 31.7,
+    "mape_pct_nonzero_actuals": 54.9
+   },
+   "Recent mean (last 5 records)": {
+    "n": 9995,
+    "mae": 449.3,
+    "rmse": 635.3,
+    "r2": 0.415,
+    "wape_pct": 27.8,
+    "mape_pct_nonzero_actuals": 57.8
+   },
+   "Historical linear trend": {
+    "n": 9995,
+    "mae": 538.9,
+    "rmse": 845.2,
+    "r2": -0.035,
+    "wape_pct": 33.3,
+    "mape_pct_nonzero_actuals": 69.5
+   }
+  },
+  "Jowar": {
+   "Model": {
+    "n": 11903,
+    "mae": 425.1,
+    "rmse": 621.0,
+    "r2": 0.257,
+    "wape_pct": 34.7,
+    "mape_pct_nonzero_actuals": 56.7
+   },
+   "Last usable record": {
+    "n": 11903,
+    "mae": 451.0,
+    "rmse": 659.3,
+    "r2": 0.162,
+    "wape_pct": 36.9,
+    "mape_pct_nonzero_actuals": 50.9
+   },
+   "Historical mean": {
+    "n": 11903,
+    "mae": 445.1,
+    "rmse": 645.2,
+    "r2": 0.197,
+    "wape_pct": 36.4,
+    "mape_pct_nonzero_actuals": 47.3
+   },
+   "Recent mean (last 5 records)": {
+    "n": 11903,
+    "mae": 411.2,
+    "rmse": 594.6,
+    "r2": 0.318,
+    "wape_pct": 33.6,
+    "mape_pct_nonzero_actuals": 46.3
+   },
+   "Historical linear trend": {
+    "n": 11903,
+    "mae": 522.1,
+    "rmse": 822.0,
+    "r2": -0.303,
+    "wape_pct": 42.7,
+    "mape_pct_nonzero_actuals": 58.7
+   }
+  },
+  "Ragi": {
+   "Model": {
+    "n": 6633,
+    "mae": 335.3,
+    "rmse": 511.0,
+    "r2": 0.676,
+    "wape_pct": 23.7,
+    "mape_pct_nonzero_actuals": 33.3
+   },
+   "Last usable record": {
+    "n": 6633,
+    "mae": 347.5,
+    "rmse": 523.0,
+    "r2": 0.66,
+    "wape_pct": 24.5,
+    "mape_pct_nonzero_actuals": 31.4
+   },
+   "Historical mean": {
+    "n": 6633,
+    "mae": 316.4,
+    "rmse": 486.1,
+    "r2": 0.707,
+    "wape_pct": 22.3,
+    "mape_pct_nonzero_actuals": 27.5
+   },
+   "Recent mean (last 5 records)": {
+    "n": 6633,
+    "mae": 317.0,
+    "rmse": 480.3,
+    "r2": 0.713,
+    "wape_pct": 22.4,
+    "mape_pct_nonzero_actuals": 28.3
+   },
+   "Historical linear trend": {
+    "n": 6633,
+    "mae": 458.9,
+    "rmse": 781.9,
+    "r2": 0.241,
+    "wape_pct": 32.4,
+    "mape_pct_nonzero_actuals": 39.1
+   }
+  },
+  "Small millets": {
+   "Model": {
+    "n": 7629,
+    "mae": 216.0,
+    "rmse": 331.3,
+    "r2": 0.402,
+    "wape_pct": 27.1,
+    "mape_pct_nonzero_actuals": 47.1
+   },
+   "Last usable record": {
+    "n": 7629,
+    "mae": 237.8,
+    "rmse": 391.2,
+    "r2": 0.165,
+    "wape_pct": 29.8,
+    "mape_pct_nonzero_actuals": 45.6
+   },
+   "Historical mean": {
+    "n": 7629,
+    "mae": 243.2,
+    "rmse": 373.3,
+    "r2": 0.24,
+    "wape_pct": 30.5,
+    "mape_pct_nonzero_actuals": 44.0
+   },
+   "Recent mean (last 5 records)": {
+    "n": 7629,
+    "mae": 237.4,
+    "rmse": 369.2,
+    "r2": 0.257,
+    "wape_pct": 29.8,
+    "mape_pct_nonzero_actuals": 43.9
+   },
+   "Historical linear trend": {
+    "n": 7629,
+    "mae": 307.6,
+    "rmse": 468.5,
+    "r2": -0.197,
+    "wape_pct": 38.5,
+    "mape_pct_nonzero_actuals": 55.2
+   }
+  }
+ },
+ "by_origin": {
+  "2007": {
+   "Model": {
+    "n": 10665,
+    "mae": 371.1,
+    "rmse": 537.5,
+    "r2": 0.484,
+    "wape_pct": 30.1,
+    "mape_pct_nonzero_actuals": 55.5
+   },
+   "Last usable record": {
+    "n": 10665,
+    "mae": 426.4,
+    "rmse": 624.9,
+    "r2": 0.302,
+    "wape_pct": 34.6,
+    "mape_pct_nonzero_actuals": 49.6
+   },
+   "Historical mean": {
+    "n": 10665,
+    "mae": 419.8,
+    "rmse": 615.1,
+    "r2": 0.324,
+    "wape_pct": 34.0,
+    "mape_pct_nonzero_actuals": 45.9
+   },
+   "Recent mean (last 5 records)": {
+    "n": 10665,
+    "mae": 405.8,
+    "rmse": 595.8,
+    "r2": 0.365,
+    "wape_pct": 32.9,
+    "mape_pct_nonzero_actuals": 47.1
+   },
+   "Historical linear trend": {
+    "n": 10665,
+    "mae": 588.8,
+    "rmse": 906.2,
+    "r2": -0.468,
+    "wape_pct": 47.7,
+    "mape_pct_nonzero_actuals": 67.5
+   }
+  },
+  "2011": {
+   "Model": {
+    "n": 11817,
+    "mae": 379.7,
+    "rmse": 567.6,
+    "r2": 0.509,
+    "wape_pct": 30.0,
+    "mape_pct_nonzero_actuals": 57.1
+   },
+   "Last usable record": {
+    "n": 11817,
+    "mae": 379.3,
+    "rmse": 560.7,
+    "r2": 0.521,
+    "wape_pct": 30.0,
+    "mape_pct_nonzero_actuals": 50.1
+   },
+   "Historical mean": {
+    "n": 11817,
+    "mae": 399.7,
+    "rmse": 586.7,
+    "r2": 0.475,
+    "wape_pct": 31.6,
+    "mape_pct_nonzero_actuals": 45.6
+   },
+   "Recent mean (last 5 records)": {
+    "n": 11817,
+    "mae": 377.4,
+    "rmse": 560.0,
+    "r2": 0.522,
+    "wape_pct": 29.8,
+    "mape_pct_nonzero_actuals": 45.9
+   },
+   "Historical linear trend": {
+    "n": 11817,
+    "mae": 436.7,
+    "rmse": 685.1,
+    "r2": 0.284,
+    "wape_pct": 34.5,
+    "mape_pct_nonzero_actuals": 55.1
+   }
+  },
+  "2014": {
+   "Model": {
+    "n": 8862,
+    "mae": 348.6,
+    "rmse": 516.6,
+    "r2": 0.604,
+    "wape_pct": 26.7,
+    "mape_pct_nonzero_actuals": 60.5
+   },
+   "Last usable record": {
+    "n": 8862,
+    "mae": 381.4,
+    "rmse": 593.1,
+    "r2": 0.477,
+    "wape_pct": 29.2,
+    "mape_pct_nonzero_actuals": 53.7
+   },
+   "Historical mean": {
+    "n": 8862,
+    "mae": 388.0,
+    "rmse": 563.8,
+    "r2": 0.528,
+    "wape_pct": 29.7,
+    "mape_pct_nonzero_actuals": 48.8
+   },
+   "Recent mean (last 5 records)": {
+    "n": 8862,
+    "mae": 347.4,
+    "rmse": 513.1,
+    "r2": 0.609,
+    "wape_pct": 26.6,
+    "mape_pct_nonzero_actuals": 51.6
+   },
+   "Historical linear trend": {
+    "n": 8862,
+    "mae": 444.6,
+    "rmse": 770.9,
+    "r2": 0.117,
+    "wape_pct": 34.0,
+    "mape_pct_nonzero_actuals": 60.1
+   }
+  },
+  "2018": {
+   "Model": {
+    "n": 4816,
+    "mae": 285.6,
+    "rmse": 433.4,
+    "r2": 0.713,
+    "wape_pct": 21.1,
+    "mape_pct_nonzero_actuals": 33.6
+   },
+   "Last usable record": {
+    "n": 4816,
+    "mae": 324.9,
+    "rmse": 514.8,
+    "r2": 0.595,
+    "wape_pct": 24.0,
+    "mape_pct_nonzero_actuals": 34.0
+   },
+   "Historical mean": {
+    "n": 4816,
+    "mae": 360.4,
+    "rmse": 521.7,
+    "r2": 0.584,
+    "wape_pct": 26.6,
+    "mape_pct_nonzero_actuals": 35.1
+   },
+   "Recent mean (last 5 records)": {
+    "n": 4816,
+    "mae": 297.5,
+    "rmse": 452.8,
+    "r2": 0.686,
+    "wape_pct": 22.0,
+    "mape_pct_nonzero_actuals": 31.4
+   },
+   "Historical linear trend": {
+    "n": 4816,
+    "mae": 334.6,
+    "rmse": 527.9,
+    "r2": 0.574,
+    "wape_pct": 24.7,
+    "mape_pct_nonzero_actuals": 35.6
+   }
+  }
+ },
+ "state_series": {
+  "Model": {
+   "n": 3090,
+   "mae": 272.7,
+   "rmse": 438.7,
+   "r2": 0.595,
+   "wape_pct": 22.4,
+   "mape_pct_nonzero_actuals": 27.0
+  },
+  "Last usable record": {
+   "n": 3090,
+   "mae": 279.4,
+   "rmse": 460.6,
+   "r2": 0.553,
+   "wape_pct": 22.9,
+   "mape_pct_nonzero_actuals": 25.0
+  },
+  "Historical mean": {
+   "n": 3090,
+   "mae": 330.1,
+   "rmse": 514.4,
+   "r2": 0.443,
+   "wape_pct": 27.1,
+   "mape_pct_nonzero_actuals": 27.1
+  },
+  "Recent mean (last 5 records)": {
+   "n": 3090,
+   "mae": 288.0,
+   "rmse": 469.5,
+   "r2": 0.536,
+   "wape_pct": 23.6,
+   "mape_pct_nonzero_actuals": 24.9
+  },
+  "Historical linear trend": {
+   "n": 3090,
+   "mae": 345.2,
+   "rmse": 595.9,
+   "r2": 0.252,
+   "wape_pct": 28.3,
+   "mape_pct_nonzero_actuals": 32.9
+  }
+ },
+ "state_evidence_for_district": {
+  "Model on state evidence": {
+   "n": 36160,
+   "mae": 407.1,
+   "rmse": 591.3,
+   "r2": 0.448,
+   "wape_pct": 31.9,
+   "mape_pct_nonzero_actuals": 64.7
+  },
+  "Same district, own records": {
+   "n": 36160,
+   "mae": 357.0,
+   "rmse": 530.0,
+   "r2": 0.556,
+   "wape_pct": 27.9,
+   "mape_pct_nonzero_actuals": 54.4
+  }
+ },
+ "zero": {
+  "actual_zero_rows": 35,
+  "predicted_zero_rows": 0
+ }
+}

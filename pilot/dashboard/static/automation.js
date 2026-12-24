@@ -19,6 +19,7 @@
   // ---- navigation -------------------------------------------------------
   window.selectAuto = function () {
     window.hideLive && window.hideLive();
+    window.hideMarket && window.hideMarket();
     $("overview").hidden = true;
     $("overview").classList.remove("active");
     $("workGrid").hidden = true;
