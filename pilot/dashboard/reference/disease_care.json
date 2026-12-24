@@ -1,0 +1,86 @@
+{
+  "_about": "Farmer card for the disease page: curable or not, prevention, treatment and the spray to buy. Every line comes from the TNAU / ICRISAT material already cited in module_06 artifacts/disease_advice.json and crop_health_kb.json (same doses). Buy links open a SEARCH on Amazon India / Flipkart for the exact formulation; they are not product pages and carry no price.",
+  "version": "1.0.0",
+  "updated": "2026-12-24",
+  "platforms": {
+    "Amazon India": "https://www.amazon.in/s?k=",
+    "Flipkart": "https://www.flipkart.com/search?q="
+  },
+  "products": {
+    "mancozeb_75wp": {"name": "Mancozeb 75% WP", "search": "mancozeb 75% WP fungicide",
+      "dose_en": "1 kg per hectare (about 400 g per acre)", "dose_hi": "1 किलो प्रति हेक्टेयर (लगभग 400 ग्राम प्रति एकड़)"},
+    "sulphur_wp": {"name": "Wettable sulphur 80% WP", "search": "wettable sulphur 80% WP fungicide",
+      "dose_en": "2.5 kg per hectare (about 1 kg per acre)", "dose_hi": "2.5 किलो प्रति हेक्टेयर (लगभग 1 किलो प्रति एकड़)"},
+    "carbendazim_50wp": {"name": "Carbendazim 50% WP", "search": "carbendazim 50% WP fungicide",
+      "dose_en": "500 g per hectare (about 200 g per acre)", "dose_hi": "500 ग्राम प्रति हेक्टेयर (लगभग 200 ग्राम प्रति एकड़)"},
+    "metalaxyl_mancozeb": {"name": "Metalaxyl 4% + Mancozeb 64% WP", "search": "metalaxyl 4% mancozeb 64% WP fungicide",
+      "dose_en": "500 g per hectare (about 200 g per acre)", "dose_hi": "500 ग्राम प्रति हेक्टेयर (लगभग 200 ग्राम प्रति एकड़)"},
+    "metalaxyl_35sd": {"name": "Metalaxyl 35% SD (seed treatment)", "search": "metalaxyl 35% SD seed treatment",
+      "dose_en": "6 g per kg of seed, before sowing", "dose_hi": "6 ग्राम प्रति किलो बीज, बुवाई से पहले"}
+  },
+  "diseases": {
+    "Healthy": {
+      "curable": null,
+      "curable_en": "No disease found. No spray is needed.",
+      "curable_hi": "कोई रोग नहीं मिला। किसी छिड़काव की जरूरत नहीं है।",
+      "prevent_en": ["Check the field every week, especially after rain or cloudy days.",
+                     "Check a few plants in different parts of the field, not just one leaf.",
+                     "Use certified seed of a resistant variety."],
+      "prevent_hi": ["हर हफ्ते खेत की जाँच करें, खासकर बारिश या बादल वाले दिनों के बाद।",
+                     "सिर्फ एक पत्ती नहीं, खेत के अलग-अलग हिस्सों के कुछ पौधे देखें।",
+                     "रोग-रोधी किस्म का प्रमाणित बीज बोएँ।"],
+      "cure_en": [], "cure_hi": [], "products": []
+    },
+    "Rust": {
+      "curable": true,
+      "curable_en": "Yes, it can be controlled with a spray if you act early, before it reaches the top leaves.",
+      "curable_hi": "हाँ, जल्दी छिड़काव करने पर यह काबू में आ जाता है, ऊपर की पत्तियों तक पहुँचने से पहले।",
+      "prevent_en": ["Remove self-grown millet plants and old crop stubble near the field: rust survives on them.",
+                     "Watch closely in cool weather with heavy morning dew."],
+      "prevent_hi": ["खेत के पास अपने आप उगे बाजरा पौधे और पुराने फसल अवशेष हटाएँ: रतुआ इन्हीं पर बचा रहता है।",
+                     "ठंडे मौसम और सुबह भारी ओस में खेत पर ज्यादा ध्यान दें।"],
+      "cure_en": ["At the first spots, spray Mancozeb 75% WP. Repeat after 10 days if needed.",
+                  "Or spray Wettable sulphur instead of Mancozeb."],
+      "cure_hi": ["पहले धब्बे दिखते ही मैंकोजेब 75% WP छिड़कें। जरूरत हो तो 10 दिन बाद दोहराएँ।",
+                  "या मैंकोजेब की जगह वेटेबल सल्फर छिड़कें।"],
+      "products": ["mancozeb_75wp", "sulphur_wp"]
+    },
+    "Blast": {
+      "curable": true,
+      "curable_en": "Yes, it can be controlled with a spray when the first spots appear.",
+      "curable_hi": "हाँ, पहले धब्बे दिखते ही छिड़काव करने पर यह काबू में आ जाता है।",
+      "prevent_en": ["Do not sow too densely. Keep row spacing so air moves and leaves dry.",
+                     "After harvest, plough in or remove the stubble: the disease survives on it."],
+      "prevent_hi": ["बहुत घनी बुवाई न करें। कतारों में दूरी रखें ताकि हवा चले और पत्तियाँ सूखें।",
+                     "कटाई के बाद फसल अवशेष जुताई करके मिला दें या हटा दें: रोग इन्हीं पर बचा रहता है।"],
+      "cure_en": ["Spray Carbendazim 50% WP when blast spots are seen. Repeat after 15 days if needed."],
+      "cure_hi": ["ब्लास्ट के धब्बे दिखते ही कार्बेन्डाजिम 50% WP छिड़कें। जरूरत हो तो 15 दिन बाद दोहराएँ।"],
+      "products": ["carbendazim_50wp"]
+    },
+    "Downy mildew": {
+      "curable": false,
+      "curable_en": "No. A plant that already has downy mildew cannot be cured. Remove it. The spray protects the healthy plants around it.",
+      "curable_hi": "नहीं। जिस पौधे को मृदु रोमिल आसिता (डाउनी मिल्ड्यू) हो चुका है, वह ठीक नहीं होता। उसे उखाड़ दें। छिड़काव आसपास के स्वस्थ पौधों को बचाता है।",
+      "prevent_en": ["Before sowing, treat the seed with Metalaxyl 35% SD.",
+                     "Sow a resistant variety or hybrid.",
+                     "Do not keep seed from an infected field."],
+      "prevent_hi": ["बुवाई से पहले बीज को मेटालैक्सिल 35% SD से उपचारित करें।",
+                     "रोग-रोधी किस्म या संकर बीज बोएँ।",
+                     "रोगी खेत का बीज अगली बार के लिए न रखें।"],
+      "cure_en": ["Pull out and destroy infected plants (up to 45 days after sowing). Do not leave them at the field edge.",
+                  "When symptoms are first seen, spray Metalaxyl 4% + Mancozeb 64% WP, or Mancozeb 75% WP."],
+      "cure_hi": ["रोगी पौधे उखाड़कर नष्ट करें (बुवाई के 45 दिन तक)। उन्हें खेत की मेड़ पर न छोड़ें।",
+                  "लक्षण पहली बार दिखते ही मेटालैक्सिल 4% + मैंकोजेब 64% WP, या मैंकोजेब 75% WP छिड़कें।"],
+      "products": ["metalaxyl_mancozeb", "mancozeb_75wp", "metalaxyl_35sd"]
+    }
+  },
+  "safety_en": "Read the label on the pack and follow its dose and waiting period. Do not spray in strong wind, heat or rain. Confirm with your local KVK or agriculture officer before spraying.",
+  "safety_hi": "पैक पर लिखी मात्रा और प्रतीक्षा अवधि का पालन करें। तेज हवा, गर्मी या बारिश में छिड़काव न करें। छिड़काव से पहले अपने KVK या कृषि अधिकारी से पक्का कर लें।",
+  "buy_note_en": "Links open a search on the seller's site. Check the product name, percentage and pack size before buying. Prices are not checked by this app.",
+  "buy_note_hi": "लिंक विक्रेता की साइट पर खोज खोलते हैं। खरीदने से पहले दवा का नाम, प्रतिशत और पैक का आकार जाँच लें। कीमत यह ऐप नहीं जाँचता।",
+  "sources": [
+    {"title": "TNAU Agritech: Cumbu (pearl millet) diseases", "url": "https://agritech.tnau.ac.in/crop_protection/cumbu_disease/cumbu_1.html"},
+    {"title": "TNAU Pest and Disease Forecast, December 2026", "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2026/PDSR%20Dec%2026.pdf"},
+    {"title": "ICRISAT Information Bulletin No. 89", "url": "https://oar.icrisat.org/5527/"}
+  ]
+}

@@ -1,5 +1,7 @@
 # VRPS Pilot Console
 
+> **New (24 Dec 2026): Mandi & Market Rates, schemes banner, simpler disease page.** Live mandi prices (Agmarknet via data.gov.in; set `DATA_GOV_IN_API_KEY` for full results, otherwise the public sample key returns up to 300 rows), MSP, fertilizer MRP and seed sources: `/#market`. Government schemes banner on the home page (official links; list in `reference/schemes.json`, re-check each season or set `VRPS_SCHEMES_URL`). The disease page now shows one farmer card: disease, health score, curable or not, prevention, treatment and what to spray with buy links (`reference/disease_care.json`). The crop calendar, timeline and voice assistant panel were removed from the page (old file kept in `pilot/backup/dashboard_before_simplify_2026-12-24/`).
+
 > **New (3 Dec 2026): NPK Automation page** (CSV upload or Arduino USB → fertility + crop predictions → history & CSV export). Open `/#auto`. Plain-language guide: [CHANGES_EXPLAINED.md](CHANGES_EXPLAINED.md).
 
 > **Phone:** `bash start_dashboard.sh --phone`, then open the printed link (e.g. http://192.168.0.196:8765/#auto) on a phone on the same Wi-Fi. See section 11 of CHANGES_EXPLAINED.md.

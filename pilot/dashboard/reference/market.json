@@ -1,0 +1,88 @@
+{
+  "_about": "Fixed reference figures for the Mandi & Market Rates page. Live mandi prices are NOT stored here: they come from the Agmarknet datasets on data.gov.in at request time. MSP and fertilizer MRP are government-notified figures (they change once a season); each block carries its season, source and the date it was checked. Seed prices: no official live price feed exists, so none are stored; the page links to official and seller sites instead.",
+  "version": "1.0.0",
+  "checked_on": "2026-12-24",
+  "commodities": [
+    {"agmark": "Wheat", "en": "Wheat", "hi": "गेहूँ"},
+    {"agmark": "Paddy(Dhan)(Common)", "en": "Paddy (common)", "hi": "धान (सामान्य)"},
+    {"agmark": "Bajra(Pearl Millet/Cumbu)", "en": "Bajra (pearl millet)", "hi": "बाजरा"},
+    {"agmark": "Jowar(Sorghum)", "en": "Jowar (sorghum)", "hi": "ज्वार"},
+    {"agmark": "Ragi (Finger Millet)", "en": "Ragi (finger millet)", "hi": "रागी (मंडुआ)"},
+    {"agmark": "Maize", "en": "Maize", "hi": "मक्का"},
+    {"agmark": "Barley (Jau)", "en": "Barley", "hi": "जौ"},
+    {"agmark": "Arhar (Tur/Red Gram)(Whole)", "en": "Arhar (tur)", "hi": "अरहर"},
+    {"agmark": "Bengal Gram(Gram)(Whole)", "en": "Gram (chana)", "hi": "चना"},
+    {"agmark": "Lentil (Masur)(Whole)", "en": "Lentil (masoor)", "hi": "मसूर"},
+    {"agmark": "Green Gram (Moong)(Whole)", "en": "Moong", "hi": "मूंग"},
+    {"agmark": "Black Gram (Urd Beans)(Whole)", "en": "Urad", "hi": "उड़द"},
+    {"agmark": "Mustard", "en": "Mustard", "hi": "सरसों"},
+    {"agmark": "Soyabean", "en": "Soybean", "hi": "सोयाबीन"},
+    {"agmark": "Groundnut", "en": "Groundnut", "hi": "मूंगफली"},
+    {"agmark": "Potato", "en": "Potato", "hi": "आलू"},
+    {"agmark": "Onion", "en": "Onion", "hi": "प्याज"}
+  ],
+  "states": ["Uttar Pradesh", "Bihar", "Haryana", "Madhya Pradesh", "Punjab", "Rajasthan", "Gujarat", "Maharashtra", "Uttarakhand", "Karnataka", "Tamil Nadu", "Andhra Pradesh", "Telangana", "West Bengal", "Odisha", "Chattisgarh", "Kerala", "Himachal Pradesh", "Jharkhand", "Assam"],
+  "msp": {
+    "unit": "₹ per quintal",
+    "seasons": [
+      {"season_en": "Rabi marketing season 2027-28", "season_hi": "रबी विपणन सत्र 2027-28",
+       "source": "Union Cabinet (CCEA) decision, reported by DD News", "url": "https://ddnews.gov.in/en/cabinet-approves-msp-hike-for-all-rabi-crops-for-2027-28-marketing-season/",
+       "prices": {"Wheat": 2610, "Mustard": 6613, "Bengal Gram(Gram)(Whole)": 5958, "Lentil (Masur)(Whole)": 7390, "Barley (Jau)": 2286}},
+      {"season_en": "Kharif marketing season 2026-27", "season_hi": "खरीफ विपणन सत्र 2026-27",
+       "source": "Union Cabinet (CCEA) decision of 13 May 2026, reported by DD News", "url": "https://ddnews.gov.in/en/cabinet-approves-higher-msp-for-14-kharif-crops-for-2026-27-marketing-season/",
+       "prices": {"Paddy(Dhan)(Common)": 2441, "Bajra(Pearl Millet/Cumbu)": 2900, "Jowar(Sorghum)": 4023, "Maize": 2410, "Ragi (Finger Millet)": 5205, "Arhar (Tur/Red Gram)(Whole)": 8450}}
+    ],
+    "note_en": "Crops without a figure here have no MSP on this list. Confirm the official figure on pib.gov.in.",
+    "note_hi": "जिन फसलों का आँकड़ा यहाँ नहीं है, उनका MSP इस सूची में नहीं है। आधिकारिक आँकड़ा pib.gov.in पर पक्का करें।"
+  },
+  "fertilizer": {
+    "rows": [
+      {"product": "Urea (neem coated)", "product_hi": "यूरिया (नीम लेपित)", "grade": "46-0-0", "pack": "45 kg bag", "pack_hi": "45 किलो बोरी", "price": 266.5,
+       "basis_en": "Government-controlled price, including neem coating and taxes (statutory MRP ₹242 before these)", "basis_hi": "सरकार द्वारा नियंत्रित मूल्य, नीम लेपन और कर सहित (इनके बिना वैधानिक MRP ₹242)",
+       "search": "urea fertilizer 46% nitrogen"},
+      {"product": "DAP", "product_hi": "डीएपी", "grade": "18-46-0", "pack": "50 kg bag", "pack_hi": "50 किलो बोरी", "price": 1350,
+       "basis_en": "Price held by the government for Rabi 2026-27", "basis_hi": "रबी 2026-27 के लिए सरकार द्वारा स्थिर रखा गया मूल्य",
+       "search": "DAP fertilizer 18-46-0"},
+      {"product": "MOP (potash)", "product_hi": "एमओपी (पोटाश)", "grade": "0-0-60", "pack": "50 kg bag", "pack_hi": "50 किलो बोरी", "price": null,
+       "basis_en": "Price set by each company; read the MRP printed on the bag", "basis_hi": "हर कंपनी का अपना मूल्य; बोरी पर छपा MRP देखें",
+       "search": "MOP potash fertilizer 0-0-60"},
+      {"product": "SSP", "product_hi": "एसएसपी", "grade": "0-16-0", "pack": "50 kg bag", "pack_hi": "50 किलो बोरी", "price": null,
+       "basis_en": "Price set by each company; read the MRP printed on the bag", "basis_hi": "हर कंपनी का अपना मूल्य; बोरी पर छपा MRP देखें",
+       "search": "single super phosphate fertilizer"},
+      {"product": "NPK 12-32-16", "product_hi": "एनपीके 12-32-16", "grade": "12-32-16", "pack": "50 kg bag", "pack_hi": "50 किलो बोरी", "price": null,
+       "basis_en": "Price set by each company; read the MRP printed on the bag", "basis_hi": "हर कंपनी का अपना मूल्य; बोरी पर छपा MRP देखें",
+       "search": "NPK 12-32-16 fertilizer"},
+      {"product": "NPK 10-26-26", "product_hi": "एनपीके 10-26-26", "grade": "10-26-26", "pack": "50 kg bag", "pack_hi": "50 किलो बोरी", "price": null,
+       "basis_en": "Price set by each company; read the MRP printed on the bag", "basis_hi": "हर कंपनी का अपना मूल्य; बोरी पर छपा MRP देखें",
+       "search": "NPK 10-26-26 fertilizer"}
+    ],
+    "source": "Department of Fertilizers / PIB releases, 2026", "url": "https://fert.gov.in/",
+    "note_en": "Charging more than the MRP printed on the bag is an offence. Licensed dealers and cooperatives (PACS) usually sell subsidised fertilizer cheaper than online listings. Online seller prices are not checked by this app.",
+    "note_hi": "बोरी पर छपे MRP से ज़्यादा वसूलना अपराध है। लाइसेंसी विक्रेता और सहकारी समितियाँ (PACS) सब्सिडी वाली खाद आम तौर पर ऑनलाइन से सस्ती देती हैं। ऑनलाइन विक्रेताओं की कीमत यह ऐप नहीं जाँचता।"
+  },
+  "seeds": {
+    "crops": [
+      {"en": "Wheat", "hi": "गेहूँ", "search": "wheat seeds for sowing"},
+      {"en": "Paddy", "hi": "धान", "search": "paddy seeds for sowing"},
+      {"en": "Bajra (pearl millet)", "hi": "बाजरा", "search": "bajra hybrid seeds"},
+      {"en": "Jowar (sorghum)", "hi": "ज्वार", "search": "jowar seeds for sowing"},
+      {"en": "Ragi (finger millet)", "hi": "रागी (मंडुआ)", "search": "ragi finger millet seeds"},
+      {"en": "Maize", "hi": "मक्का", "search": "maize hybrid seeds"},
+      {"en": "Mustard", "hi": "सरसों", "search": "mustard seeds for sowing"},
+      {"en": "Gram (chana)", "hi": "चना", "search": "chana gram seeds for sowing"},
+      {"en": "Arhar (tur)", "hi": "अरहर", "search": "arhar tur seeds for sowing"},
+      {"en": "Lentil (masoor)", "hi": "मसूर", "search": "masoor lentil seeds for sowing"}
+    ],
+    "official": [
+      {"en": "UP Agriculture Department: subsidised seed at government stores", "hi": "यूपी कृषि विभाग: राजकीय बीज भंडार पर अनुदानित बीज", "url": "https://agriculture.up.gov.in/"},
+      {"en": "National Seeds Corporation (Govt. of India): seed price list and online store", "hi": "राष्ट्रीय बीज निगम (भारत सरकार): बीज मूल्य सूची और ऑनलाइन स्टोर", "url": "https://indiaseeds.com/"},
+      {"en": "SATHI portal: check that a seed lot is certified", "hi": "साथी पोर्टल: बीज प्रमाणित है या नहीं, जाँचें", "url": "https://seedtrace.gov.in/"}
+    ],
+    "note_en": "Live seed prices are not available: no government source publishes them as data. Open the official stores or sellers below to see today's price, brand and variety. Buy certified seed and keep the bill.",
+    "note_hi": "बीज की लाइव कीमत उपलब्ध नहीं है: कोई सरकारी स्रोत इसे डेटा के रूप में नहीं देता। आज की कीमत, ब्रांड और किस्म देखने के लिए नीचे के सरकारी स्टोर या विक्रेता खोलें। प्रमाणित बीज खरीदें और बिल रखें।"
+  },
+  "platforms": {
+    "Amazon India": "https://www.amazon.in/s?k=",
+    "Flipkart": "https://www.flipkart.com/search?q="
+  }
+}
