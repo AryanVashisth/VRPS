@@ -12,8 +12,7 @@
 
   async function load() {
     try {
-      const res = await fetch("/api/weather/card");
-      W.data = res.status === 404 ? { ok: false, reason: "restart" } : await res.json();
+      W.data = await (await fetch("/api/weather/card")).json();
     } catch (err) {
       W.data = { ok: false, reason: "unavailable", detail: err.message };
     }
@@ -44,9 +43,7 @@
     if (!d) return;
     const change = `<button type="button" class="btn sm-link" id="wxChange">${d.location ? T("Change place", "स्थान बदलें") : T("Set place", "स्थान चुनें")}</button>`;
     if (!d.ok) {
-      const why = d.reason === "restart"
-        ? T("The dashboard was updated: restart it (Ctrl+C, then run start_dashboard.sh again) to show the weather.", "डैशबोर्ड अपडेट हुआ है: मौसम देखने के लिए इसे दोबारा शुरू करें (Ctrl+C, फिर start_dashboard.sh चलाएँ)।")
-        : d.reason === "no_location"
+      const why = d.reason === "no_location"
         ? T("Choose your village, town or district to see the weather.", "मौसम देखने के लिए अपना गाँव, शहर या ज़िला चुनें।")
         : T("Weather is unavailable right now. Check the internet connection and try again later.", "अभी मौसम उपलब्ध नहीं है। इंटरनेट जाँचें और बाद में फिर कोशिश करें।");
       box.innerHTML = `<div class="wx-head"><strong>${T("Today's Weather", "आज का मौसम")}${d.location ? ` – ${e(placeName(d.location))}` : ""}</strong>${change}</div>
