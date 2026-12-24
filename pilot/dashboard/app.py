@@ -461,6 +461,11 @@ from market_api import build_router as _build_market  # noqa: E402
 
 app.include_router(_build_market())
 
+# Home-page weather card: same saved farm location and provider as NPK Automation
+from weather_card import build_router as _build_weather_card  # noqa: E402
+
+app.include_router(_build_weather_card(_auto.pipeline.weather))
+
 
 @app.on_event("startup")
 def _start_health_sync() -> None:
