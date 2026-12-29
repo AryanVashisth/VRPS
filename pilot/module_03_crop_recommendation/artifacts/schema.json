@@ -1,6 +1,7 @@
 {
   "module": "crop_recommendation",
-  "version": "1.2.0",
+  "scope": "millet-only: 7 millets; sorghum rows of the raw file are dropped",
+  "version": "3.0.0",
   "task": "multiclass_classification",
   "framework": "onnxruntime",
   "android": {
@@ -46,71 +47,406 @@
     {
       "id": 6,
       "name": "proso_millet"
-    },
-    {
-      "id": 7,
-      "name": "sorghum"
     }
   ],
+  "npk_units": {
+    "model": "dose",
+    "to_model": {
+      "dose": 1.0,
+      "kg/ha": null,
+      "mg/kg": null
+    },
+    "largest_dose": {
+      "N": 120.0,
+      "P": 80.0,
+      "K": 50.0
+    },
+    "note": "N, P, K are the recommended fertilizer dose in kg/ha. Soil Health Card (kg/ha) and sensor (mg/kg) readings are soil content: they are not used to choose the millet."
+  },
+  "weather": "Temperature and Humidity: June-September mean. Rainfall: June-September total in mm.",
   "preprocessing": {
-    "missing": "median imputer fitted on the training rows",
+    "missing": "median for pH and weather; without N, P, K the answer rests on pH and weather",
     "scale": "none",
     "bundled_in_onnx": true
   },
   "train": {
     "seed": 42,
-    "algorithm": "QuadraticDiscriminantAnalysis",
-    "variant": "qda_reg0.03",
-    "selection": "5x3 repeated stratified CV accuracy on the train split; holdout scored once",
+    "algorithm": "ExtraTreesClassifier (pH, weather) x QuadraticDiscriminantAnalysis vote (N, P, K) x published-range fit",
+    "variant": "real_places_v3",
+    "selection": "settings chosen on training rows for three things at once: unseen districts of the official crop statistics, unseen dataset rows, published cases",
+    "note": "quote test_places_* and unseen_districts_main_millet for field use; realworld_* are unseen dataset rows",
+    "source_weight": {
+      "dataset": 0.5,
+      "government": 0.4,
+      "gbif": 0.1
+    },
     "cv_candidates": {
-      "rf300_baseline": {
-        "cv_accuracy_mean": 0.9352,
-        "cv_accuracy_std": 0.0126
+      "qda_dataset_only_v2": {
+        "cv_accuracy_mean": 0.9481,
+        "cv_accuracy_std": 0.0125,
+        "realworld_accuracy_mean": 0.9481,
+        "realworld_top1_accuracy_mean": 0.9481,
+        "realworld_top2_accuracy_mean": 0.9914,
+        "realworld_top3_accuracy_mean": 0.999,
+        "google_cases": 34,
+        "google_exact": 21,
+        "google_in_published_range": 26,
+        "google_wrong_cases": [
+          4,
+          9,
+          13,
+          14,
+          16,
+          17,
+          18,
+          24,
+          28,
+          29,
+          30,
+          31,
+          33
+        ],
+        "unseen_districts": 309,
+        "unseen_districts_main_millet": 0.4595,
+        "always_pearl_millet": 0.5113,
+        "test_places": 100,
+        "test_places_grown_in_district": 58,
+        "test_places_recorded_millet_first": 21,
+        "test_places_recorded_millet_top3": 46,
+        "test_places_always_pearl_millet": 81
       },
-      "qda_reg0.03": {
-        "cv_accuracy_mean": 0.9488,
-        "cv_accuracy_std": 0.0114
-      },
-      "svc_rbf_C3_g0.1": {
-        "cv_accuracy_mean": 0.9472,
-        "cv_accuracy_std": 0.0117
-      },
-      "logreg_C1": {
-        "cv_accuracy_mean": 0.9444,
-        "cv_accuracy_std": 0.0127
-      },
-      "extratrees500": {
-        "cv_accuracy_mean": 0.9443,
-        "cv_accuracy_std": 0.0121
+      "real_places_v3": {
+        "cv_accuracy_mean": 0.9129,
+        "cv_accuracy_std": 0.0111,
+        "realworld_accuracy_mean": 0.9129,
+        "realworld_top1_accuracy_mean": 0.9129,
+        "realworld_top2_accuracy_mean": 0.9795,
+        "realworld_top3_accuracy_mean": 0.9938,
+        "google_cases": 34,
+        "google_exact": 24,
+        "google_in_published_range": 33,
+        "google_wrong_cases": [
+          4,
+          9,
+          16,
+          17,
+          24,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "unseen_districts": 309,
+        "unseen_districts_main_millet": 0.7896,
+        "always_pearl_millet": 0.5113,
+        "test_places": 100,
+        "test_places_grown_in_district": 90,
+        "test_places_recorded_millet_first": 28,
+        "test_places_recorded_millet_top3": 60,
+        "test_places_always_pearl_millet": 81
       }
     },
-    "n_rows_total": 2400,
-    "n_train": 1920,
-    "n_test": 480,
-    "n_classes": 8,
+    "n_rows_total": 2100,
+    "n_train": 1680,
+    "n_test": 420,
+    "n_classes": 7,
     "sources": [
+      "gbif",
+      "government",
       "india_crop_recommendation_npk"
     ],
-    "exported_model": "refit on all rows"
+    "real_place_rows": 1316,
+    "exported_model": "refit on all dataset rows and all real training places",
+    "synthetic_rows_per_crop": 0,
+    "published_ranges": {
+      "pearl_millet": {
+        "N": [
+          40,
+          80
+        ],
+        "P": [
+          20,
+          40
+        ],
+        "K": [
+          15,
+          40
+        ],
+        "pH": [
+          6.5,
+          8.0
+        ],
+        "Temperature": [
+          28,
+          35
+        ],
+        "Humidity": [
+          35,
+          55
+        ],
+        "Rainfall": [
+          300,
+          800
+        ]
+      },
+      "finger_millet": {
+        "N": [
+          40,
+          60
+        ],
+        "P": [
+          20,
+          50
+        ],
+        "K": [
+          20,
+          50
+        ],
+        "pH": [
+          4.5,
+          7.5
+        ],
+        "Temperature": [
+          24,
+          30
+        ],
+        "Humidity": [
+          60,
+          80
+        ],
+        "Rainfall": [
+          500,
+          1000
+        ]
+      },
+      "foxtail_millet": {
+        "N": [
+          30,
+          40
+        ],
+        "P": [
+          15,
+          20
+        ],
+        "K": [
+          10,
+          20
+        ],
+        "pH": [
+          5.5,
+          8.3
+        ],
+        "Temperature": [
+          22,
+          30
+        ],
+        "Humidity": [
+          45,
+          60
+        ],
+        "Rainfall": [
+          300,
+          700
+        ]
+      },
+      "kodo_millet": {
+        "N": [
+          20,
+          40
+        ],
+        "P": [
+          20,
+          30
+        ],
+        "K": [
+          10,
+          20
+        ],
+        "pH": [
+          6.0,
+          7.5
+        ],
+        "Temperature": [
+          25,
+          28
+        ],
+        "Humidity": [
+          60,
+          75
+        ],
+        "Rainfall": [
+          500,
+          1200
+        ]
+      },
+      "little_millet": {
+        "N": [
+          20,
+          44
+        ],
+        "P": [
+          20,
+          22
+        ],
+        "K": [
+          10,
+          20
+        ],
+        "pH": [
+          5.0,
+          6.5
+        ],
+        "Temperature": [
+          22,
+          28
+        ],
+        "Humidity": [
+          65,
+          80
+        ],
+        "Rainfall": [
+          350,
+          1200
+        ]
+      },
+      "barnyard_millet": {
+        "N": [
+          20,
+          40
+        ],
+        "P": [
+          20,
+          30
+        ],
+        "K": [
+          10,
+          20
+        ],
+        "pH": [
+          4.6,
+          7.5
+        ],
+        "Temperature": [
+          15,
+          33
+        ],
+        "Humidity": [
+          70,
+          85
+        ],
+        "Rainfall": [
+          600,
+          1000
+        ]
+      },
+      "proso_millet": {
+        "N": [
+          20,
+          60
+        ],
+        "P": [
+          10,
+          30
+        ],
+        "K": [
+          10,
+          20
+        ],
+        "pH": [
+          5.5,
+          7.0
+        ],
+        "Temperature": [
+          22,
+          30
+        ],
+        "Humidity": [
+          40,
+          55
+        ],
+        "Rainfall": [
+          200,
+          500
+        ]
+      }
+    }
   },
   "metrics_holdout": {
-    "accuracy": 0.9479,
-    "macro_precision": 0.9488,
-    "macro_recall": 0.9479,
-    "macro_f1": 0.9479,
-    "selected_variant": "qda_reg0.03",
-    "cv_accuracy_mean": 0.9488,
-    "cv_accuracy_std": 0.0114,
+    "accuracy": 0.9214,
+    "macro_precision": 0.9216,
+    "macro_recall": 0.9214,
+    "macro_f1": 0.9212,
+    "selected_variant": "real_places_v3",
+    "cv_accuracy_mean": 0.9129,
+    "cv_accuracy_std": 0.0111,
+    "realworld_accuracy_mean": 0.9129,
+    "realworld_top1_accuracy_mean": 0.9129,
+    "realworld_top2_accuracy_mean": 0.9795,
+    "realworld_top3_accuracy_mean": 0.9938,
+    "google_cases": 34,
+    "google_exact": 24,
+    "google_in_published_range": 33,
+    "google_wrong_cases": [
+      4,
+      9,
+      16,
+      17,
+      24,
+      28,
+      29,
+      30,
+      31,
+      32
+    ],
+    "unseen_districts": 309,
+    "unseen_districts_main_millet": 0.7896,
+    "always_pearl_millet": 0.5113,
+    "test_places": 100,
+    "test_places_grown_in_district": 90,
+    "test_places_recorded_millet_first": 28,
+    "test_places_recorded_millet_top3": 60,
+    "test_places_always_pearl_millet": 81,
     "onnx_sklearn_agreement": 1.0,
-    "onnx_max_prob_diff": 7.347411311031671e-07
+    "onnx_max_prob_diff": 2.8024908460544395e-07
   },
   "metrics_baseline_holdout": {
-    "accuracy": 0.9313,
-    "macro_precision": 0.9327,
-    "macro_recall": 0.9313,
-    "macro_f1": 0.9312,
-    "cv_accuracy_mean": 0.9352,
-    "cv_accuracy_std": 0.0126
+    "accuracy": 0.9429,
+    "macro_precision": 0.9437,
+    "macro_recall": 0.9429,
+    "macro_f1": 0.9429,
+    "cv_accuracy_mean": 0.9481,
+    "cv_accuracy_std": 0.0125,
+    "realworld_accuracy_mean": 0.9481,
+    "realworld_top1_accuracy_mean": 0.9481,
+    "realworld_top2_accuracy_mean": 0.9914,
+    "realworld_top3_accuracy_mean": 0.999,
+    "google_cases": 34,
+    "google_exact": 21,
+    "google_in_published_range": 26,
+    "google_wrong_cases": [
+      4,
+      9,
+      13,
+      14,
+      16,
+      17,
+      18,
+      24,
+      28,
+      29,
+      30,
+      31,
+      33
+    ],
+    "unseen_districts": 309,
+    "unseen_districts_main_millet": 0.4595,
+    "always_pearl_millet": 0.5113,
+    "test_places": 100,
+    "test_places_grown_in_district": 58,
+    "test_places_recorded_millet_first": 21,
+    "test_places_recorded_millet_top3": 46,
+    "test_places_always_pearl_millet": 81
   },
-  "created_utc": "2026-12-12T17:41:23Z"
+  "created_utc": "2026-12-28T21:19:20Z"
 }

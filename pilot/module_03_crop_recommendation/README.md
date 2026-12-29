@@ -29,19 +29,33 @@ python -m pip install -r requirements.txt
 python -m src.train
 ```
 
-Compares 5 model types by repeated CV on the train split and ships QDA (v1.2: CV 94.9%, holdout 94.8%, vs 93.1% for the old random forest). Writes `artifacts/crop_recommendation_v1.onnx` (about 7 KB), `results/metrics.json`, confusion matrix and permutation importance. Also refreshes `models/crop_rf.onnx` (same file, old name) for compatibility. See `docs/MODULE_NOTES.md`.
+Trains on the 2,100 millet rows of the dataset and on 1,316 real places, compares with the v2 recipe, and writes `artifacts/crop_recommendation_v1.onnx` (about 5 MB), `results/metrics.json`, the confusion matrix and permutation importance. Also refreshes `models/crop_rf.onnx` (same file, old name). To rebuild the real places first: `python scripts/build_real_places.py`. See `docs/MODULE_NOTES.md`.
 
 ## Predict
 
 ```powershell
-python predict.py --n 90 --p 42 --k 43 --ph 6.5 --temperature 20.9 --humidity 82 --rainfall 203
+python predict.py --n 40 --p 20 --k 20 --ph 7.5 --temperature 31 --humidity 50 --rainfall 400
 ```
+
+What the inputs mean:
+
+- **N, P, K:** the recommended fertilizer dose in kg/ha, for example 40-20-20. Not the soil test. With `npk_unit` set to `kg/ha` (Soil Health Card) or `mg/kg` (sensor), or with values too large for a dose, they are not used and the answer rests on pH and weather (`npk_used` says so).
+- **Temperature, Humidity:** June–September average. **Rainfall:** June–September total in mm.
 
 Or the JSON API demo:
 
 ```powershell
 python -m src.infer
 ```
+
+## Field context check (dashboard)
+
+The dashboard can check the model's millets against the user's district, season and soil type. These are not model inputs, and the model does not change. The reference data is in `data/reference/` (see its README for sources and limits):
+
+- `millet_district_season.csv`: built from the data.gov.in district-wise, season-wise crop production statistics (1997–2015) by `scripts/build_context_data.py`.
+- `millet_soils.json`: suitable soils per millet, quoted from the ICAR-IIMR GAP manual (2025), with page numbers.
+
+The logic is in `dashboard/context.py`, and the tests in `tests/test_context.py`.
 
 ## Android / on-device
 

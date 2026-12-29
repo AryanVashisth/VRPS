@@ -1,50 +1,156 @@
 {
-  "version": "1.2.0",
+  "version": "3.0.0",
   "holdout_enhanced": {
-    "accuracy": 0.9479,
-    "macro_precision": 0.9488,
-    "macro_recall": 0.9479,
-    "macro_f1": 0.9479,
-    "selected_variant": "qda_reg0.03",
-    "cv_accuracy_mean": 0.9488,
-    "cv_accuracy_std": 0.0114,
+    "accuracy": 0.9214,
+    "macro_precision": 0.9216,
+    "macro_recall": 0.9214,
+    "macro_f1": 0.9212,
+    "selected_variant": "real_places_v3",
+    "cv_accuracy_mean": 0.9129,
+    "cv_accuracy_std": 0.0111,
+    "realworld_accuracy_mean": 0.9129,
+    "realworld_top1_accuracy_mean": 0.9129,
+    "realworld_top2_accuracy_mean": 0.9795,
+    "realworld_top3_accuracy_mean": 0.9938,
+    "google_cases": 34,
+    "google_exact": 24,
+    "google_in_published_range": 33,
+    "google_wrong_cases": [
+      4,
+      9,
+      16,
+      17,
+      24,
+      28,
+      29,
+      30,
+      31,
+      32
+    ],
+    "unseen_districts": 309,
+    "unseen_districts_main_millet": 0.7896,
+    "always_pearl_millet": 0.5113,
+    "test_places": 100,
+    "test_places_grown_in_district": 90,
+    "test_places_recorded_millet_first": 28,
+    "test_places_recorded_millet_top3": 60,
+    "test_places_always_pearl_millet": 81,
     "onnx_sklearn_agreement": 1.0,
-    "onnx_max_prob_diff": 7.347411311031671e-07
+    "onnx_max_prob_diff": 2.8024908460544395e-07
   },
   "holdout_baseline": {
-    "accuracy": 0.9313,
-    "macro_precision": 0.9327,
-    "macro_recall": 0.9313,
-    "macro_f1": 0.9312,
-    "cv_accuracy_mean": 0.9352,
-    "cv_accuracy_std": 0.0126
+    "accuracy": 0.9429,
+    "macro_precision": 0.9437,
+    "macro_recall": 0.9429,
+    "macro_f1": 0.9429,
+    "cv_accuracy_mean": 0.9481,
+    "cv_accuracy_std": 0.0125,
+    "realworld_accuracy_mean": 0.9481,
+    "realworld_top1_accuracy_mean": 0.9481,
+    "realworld_top2_accuracy_mean": 0.9914,
+    "realworld_top3_accuracy_mean": 0.999,
+    "google_cases": 34,
+    "google_exact": 21,
+    "google_in_published_range": 26,
+    "google_wrong_cases": [
+      4,
+      9,
+      13,
+      14,
+      16,
+      17,
+      18,
+      24,
+      28,
+      29,
+      30,
+      31,
+      33
+    ],
+    "unseen_districts": 309,
+    "unseen_districts_main_millet": 0.4595,
+    "always_pearl_millet": 0.5113,
+    "test_places": 100,
+    "test_places_grown_in_district": 58,
+    "test_places_recorded_millet_first": 21,
+    "test_places_recorded_millet_top3": 46,
+    "test_places_always_pearl_millet": 81
   },
   "delta": {
-    "accuracy": 0.0166,
-    "macro_f1": 0.0167,
-    "cv_accuracy_mean": 0.0136
+    "accuracy": -0.0215,
+    "cv_accuracy_mean": -0.0352,
+    "google_exact": 3,
+    "google_in_published_range": 7,
+    "unseen_districts_main_millet": 0.3301,
+    "test_places_grown_in_district": 32,
+    "test_places_recorded_millet_top3": 14
   },
   "cv_candidates": {
-    "rf300_baseline": {
-      "cv_accuracy_mean": 0.9352,
-      "cv_accuracy_std": 0.0126
+    "qda_dataset_only_v2": {
+      "cv_accuracy_mean": 0.9481,
+      "cv_accuracy_std": 0.0125,
+      "realworld_accuracy_mean": 0.9481,
+      "realworld_top1_accuracy_mean": 0.9481,
+      "realworld_top2_accuracy_mean": 0.9914,
+      "realworld_top3_accuracy_mean": 0.999,
+      "google_cases": 34,
+      "google_exact": 21,
+      "google_in_published_range": 26,
+      "google_wrong_cases": [
+        4,
+        9,
+        13,
+        14,
+        16,
+        17,
+        18,
+        24,
+        28,
+        29,
+        30,
+        31,
+        33
+      ],
+      "unseen_districts": 309,
+      "unseen_districts_main_millet": 0.4595,
+      "always_pearl_millet": 0.5113,
+      "test_places": 100,
+      "test_places_grown_in_district": 58,
+      "test_places_recorded_millet_first": 21,
+      "test_places_recorded_millet_top3": 46,
+      "test_places_always_pearl_millet": 81
     },
-    "qda_reg0.03": {
-      "cv_accuracy_mean": 0.9488,
-      "cv_accuracy_std": 0.0114
-    },
-    "svc_rbf_C3_g0.1": {
-      "cv_accuracy_mean": 0.9472,
-      "cv_accuracy_std": 0.0117
-    },
-    "logreg_C1": {
-      "cv_accuracy_mean": 0.9444,
-      "cv_accuracy_std": 0.0127
-    },
-    "extratrees500": {
-      "cv_accuracy_mean": 0.9443,
-      "cv_accuracy_std": 0.0121
+    "real_places_v3": {
+      "cv_accuracy_mean": 0.9129,
+      "cv_accuracy_std": 0.0111,
+      "realworld_accuracy_mean": 0.9129,
+      "realworld_top1_accuracy_mean": 0.9129,
+      "realworld_top2_accuracy_mean": 0.9795,
+      "realworld_top3_accuracy_mean": 0.9938,
+      "google_cases": 34,
+      "google_exact": 24,
+      "google_in_published_range": 33,
+      "google_wrong_cases": [
+        4,
+        9,
+        16,
+        17,
+        24,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "unseen_districts": 309,
+      "unseen_districts_main_millet": 0.7896,
+      "always_pearl_millet": 0.5113,
+      "test_places": 100,
+      "test_places_grown_in_district": 90,
+      "test_places_recorded_millet_first": 28,
+      "test_places_recorded_millet_top3": 60,
+      "test_places_always_pearl_millet": 81
     }
   },
-  "classification_report": "                 precision    recall  f1-score   support\n\nbarnyard_millet      0.933     0.933     0.933        60\n  finger_millet      0.968     1.000     0.984        60\n foxtail_millet      0.902     0.917     0.909        60\n    kodo_millet      0.892     0.967     0.928        60\n  little_millet      0.946     0.883     0.914        60\n   pearl_millet      0.966     0.950     0.958        60\n   proso_millet      0.983     0.950     0.966        60\n        sorghum      1.000     0.983     0.992        60\n\n       accuracy                          0.948       480\n      macro avg      0.949     0.948     0.948       480\n   weighted avg      0.949     0.948     0.948       480\n"
+  "classification_report": "                 precision    recall  f1-score   support\n\nbarnyard_millet      0.946     0.883     0.914        60\n  finger_millet      0.952     1.000     0.976        60\n foxtail_millet      0.820     0.833     0.826        60\n    kodo_millet      0.950     0.950     0.950        60\n  little_millet      0.915     0.900     0.908        60\n   pearl_millet      0.967     0.983     0.975        60\n   proso_millet      0.900     0.900     0.900        60\n\n       accuracy                          0.921       420\n      macro avg      0.922     0.921     0.921       420\n   weighted avg      0.922     0.921     0.921       420\n"
 }

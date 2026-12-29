@@ -1,8 +1,11 @@
 {
-  "model.onnx": "efae8b383f116a7efc1480c902d5f3e4f0a12db9ef68fd167655a0c4db29412a",
-  "schema.json": "574541b7d70b969315e6c8963ce5f43ec29ab79e5fe98c2cf6db7993e9f86837",
+  "model.onnx": "6015260710f656340830c20e90083b0ce03c94760235ac67d62fad50cf217a12",
+  "schema.json": "50078642aab927cd90da8c6ac77ca6337310e975213ce2d0a0c7b819d7107d56",
   "labels.json": "ea5a4f8c88ba93a669d6e8b0d19462cfe1f86c950ae4301b0184d55c4703bb73",
+  "dose_table.json": "4680bff73d488b1620bd55c843e78a3547bed38edd77e7a87015668e3e38f34e",
   "dataset": "data/raw/millet_fertilizer_dataset_clean.csv",
   "dataset_rows_after_dedupe": 14000,
-  "sklearn": "1.9.1"
+  "distinct_npk_points": 3583,
+  "sklearn": "1.9.1",
+  "version": "3.0.0"
 }

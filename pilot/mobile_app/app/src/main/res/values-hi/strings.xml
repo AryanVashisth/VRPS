@@ -36,12 +36,16 @@
     <string name="self_test_desc">सहेजे गए टेस्ट इनपुट छहों मॉडल में चलाकर जाँचता है कि फ़ोन वही जवाब देता है जो Python मॉडल देते हैं।</string>
     <string name="self_test_missing">सेल्फ़-टेस्ट डेटा नहीं है। कंप्यूटर पर चलाएँ: python mobile_app/tools/make_self_test.py, फिर दोबारा बिल्ड करें।</string>
 
-    <string name="m1_hint">अपने मृदा स्वास्थ्य कार्ड (Soil Health Card) के मान डालें।</string>
+    <string name="m1_hint">अपने मृदा स्वास्थ्य कार्ड (Soil Health Card) या NPK सेंसर के मान डालें और सही इकाई चुनें।</string>
+    <string name="npk_unit">N, P, K की इकाई</string>
+    <string name="npk_unit_card">kg/ha (मृदा स्वास्थ्य कार्ड)</string>
+    <string name="npk_unit_sensor">mg/kg (NPK सेंसर)</string>
+    <string name="npk_unit_need">फसल की ज़रूरत (kg/ha)</string>
     <string name="f_n">नाइट्रोजन (N)</string>
     <string name="f_p">फॉस्फोरस (P)</string>
     <string name="f_k">पोटैशियम (K)</string>
     <string name="f_ph">pH</string>
-    <string name="m1_acc">कुल मिलाकर 100 में से 98 टेस्ट नमूनों पर सही, पर लैब-जाँचे नमूनों पर लगभग 100 में 89। \"बहुत उपजाऊ\" पर सबसे कम भरोसेमंद, क्योंकि उसके नमूने कम थे।</string>
+    <string name="m1_acc">कुल मिलाकर 100 में से लगभग 96 टेस्ट नमूनों पर सही, पर लैब-जाँचे नमूनों पर लगभग 100 में 85। \"बहुत उपजाऊ\" पर सबसे कम भरोसेमंद (10 में लगभग 6), क्योंकि उसके नमूने कम थे।</string>
     <string name="fert_less">कम उपजाऊ</string>
     <string name="fert_fertile">उपजाऊ</string>
     <string name="fert_high">बहुत उपजाऊ</string>
@@ -62,7 +66,7 @@
     <string name="m2_acc">टेस्ट में 100 में 98 बार असली मान से 1 प्रतिशत-अंक के अंदर, जो \"कोई बदलाव नहीं\" मानने के बराबर है। एक ही जगह के एक सेंसर से बना।</string>
     <string name="m2_warnings">ये रीडिंग जाँचें</string>
 
-    <string name="m3_hint">मिट्टी के N, P, K मान (मॉडल ने N 11-90, P 8-48, K 5-50 देखा है) और स्थानीय मौसम (वर्षा 180-1290 मिमी)।</string>
+    <string name="m3_hint">N, P, K: खेत के लिए सुझाई गई खाद की मात्रा, जैसे 40-20-20 kg/ha, मिट्टी की जाँच नहीं। मौसम: जून से सितंबर का औसत, और उन महीनों की कुल वर्षा।</string>
     <string name="f_temp">तापमान (°C)</string>
     <string name="f_humidity">नमी/आर्द्रता (%)</string>
     <string name="f_rain">वर्षा (mm)</string>
@@ -74,8 +78,7 @@
     <string name="crop_little">कुटकी (Little millet)</string>
     <string name="crop_pearl">बाजरा (Pearl millet)</string>
     <string name="crop_proso">चीना (Proso millet)</string>
-    <string name="crop_sorghum">ज्वार (Sorghum)</string>
-    <string name="m3_acc">100 में से लगभग 95 टेस्ट नमूनों पर सही (8 मोटे अनाज और ज्वार)। कुछ फसलें मिलती-जुलती परिस्थितियों में उगती हैं, इसलिए दूसरा विकल्प भी देखें। डेटा एक सार्वजनिक डेटासेट है, आपके इलाके के खेत परीक्षण नहीं।</string>
+    <string name="m3_acc">ट्रेनिंग से बाहर रखी 100 असली जगहों पर जाँचा गया: 90 जगहों पर पहला मिलेट उस ज़िले में सच में उगता है। एक ही जगह पर अक्सर कई मिलेट उग सकते हैं, इसलिए दूसरा और तीसरा विकल्प भी देखें।</string>
 
     <string name="f_moisture">मिट्टी की नमी (%)</string>
     <string name="f_nitrogen">नाइट्रोजन</string>
@@ -83,8 +86,7 @@
     <string name="f_phosphorous">फॉस्फोरस</string>
     <string name="f_soil_type">मिट्टी का प्रकार</string>
     <string name="f_crop_type">फसल</string>
-    <string name="m4_acc">टेस्ट में 100 में 98 बार सही, पर ट्रेनिंग डेटा में केवल 99 अलग पंक्तियाँ थीं। इसे शुरुआती सुझाव मानें।</string>
-    <string name="m4_adv">अपने खेत के आकार के हिसाब से सही मात्रा KVK या दुकानदार से पूछें; मॉडल सिर्फ़ खाद का नाम बताता है।</string>
+    <string name="m4_acc">वह खाद चुनता है जिसका N-P-K फसल की ज़रूरत के सबसे करीब हो। एक सार्वजनिक तालिका की 99 में से 97 पंक्तियों पर सही, जिसे मॉडल ने कभी नहीं देखा था। खेत में परीक्षण नहीं हुआ है, इसलिए खरीदने से पहले KVK से पूछें।</string>
 
     <string name="f_crop">फसल</string>
     <string name="f_season">मौसम</string>
@@ -118,4 +120,24 @@
     <string name="adv_seedling">छोटे पौधे सड़ या मर रहे हैं। खेत में पानी न भरने दें, अगले मौसम में उपचारित बीज लगाएँ, और बीज या मिट्टी उपचार के लिए KVK से पूछें।</string>
     <string name="adv_smut">बाली का फफूंद रोग। संक्रमित बालियाँ फटने से पहले तोड़कर जला दें, साफ या उपचारित बीज लगाएँ, और रोग-रोधी किस्म के लिए KVK से पूछें।</string>
     <string name="adv_wilt">पौधे मुरझा रहे हैं या जड़ के पास सड़ रहे हैं। प्रभावित पौधे हटाकर नष्ट करें, जल निकास सुधारें, फसल चक्र अपनाएँ, और मिट्टी उपचार के लिए KVK से पूछें।</string>
+    <!-- Module 4 dose calculator -->
+    <string name="dose_lang">hi</string>
+    <string name="dose_title">मात्रा कैलकुलेटर</string>
+    <string name="dose_field_size">खेत का नाप</string>
+    <string name="dose_unit">इकाई</string>
+    <string name="unit_acre">एकड़</string>
+    <string name="unit_acres">एकड़</string>
+    <string name="unit_bigha">बीघा</string>
+    <string name="dose_hint">खेत का नाप डालें: कितना ख़रीदना है, कब डालना है और लगभग कितने का पड़ेगा, यह दिखेगा।</string>
+    <string name="dose_per_acre">%1$s: %2$d किलो प्रति एकड़</string>
+    <string name="dose_total">आपके %1$s %2$s के लिए: %3$d किलो</string>
+    <string name="dose_bags">लगभग %1$d बोरी (%2$d किलो वाली)</string>
+    <string name="dose_bags_extra">" + %1$d किलो"</string>
+    <string name="dose_less_bag">%1$d किलो की एक बोरी से कम</string>
+    <string name="dose_when">कब डालें</string>
+    <string name="dose_split_line">%1$s: %2$d किलो</string>
+    <string name="dose_n_gap">यह मात्रा फसल की फ़ॉस्फ़ोरस (P) की ज़रूरत पूरी करती है, पर नाइट्रोजन (N) की ज़रूरत का सिर्फ़ %1$d%% देती है। ऊपर से यूरिया डालना है या नहीं, KVK से पूछें।</string>
+    <string name="dose_cost">अनुमानित लागत: ₹%1$s</string>
+    <string name="dose_ref_price">Reference दाम ₹%1$s प्रति %2$d किलो बोरी।</string>
+    <string name="dose_basis">आधार: %1$s को %2$d-%3$d-%4$d किलो/हेक्टेयर N-P₂O₅-K₂O चाहिए; %5$s (%6$s) की मात्रा %7$s की ज़रूरत से तय की गई है।</string>
 </resources>

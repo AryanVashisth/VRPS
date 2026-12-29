@@ -1,0 +1,2 @@
+sample_id,collected_on,collector,state,district,village,latitude,longitude,altitude_m,crop,season,sowing_month,soil_type,N,P,K,npk_unit,pH,Temperature,Humidity,Rainfall,weather_source,soil_test_source,notes
+FD_00001,2027-07-15,Example Name,Rajasthan,Jodhpur,Example village,26.24,73.02,230,pearl_millet,kharif,7,sandy,190,14,240,kg/ha,7.6,31.5,48,380,IMD district normal,Soil Health Card,EXAMPLE ROW - delete before use

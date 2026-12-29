@@ -140,7 +140,8 @@ Predictions stay on your laptop (ONNX Runtime). No cloud call.
 - **In:** N, P, K (live from USB NPK sensor), ph (manual)  
 - **Out:** Less Fertile / Fertile / Highly Fertile  
 - **Metric to quote:** macro F1 (not only accuracy)  
-- **Careful:** training mixes India SHC rows with other tables; units are not identical across sources. Ask before treating phone inputs as kg/ha.
+- **Units:** the model works in kg/ha. Choose kg/ha for Soil Health Card values and mg/kg for sensor values; the module converts (x 2.24). Never convert by hand first.  
+- **Careful:** "Highly Fertile" is weak (63 training-data rows). The 860 public lab rows do not state their unit; kg/ha is assumed from their range.
 
 ### Module 2 — Soil moisture (4 hours ahead)
 - **In:** lag and rolling features from a moisture time series  
@@ -148,14 +149,18 @@ Predictions stay on your laptop (ONNX Runtime). No cloud call.
 - **Careful:** dataset is not yet campus India. Quote the policy, not “our Indian field forecast”.
 
 ### Module 3 — Crop recommendation
-- **In:** N, P, K, pH, Temperature, Humidity, Rainfall  
-- **Out:** one of 8 crops: barnyard, finger, foxtail, kodo, little, pearl, proso millet, sorghum (v1.2, QDA)  
-- **Careful:** holdout 94.8%; about 95% is the ceiling because crops overlap in these 7 features. Foxtail and little millet are the most mixed up. Confidence is unreliable for inputs far outside the training ranges.
+- **In:** N, P, K, pH, Temperature, Humidity, Rainfall. N, P, K are the **recommended fertilizer dose** in kg/ha (for example 40-20-20), not the soil test. Temperature and humidity are June–September averages, rainfall is the June–September total. The dashboard fills this season weather by itself.  
+- **Out:** one of 7 millets: barnyard, finger, foxtail, kodo, little, pearl, proso (v3.0, trained on the dataset and on 1,316 real places)  
+- **Quote this:** at **90 of 100** real places kept out of training, the first millet is grown in that district. Always answering pearl millet would give 81, so quote this next to it: in 309 districts it had not seen, it names the main millet (pearl, finger or a small millet) in **79%**, against 51% for always pearl millet.  
+- **Careful:** several millets suit the same place, so the exact millet collected at a place comes first in only 28 of 100 and is in the top 3 in 60. Show all three. On dataset rows it scores 91% (v2.2: 94%), because the dataset and real places disagree. On 34 published cases the answer fits the published range in 33, but the model has learned those ranges, so that is not independent proof. It knows only the kharif season.
+- **Field context (dashboard, optional):** under the inputs, pick state, district, season (Kharif/Rabi/Zaid), and slide through the soil cards to pick a soil type. These are **not model inputs**. After a prediction, "Result check" shows for the top 3 millets whether each one is recorded as grown in that district and season (government records 1997–2015) and whether the soil is named as suitable (ICAR-IIMR GAP manual). The "Considering your field" pick differs from the model only when another likely millet (10% or more) has a district record for that season and a soil that is not ruled out, and the model's pick does not have both. Bajra and ragi are recorded in about 20 states, and the minor millets in 3 or none, so the pick leans towards bajra and ragi. This check has no measured accuracy. Say "district records show…", never "the model is 99% sure". Barnyard and proso millet have no district records, and foxtail, little and kodo millet are recorded in only 3 states. Source files: `module_03_crop_recommendation/data/reference/`.
 
 ### Module 4 — Fertilizer name
-- **In:** weather + moisture + N/P/K + soil type + crop type  
-- **Out:** fertilizer product name (Urea, DAP, grades, …)  
-- **Careful:** only 99 clean rows. This is not a Soil Health Card dose (kg/ha) engine.
+- **In:** weather + moisture + N/P/K + soil type + crop type. Only N, P, K change the answer; for soil readings the crop type matters too.  
+- **Unit of N, P, K:** choose what your numbers are: what the crop needs (kg/ha), a Soil Health Card reading (kg/ha), or the NPK sensor (mg/kg). Soil readings are turned into the crop's need first.  
+- **Out:** the product whose N-P-K is closest in proportion to that need (Urea, DAP, grades, …)  
+- **Quote this:** right for 97 of 99 rows of a public table it was never trained on.  
+- **Careful:** the dataset's labels follow one rule, so its 100% cross-validation is not a field result. Nobody has tested the advice in a field: ask a KVK before a farmer buys.
 
 ### Module 5 — Crop yield
 - **In:** year, area, rainfall, crop, season, state  

@@ -36,6 +36,13 @@ RAW, PROC, ART, RES = ROOT / "data/raw", ROOT / "data/processed", ROOT / "artifa
 LABELS = {0: "Less Fertile", 1: "Fertile", 2: "Highly Fertile"}
 SEED = 42
 
+# The model works in kg/ha, the Soil Health Card unit. Sensors report mg/kg.
+# kg/ha = mg/kg x bulk density (g/cm3) x depth (cm) / 10; 2.24 = the usual 15 cm furrow
+# slice (2.24 million kg of soil per ha). infer.py and the Android app read these factors
+# from schema.json, so the conversion is defined only here.
+NPK_UNITS = {"model": "kg/ha", "to_model": {"kg/ha": 1.0, "mg/kg": 2.24}}
+MAX_P_KG_HA = 200  # two card rows above this (up to 1074) are typing errors
+
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -47,36 +54,17 @@ def build_dataset() -> pd.DataFrame:
     lab["source"] = "public_soil_fertility_labeled"
     lab["sample_id"] = [f"LAB_{i:05d}" for i in range(len(lab))]
 
-    cr = pd.read_csv(RAW / "india_crop_recommendation_npk.csv")
-    cr_rows = []
-    for i, row in cr.iterrows():
-        n, p, k = float(row["N"]), float(row["P"]), float(row["K"])
-        scores = [
-            0 if n < 50 else (1 if n < 100 else 2),
-            0 if p < 40 else (1 if p < 70 else 2),
-            0 if k < 40 else (1 if k < 80 else 2),
-        ]
-        mean_sc = float(np.mean(scores))
-        cr_rows.append({
-            "sample_id": f"CR_{i}",
-            "source": "india_crop_recommendation_npk_rule",
-            "N": n, "P": p, "K": k, "ph": float(row["ph"]),
-            "fertility": 0 if mean_sc < 0.75 else (1 if mean_sc < 1.5 else 2),
-        })
-    cr_df = pd.DataFrame(cr_rows)
-    cr_df, _ = train_test_split(
-        cr_df, train_size=min(600, len(cr_df)), stratify=cr_df["fertility"], random_state=SEED
-    )
-
     data = pd.concat(
         [
             lab[FEATURES + ["fertility", "source", "sample_id"]],
             shc[FEATURES + ["fertility", "source", "sample_id"]],
-            cr_df[FEATURES + ["fertility", "source", "sample_id"]],
         ],
         ignore_index=True,
     )
     data = data[(data["ph"].isna()) | ((data["ph"] >= 3.5) & (data["ph"] <= 10.5))]
+    # 0 means "not measured": the card rows with N = 0 do have organic carbon, so their N
+    # cannot be zero, and their label was computed from that false "low". Drop them.
+    data = data[(data[["N", "P", "K"]] > 0).all(axis=1) & (data["P"] <= MAX_P_KG_HA)]
     data = data.drop_duplicates(subset=FEATURES + ["fertility"])
     PROC.mkdir(parents=True, exist_ok=True)
     data.to_csv(PROC / "soil_fertility_india_v1.csv", index=False)
@@ -136,7 +124,7 @@ def main() -> None:
 
     schema = {
         "module": "module_01_soil_fertility",
-        "version": "2.0.0",
+        "version": "3.0.0",
         "task": "multiclass_classification",
         "framework": "onnxruntime",
         "android": {
@@ -147,10 +135,12 @@ def main() -> None:
         },
         "features": [
             {"name": f, "index": i, "dtype": "float32",
+             "unit": NPK_UNITS["model"] if f in ("N", "P", "K") else None,
              "source": "serial NPK sensor" if f in ("N", "P", "K") else "manual"}
             for i, f in enumerate(FEATURES)
         ],
         "feature_order": FEATURES,
+        "npk_units": NPK_UNITS,
         "labels": [{"id": k, "name": v} for k, v in LABELS.items()],
         "preprocessing": {
             "missing": "median imputer fitted on train",
@@ -191,9 +181,16 @@ def main() -> None:
     }, indent=2))
     (RES / "metrics.json").write_text(json.dumps({"holdout": schema["metrics_holdout"], "classification_report": report}, indent=2))
     (RES / "classification_report.txt").write_text(report)
-    pd.DataFrame(
+    imp = pd.DataFrame(
         {"feature": FEATURES, "importance": pipe.named_steps["model"].feature_importances_}
-    ).sort_values("importance", ascending=False).to_csv(RES / "feature_importance.csv", index=False)
+    ).sort_values("importance", ascending=False)
+    imp.to_csv(RES / "feature_importance.csv", index=False)
+    fig, ax = plt.subplots(figsize=(5.5, 3))
+    ax.barh(imp["feature"][::-1], imp["importance"][::-1])
+    ax.set_title("Pilot Module 1 feature importance")
+    fig.tight_layout()
+    fig.savefig(RES / "feature_importance.png", dpi=140)
+    plt.close()
     print(json.dumps(schema["metrics_holdout"], indent=2))
 
 

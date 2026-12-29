@@ -12,13 +12,14 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import context  # noqa: E402  (dashboard/context.py)
 import live  # noqa: E402  (dashboard/live.py)
+import report  # noqa: E402  (dashboard/report.py)
 import verify  # noqa: E402  (dashboard/verify.py)
 
 PILOT_ROOT = Path(__file__).resolve().parents[1]
@@ -136,9 +137,19 @@ def _feature_order(schema: dict | None) -> list[str]:
     return list(schema.get("feature_order") or [])
 
 
+def _accuracy() -> dict[int, float]:
+    """Module number -> accuracy % on unseen data (tests/evaluate_models.py writes the file)."""
+    path = PILOT_ROOT / "tests" / "model_accuracy.json"
+    if not path.exists():
+        return {}
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    return {int(r["module"].split()[0]): r["accuracy_pct"] for r in rows}
+
+
 @app.get("/api/modules")
 def list_modules() -> list[dict]:
     out = []
+    accuracy = _accuracy()
     for mid, meta in DISPLAY.items():
         schema = _load_schema(mid)
         metrics = None
@@ -158,6 +169,7 @@ def list_modules() -> list[dict]:
                 "labels": (schema or {}).get("labels"),
                 "schema": schema,
                 "metrics": metrics,
+                "accuracy_pct": accuracy.get(int(mid.split("_")[1])),
                 "sample": _sample_for(mid, schema),
             }
         )
@@ -168,14 +180,14 @@ def _sample_for(module_id: str, schema: dict | None) -> dict:
     if not schema:
         return {}
     samples = {
-        "module_01_soil_fertility": {"N": 90, "P": 42, "K": 43, "ph": 6.5},
+        "module_01_soil_fertility": {"N": 286, "P": 12, "K": 253, "ph": 7.1, "npk_unit": "kg/ha"},
         "module_02_soil_moisture": {
             "lag_0": 0.22, "lag_1": 0.22, "lag_4": 0.21, "lag_16": 0.20, "lag_96": 0.19,
             "mean_last_4h": 0.215, "std_last_4h": 0.004, "delta_1": 0.0, "delta_4": 0.01,
         },
         "module_03_crop_recommendation": {
-            "N": 90, "P": 42, "K": 43, "pH": 6.5, "Temperature": 25.0,
-            "Humidity": 80.0, "Rainfall": 200.0,
+            "N": 40, "P": 20, "K": 20, "pH": 7.5, "Temperature": 31.0,
+            "Humidity": 50.0, "Rainfall": 400.0,
         },
         "module_04_fertilizer_recommendation": {
             "Temperature": 26, "Humidity": 52, "Moisture": 38,
@@ -238,6 +250,40 @@ def infer(module_id: str, body: InferBody) -> dict:
     raise HTTPException(404, module_id)
 
 
+# ---------------------------------------------------------------- Module 4: dose calculator
+# The model names the fertilizer; module_04 .../src/dose.py turns it into kg for
+# the field, when to apply it and a rough cost (rules in artifacts/dose_table.json).
+
+class DoseBody(BaseModel):
+    fertilizer: str
+    crop: str
+    area: float
+    unit: str = "acre"
+
+
+_dose_mod = None
+
+
+def _dose_module():
+    global _dose_mod
+    if _dose_mod is None:
+        import importlib.util
+
+        path = MODULE_DIRS["module_04_fertilizer_recommendation"] / "src" / "dose.py"
+        spec = importlib.util.spec_from_file_location("vrps_m4_dose", path)
+        _dose_mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(_dose_mod)
+    return _dose_mod
+
+
+@app.post("/api/fertilizer/dose")
+def fertilizer_dose(body: DoseBody) -> dict:
+    try:
+        return {"ok": True, "dose": _dose_module().calculate_dose(body.fertilizer, body.crop, body.area, body.unit)}
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+
 @app.post("/api/infer/{module_id}/image")
 async def infer_image(module_id: str, file: UploadFile = File(...)) -> dict:
     if module_id != "module_06_pearl_millet_disease":
@@ -270,8 +316,8 @@ LIVE_FIELD_MAP = {
     # Soil moisture sensor only (no NPK, no weather). The browser fills all 9
     # lag features from /api/live/moisture, not just lag_0.
     "module_02_soil_moisture": {"Moisture": "lag_0"},
+    # N, P, K of Module 3 are the fertilizer dose, not the soil's content, so the sensor does not fill them.
     "module_03_crop_recommendation": {
-        "N": "N", "P": "P", "K": "K",
         "Temperature": "Temperature", "Humidity": "Humidity", "Rainfall": "Rainfall",
     },
     "module_04_fertilizer_recommendation": {
@@ -279,6 +325,7 @@ LIVE_FIELD_MAP = {
         "Temperature": "Temperature", "Humidity": "Humidity",
     },
 }
+SEASON_MODULES = ["module_03_crop_recommendation"]  # these get the season's normal instead of the current weather
 
 
 class SerialConnectBody(BaseModel):
@@ -290,11 +337,13 @@ class SerialConnectBody(BaseModel):
 def live_config() -> dict:
     return {
         "field_map": LIVE_FIELD_MAP,
+        "season_modules": SEASON_MODULES,
         "default_lat": live.DEFAULT_LAT,
         "default_lon": live.DEFAULT_LON,
         "default_baud": live.DEFAULT_BAUD,
         "auto_port": live.AUTO_PORT,
         "rain_days": live.RAIN_DAYS,
+        "npk_unit": live.NPK_UNIT,
     }
 
 
@@ -366,6 +415,26 @@ def verify_crop(body: VerifyBody) -> dict:
     if body.ai:
         out["ai"] = verify.ask_gemini(body.features, body.result, check, context_check=cc)
     return out
+
+
+@app.post("/api/verify/module_04_fertilizer_recommendation")
+def verify_fertilizer(body: VerifyBody) -> dict:
+    """Gemini's second opinion on the fertilizer. Nothing is sent unless the user asks for it."""
+    if not body.result.get("fertilizer") or not body.result.get("need_kg_per_ha"):
+        raise HTTPException(400, "result.fertilizer or result.need_kg_per_ha is missing")
+    return {"ai": verify.ask_gemini_fertilizer(body.features, body.result)} if body.ai else {}
+
+
+class ReportBody(BaseModel):
+    html: str = Field(max_length=1_000_000)
+
+
+@app.post("/api/report/pdf")
+def report_pdf(body: ReportBody) -> Response:
+    try:
+        return Response(report.html_to_pdf(body.html), media_type="application/pdf")
+    except Exception as exc:  # noqa: BLE001  (the page then opens the print dialog)
+        raise HTTPException(503, f"PDF not available: {exc}") from exc
 
 
 @app.get("/")

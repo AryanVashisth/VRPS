@@ -1,12 +1,24 @@
-"""Train the crop recommender, pick a model by cross-validation, export ONNX + metrics.
+"""Train the millet recommender, check it on real places, export ONNX + metrics.
 
-v1.2: candidates are compared with 5x3 repeated stratified CV on the train
-split only. The 20% holdout is scored once, after the choice, so its number is
-not tuned on. v1.1 picked the variant by holdout score.
+v3.0: real places join the training data. v2.2 learned only the dataset, whose source is unknown. On districts
+it had not seen it named the main millet 45% of the time, against about 80% now. Two causes, two changes:
+- Weather. The dataset's weather per millet does not match real fields (pearl millet: humidity 33-59% in the
+  dataset, about 71% on average in June-September at real places). Now the model also learns from
+  data/processed/real_places_v1.csv: official crop statistics and GBIF records with NASA POWER season weather
+  and SoilGrids pH. scripts/build_real_places.py builds it; no row is generated.
+- N, P, K. In the dataset they are fertilizer doses, but the dashboard sent soil readings from the sensor, and
+  the model then answered pearl millet for 82-98% of places. Now N, P, K only vote, only when they can be a dose,
+  and a millet is never marked down for a dose that ICAR recommends for it
+  (data/reference/millet_recommended_dose.csv).
+- Published values. When all seven inputs lie inside the published range of one or more millets, the others count
+  less, so values looked up in ICAR, TNAU or FAO guidance lead to a millet they fit.
+Cost: accuracy on dataset rows drops from about 95% to about 92%, because the dataset and real places disagree.
+The 100 places in data/reference/real_test_places.csv and their districts are never trained on.
 
-The 8 classes look like overlapping, roughly Gaussian clouds in the 7 features.
-That is why QDA (one Gaussian per crop) matches or beats the tree and kernel
-models, and its ONNX file is a few KB instead of ~15 MB for the random forest.
+v2.2: dataset rows only; the 100 generated rows per millet of v2.1 were removed (project rule: no generated data).
+v2.0-v2.2 trained on data/processed/crop_recommendation_v2_clean.csv, where overlapping rows were removed.
+v3 uses all 2,100 millet rows again: that scores better on unseen dataset rows.
+v1.3: millet-only. Rows whose label does not end in "_millet" (sorghum in the raw file) are dropped.
 """
 
 from __future__ import annotations
@@ -21,220 +33,386 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+import onnx
 import onnxruntime as ort
 import pandas as pd
+from onnx import TensorProto, compose, helper, numpy_helper
 from skl2onnx import convert_sklearn
 from skl2onnx.common.data_types import FloatTensorType
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.base import BaseEstimator, ClassifierMixin
+from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis
+from sklearn.ensemble import ExtraTreesClassifier
 from sklearn.impute import SimpleImputer
+from sklearn.inspection import permutation_importance
 from sklearn.metrics import (
     ConfusionMatrixDisplay,
     accuracy_score,
     classification_report,
     confusion_matrix,
     precision_recall_fscore_support,
+    top_k_accuracy_score,
 )
-from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis
-from sklearn.ensemble import ExtraTreesClassifier
-from sklearn.inspection import permutation_importance
-from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import RepeatedStratifiedKFold, cross_val_score, train_test_split
-from sklearn.svm import SVC
+from sklearn.model_selection import GroupKFold, StratifiedKFold, train_test_split
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import LabelEncoder, StandardScaler
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "data" / "raw"
-PROC = ROOT / "data" / "processed"
+DATA = ROOT / "data"
 ART = ROOT / "artifacts"
 RES = ROOT / "results"
 MODELS = ROOT / "models"
 
 FEATURES = ["N", "P", "K", "pH", "Temperature", "Humidity", "Rainfall"]
+NPK, PLACE = FEATURES[:3], FEATURES[3:]
 TARGET = "crop"
 SEED = 42
-VERSION = "1.2.0"
+VERSION = "3.0.0"
+MILLET_SUFFIX = "_millet"
+DATASET_CSV = DATA / "processed" / "crop_recommendation_v1.csv"
+PLACES_CSV = DATA / "processed" / "real_places_v1.csv"
+TEST_PLACES = DATA / "reference" / "real_test_places.csv"
+DOSES_CSV = DATA / "reference" / "millet_recommended_dose.csv"
+GOOGLE_CASES = DATA / "google_test_cases.csv"
+
+# Published requirements per millet: (low, high). N, P, K are the recommended fertilizer dose in kg/ha,
+# Temperature degC, Rainfall mm over the season. Humidity has no published figure; it is set from each
+# source's climate description (arid 35-55, semi-arid 45-60, moderately humid 60-85).
+# Sources: Vikaspedia and ICAR AICRP (pearl), IIMR/TNAU (finger, little, proso),
+# ICAR Indian Farming (foxtail, kodo, small millets), FAO EcoCrop (little),
+# Krishi Jagran and IIMR GAP (barnyard), FAO and MDPI 9(3):389 (proso).
+PUBLISHED_RANGES = {
+    "pearl_millet":    dict(N=(40, 80), P=(20, 40), K=(15, 40), pH=(6.5, 8.0), Temperature=(28, 35), Humidity=(35, 55), Rainfall=(300, 800)),
+    "finger_millet":   dict(N=(40, 60), P=(20, 50), K=(20, 50), pH=(4.5, 7.5), Temperature=(24, 30), Humidity=(60, 80), Rainfall=(500, 1000)),
+    "foxtail_millet":  dict(N=(30, 40), P=(15, 20), K=(10, 20), pH=(5.5, 8.3), Temperature=(22, 30), Humidity=(45, 60), Rainfall=(300, 700)),
+    "kodo_millet":     dict(N=(20, 40), P=(20, 30), K=(10, 20), pH=(6.0, 7.5), Temperature=(25, 28), Humidity=(60, 75), Rainfall=(500, 1200)),
+    "little_millet":   dict(N=(20, 44), P=(20, 22), K=(10, 20), pH=(5.0, 6.5), Temperature=(22, 28), Humidity=(65, 80), Rainfall=(350, 1200)),
+    "barnyard_millet": dict(N=(20, 40), P=(20, 30), K=(10, 20), pH=(4.6, 7.5), Temperature=(15, 33), Humidity=(70, 85), Rainfall=(600, 1000)),
+    "proso_millet":    dict(N=(20, 60), P=(10, 30), K=(10, 20), pH=(5.5, 7.0), Temperature=(22, 30), Humidity=(40, 55), Rainfall=(200, 500)),
+}
+CLASS_NAMES = sorted(PUBLISHED_RANGES)
+RANGE_EPS = 1e-3  # so that a value on the edge of a range counts as inside in float32 as well
+
+# Share of the training weight per source, and how far millets are evened out inside it (1 = every millet counts
+# the same, 0 = by number of rows). Chosen on training rows only: unseen districts, unseen dataset rows, published cases.
+SOURCE_WEIGHT = {"dataset": 0.5, "government": 0.4, "gbif": 0.1}
+BALANCE = {"dataset": 1.0, "government": 0.5, "gbif": 0.5}
+
+
+# ---------------------------------------------------------------- data
+def build_dataset() -> pd.DataFrame:
+    """The 2,100 millet rows of the crop dataset (all seven inputs). Real places are added by MilletModel."""
+    data = pd.read_csv(DATASET_CSV)
+    data = data[data[TARGET].astype(str).str.endswith(MILLET_SUFFIX)]
+    data = data.drop_duplicates(subset=[*FEATURES, TARGET]).reset_index(drop=True)
+    # Keep the legacy path usable for the old CLI
+    data[[*FEATURES, TARGET]].rename(columns={TARGET: "Millet"}).to_csv(DATA / "millet_data.csv", index=False)
+    return data
+
+
+def load_places() -> pd.DataFrame:
+    if not PLACES_CSV.is_file():
+        raise FileNotFoundError(f"Missing {PLACES_CSV}; run: python scripts/build_real_places.py")
+    return pd.read_csv(PLACES_CSV)
+
+
+# ---------------------------------------------------------------- model
+class MilletModel(ClassifierMixin, BaseEstimator):
+    """Extra trees on pH and season weather, times a vote from N, P, K.
+
+    fit() takes dataset rows (all 7 features) and adds the real places itself.
+    The vote is one Gaussian per millet on the dataset's N, P, K. It counts only when N, P and K can all be a
+    fertilizer dose (up to the largest one ICAR recommends for a millet). Soil and sensor readings are above that
+    and change nothing. VOTE_FLOOR: N, P, K alone never rule a millet out. OFFICIAL_VOTE: the least a millet gets
+    when N and P are a dose that ICAR recommends for it.
+    MISFIT: if all seven inputs lie inside the published range of some millet, the millets they do not fit are
+    multiplied by this. Real field weather rarely fits a published range, so it changes little there.
+    """
+
+    VOTE_FLOOR, OFFICIAL_VOTE, SAME_DOSE_KG, MISFIT = 0.02, 0.5, 1.0, 0.3
+
+    def __init__(self, n_estimators: int = 100, min_samples_leaf: int = 5, max_features: int = 3,
+                 places: pd.DataFrame | None = None, random_state: int = SEED):
+        self.n_estimators, self.min_samples_leaf, self.max_features = n_estimators, min_samples_leaf, max_features
+        self.places, self.random_state = places, random_state
+
+    @staticmethod
+    def _weight(crops: np.ndarray, base: np.ndarray, source: str) -> np.ndarray:
+        w = base / pd.Series(crops).map(pd.Series(crops).value_counts()).to_numpy(float) ** BALANCE[source]
+        return SOURCE_WEIGHT[source] * w / w.sum()
+
+    def fit(self, X, y):
+        X, y = pd.DataFrame(X, columns=FEATURES).astype(float), np.asarray(y)
+        self.classes_ = np.unique(y)
+        as_ids = np.issubdtype(y.dtype, np.integer)  # callers may pass class ids instead of names
+        encode = lambda names: np.searchsorted(CLASS_NAMES, names.astype(str)) if as_ids else names  # noqa: E731
+
+        places = load_places() if self.places is None else self.places
+        rows, labels, weights = [X[PLACE].to_numpy()], [y], [self._weight(y, np.ones(len(y)), "dataset")]
+        for source in ("government", "gbif"):
+            part = places[places["source"] == source]
+            crops = encode(part[TARGET].to_numpy(dtype=object))
+            rows.append(part[PLACE].to_numpy(float))
+            labels.append(crops)
+            weights.append(self._weight(crops, part["weight"].to_numpy(float), source))
+        weight = np.concatenate(weights)
+        self.place_model_ = Pipeline([
+            ("imputer", SimpleImputer(strategy="median")),
+            ("trees", ExtraTreesClassifier(self.n_estimators, min_samples_leaf=self.min_samples_leaf,
+                                           max_features=self.max_features, random_state=self.random_state, n_jobs=-1)),
+        ]).fit(np.vstack(rows), np.concatenate(labels), trees__sample_weight=weight * len(weight))
+
+        dose = X[NPK].to_numpy()
+        self.low_, self.high_ = dose.min(axis=0), dose.max(axis=0)
+        self.vote_model_ = QuadraticDiscriminantAnalysis(reg_param=0.05).fit(dose, y)
+        official = pd.read_csv(DOSES_CSV)
+        self.largest_dose_ = official[["N", "P2O5", "K2O"]].max().to_numpy(float)
+        self.official_ = official[["N", "P2O5"]].to_numpy(float)
+        owner = encode(official[TARGET].to_numpy(dtype=object))
+        self.official_owner_ = (owner[:, None] == self.classes_[None, :]).astype(np.float32)  # doses x classes
+        names = [CLASS_NAMES[c] if as_ids else c for c in self.classes_]
+        self.published_ = np.array([[PUBLISHED_RANGES[c][f] for f in FEATURES] for c in names], float)  # classes x inputs x 2
+        return self
+
+    def npk_used(self, X) -> np.ndarray:
+        npk = pd.DataFrame(X, columns=FEATURES)[NPK].to_numpy(float)
+        return ((npk >= 0) & (npk <= self.largest_dose_)).all(axis=1)  # a missing value compares as False
+
+    def predict_proba(self, X) -> np.ndarray:
+        X = pd.DataFrame(X, columns=FEATURES).astype(float)
+        p, used = self.place_model_.predict_proba(X[PLACE].to_numpy()), self.npk_used(X)
+        if used.any():
+            npk = X.loc[used, NPK].to_numpy()
+            vote = np.clip(self.vote_model_.predict_proba(np.clip(npk, self.low_, self.high_)), self.VOTE_FLOOR, 1.0)
+            same = (np.abs(npk[:, None, :2] - self.official_[None]) <= self.SAME_DOSE_KG).all(axis=2)
+            vote = np.maximum(vote, self.OFFICIAL_VOTE * (same.astype(float) @ self.official_owner_ > 0))
+            p[used] *= np.sqrt(vote)
+        x = X.to_numpy()[:, None, :]
+        fits = ((x >= self.published_[..., 0] - RANGE_EPS) & (x <= self.published_[..., 1] + RANGE_EPS)).all(axis=2)
+        p *= np.where(fits.any(axis=1, keepdims=True) & ~fits, self.MISFIT, 1.0)
+        return p / p.sum(axis=1, keepdims=True)
+
+    def predict(self, X) -> np.ndarray:
+        return self.classes_[self.predict_proba(X).argmax(axis=1)]
+
+
+BASELINE, SHIPPED = "qda_dataset_only_v2", "real_places_v3"
+
+
+def make_baseline() -> Pipeline:
+    """The v2 recipe (dataset only, one Gaussian per millet), kept as the comparison baseline."""
+    return Pipeline([("imputer", SimpleImputer(strategy="median")),
+                     ("classifier", QuadraticDiscriminantAnalysis(reg_param=0.03))])
+
+
+def make_pipeline() -> MilletModel:
+    """The shipped recipe."""
+    return MilletModel()
+
+
+RECIPES = {BASELINE: make_baseline, SHIPPED: make_pipeline}
+
+
+def export_onnx(model: MilletModel) -> onnx.ModelProto:
+    """predict_proba in ONNX ops. Same interface as before: float32[1,7] in; label (int64) and probabilities out."""
+    def part(estimator, name: str, width: int) -> onnx.ModelProto:
+        m = convert_sklearn(estimator, initial_types=[("x", FloatTensorType([None, width]))], target_opset=15,
+                            options={"zipmap": False})
+        return compose.add_prefix(m, f"{name}_")
+
+    trees, vote = part(model.place_model_, "place", len(PLACE)), part(model.vote_model_, "vote", len(NPK))
+    f32 = lambda name, v: numpy_helper.from_array(np.asarray(v, dtype=np.float32), name)  # noqa: E731
+    i64 = lambda name, v: numpy_helper.from_array(np.asarray(v, dtype=np.int64), name)  # noqa: E731
+    node = helper.make_node
+    constants = [
+        i64("npk_columns", [0, 1, 2]), i64("np_columns", [0, 1]), i64("place_columns", [3, 4, 5, 6]), i64("axis_1", [1]),
+        f32("zero", 0.0), f32("one", 1.0), f32("largest_dose", model.largest_dose_), f32("low", model.low_),
+        f32("high", model.high_), f32("vote_floor", model.VOTE_FLOOR), f32("official_vote", model.OFFICIAL_VOTE),
+        f32("official", model.official_[None]), f32("official_owner", model.official_owner_),
+        f32("same_dose_kg", model.SAME_DOSE_KG), f32("misfit", model.MISFIT),
+        f32("range_low", model.published_[None, ..., 0] - RANGE_EPS), f32("range_high", model.published_[None, ..., 1] + RANGE_EPS),
+    ]
+    before = [
+        node("Gather", ["features", "place_columns"], ["place_x"], axis=1),
+        node("Gather", ["features", "npk_columns"], ["npk"], axis=1),
+        # is it a dose? N, P and K all between 0 and the largest dose (a missing value is not)
+        node("GreaterOrEqual", ["npk", "zero"], ["not_negative"]),
+        node("LessOrEqual", ["npk", "largest_dose"], ["not_soil"]),
+        node("And", ["not_negative", "not_soil"], ["fits"]),
+        node("Cast", ["fits"], ["fits_f"], to=TensorProto.FLOAT),
+        node("ReduceMin", ["fits_f"], ["is_dose_f"], axes=[1], keepdims=1),
+        node("Cast", ["is_dose_f"], ["is_dose"], to=TensorProto.BOOL),
+        node("Where", ["is_dose", "npk", "low"], ["dose"]),
+        node("Max", ["dose", "low"], ["dose_from_low"]),
+        node("Min", ["dose_from_low", "high"], ["vote_x"]),
+    ]
+    after = [
+        node("Clip", ["vote_probabilities", "vote_floor", "one"], ["vote_clipped"]),
+        # official doses equal to this N and P: their millets get at least official_vote
+        node("Gather", ["dose", "np_columns"], ["dose_np"], axis=1),
+        node("Unsqueeze", ["dose_np", "axis_1"], ["dose_np_3d"]),
+        node("Sub", ["dose_np_3d", "official"], ["gap"]),
+        node("Abs", ["gap"], ["gap_abs"]),
+        node("ReduceMax", ["gap_abs"], ["gap_max"], axes=[2], keepdims=0),
+        node("LessOrEqual", ["gap_max", "same_dose_kg"], ["same"]),
+        node("Cast", ["same"], ["same_f"], to=TensorProto.FLOAT),
+        node("MatMul", ["same_f", "official_owner"], ["official_hits"]),
+        node("Greater", ["official_hits", "zero"], ["is_official"]),
+        node("Where", ["is_official", "official_vote", "zero"], ["least_vote"]),
+        node("Max", ["vote_clipped", "least_vote"], ["vote_protected"]),
+        node("Sqrt", ["vote_protected"], ["vote_strength"]),
+        node("Where", ["is_dose", "vote_strength", "one"], ["vote_final"]),
+        node("Mul", ["place_probabilities", "vote_final"], ["voted"]),
+        # published ranges: if every input fits some millet, the others count less
+        node("Unsqueeze", ["features", "axis_1"], ["features_3d"]),
+        node("GreaterOrEqual", ["features_3d", "range_low"], ["over_low"]),
+        node("LessOrEqual", ["features_3d", "range_high"], ["under_high"]),
+        node("And", ["over_low", "under_high"], ["in_range"]),
+        node("Cast", ["in_range"], ["in_range_f"], to=TensorProto.FLOAT),
+        node("ReduceMin", ["in_range_f"], ["fits_all_f"], axes=[2], keepdims=0),
+        node("ReduceMax", ["fits_all_f"], ["fits_any_f"], axes=[1], keepdims=1),
+        node("Greater", ["fits_any_f", "fits_all_f"], ["is_misfit"]),
+        node("Where", ["is_misfit", "misfit", "one"], ["fit_factor"]),
+        node("Mul", ["voted", "fit_factor"], ["score"]),
+        node("ReduceSum", ["score", "axis_1"], ["total"], keepdims=1),
+        node("Div", ["score", "total"], ["probabilities"]),
+        node("ArgMax", ["probabilities"], ["label"], axis=1, keepdims=0),
+    ]
+    graph = helper.make_graph(
+        [*before, *trees.graph.node, *vote.graph.node, *after], "millet_model",
+        [helper.make_tensor_value_info("features", TensorProto.FLOAT, [None, len(FEATURES)])],
+        [helper.make_tensor_value_info("label", TensorProto.INT64, [None]),
+         helper.make_tensor_value_info("probabilities", TensorProto.FLOAT, [None, len(model.classes_)])],
+        initializer=[*constants, *trees.graph.initializer, *vote.graph.initializer])
+    opsets = {o.domain: o.version for m in (trees, vote) for o in m.opset_import} | {"": 15}
+    out = helper.make_model(graph, opset_imports=[helper.make_opsetid(d, v) for d, v in opsets.items()],
+                            ir_version=min(trees.ir_version, vote.ir_version), producer_name="vrps")
+    onnx.checker.check_model(out)
+    return out
+
+
+# ---------------------------------------------------------------- checks
+def dataset_check(make, data: pd.DataFrame) -> dict:
+    """5-fold cross-validation over all dataset rows: every row is scored by a model that did not see it."""
+    top = {1: [], 2: [], 3: []}
+    for tr, te in StratifiedKFold(5, shuffle=True, random_state=SEED).split(data, data[TARGET]):
+        m = make().fit(data.iloc[tr][FEATURES], data.iloc[tr][TARGET].to_numpy(dtype=object))
+        proba = m.predict_proba(data.iloc[te][FEATURES])
+        for k, scores in top.items():
+            scores.append(top_k_accuracy_score(data.iloc[te][TARGET], proba, k=k, labels=m.classes_))
+    mean = {k: round(float(np.mean(v)), 4) for k, v in top.items()}
+    return {"cv_accuracy_mean": mean[1], "cv_accuracy_std": round(float(np.std(top[1])), 4),
+            "realworld_accuracy_mean": mean[1], "realworld_top1_accuracy_mean": mean[1],
+            "realworld_top2_accuracy_mean": mean[2], "realworld_top3_accuracy_mean": mean[3]}
+
+
+def google_check(model) -> dict:
+    """Score a fitted model on the test cases taken from published guidance. Half of them fit more than one millet."""
+    cases = pd.read_csv(GOOGLE_CASES)
+    pred = model.predict(cases[FEATURES])
+    exact = int(np.sum(pred == cases["google_crop"]))
+    in_range = int(sum(p in str(ok).split(";") or p == g
+                       for p, ok, g in zip(pred, cases["crops_in_published_range"], cases["google_crop"])))
+    return {"google_cases": int(len(cases)), "google_exact": exact, "google_in_published_range": in_range,
+            "google_wrong_cases": [int(c) for c, p, g in zip(cases["case"], pred, cases["google_crop"]) if p != g]}
+
+
+def district_check(make, data: pd.DataFrame) -> dict:
+    """Share of districts the model never saw where it names the main millet (pearl, finger or a small millet)."""
+    places = load_places()
+    gov = places[places["source"] == "government"].reset_index(drop=True)
+    group = lambda c: c.replace("_millet", "") if c in ("pearl_millet", "finger_millet") else "small"  # noqa: E731
+    right = {}
+    for _, te in GroupKFold(5).split(gov, groups=gov["district_id"]):
+        held = gov.iloc[te].drop_duplicates("district_id")
+        m = make()
+        if isinstance(m, MilletModel):
+            m.set_params(places=places[~places["district_id"].isin(set(held["district_id"]))])
+        m.fit(data[FEATURES], data[TARGET].to_numpy(dtype=object))
+        pred = m.predict(held.assign(N=np.nan, P=np.nan, K=np.nan)[FEATURES])
+        right.update({d: group(c) == g for d, c, g in zip(held["district_id"], pred, held["main_group"])})
+    return {"unseen_districts": len(right), "unseen_districts_main_millet": round(float(np.mean(list(right.values()))), 4),
+            "always_pearl_millet": round(float((gov.drop_duplicates("district_id")["main_group"] == "pearl").mean()), 4)}
+
+
+def place_check(model) -> dict:
+    """The 100 real places that no version was trained on."""
+    t = pd.read_csv(TEST_PLACES)
+    order = np.asarray(CLASS_NAMES)[np.argsort(-model.predict_proba(t[FEATURES]), axis=1)]
+    return {"test_places": int(len(t)),
+            "test_places_grown_in_district": int(sum(o[0] in g.split(";") for o, g in zip(order, t["grown_here"]))),
+            "test_places_recorded_millet_first": int((order[:, 0] == t["recorded_crop"]).sum()),
+            "test_places_recorded_millet_top3": int(sum(c in o[:3] for o, c in zip(order, t["recorded_crop"]))),
+            "test_places_always_pearl_millet": int(t["grown_here"].str.contains("pearl_millet").sum())}
+
+
+def _metric_bundle(y_true, y_pred) -> dict:
+    p, r, f1, _ = precision_recall_fscore_support(y_true, y_pred, average="macro", zero_division=0, labels=CLASS_NAMES)
+    return {"accuracy": round(float(accuracy_score(y_true, y_pred)), 4), "macro_precision": round(float(p), 4),
+            "macro_recall": round(float(r), 4), "macro_f1": round(float(f1), 4)}
 
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def _normalize_columns(frame: pd.DataFrame) -> pd.DataFrame:
-    rename = {
-        "n": "N",
-        "p": "P",
-        "k": "K",
-        "ph": "pH",
-        "temperature": "Temperature",
-        "humidity": "Humidity",
-        "rainfall": "Rainfall",
-        "label": "crop",
-        "millet": "crop",
-        "Crop": "crop",
-    }
-    out = frame.copy()
-    out.columns = [str(c).strip() for c in out.columns]
-    mapped = {}
-    for col in out.columns:
-        key = col if col in rename else col.lower()
-        mapped[col] = rename.get(key, col)
-    return out.rename(columns=mapped)
-
-
-def build_dataset() -> pd.DataFrame:
-    raw_path = RAW / "india_crop_recommendation_npk.csv"
-    if not raw_path.is_file():
-        raise FileNotFoundError(f"Missing raw dataset: {raw_path}")
-
-    frame = _normalize_columns(pd.read_csv(raw_path))
-    missing = [c for c in FEATURES + [TARGET] if c not in frame.columns]
-    if missing:
-        raise ValueError(f"CSV missing columns: {missing}")
-
-    labels = frame[TARGET].astype("string").str.strip().str.lower().replace("", pd.NA)
-    features = frame[FEATURES].apply(pd.to_numeric, errors="coerce")
-    data = features.copy()
-    data[TARGET] = labels
-    data = data.loc[data[TARGET].notna()].copy()
-
-    # Light physical bounds (same spirit as VRPS soil module cleaning)
-    data = data[(data["pH"].isna()) | ((data["pH"] >= 3.5) & (data["pH"] <= 10.5))]
-    data = data[(data["Humidity"].isna()) | ((data["Humidity"] >= 0) & (data["Humidity"] <= 100))]
-    data = data[(data["Rainfall"].isna()) | (data["Rainfall"] >= 0)]
-    data = data.drop_duplicates(subset=FEATURES + [TARGET]).reset_index(drop=True)
-    data["source"] = "india_crop_recommendation_npk"
-    data["sample_id"] = [f"CR_{i:05d}" for i in range(len(data))]
-
-    PROC.mkdir(parents=True, exist_ok=True)
-    out_csv = PROC / "crop_recommendation_v1.csv"
-    data.to_csv(out_csv, index=False)
-
-    # Keep legacy path usable for the old CLI
-    legacy = ROOT / "data" / "millet_data.csv"
-    data[FEATURES + [TARGET]].rename(columns={TARGET: "Millet"}).to_csv(legacy, index=False)
-    return data
-
-
-CV = RepeatedStratifiedKFold(n_splits=5, n_repeats=3, random_state=SEED)
-
-
-def make_baseline() -> Pipeline:
-    """v1.0/v1.1 recipe, kept as the comparison baseline."""
-    return Pipeline([
-        ("imputer", SimpleImputer(strategy="median")),
-        ("classifier", RandomForestClassifier(n_estimators=300, class_weight="balanced_subsample",
-                                              random_state=SEED, n_jobs=-1)),
-    ])
-
-
-def make_candidates() -> dict[str, Pipeline]:
-    """All candidates are ONNX-exportable with skl2onnx. Hyper-parameters were grid-searched with CV."""
-    imp = lambda: ("imputer", SimpleImputer(strategy="median"))  # noqa: E731
-    return {
-        "rf300_baseline": make_baseline(),
-        "qda_reg0.03": Pipeline([imp(), ("classifier", QuadraticDiscriminantAnalysis(reg_param=0.03))]),
-        "svc_rbf_C3_g0.1": Pipeline([imp(), ("scaler", StandardScaler()),
-                                     ("classifier", SVC(C=3, gamma=0.1, random_state=SEED))]),
-        "logreg_C1": Pipeline([imp(), ("scaler", StandardScaler()),
-                               ("classifier", LogisticRegression(C=1, max_iter=5000))]),
-        "extratrees500": Pipeline([imp(), ("classifier", ExtraTreesClassifier(500, random_state=SEED, n_jobs=-1))]),
-    }
-
-
-def make_pipeline() -> Pipeline:
-    """The shipped recipe (chosen by CV in v1.2)."""
-    return make_candidates()[SHIPPED]
-
-
-SHIPPED = "qda_reg0.03"
-
-
-def _metric_bundle(y_true, y_pred, labels: list[str]) -> dict:
-    acc = accuracy_score(y_true, y_pred)
-    p, r, f1, _ = precision_recall_fscore_support(
-        y_true, y_pred, average="macro", zero_division=0, labels=labels
-    )
-    return {
-        "accuracy": round(float(acc), 4),
-        "macro_precision": round(float(p), 4),
-        "macro_recall": round(float(r), 4),
-        "macro_f1": round(float(f1), 4),
-    }
-
-
+# ---------------------------------------------------------------- run
 def main() -> None:
     for path in (ART, RES, MODELS):
         path.mkdir(parents=True, exist_ok=True)
-
     data = build_dataset()
-    X = data[FEATURES]
-    encoder = LabelEncoder()
-    y = encoder.fit_transform(data[TARGET].astype(str))
-    class_names = list(encoder.classes_)
-    label_map = {int(i): name for i, name in enumerate(class_names)}
-    label_ids = list(range(len(class_names)))
+    X, y = data[FEATURES], data[TARGET].to_numpy(dtype=object)
+
+    # 1) both recipes on the same checks
+    table = {}
+    for name, make in RECIPES.items():
+        fitted = make().fit(X, y)
+        table[name] = {**dataset_check(make, data), **google_check(fitted), **district_check(make, data), **place_check(fitted)}
+        print(name, json.dumps(table[name]), flush=True)
+
+    # 2) holdout of 20% of the dataset rows, for the report and the plots
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=y, random_state=SEED)
-
-    # 1) compare candidates with repeated CV on the train split only
-    cv_table = {}
-    for name, pipe in make_candidates().items():
-        s = cross_val_score(pipe, X_train, y_train, cv=CV, scoring="accuracy", n_jobs=-1)
-        cv_table[name] = {"cv_accuracy_mean": round(float(s.mean()), 4), "cv_accuracy_std": round(float(s.std()), 4)}
-        print(f"{name:18s} CV acc {s.mean():.4f} +/- {s.std():.4f}", flush=True)
-    best_cv = max(cv_table, key=lambda n: cv_table[n]["cv_accuracy_mean"])
-    print(f"best by CV: {best_cv}; shipped: {SHIPPED}")
-
-    # 2) score the shipped recipe and the baseline once on the holdout
     model = make_pipeline().fit(X_train, y_train)
     pred = model.predict(X_test)
-    holdout = _metric_bundle(y_test, pred, label_ids)
-    holdout.update({"selected_variant": SHIPPED, **{f"cv_{k[3:]}": v for k, v in cv_table[SHIPPED].items()}})
-    baseline_pred = make_baseline().fit(X_train, y_train).predict(X_test)
-    baseline_holdout = _metric_bundle(y_test, baseline_pred, label_ids)
-    baseline_holdout.update({f"cv_{k[3:]}": v for k, v in cv_table["rf300_baseline"].items()})
-    report = classification_report(y_test, pred, target_names=class_names, digits=3, zero_division=0)
+    holdout = {**_metric_bundle(y_test, pred), "selected_variant": SHIPPED, **table[SHIPPED]}
+    baseline = {**_metric_bundle(y_test, make_baseline().fit(X_train, y_train).predict(X_test)), **table[BASELINE]}
+    report = classification_report(y_test, pred, digits=3, zero_division=0)
 
     fig, ax = plt.subplots(figsize=(10, 8))
-    ConfusionMatrixDisplay(confusion_matrix(y_test, pred), display_labels=class_names).plot(
+    ConfusionMatrixDisplay(confusion_matrix(y_test, pred, labels=CLASS_NAMES), display_labels=CLASS_NAMES).plot(
         ax=ax, cmap="Blues", colorbar=False, xticks_rotation=45)
-    ax.set_title(f"Crop recommendation v{VERSION} ({SHIPPED}), holdout {len(y_test)} rows, "
-                 f"accuracy {holdout['accuracy']:.3f}")
+    ax.set_title(f"Crop recommendation v{VERSION}, {len(y_test)} unseen dataset rows, accuracy {holdout['accuracy']:.3f}")
     fig.tight_layout()
     fig.savefig(RES / "confusion_matrix.png", dpi=140)
     plt.close(fig)
 
-    # permutation importance on the holdout (works for any model)
-    pi = permutation_importance(model, X_test, y_test, n_repeats=20, random_state=SEED, scoring="accuracy")
+    pi = permutation_importance(model, X_test, y_test, n_repeats=10, random_state=SEED, scoring="accuracy")
     importance = pd.DataFrame({"feature": FEATURES, "importance": pi.importances_mean.round(4),
                                "std": pi.importances_std.round(4)}).sort_values("importance", ascending=False)
     importance.to_csv(RES / "feature_importance.csv", index=False)
     fig, ax = plt.subplots(figsize=(7, 4))
     ax.barh(importance["feature"][::-1], importance["importance"][::-1], color="#2F6F4E")
-    ax.set_xlabel("Accuracy drop when the feature is shuffled (holdout)")
+    ax.set_xlabel("Accuracy drop when the feature is shuffled (unseen dataset rows)")
     ax.set_title("Permutation importance")
     fig.tight_layout()
     fig.savefig(RES / "feature_importance.png", dpi=140)
     plt.close(fig)
 
-    def export(m: Pipeline):
-        return convert_sklearn(m, initial_types=[("features", FloatTensorType([None, len(FEATURES)]))],
-                               target_opset=15, options={"zipmap": False})
-
-    # ONNX vs sklearn on the holdout, with the holdout-fitted model
-    sess = ort.InferenceSession(export(model).SerializeToString(), providers=["CPUExecutionProvider"])
-    out = sess.run(None, {sess.get_inputs()[0].name: X_test.to_numpy(dtype=np.float32)})
-    holdout["onnx_sklearn_agreement"] = round(float(np.mean(np.asarray(out[0]).reshape(-1) == pred)), 6)
-    holdout["onnx_max_prob_diff"] = float(np.abs(out[1] - model.predict_proba(X_test)).max())
-
-    # refit on all rows for the shipped artifact
+    # 3) shipped model: all dataset rows + real places
     model = make_pipeline().fit(X, y)
     onnx_path = ART / "crop_recommendation_v1.onnx"
-    onnx_path.write_bytes(export(model).SerializeToString())
+    onnx_path.write_bytes(export_onnx(model).SerializeToString())
     (MODELS / "crop_rf.onnx").write_bytes(onnx_path.read_bytes())
+
+    # ONNX vs Python: dataset rows, published cases, and real places with a dose, without N-P-K and with a soil reading
+    places = pd.read_csv(TEST_PLACES)[FEATURES]
+    check = pd.concat([X, pd.read_csv(GOOGLE_CASES)[FEATURES], places, places.assign(N=np.nan, P=np.nan, K=np.nan), places.assign(N=170, P=2.4, K=142)])
+    sess = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
+    label, proba = sess.run(None, {sess.get_inputs()[0].name: check.to_numpy(dtype=np.float32)})
+    holdout["onnx_sklearn_agreement"] = round(float(np.mean(model.classes_[label.reshape(-1)] == model.predict(check))), 6)
+    holdout["onnx_max_prob_diff"] = float(np.abs(proba - model.predict_proba(check)).max())
 
     schema = {
         "module": "crop_recommendation",
+        "scope": "millet-only: 7 millets; sorghum rows of the raw file are dropped",
         "version": VERSION,
         "task": "multiclass_classification",
         "framework": "onnxruntime",
@@ -242,51 +420,70 @@ def main() -> None:
             "runtime": "onnxruntime-android",
             "note": "Runs on-device. Output 0 = label (int64), output 1 = probabilities float32[1,n_classes].",
             "input_tensor": f"float32[1,{len(FEATURES)}]",
-            "model_file": "crop_recommendation_v1.onnx",
+            "model_file": onnx_path.name,
         },
         "feature_order": FEATURES,
-        "labels": [{"id": k, "name": v} for k, v in label_map.items()],
+        "labels": [{"id": i, "name": name} for i, name in enumerate(CLASS_NAMES)],
+        "npk_units": {
+            "model": "dose",
+            "to_model": {"dose": 1.0, "kg/ha": None, "mg/kg": None},
+            "largest_dose": dict(zip(NPK, model.largest_dose_.tolist())),
+            "note": ("N, P, K are the recommended fertilizer dose in kg/ha. Soil Health Card (kg/ha) and sensor (mg/kg) "
+                     "readings are soil content: they are not used to choose the millet."),
+        },
+        "weather": "Temperature and Humidity: June-September mean. Rainfall: June-September total in mm.",
         "preprocessing": {
-            "missing": "median imputer fitted on the training rows",
-            "scale": "standard scaler" if "scaler" in model.named_steps else "none",
+            "missing": "median for pH and weather; without N, P, K the answer rests on pH and weather",
+            "scale": "none",
             "bundled_in_onnx": True,
         },
         "train": {
             "seed": SEED,
-            "algorithm": type(model.named_steps["classifier"]).__name__,
+            "algorithm": "ExtraTreesClassifier (pH, weather) x QuadraticDiscriminantAnalysis vote (N, P, K) x published-range fit",
             "variant": SHIPPED,
-            "selection": "5x3 repeated stratified CV accuracy on the train split; holdout scored once",
-            "cv_candidates": cv_table,
+            "selection": ("settings chosen on training rows for three things at once: unseen districts of the official crop "
+                          "statistics, unseen dataset rows, published cases"),
+            "note": "quote test_places_* and unseen_districts_main_millet for field use; realworld_* are unseen dataset rows",
+            "source_weight": SOURCE_WEIGHT,
+            "cv_candidates": table,
             "n_rows_total": int(len(data)),
             "n_train": int(len(X_train)),
             "n_test": int(len(X_test)),
-            "n_classes": int(len(class_names)),
-            "sources": sorted(data["source"].unique().tolist()),
-            "exported_model": "refit on all rows",
+            "n_classes": len(CLASS_NAMES),
+            "sources": sorted([*data["source"].unique(), *load_places()["source"].unique()]),
+            "real_place_rows": int(len(load_places())),
+            "exported_model": "refit on all dataset rows and all real training places",
+            "synthetic_rows_per_crop": 0,
+            "published_ranges": {c: {f: list(v) for f, v in r.items()} for c, r in PUBLISHED_RANGES.items()},
         },
         "metrics_holdout": holdout,
-        "metrics_baseline_holdout": baseline_holdout,
+        "metrics_baseline_holdout": baseline,
         "created_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
     (ART / "schema.json").write_text(json.dumps(schema, indent=2), encoding="utf-8")
-    (ART / "labels.json").write_text(json.dumps(label_map, indent=2), encoding="utf-8")
+    (ART / "labels.json").write_text(json.dumps(dict(enumerate(CLASS_NAMES)), indent=2), encoding="utf-8")
     (ART / "manifest.json").write_text(json.dumps({
-        "crop_recommendation_v1.onnx": sha256(onnx_path),
+        onnx_path.name: sha256(onnx_path),
         "schema.json": sha256(ART / "schema.json"),
         "labels.json": sha256(ART / "labels.json"),
         "dataset": "data/processed/crop_recommendation_v1.csv",
         "dataset_rows": int(len(data)),
+        "real_places": "data/processed/real_places_v1.csv",
+        "real_place_rows": int(len(load_places())),
         "version": VERSION,
     }, indent=2), encoding="utf-8")
 
-    delta = {k: round(holdout[k] - baseline_holdout[k], 4) for k in ("accuracy", "macro_f1", "cv_accuracy_mean")}
+    keys = ("accuracy", "cv_accuracy_mean", "google_exact", "google_in_published_range", "unseen_districts_main_millet",
+            "test_places_grown_in_district", "test_places_recorded_millet_top3")
+    delta = {k: round(holdout[k] - baseline[k], 4) for k in keys}
     (RES / "metrics.json").write_text(json.dumps({
-        "version": VERSION, "holdout_enhanced": holdout, "holdout_baseline": baseline_holdout,
-        "delta": delta, "cv_candidates": cv_table, "classification_report": report,
+        "version": VERSION, "holdout_enhanced": holdout, "holdout_baseline": baseline,
+        "delta": delta, "cv_candidates": table, "classification_report": report,
     }, indent=2), encoding="utf-8")
     (RES / "classification_report.txt").write_text(report, encoding="utf-8")
     print(report)
-    print(json.dumps({"shipped": holdout, "baseline": baseline_holdout, "delta": delta}, indent=2))
+    print(json.dumps({"delta": delta, "onnx_agreement": holdout["onnx_sklearn_agreement"],
+                      "onnx_max_prob_diff": holdout["onnx_max_prob_diff"], "onnx_MB": round(onnx_path.stat().st_size / 1e6, 2)}))
 
 
 if __name__ == "__main__":

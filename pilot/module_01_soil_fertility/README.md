@@ -21,7 +21,7 @@ Copy these files into the app assets:
 - `artifacts/schema.json`
 - `artifacts/labels.json`
 
-Input: `float32[1,4]` in `schema.json` feature order. Output: class id + probabilities.
+Input: `float32[1,4]` in `schema.json` feature order, with N, P, K in kg/ha. Output: class id + probabilities.
 
 ## Rebuild
 
@@ -29,15 +29,27 @@ Input: `float32[1,4]` in `schema.json` feature order. Output: class id + probabi
 python -m src.train
 ```
 
-## Results (v2.0.0, N P K pH only)
+## Units
+
+The model works in **kg/ha**, the Soil Health Card unit. NPK sensors report **mg/kg**. Send the raw values with their unit and the module converts them once:
+
+```python
+model.predict_one({"N": 130, "P": 10, "K": 150, "ph": 7.0, "npk_unit": "mg/kg"})  # -> 291, 22, 336 kg/ha
+```
+
+- kg/ha = mg/kg x 2.24 (top 15 cm of soil at normal bulk density; sandy or heavy soils differ a little). pH is never converted.
+- `npk_unit` defaults to `kg/ha`. The factors live only in `artifacts/schema.json` (`npk_units`); `infer.py` and the Android app both read them there.
+- Do not convert before calling the module. Negative values, an unknown unit, or N = P = K = 0 raise `ValueError`.
+
+## Results (v3.0.0)
 
 | Metric | Value |
 | --- | --- |
-| Holdout accuracy | 0.981 |
-| Holdout macro F1 | 0.910 |
-| 5-fold CV macro F1 | 0.868 +/- 0.024 |
-| ONNX vs sklearn agreement | 0.999 |
+| Holdout accuracy | 0.955 |
+| Holdout macro F1 | 0.847 |
+| 5-fold CV macro F1 | 0.846 +/- 0.027 |
+| ONNX vs sklearn agreement | 1.000 |
 
-v1.0.0 also used EC, OC, S, Zn, Fe, Cu, Mn and B (macro F1 0.979). Those were dropped because the field kit does not measure them. Highly Fertile is the weak class (F1 0.77, 15 test rows).
+v2.0.0 scored higher (accuracy 0.981), but on easier, partly wrong data: 2,157 card rows had N = 0 because N was not measured, and 600 crop-table rows were on a different scale. Both are gone in v3, so the two scores are not comparable. Highly Fertile is the weak class (8 of 13 test rows right).
 
 Details: `results/metrics.json`, `docs/MODULE_01_PILOT.md`.

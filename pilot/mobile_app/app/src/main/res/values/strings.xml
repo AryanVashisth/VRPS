@@ -39,12 +39,16 @@
     <string name="self_test_missing">No self-test data. On the computer run: python mobile_app/tools/make_self_test.py, then rebuild.</string>
 
     <!-- module 1 -->
-    <string name="m1_hint">Use the values from your Soil Health Card.</string>
+    <string name="m1_hint">Use the values from your Soil Health Card or NPK sensor, and choose the matching unit.</string>
+    <string name="npk_unit">Unit of N, P, K</string>
+    <string name="npk_unit_card">kg/ha (Soil Health Card)</string>
+    <string name="npk_unit_sensor">mg/kg (NPK sensor)</string>
+    <string name="npk_unit_need">What the crop needs (kg/ha)</string>
     <string name="f_n">Nitrogen (N)</string>
     <string name="f_p">Phosphorus (P)</string>
     <string name="f_k">Potassium (K)</string>
     <string name="f_ph">pH</string>
-    <string name="m1_acc">Correct for 98 of 100 test samples overall, but about 89 of 100 on the lab-tested samples. Least reliable for \"Highly fertile\", which had few training samples.</string>
+    <string name="m1_acc">Correct for about 96 of 100 test samples overall, but about 85 of 100 on the lab-tested samples. Least reliable for \"Highly fertile\" (about 6 of 10), which had few training samples.</string>
     <string name="fert_less">Less fertile</string>
     <string name="fert_fertile">Fertile</string>
     <string name="fert_high">Highly fertile</string>
@@ -67,7 +71,7 @@
     <string name="m2_warnings">Check these readings</string>
 
     <!-- module 3 -->
-    <string name="m3_hint">Soil N, P, K values (the model learned N 11-90, P 8-48, K 5-50) and the local weather (rainfall 180-1290 mm).</string>
+    <string name="m3_hint">N, P, K: the fertilizer dose recommended for the field, for example 40-20-20 kg/ha, not the soil test. Weather: June to September average, and the total rainfall of those months.</string>
     <string name="f_temp">Temperature (°C)</string>
     <string name="f_humidity">Humidity (%)</string>
     <string name="f_rain">Rainfall (mm)</string>
@@ -79,8 +83,7 @@
     <string name="crop_little">Little millet (कुटकी)</string>
     <string name="crop_pearl">Pearl millet (बाजरा)</string>
     <string name="crop_proso">Proso millet (चीना)</string>
-    <string name="crop_sorghum">Sorghum (ज्वार)</string>
-    <string name="m3_acc">Correct for about 95 of 100 test samples (8 millets and sorghum). Some crops grow in similar conditions, so check the second choice too. The data is a public dataset, not field trials from your area.</string>
+    <string name="m3_acc">Tested on 100 real places kept out of training: at 90 of them the first millet is grown in that district. Several millets often suit the same place, so look at the second and third choice too.</string>
 
     <!-- module 4 -->
     <string name="f_moisture">Soil moisture (%)</string>
@@ -89,8 +92,7 @@
     <string name="f_phosphorous">Phosphorus</string>
     <string name="f_soil_type">Soil type</string>
     <string name="f_crop_type">Crop</string>
-    <string name="m4_acc">Correct for 98 of 100 samples in testing, but the training data had only 99 unique rows. Treat as a starting point.</string>
-    <string name="m4_adv">Ask your KVK or dealer for the right dose for your field size; the model only names the product.</string>
+    <string name="m4_acc">Picks the product whose N-P-K is closest to what the crop needs. Right for 97 of 99 rows of a public table it never saw. Not tested in field trials, so ask your KVK before buying.</string>
 
     <!-- module 5 -->
     <string name="f_crop">Crop</string>
@@ -126,4 +128,24 @@
     <string name="adv_seedling">Young plants are rotting or dying. Avoid waterlogging, use treated seed next season, and ask your KVK about a seed or soil treatment.</string>
     <string name="adv_smut">Fungal disease of the grain head. Remove and burn smutted heads before they burst, use clean or treated seed, and ask your KVK about a resistant variety.</string>
     <string name="adv_wilt">Plants are wilting or rotting at the base. Remove and destroy affected plants, improve drainage, rotate crops, and ask your KVK about soil treatment.</string>
+    <!-- Module 4 dose calculator -->
+    <string name="dose_lang">en</string>
+    <string name="dose_title">Dose calculator</string>
+    <string name="dose_field_size">Field size</string>
+    <string name="dose_unit">Unit</string>
+    <string name="unit_acre">acre</string>
+    <string name="unit_acres">acres</string>
+    <string name="unit_bigha">bigha</string>
+    <string name="dose_hint">Enter your field size to see how much to buy, when to apply it and the rough cost.</string>
+    <string name="dose_per_acre">%1$s: %2$d kg per acre</string>
+    <string name="dose_total">For your %1$s %2$s: %3$d kg</string>
+    <string name="dose_bags">About %1$d bag(s) of %2$d kg</string>
+    <string name="dose_bags_extra">" + %1$d kg"</string>
+    <string name="dose_less_bag">Less than one %1$d kg bag</string>
+    <string name="dose_when">When to apply</string>
+    <string name="dose_split_line">%1$s: %2$d kg</string>
+    <string name="dose_n_gap">This dose meets the crop\'s phosphorus (P) need, but gives only %1$d%% of its nitrogen (N) need. Ask your KVK whether to add Urea as top dressing.</string>
+    <string name="dose_cost">Approximate cost: ₹%1$s</string>
+    <string name="dose_ref_price">Reference price ₹%1$s per %2$d kg bag.</string>
+    <string name="dose_basis">Based on: %1$s needs %2$d-%3$d-%4$d kg/ha of N-P₂O₅-K₂O; %5$s (%6$s) is dosed to meet the %7$s need.</string>
 </resources>

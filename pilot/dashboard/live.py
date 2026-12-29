@@ -36,7 +36,12 @@ DEFAULT_BAUD = int(os.environ.get("VRPS_SERIAL_BAUD", "9600"))
 OPEN_METEO_URL = "https://api.open-meteo.com/v1/forecast"
 WEATHER_TTL_S = 300  # Open-Meteo current values update every 15 min; 5 min cache is enough.
 STALE_AFTER_S = 30   # NPK reading older than this is flagged stale in the UI.
+NPK_UNIT = "mg/kg"   # what the USB NPK sensor prints; Module 1 converts it to kg/ha itself
 RAIN_DAYS = 30       # Rainfall = total precipitation over the last RAIN_DAYS days (mm).
+# Module 3 learned whole-season weather, so it gets the kharif normal of the place, not today's values.
+NASA_POWER_URL = "https://power.larc.nasa.gov/api/temporal/climatology/point"
+SEASON_MONTHS = {"JUN": 30, "JUL": 31, "AUG": 31, "SEP": 30}  # month -> days
+SEASON_RETRY_S = 600  # after a failed request, wait this long before asking again
 AUTO_PORT = "auto"
 
 
@@ -362,7 +367,7 @@ class SerialNPK:
                 "stale": stale,
                 "last_line": self.last_line,
                 "error": self.error,
-                "unit_note": "Sensor unit is usually mg/kg. Confirm against the module schema before trusting output.",
+                "unit_note": "Sensor unit is taken as mg/kg. Module 1 converts it to kg/ha; Module 4 turns it into the crop's need.",
             }
 
     def moisture_snapshot(self) -> dict:
@@ -431,6 +436,49 @@ _weather_cache: dict[tuple[float, float], tuple[float, dict]] = {}
 _weather_lock = threading.Lock()
 
 
+_season_cache: dict[tuple[float, float], dict] = {}
+_season_failed: dict[tuple[float, float], float] = {}
+
+
+def fetch_season(lat: float, lon: float) -> dict:
+    """June-September normal of a place (NASA POWER, 2001 onwards): mean temperature and humidity, total rainfall."""
+    key = (round(lat, 2), round(lon, 2))
+    if key in _season_cache:
+        return _season_cache[key]
+    query = urllib.parse.urlencode({"latitude": key[0], "longitude": key[1], "parameters": "T2M,RH2M,PRECTOTCORR",
+                                    "community": "AG", "format": "JSON"})
+    with urllib.request.urlopen(f"{NASA_POWER_URL}?{query}", timeout=10) as resp:
+        months = json.loads(resp.read().decode("utf-8"))["properties"]["parameter"]
+    total = {name: [float(months[name][m]) * days for m, days in SEASON_MONTHS.items()] for name in months}
+    if any(months[name][m] < -900 for name in months for m in SEASON_MONTHS):  # NASA POWER marks no data with -999
+        raise ValueError("NASA POWER has no data for this place")
+    days = sum(SEASON_MONTHS.values())
+    out = {
+        "values": {
+            "Temperature": round(sum(total["T2M"]) / days, 1),
+            "Humidity": round(sum(total["RH2M"]) / days, 1),
+            "Rainfall": round(sum(total["PRECTOTCORR"])),
+        },
+        "units": {"Temperature": "°C", "Humidity": "%", "Rainfall": "mm"},
+        "period": "June-September",
+        "source": "NASA POWER climatology",
+    }
+    _season_cache[key] = out
+    return out
+
+
+def _season_or_none(lat: float, lon: float) -> dict | None:
+    """The season normal, or None if its source cannot be reached: the current weather must still work."""
+    key = (round(lat, 2), round(lon, 2))
+    if time.time() - _season_failed.get(key, 0) < SEASON_RETRY_S:
+        return None
+    try:
+        return fetch_season(lat, lon)
+    except Exception:  # noqa: BLE001 - offline, DNS, API down
+        _season_failed[key] = time.time()
+        return None
+
+
 def fetch_weather(lat: float | None = None, lon: float | None = None, force: bool = False) -> dict:
     lat = DEFAULT_LAT if lat is None else lat
     lon = DEFAULT_LON if lon is None else lon
@@ -481,6 +529,7 @@ def fetch_weather(lat: float | None = None, lon: float | None = None, force: boo
             "from": past_dates[0] if past_dates else None,
             "to": past_dates[-1] if past_dates else None,
         },
+        "season": _season_or_none(key[0], key[1]),
         "fetched_utc": _now_iso(),
         "source": "open-meteo current (air at 2 m, model grid, not an on-field sensor)",
     }

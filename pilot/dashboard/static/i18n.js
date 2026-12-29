@@ -5,6 +5,30 @@ const LANG_KEY = "vrps.lang";
 let LANG = localStorage.getItem(LANG_KEY) === "hi" ? "hi" : "en";
 
 const HI = {
+  "Choose a leaf image": "पत्ती की फोटो चुनें",
+  "Stable ✓ · sample values": "स्थिर ✓ · नमूना मान",
+  // Module 1: unit of N, P, K
+  "Unit of N, P, K": "N, P, K की इकाई",
+  "kg/ha (Soil Health Card)": "kg/ha (मृदा स्वास्थ्य कार्ड)",
+  "mg/kg (NPK sensor)": "mg/kg (NPK सेंसर)",
+  "What the crop needs (kg/ha)": "फ़सल की ज़रूरत (kg/ha)",
+  "Low": "कम", "Medium": "मध्यम", "High": "ज़्यादा",
+  "Recommended fertilizer dose (kg/ha)": "सुझाई गई खाद की मात्रा (kg/ha)",
+  "N, P, K were not used: they are a soil reading, and this model needs the fertilizer dose. The answer rests on pH and season weather.":
+    "N, P, K इस्तेमाल नहीं हुए: ये मिट्टी की रीडिंग हैं, जबकि इस मॉडल को खाद की मात्रा चाहिए. जवाब pH और मौसम के आधार पर है.",
+  "Your soil: {levels}. So the crop needs N {n}, P₂O₅ {p}, K₂O {k} kg/ha at sowing.":
+    "आपकी मिट्टी: {levels}. इसलिए बुवाई के समय फ़सल को N {n}, P₂O₅ {p}, K₂O {k} kg/ha चाहिए.",
+  "live": "लाइव",
+  "June-Sept average": "जून-सितंबर का औसत",
+  "June-Sept total": "जून-सितंबर की कुल",
+  "Now: {now}": "अभी: {now}",
+  "Temperature and humidity in the form are live. The prediction uses the June-September average of this place, {avg} (NASA POWER), because a crop grows through the whole season. A value you type yourself is used as typed.":
+    "फ़ॉर्म में तापमान और नमी लाइव हैं. प्रेडिक्शन इस जगह के जून-सितंबर के औसत, {avg} (NASA POWER), से होता है, क्योंकि फ़सल पूरे मौसम में उगती है. आप ख़ुद कोई मान लिखें तो वही इस्तेमाल होगा.",
+  "Weather used for this answer: June-September average of this place, {w}, not the live values.":
+    "इस जवाब में इस जगह का जून-सितंबर का औसत मौसम इस्तेमाल हुआ है: {w}. लाइव मान नहीं.",
+  "The season's weather could not be loaded. Type the June-September average temperature and humidity, and the total rainfall.":
+    "मौसम का औसत नहीं मिला. जून-सितंबर का औसत तापमान, नमी और कुल बारिश ख़ुद भरें.",
+
   // rail + topbar
   "Pilot inference console": "पायलट प्रेडिक्शन कंसोल",
   "Local ONNX only. No cloud call for prediction.": "सिर्फ़ लोकल ONNX. प्रेडिक्शन के लिए कोई क्लाउड कॉल नहीं.",
@@ -59,7 +83,7 @@ const HI = {
   "{n} failed": "{n} फ़ेल",
   "refreshed": "रीफ़्रेश किया",
   "module page": "मॉड्यूल पेज",
-  "live on module page": "मॉड्यूल पेज पर लाइव",
+  "auto on module page": "मॉड्यूल पेज पर लाइव",
 
   // inputs panel
   "Inputs": "इनपुट",
@@ -120,10 +144,28 @@ const HI = {
     "इनपुट भरें और चलाएँ. नतीजा पायलट `infer.py` जैसा ही है.",
   "Prediction": "प्रेडिक्शन",
   "confidence": "भरोसा",
-  "see raw": "नीचे देखें",
   "Low confidence: check inputs": "कम भरोसा: इनपुट जाँचें",
-  "Holdout notes": "टेस्ट नतीजे",
   "Online purchase link: {f}": "ऑनलाइन ख़रीदें: {f}",
+  // dose calculator (Module 4)
+  "Dose calculator": "मात्रा कैलकुलेटर",
+  "Field size": "खेत का नाप",
+  "acre": "एकड़",
+  "bigha": "बीघा",
+  "Enter your field size to see how much to buy, when to apply it and the rough cost.":
+    "खेत का नाप डालें: कितना ख़रीदना है, कब डालना है और लगभग कितने का पड़ेगा, यह दिखेगा.",
+  "Pick the crop type first.": "पहले फसल चुनें.",
+  "{f}: {k} kg per acre": "{f}: {k} किलो प्रति एकड़",
+  "For your {a} {u}: {kg} kg": "आपके {a} {u} के लिए: {kg} किलो",
+  "About {b} bag(s) of {bk} kg": "लगभग {b} बोरी ({bk} किलो वाली)",
+  " + {x} kg": " + {x} किलो",
+  "Less than one {bk} kg bag": "{bk} किलो की एक बोरी से कम",
+  "When to apply": "कब डालें",
+  "This dose meets the crop's phosphorus (P) need, but gives only {p}% of its nitrogen (N) need. Ask your KVK whether to add Urea as top dressing.":
+    "यह मात्रा फसल की फ़ॉस्फ़ोरस (P) की ज़रूरत पूरी करती है, पर नाइट्रोजन (N) की ज़रूरत का सिर्फ़ {p}% देती है. ऊपर से यूरिया डालना है या नहीं, KVK से पूछें.",
+  "Approximate cost: {c}": "अनुमानित लागत: {c}",
+  "Reference price {p} per {bk} kg bag.": "Reference दाम {p} प्रति {bk} किलो बोरी.",
+  "Based on: {crop} needs {n}-{p}-{k} kg/ha of N-P₂O₅-K₂O; {f} ({g}) is dosed to meet the {by} need.":
+    "आधार: {crop} को {n}-{p}-{k} किलो/हेक्टेयर N-P₂O₅-K₂O चाहिए; {f} ({g}) की मात्रा {by} की ज़रूरत से तय की गई है.",
 
   // field labels
   "N": "नाइट्रोजन (N)",
@@ -182,10 +224,16 @@ const HI = {
   "Best: {crop}": "सबसे अच्छा: {crop}",
   "Can also be grown: {list}": "ये भी उगा सकते हैं: {list}",
 
+  // Module 4: Gemini judges the fertilizer
+  "Gemini agrees: this fertilizer fits": "Gemini सहमत है: यह खाद सही है",
+  "Gemini disagrees: this fertilizer does not fit": "Gemini असहमत है: यह खाद सही नहीं है",
+  "Best fertilizer: {f}": "सबसे सही खाद: {f}",
+  "Can also be used: {list}": "ये खाद भी चल सकती हैं: {list}",
+
   // Module 3: top 3 millets
   "Top 3 millets for these conditions": "इन हालात के लिए सबसे सही 3 मिलेट",
   "probability": "संभावना",
-  "The right millet is among these 3 in {p} of unseen test rows (top-3 accuracy).": "नए (अनदेखे) टेस्ट डेटा में {p} बार सही मिलेट इन 3 में होता है (top-3 accuracy).",
+  "At {a} of {b} real places kept out of training, the first millet is grown in that district.": "ट्रेनिंग से बाहर रखी {b} असली जगहों में से {a} पर पहला मिलेट उस ज़िले में सच में उगता है.",
 
   // Module 3: field context (district, season, soil type)
   "Field context (optional)": "खेत की जानकारी (ज़रूरी नहीं)",

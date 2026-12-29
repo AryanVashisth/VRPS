@@ -41,6 +41,9 @@ class ModelStore(private val context: Context) {
 
     fun schema(key: String) = json("models/$key/schema.json")
 
+    /** Module 4 dose rules (dose_table.json from the module's artifacts folder). */
+    fun doseTable() = json("models/m4/dose_table.json")
+
     fun labels(key: String): List<String> {
         val o = json("models/$key/labels.json")
         return List(o.length()) { o.getString(it.toString()) }
@@ -82,6 +85,7 @@ class Vrps(context: Context) {
     val soilMoisture by lazy { SoilMoistureModel(store) }
     val cropRecommendation by lazy { CropRecommendationModel(store) }
     val fertilizer by lazy { FertilizerModel(store) }
+    val dose by lazy { DoseCalculator(store.doseTable()) }
     val cropYield by lazy { CropYieldModel(store) }
     val disease by lazy { DiseaseModel(store) }
 }

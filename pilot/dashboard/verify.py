@@ -1,11 +1,13 @@
-"""Second opinion for the crop recommendation (Module 3).
+"""Second opinion for the crop recommendation (Module 3) and the fertilizer (Module 4).
 
-Two checks:
+Crop, two checks:
 1. range_check: are the inputs inside the published requirements (ICAR, TNAU, FAO)
    of the crop the model picked? Offline, free, uses artifacts/schema.json.
 2. ask_gemini: send the inputs, the model's answer and the range check to Google
    Gemini and ask whether it agrees. Needs GEMINI_API_KEY (free key from
    https://aistudio.google.com/apikey). Gemini is a second opinion, not ground truth.
+Fertilizer: ask_gemini_fertilizer sends the crop, its N-P-K need, the soil's levels and the
+model's product to the same Gemini model, with the same key.
 
 Config (dashboard/.env with KEY=value lines; it overrides environment variables):
   GEMINI_API_KEY   required for the AI check
@@ -22,6 +24,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 CROP_SCHEMA = HERE.parent / "module_03_crop_recommendation" / "artifacts" / "schema.json"
+DOSE_TABLE = HERE.parent / "module_04_fertilizer_recommendation" / "artifacts" / "dose_table.json"
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 UNITS = {"N": "kg/ha", "P": "kg/ha", "K": "kg/ha", "pH": "", "Temperature": "°C", "Humidity": "%", "Rainfall": "mm"}
 VERDICTS = {"agree", "uncertain", "disagree"}
@@ -60,10 +63,16 @@ def published_ranges() -> dict[str, dict[str, list[float]]]:
     return schema["train"]["published_ranges"]
 
 
+def _judged(features: dict) -> list[str]:
+    """Inputs that can be compared with the published ranges. A soil reading of N, P, K is not a fertilizer dose."""
+    soil = features.get("npk_unit") not in (None, "", "dose")
+    return [f for f in UNITS if not (soil and f in ("N", "P", "K"))]
+
+
 def range_check(features: dict, crop: str) -> dict:
     """Compare inputs with the published range of `crop` and list every crop whose range fits."""
-    ranges = published_ranges()
-    values = {f: float(features[f]) for f in UNITS}
+    values = {f: float(features[f]) for f in _judged(features)}
+    ranges = {c: {f: v for f, v in r.items() if f in values} for c, r in published_ranges().items()}
     outside = []
     for f, (lo, hi) in ranges.get(crop, {}).items():
         if not lo <= values[f] <= hi:
@@ -78,7 +87,7 @@ def range_check(features: dict, crop: str) -> dict:
         "inside": crop in ranges and not outside,
         "outside": outside,
         "crops_fitting_all": fits,
-        "closest_crops": [{"crop": c, "inputs_in_range": score[c], "of": len(UNITS)} for c in closest],
+        "closest_crops": [{"crop": c, "inputs_in_range": score[c], "of": len(values)} for c in closest],
         "source": "published requirements (ICAR, IIMR, TNAU, Vikaspedia, FAO) stored in schema.json",
     }
 
@@ -105,14 +114,16 @@ def _prompt(features: dict, result: dict, check: dict, context_check: dict | Non
     ranges = published_ranges()
     probs = result.get("probabilities") or {}
     top = [(c, probs.get(c, 0.0)) for c in _top3(result)]
-    inputs = "\n".join(f"- {f}: {features[f]} {UNITS[f]}".rstrip() for f in UNITS)
+    judged = _judged(features)
+    inputs = "\n".join(f"- {f}: {features[f]} {UNITS[f]}".rstrip() for f in judged)
+    npk = "N, P, K are the fertilizer dose planned for the crop. " if "N" in judged else ""
     top_txt = "\n".join(f"- {c}: {p:.0%}" for c, p in top) or f"- {result.get('crop')}"
     outside = "; ".join(f"{o['feature']} {o['value']} (range {o['low']}-{o['high']})" for o in check["outside"]) or "none"
     return f"""A crop recommendation model for Indian farms picked a millet from these field conditions.
 
 Field conditions:
 {inputs}
-(N, P, K are the recommended fertiliser dose in kg/ha. Humidity is average relative humidity in the growing season.)
+({npk}Temperature and humidity are growing-season averages, rainfall is the season's total.)
 
 Model's answer, top 3 with probability:
 {top_txt}
@@ -135,29 +146,92 @@ Reply with JSON only, with these keys:
 - "reason_hi": the same reason in simple Hindi (Devanagari)"""
 
 
+def products() -> dict[str, str]:
+    """The products Module 4 can answer, with their N-P2O5-K2O grade."""
+    table = json.loads(DOSE_TABLE.read_text(encoding="utf-8"))
+    return {name: spec["grade"] for name, spec in table["fertilizers"].items()}
+
+
+def _fertilizer_prompt(features: dict, result: dict) -> str:
+    need = result["need_kg_per_ha"]
+    levels = result.get("soil_levels")
+    soil = ""
+    if levels:
+        soil = ("- Soil test of the field: " + ", ".join(f"{k} {v}" for k, v in levels.items())
+                + " (Soil Health Card limits)\n")
+    names = "\n".join(f"- {name} ({grade})" for name, grade in products().items())
+    probs = result.get("probabilities") or {}
+    return f"""A fertilizer recommendation model for Indian millet farms picked one product to apply at sowing.
+
+Field:
+- Crop: {features.get("Crop Type")}
+- Soil type: {features.get("Soil Type")}
+{soil}- What the crop needs at sowing, in kg/ha: N {need["N"]:g}, P2O5 {need["P2O5"]:g}, K2O {need["K2O"]:g}
+
+Model's answer: {result["fertilizer"]} (probability {probs.get(result["fertilizer"], 0.0):.0%})
+
+The model can only answer one of these products (N-P2O5-K2O grade in brackets):
+{names}
+
+Any nitrogen the product does not cover is given later as Urea top dressing.
+Using your own agronomy knowledge of millets in India, and the data above, judge the model's product.
+Reply with JSON only, with these keys:
+- "verdict": "agree" if the product is a suitable choice at sowing for this need, "disagree" if it is not, "uncertain" if you cannot tell
+- "best_product": the most suitable product from the list above
+- "also_ok": a list of the other products from the list that are also suitable (can be empty)
+- "reason_en": at most 2 short sentences in simple English: why this product fits or not, and which one is best
+- "reason_hi": the same reason in simple Hindi (Devanagari), with everyday farm words such as बुवाई, खाद, मिट्टी"""
+
+
 def ask_gemini(features: dict, result: dict, check: dict, timeout: float = 30,
                context_check: dict | None = None) -> dict:
-    """Ask the configured model; if it is busy, try the lite model once."""
+    """Gemini's opinion on the crop model's 3 millets."""
+    return _ask(_prompt(features, result, check, context_check),
+                lambda answer, model: _clean_answer(answer, model, result), timeout)
+
+
+def ask_gemini_fertilizer(features: dict, result: dict, timeout: float = 30) -> dict:
+    """Gemini's opinion on the fertilizer model's product."""
+    product = {"type": "STRING", "enum": list(products())}
+    text = {"type": "STRING"}
+    fields = {"verdict": {"type": "STRING", "enum": sorted(VERDICTS)}, "best_product": product,
+              "also_ok": {"type": "ARRAY", "items": product}, "reason_en": text, "reason_hi": text}
+    schema = {"type": "OBJECT", "properties": fields, "required": list(fields), "propertyOrdering": list(fields)}
+    return _ask(_fertilizer_prompt(features, result), _clean_fertilizer_answer, timeout, schema)
+
+
+def _ask(prompt: str, clean, timeout: float, schema: dict | None = None) -> dict:
+    """Ask the configured model; if it is busy, try the lite model once. A broken reply is asked again once."""
     models = [gemini_model()]
     if models[0] != FALLBACK_MODEL:
         models.append(FALLBACK_MODEL)
     out: dict = {}
     for model in models:
-        out = _ask_model(model, features, result, check, timeout, context_check)
+        out = _ask_model(model, prompt, clean, timeout, schema)
+        if out.get("broken"):  # rare, and the same question usually works the second time
+            out = _ask_model(model, prompt, clean, timeout, schema)
         if out.get("ok") or not out.get("retry"):
             break
     out.pop("retry", None)
+    out.pop("broken", None)
     return out
 
 
-def _ask_model(model: str, features: dict, result: dict, check: dict, timeout: float,
-               context_check: dict | None = None) -> dict:
+def _failed(error: str, error_hi: str, retry: bool = False) -> dict:
+    return {"ok": False, "error": error, "error_hi": error_hi, "retry": retry}
+
+
+def _ask_model(model: str, prompt: str, clean, timeout: float, schema: dict | None = None) -> dict:
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
-        return {"ok": False, "error": "GEMINI_API_KEY is not set: add it to dashboard/.env and restart the dashboard."}
+        return _failed("GEMINI_API_KEY is not set: add it to dashboard/.env and restart the dashboard.",
+                       "GEMINI_API_KEY सेट नहीं है: इसे dashboard/.env में डालें और डैशबोर्ड दोबारा चालू करें.")
+    slow = _failed(f"Gemini ({model}) did not answer in {timeout:.0f} s.",
+                   f"Gemini ({model}) ने {timeout:.0f} सेकंड में जवाब नहीं दिया. फिर कोशिश करें.", retry=True)
     body = {
-        "contents": [{"role": "user", "parts": [{"text": _prompt(features, result, check, context_check)}]}],
-        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2},
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2,
+                             **({"responseSchema": schema} if schema else {})},
     }
     req = urllib.request.Request(
         GEMINI_URL.format(model=model),
@@ -174,25 +248,32 @@ def _ask_model(model: str, features: dict, result: dict, check: dict, timeout: f
             detail = json.loads(detail)["error"]["message"]
         except (ValueError, KeyError, TypeError):
             pass
+        detail_hi = f"Gemini से जवाब नहीं मिला (HTTP {exc.code}): {detail}"
         if exc.code == 429:
             detail = f"Gemini free-tier limit reached, try again later. ({detail})"
-        return {"ok": False, "error": f"Gemini HTTP {exc.code}: {detail}", "retry": exc.code in RETRY_CODES}
+            detail_hi = "Gemini की मुफ़्त सीमा पूरी हो गई है. थोड़ी देर बाद कोशिश करें."
+        elif exc.code in RETRY_CODES:
+            detail_hi = f"Gemini अभी बहुत व्यस्त है (HTTP {exc.code}). थोड़ी देर बाद कोशिश करें."
+        return _failed(f"Gemini HTTP {exc.code}: {detail}", detail_hi, retry=exc.code in RETRY_CODES)
     except TimeoutError:
-        return {"ok": False, "error": f"Gemini ({model}) did not answer in {timeout:.0f} s.", "retry": True}
+        return slow
     except urllib.error.URLError as exc:
         if isinstance(exc.reason, TimeoutError):
-            return {"ok": False, "error": f"Gemini ({model}) did not answer in {timeout:.0f} s.", "retry": True}
-        return {"ok": False, "error": f"Cannot reach Gemini: {exc.reason}"}
+            return slow
+        return _failed(f"Cannot reach Gemini: {exc.reason}", "Gemini तक नहीं पहुँच पा रहे. इंटरनेट देखें.")
 
     try:
         parts = data["candidates"][0]["content"]["parts"]
         text = "".join(p.get("text", "") for p in parts).strip()
         answer = json.loads(text.removeprefix("```json").removesuffix("```").strip())
+        if not isinstance(answer, dict):
+            raise ValueError("not a JSON object")
     except (KeyError, IndexError, TypeError, ValueError):
         reason = (data.get("promptFeedback") or {}).get("blockReason") or "unexpected response"
-        return {"ok": False, "error": f"Gemini gave no usable answer ({reason})."}
+        return {**_failed(f"Gemini gave no usable answer ({reason}).", "Gemini ने काम का जवाब नहीं दिया. फिर कोशिश करें."),
+                "broken": True}
 
-    return _clean_answer(answer, model, result)
+    return clean(answer, model)
 
 
 def _top3(result: dict) -> list[str]:
@@ -227,6 +308,25 @@ def _clean_answer(answer: dict, model: str, result: dict) -> dict:
         "verdict": verdict if verdict in VERDICTS else "uncertain",
         "best_crop": best,
         "also_ok": also_ok,
+        "reason_en": str(answer.get("reason_en", ""))[:600],
+        "reason_hi": str(answer.get("reason_hi", ""))[:600],
+    }
+
+
+def _clean_fertilizer_answer(answer: dict, model: str) -> dict:
+    """Keep only products Module 4 knows, whether Gemini names them or gives their grade."""
+    known = {alias.lower(): name for name, grade in products().items() for alias in (name, grade)}
+    find = lambda v: known.get(str(v or "").split(" (")[0].strip().lower())  # "DAP (18-46-0)" -> DAP  # noqa: E731
+    verdict = str(answer.get("verdict", "")).lower()
+    best = find(answer.get("best_product"))
+    also = answer.get("also_ok")
+    named = [find(v) for v in also] if isinstance(also, list) else []
+    return {
+        "ok": True,
+        "model": model,
+        "verdict": verdict if verdict in VERDICTS else "uncertain",
+        "best_product": best,
+        "also_ok": [p for p in dict.fromkeys(named) if p and p != best],
         "reason_en": str(answer.get("reason_en", ""))[:600],
         "reason_hi": str(answer.get("reason_hi", ""))[:600],
     }

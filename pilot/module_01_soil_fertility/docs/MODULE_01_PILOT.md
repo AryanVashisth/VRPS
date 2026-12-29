@@ -1,7 +1,7 @@
 # Module 1 pilot: design and deployment notes
 
 Date: 14 November 2026  
-Version: 2.0.0  
+Version: 3.0.0 (25 December 2026: kg/ha only, unit conversion, false zeros removed)  
 Path: `pilot/module_01_soil_fertility/`
 
 ## Goal
@@ -21,12 +21,18 @@ Training stays in scikit-learn. The shipped artifact is ONNX. The Python `src/in
 
 ## Data (India-first)
 
-Combined processed file: `data/processed/soil_fertility_india_v1.csv` (5,892 rows after cleaning).
+Combined processed file: `data/processed/soil_fertility_india_v1.csv` (3,133 rows after cleaning, N, P, K in kg/ha).
 
 1. **India Soil Health Card, Ahmedpur, Latur, Maharashtra** (project-mitti public export)  
    Parsed N, P, K, pH. Fertility labels from SHC L/M/H status on N, P, K.
 2. **Public labeled soil fertility table** (deduplicated; original Module 1 labels 0/1/2).
-3. **India crop-recommendation NPK rows** (600 stratified) with rule labels from N/P/K bands. Weak prior only.
+   Its unit is not stated. Kept as kg/ha because its ranges look like the card data (median N 257, K 475). Confirm with the original source.
+
+Removed in v3.0.0:
+
+- **600 crop-recommendation rows**: a different, undocumented scale (median N 37, K 32), labelled with their own bands.
+- **Rows with N, P or K = 0**: 0 means "not measured". The N = 0 card rows do have organic carbon, so N cannot be zero, and their label came from that false "low".
+- **2 card rows with P above 200 kg/ha** (up to 1074): typing errors.
 
 ### Important honesty note
 
@@ -36,7 +42,7 @@ Most India SHC labels are **derived from nutrient status codes**, not a separate
 
 `N, P, K, ph`
 
-N, P, K come live from the USB NPK sensor (dashboard serial reader). pH is entered by hand. EC, OC, S, Zn, Fe, Cu, Mn and B were removed in v2.0.0.
+N, P, K come live from the USB NPK sensor (dashboard serial reader) in mg/kg and are converted to kg/ha (x 2.24) inside `infer.py`; factors in `schema.json`. pH is entered by hand. EC, OC, S, Zn, Fe, Cu, Mn and B were removed in v2.0.0.
 
 Do not reorder. Android and Python must use `schema.json`.
 
@@ -52,17 +58,18 @@ Pipeline inside ONNX:
 
 Holdout (20%, stratified, seed 42):
 
-- Accuracy 0.981  
-- Macro F1 0.910  
-- Highly Fertile: F1 0.77 on 15 test rows (weakest class)
+- Accuracy 0.955  
+- Macro F1 0.847  
+- Highly Fertile: F1 0.62 on 13 test rows (weakest class)  
+- Lab-labelled rows only: 84.8% of 164
 
-5-fold CV macro F1: 0.868 +/- 0.024  
-ONNX label agreement with sklearn on the holdout: 99.9%
+5-fold CV macro F1: 0.846 +/- 0.027  
+ONNX label agreement with sklearn on the holdout: 100%
 
 ## End-to-end pipeline slot
 
 ```
-USB NPK sensor (N, P, K) + manual pH  -> 4 floats
+USB NPK sensor (N, P, K in mg/kg) + manual pH  -> x 2.24 to kg/ha -> 4 floats
         |
         v
 schema.json feature order
@@ -90,6 +97,6 @@ No HTTP call is required for inference.
 ## Limits / next hardening
 
 - Add more Indian districts (full SHC extracts when open download is available).  
-- Calibrate units from campus sensors against this feature schema.  
+- Compare campus sensor readings with lab tests of the same soil; 2.24 is an average factor.  
 - Keep Highly Fertile monitoring: still the smallest class.  
 - Do not reintroduce server-side inference for the pilot phone path.

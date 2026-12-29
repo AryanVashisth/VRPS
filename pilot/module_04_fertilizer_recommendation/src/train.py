@@ -1,8 +1,14 @@
-"""Train Module 4 fertilizer recommender (millet dataset), tune it, export ONNX, write metrics and plots.
+"""Train Module 4 fertilizer recommender, compare recipes, export ONNX, write metrics and plots.
 
-Dataset: data/raw/millet_fertilizer_dataset_clean.csv (14,000 rows, 8 millet crops, 7 fertilizers,
-2,000 rows each). Tuning (feature set x model x C) is done with 5-fold CV on the 80 % train split only;
-the 20 % holdout is scored once at the end. The shipped model is then refit on all rows.
+Dataset: data/raw/millet_fertilizer_dataset_clean.csv (14,000 rows, 8 millet crops, 7 fertilizers). The label
+depends only on N, P, K: it is the product whose N-P2O5-K2O grade is closest in proportion to the crop's need
+(20-20 and 28-28 have the same proportion; 28-28 is for the larger need). The other five inputs do not change it.
+
+v3.0: v2.0 learned amounts, not proportions, so a need larger than the training maximum (N 53, P 24, K 24) could
+get another product than the same need at half the size. ShrinkToRange now scales N, P, K down together first.
+Rows that repeat the same N-P-K are dropped before training and scoring: only 3,583 of the 14,000 points differ,
+so v2.0's cross-validation had the same point on both sides of the split.
+data/raw/fertilizer_prediction.csv (the public table) is never trained on; it is an outside check.
 """
 
 from __future__ import annotations
@@ -10,6 +16,7 @@ from __future__ import annotations
 import hashlib
 import json
 from datetime import datetime, timezone
+from itertools import product
 from pathlib import Path
 
 import matplotlib
@@ -20,12 +27,16 @@ import numpy as np
 import onnxruntime as ort
 import pandas as pd
 import sklearn
-from skl2onnx import convert_sklearn
+from skl2onnx import convert_sklearn, update_registered_converter
+from skl2onnx.algebra.onnx_ops import OnnxDiv, OnnxMax, OnnxReduceMax
 from skl2onnx.common.data_types import FloatTensorType, StringTensorType
+from skl2onnx.proto import onnx_proto
+from sklearn.base import BaseEstimator, TransformerMixin
+from sklearn.calibration import CalibratedClassifierCV
 from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
-from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     accuracy_score,
     classification_report,
@@ -34,88 +45,156 @@ from sklearn.metrics import (
     precision_score,
     recall_score,
 )
-from sklearn.model_selection import StratifiedKFold, cross_val_predict, cross_validate, train_test_split
+from sklearn.model_selection import StratifiedKFold, cross_val_predict, train_test_split
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data/raw/millet_fertilizer_dataset_clean.csv"
+PUBLIC = ROOT / "data/raw/fertilizer_prediction.csv"
 ART, RES = ROOT / "artifacts", ROOT / "results"
 MODULE = "module_04_fertilizer_recommendation"
 MODEL_FILE = "model.onnx"
+VERSION = "3.0.0"
 SEED = 42
 
 NUMERIC = ["Temperature", "Humidity", "Moisture", "Nitrogen", "Potassium", "Phosphorous"]
 CATEGORICAL = ["Soil_Type", "Crop_Type"]  # shown as "Soil Type" / "Crop Type" in schema
 TARGET = "Fertilizer Name"
-ONNX_NAME = {c: c for c in NUMERIC + CATEGORICAL}
 DISPLAY = {c: c.replace("_", " ") for c in NUMERIC + CATEGORICAL}
 NPK = ["Nitrogen", "Potassium", "Phosphorous"]
-
-# Result of the tuning grid below (see results/metrics.json -> "tuning"). The label in this dataset is
-# set by the N-P-K values; adding weather/soil/crop only added noise (4 vs 1 out-of-fold errors).
-# The ONNX model still takes all 8 inputs so the app and dashboard stay unchanged.
-BEST = {"features": "npk", "model": "logreg", "C": 10.0}
-FEATURE_SETS = {"npk": (NPK, []), "all": (NUMERIC, CATEGORICAL)}
+NUTRIENTS = {"Nitrogen": "N", "Potassium": "K2O", "Phosphorous": "P2O5"}
 
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def load_clean() -> tuple[pd.DataFrame, dict]:
-    df = pd.read_csv(RAW)
+def dose_table() -> dict:
+    return json.loads((ART / "dose_table.json").read_text(encoding="utf-8"))
+
+
+# ---------------------------------------------------------------- data
+def _read(path: Path) -> pd.DataFrame:
+    df = pd.read_csv(path)
     df.columns = [c.strip() for c in df.columns]
     df = df.rename(columns={"Temparature": "Temperature", "Soil Type": "Soil_Type", "Crop Type": "Crop_Type"})
     for c in CATEGORICAL + [TARGET]:
         df[c] = df[c].astype(str).str.strip()
-    df[TARGET] = df[TARGET].replace({"10/26/2026": "10-26-26"})
+    df[TARGET] = df[TARGET].replace({"10/26/2026": "10-26-26"})  # Excel turned the grade into a date
+    return df
+
+
+def load_clean() -> tuple[pd.DataFrame, dict]:
+    df = _read(RAW)
     rows_in = len(df)
     df = df.drop_duplicates().reset_index(drop=True)
     return df, {"rows_in_file": rows_in, "rows_after_dedupe": len(df)}
 
 
-def make_pipeline(features: str | None = None, model: str | None = None, C: float | None = None) -> Pipeline:
-    features = features or BEST["features"]
-    model = model or BEST["model"]
-    C = BEST["C"] if C is None else C
-    num, cat = FEATURE_SETS[features]
-    steps = [("num", Pipeline([("imp", SimpleImputer(strategy="median")), ("sc", StandardScaler())]), num)]
-    if cat:
-        steps.append(("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False), cat))
-    prep = ColumnTransformer(steps, remainder="drop")
-    if model == "logreg":
-        est = LogisticRegression(C=C, max_iter=5000)
-    elif model == "rf":
-        est = RandomForestClassifier(n_estimators=300, random_state=SEED, n_jobs=-1)
-    else:
-        est = HistGradientBoostingClassifier(random_state=SEED)
-    return Pipeline([("prep", prep), ("model", est)])
+def distinct_needs(df: pd.DataFrame) -> pd.DataFrame:
+    """One row per N-P-K point: the other inputs do not change the label."""
+    return df.drop_duplicates([*NPK, TARGET]).reset_index(drop=True)
 
 
-def tune(X: pd.DataFrame, y: pd.Series, cv) -> tuple[dict, list]:
-    """Grid over feature set, model and C. Scored by mean macro F1 on the train split only."""
-    grid = [{"features": f, "model": "logreg", "C": c} for f in FEATURE_SETS for c in [1.0, 10.0, 30.0, 100.0, 1000.0]]
-    grid += [{"features": f, "model": m, "C": 0.0} for f in FEATURE_SETS for m in ["rf", "hgb"]]
-    rows = []
-    for g in grid:
-        s = cross_validate(make_pipeline(**g), X, y, cv=cv, scoring="f1_macro")["test_score"]
-        rows.append({**g, "cv5_macro_f1_mean": round(float(s.mean()), 5), "cv5_macro_f1_std": round(float(s.std()), 5)})
-        print(rows[-1], flush=True)
-    # Highest mean wins; ties go to the simpler model (fewer features, then smaller C).
-    best = max(rows, key=lambda r: (r["cv5_macro_f1_mean"], r["features"] == "npk", r["model"] == "logreg", -r["C"]))
-    return {k: best[k] for k in ("features", "model", "C")}, rows
+def load_public() -> pd.DataFrame:
+    return _read(PUBLIC).drop_duplicates().reset_index(drop=True)
 
 
-def algo_name() -> str:
-    feats = "+".join(FEATURE_SETS[BEST["features"]][0] + FEATURE_SETS[BEST["features"]][1])
-    if BEST["model"] == "logreg":
-        return f"LogisticRegression(C={BEST['C']:g}) on {feats}"
-    return {"rf": "RandomForestClassifier(300)", "hgb": "HistGradientBoostingClassifier"}[BEST["model"]] + f" on {feats}"
+# ---------------------------------------------------------------- model
+class ShrinkToRange(TransformerMixin, BaseEstimator):
+    """Scale N, K, P down together when any is above its training maximum. Proportions decide the product."""
+
+    def fit(self, X, y=None):
+        X = np.asarray(X, dtype=float)
+        self.largest_, self.n_features_in_ = X.max(axis=0), X.shape[1]
+        return self
+
+    def transform(self, X):
+        X = np.asarray(X, dtype=float)
+        return X / np.maximum(1.0, (X / self.largest_).max(axis=1, keepdims=True))
+
+
+def _shrink_shape(operator) -> None:
+    operator.outputs[0].type = FloatTensorType([None, operator.raw_operator.n_features_in_])
+
+
+def _shrink_convert(scope, operator, container) -> None:
+    opv, x = container.target_opset, operator.inputs[0]
+    share = OnnxDiv(x, operator.raw_operator.largest_.astype(np.float32), op_version=opv)
+    over = OnnxMax(OnnxReduceMax(share, axes=[1], keepdims=1, op_version=opv), np.array([1.0], dtype=np.float32), op_version=opv)
+    OnnxDiv(x, over, op_version=opv, output_names=operator.outputs[:1]).add_to(scope, container)
+
+
+update_registered_converter(ShrinkToRange, "VrpsShrinkToRange", _shrink_shape, _shrink_convert)
+
+
+def _recipe(estimator, shrink: bool = True) -> Pipeline:
+    steps = [("imputer", SimpleImputer(strategy="median")), ("shrink", ShrinkToRange()), ("scaler", StandardScaler())]
+    if not shrink:
+        del steps[1]
+    return Pipeline([("prep", ColumnTransformer([("npk", Pipeline(steps), NPK)], remainder="drop")), ("model", estimator)])
+
+
+RECIPES = {
+    "logreg_C10_v2.0": lambda: _recipe(LogisticRegression(C=10, max_iter=5000), shrink=False),
+    "logreg_C10": lambda: _recipe(LogisticRegression(C=10, max_iter=5000)),
+    "forest_300": lambda: _recipe(RandomForestClassifier(300, min_samples_leaf=2, random_state=SEED, n_jobs=-1)),
+    "svc_C10_g0.2": lambda: _recipe(CalibratedClassifierCV(SVC(C=10, gamma=0.2), ensemble=False, cv=5)),
+}
+SHIPPED = "svc_C10_g0.2"  # the only recipe that also follows the rule on every need a soil test can give
+
+
+def make_pipeline() -> Pipeline:
+    """The shipped recipe."""
+    return RECIPES[SHIPPED]()
+
+
+# ---------------------------------------------------------------- checks
+def _frame(needs: list[dict]) -> pd.DataFrame:
+    """Rows for the pipeline from needs {N, P2O5, K2O}; the unused inputs stay empty."""
+    rows = [{npk: need[nutrient] for npk, nutrient in NUTRIENTS.items()} for need in needs]
+    return pd.DataFrame(rows, columns=NUMERIC + CATEGORICAL)
+
+
+def closest_products(need: dict, grades: dict) -> set[str]:
+    """Products whose grade is closest in proportion to the need (the rule behind the dataset's labels)."""
+    want = np.array([need["N"], need["P2O5"], need["K2O"]], float)
+    match = {g: want @ np.array([f["N"], f["P2O5"], f["K2O"]]) / np.linalg.norm([f["N"], f["P2O5"], f["K2O"]])
+             for g, f in grades.items()}
+    return {g for g, m in match.items() if m >= max(match.values()) - 1e-9}
+
+
+def soil_test_needs(table: dict) -> list[dict]:
+    """Every need a soil test can give: 8 crops x low, medium or high N, P and K."""
+    factor, share = table["soil_test"]["dose_factor"].values(), table["soil_test"]["n_share_at_sowing"]
+    return [{"N": dose["N"] * n * share, "P2O5": dose["P2O5"] * p, "K2O": dose["K2O"] * k}
+            for dose in table["crop_need_kg_per_ha"].values() for n, p, k in product(factor, repeat=3)]
+
+
+def check(name: str, points: pd.DataFrame, public: pd.DataFrame, table: dict) -> dict:
+    oof = cross_val_predict(RECIPES[name](), points, points[TARGET], cv=StratifiedKFold(5, shuffle=True, random_state=SEED))
+    fitted = RECIPES[name]().fit(points, points[TARGET])
+    needs = soil_test_needs(table)
+    right = [p in closest_products(n, table["fertilizers"]) for p, n in zip(fitted.predict(_frame(needs)), needs)]
+    return {"cv5_accuracy": round(float(accuracy_score(points[TARGET], oof)), 4),
+            "cv5_macro_f1": round(float(f1_score(points[TARGET], oof, average="macro")), 4),
+            "public_table_right": int((fitted.predict(public) == public[TARGET]).sum()), "public_table_rows": int(len(public)),
+            "soil_test_needs_right": int(sum(right)), "soil_test_needs": len(needs)}
+
+
+def scores(y, p) -> dict:
+    return {
+        "accuracy": round(float(accuracy_score(y, p)), 4),
+        "macro_precision": round(float(precision_score(y, p, average="macro", zero_division=0)), 4),
+        "macro_recall": round(float(recall_score(y, p, average="macro", zero_division=0)), 4),
+        "macro_f1": round(float(f1_score(y, p, average="macro", zero_division=0)), 4),
+    }
 
 
 def save_confusion(y_true, y_pred, names, path: Path, title: str) -> None:
-    m = confusion_matrix(y_true, y_pred, labels=range(len(names)))
+    m = confusion_matrix(y_true, y_pred, labels=names)
     fig, ax = plt.subplots(figsize=(7, 6))
     im = ax.imshow(m, cmap="Blues")
     ax.set_xticks(range(len(names)), names, rotation=30, ha="right")
@@ -132,93 +211,54 @@ def save_confusion(y_true, y_pred, names, path: Path, title: str) -> None:
     plt.close(fig)
 
 
-def scores(y, p) -> dict:
-    return {
-        "accuracy": round(float(accuracy_score(y, p)), 4),
-        "macro_precision": round(float(precision_score(y, p, average="macro", zero_division=0)), 4),
-        "macro_recall": round(float(recall_score(y, p, average="macro", zero_division=0)), 4),
-        "macro_f1": round(float(f1_score(y, p, average="macro", zero_division=0)), 4),
-    }
+def to_onnx_frame(X: pd.DataFrame) -> dict:
+    return {c: X[c].to_numpy(dtype=np.float32 if c in NUMERIC else object).reshape(-1, 1) for c in NUMERIC + CATEGORICAL}
 
 
-def to_onnx_frame(X: pd.DataFrame, session: ort.InferenceSession) -> dict:
-    feed = {}
-    for inp in session.get_inputs():
-        col = next(c for c, n in ONNX_NAME.items() if n == inp.name)
-        if col in NUMERIC:
-            feed[inp.name] = X[col].to_numpy(dtype=np.float32).reshape(-1, 1)
-        else:
-            feed[inp.name] = X[col].to_numpy(dtype=object).reshape(-1, 1)
-    return feed
-
-
+# ---------------------------------------------------------------- run
 def main() -> None:
     ART.mkdir(exist_ok=True)
     RES.mkdir(exist_ok=True)
     df, notes = load_clean()
-    names = sorted(df[TARGET].unique())
+    points, public, table = distinct_needs(df), load_public(), dose_table()
+    names = sorted(points[TARGET].unique())
+    notes["distinct_npk_points"] = len(points)
+
+    compared = {}
+    for name in RECIPES:
+        compared[name] = check(name, points, public, table)
+        print(name, compared[name], flush=True)
+
+    # Holdout: 20% of the distinct points
+    tr, te = train_test_split(points, test_size=0.2, stratify=points[TARGET], random_state=SEED)
+    hold_pred = make_pipeline().fit(tr, tr[TARGET]).predict(te)
+    holdout = {"n_train": len(tr), "n_test": len(te), **scores(te[TARGET], hold_pred)}
+    save_confusion(te[TARGET], hold_pred, names, RES / "confusion_matrix_holdout.png", f"Holdout ({len(te)} unseen N-P-K points)")
+    oof = cross_val_predict(make_pipeline(), points, points[TARGET], cv=StratifiedKFold(5, shuffle=True, random_state=SEED))
+    save_confusion(points[TARGET], oof, names, RES / "confusion_matrix_cv.png", "Out-of-fold (5-fold), distinct N-P-K points")
+    report = classification_report(points[TARGET], oof, labels=names, zero_division=0, digits=3)
+
+    # Shipped model: all distinct points, class ids as labels
     label_id = {n: i for i, n in enumerate(names)}
-    X = df[NUMERIC + CATEGORICAL]
-    y = df[TARGET].map(label_id).astype(int)
-
-    cv = StratifiedKFold(5, shuffle=True, random_state=SEED)
-    X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, stratify=y, random_state=SEED)
-    chosen, tuning_rows = tune(X_tr, y_tr, cv)
-    if chosen != BEST:
-        print(f"NOTE: tuning picked {chosen}, BEST constant says {BEST}; using tuned choice.")
-        BEST.update(chosen)
-
-    # 5-fold CV on all rows with the chosen recipe.
-    cvs = cross_validate(
-        make_pipeline(), X, y, cv=cv,
-        scoring={"accuracy": "accuracy", "macro_f1": "f1_macro"},
-    )
-    oof = cross_val_predict(make_pipeline(), X, y, cv=cv)
-    cv_metrics = {
-        "accuracy_mean": round(float(cvs["test_accuracy"].mean()), 4),
-        "accuracy_std": round(float(cvs["test_accuracy"].std()), 4),
-        "macro_f1_mean": round(float(cvs["test_macro_f1"].mean()), 4),
-        "macro_f1_std": round(float(cvs["test_macro_f1"].std()), 4),
-        "oof": scores(y, oof),
-    }
-    save_confusion(y, oof, names, RES / "confusion_matrix_cv.png", "Out-of-fold (5-fold) fertilizer model")
-
-    # Holdout: 20 % (2,800 rows) never seen during tuning.
-    hold = make_pipeline().fit(X_tr, y_tr)
-    hold_pred = hold.predict(X_te)
-    hold_metrics = {"n_train": len(X_tr), "n_test": len(X_te), **scores(y_te, hold_pred)}
-    save_confusion(y_te, hold_pred, names, RES / "confusion_matrix_holdout.png",
-                   f"Holdout (n={len(X_te)}) fertilizer model")
-    report = classification_report(y, oof, labels=range(len(names)), target_names=names,
-                                   zero_division=0, digits=3)
-
-    # Ship model: fit on all cleaned rows.
-    final = make_pipeline().fit(X, y)
-    initial = [
-        (ONNX_NAME[c], FloatTensorType([None, 1])) for c in NUMERIC
-    ] + [
-        (ONNX_NAME[c], StringTensorType([None, 1])) for c in CATEGORICAL
-    ]
-    onx = convert_sklearn(
-        final, initial_types=initial, target_opset={"": 15, "ai.onnx.ml": 3},
-        options={id(final.named_steps["model"]): {"zipmap": False}},
-    )
+    final = make_pipeline().fit(points, points[TARGET].map(label_id).astype(int))
+    initial = [(c, FloatTensorType([None, 1])) for c in NUMERIC] + [(c, StringTensorType([None, 1])) for c in CATEGORICAL]
+    onx = convert_sklearn(final, initial_types=initial, target_opset={"": 15, "ai.onnx.ml": 3},
+                          options={id(final.named_steps["model"]): {"zipmap": False}})
     onnx_path = ART / MODEL_FILE
     onnx_path.write_bytes(onx.SerializeToString())
 
     sess = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
-    out = sess.run(None, to_onnx_frame(X, sess))
-    ort_pred = np.asarray(out[0]).reshape(-1).astype(int)
-    ort_proba = np.asarray(out[1])
-    assert [i.name for i in sess.get_inputs()] == [ONNX_NAME[c] for c in NUMERIC + CATEGORICAL], \
-        "ONNX must keep all 8 inputs for the app"
-    sk_pred = final.predict(X)
-    agreement = float(np.mean(ort_pred == sk_pred))
-    max_proba_diff = float(np.abs(ort_proba - final.predict_proba(X)).max())
+    assert [i.name for i in sess.get_inputs()] == NUMERIC + CATEGORICAL, "ONNX must keep all 8 inputs for the app"
+    large = df.head(2000).assign(**{c: df[c].head(2000) * 3 for c in NPK})  # needs above the training range as well
+    every = pd.concat([df, large], ignore_index=True)
+    ort_label, ort_proba = sess.run(None, to_onnx_frame(every))
+    agreement = float(np.mean(ort_label.reshape(-1) == final.predict(every)))
+    max_diff = float(np.abs(ort_proba - final.predict_proba(every)).max())
 
+    shipped = compared[SHIPPED]
     schema = {
         "module": MODULE,
-        "version": "2.0.0",
+        "version": VERSION,
         "task": "multiclass_classification",
         "framework": "onnxruntime",
         "android": {
@@ -227,59 +267,71 @@ def main() -> None:
             "model_file": MODEL_FILE,
         },
         "inputs": (
-            [{"name": DISPLAY[c], "onnx_input": ONNX_NAME[c], "dtype": "float32", "shape": [1, 1], "unit": None}
-             for c in NUMERIC]
-            + [{"name": DISPLAY[c], "onnx_input": ONNX_NAME[c], "dtype": "string", "shape": [1, 1],
+            [{"name": DISPLAY[c], "onnx_input": c, "dtype": "float32", "shape": [1, 1],
+              "unit": f"{NUTRIENTS[c]} the crop needs, kg/ha" if c in NPK else None} for c in NUMERIC]
+            + [{"name": DISPLAY[c], "onnx_input": c, "dtype": "string", "shape": [1, 1],
                 "allowed": sorted(df[c].unique().tolist())} for c in CATEGORICAL]
         ),
+        "npk_units": {
+            "model": "need",
+            "to_model": {"need": 1.0, **table["soil_test"]["to_kg_per_ha"]},
+            "note": ("The model takes the crop's need. Soil Health Card (kg/ha) and sensor (mg/kg) readings are turned "
+                     "into a need by src/need.py first, with the rules in dose_table.json -> soil_test."),
+        },
         "outputs": ["label (int64[1])", "probabilities (float32[1,7], index = label id)"],
         "preprocessing": {
             "bundled_in_onnx": True,
-            "numeric": "median imputer + StandardScaler",
-            "categorical": "OneHotEncoder(handle_unknown=ignore)" if FEATURE_SETS[BEST["features"]][1] else "not used by the model",
-            "features_used": FEATURE_SETS[BEST["features"]][0] + FEATURE_SETS[BEST["features"]][1],
+            "numeric": "median imputer + shrink N, P, K together into the training range + StandardScaler",
+            "categorical": "not used by the model",
+            "features_used": NPK,
             "note": "All 8 inputs are required by the ONNX graph; features not in features_used are ignored.",
         },
         "labels": [{"id": i, "name": n} for i, n in enumerate(names)],
         "train": {
             "seed": SEED,
-            "algorithm": algo_name(),
+            "algorithm": "SVC (RBF, C=10, gamma=0.2) with calibrated probabilities, on N, P, K",
+            "variant": SHIPPED,
+            "selection": "all recipes read the dataset equally well; this one also gives the closest product for every need a soil test can give",
             "dataset": RAW.name,
             "n_rows": int(len(df)),
-            "class_counts": {n: int((df[TARGET] == n).sum()) for n in names},
-            "cleaning": ["exact duplicates dropped", "whitespace stripped"],
+            "n_distinct_npk": int(len(points)),
+            "class_counts": {n: int((points[TARGET] == n).sum()) for n in names},
+            "cleaning": ["exact duplicates dropped", "whitespace stripped", "one row per N-P-K point"],
             "numeric_ranges": {c: [float(df[c].min()), float(df[c].max())] for c in NUMERIC},
+            "recipes": compared,
         },
         "metrics": {
-            "cv5_accuracy_mean": cv_metrics["accuracy_mean"],
-            "cv5_macro_f1_mean": cv_metrics["macro_f1_mean"],
-            "cv5_macro_f1_std": cv_metrics["macro_f1_std"],
-            "holdout_accuracy": hold_metrics["accuracy"],
-            "holdout_macro_f1": hold_metrics["macro_f1"],
+            "cv5_accuracy_mean": shipped["cv5_accuracy"],
+            "cv5_macro_f1_mean": shipped["cv5_macro_f1"],
+            "holdout_accuracy": holdout["accuracy"],
+            "holdout_macro_f1": holdout["macro_f1"],
+            "public_table_accuracy": round(shipped["public_table_right"] / shipped["public_table_rows"], 4),
+            "public_table_rows": shipped["public_table_rows"],
+            "soil_test_needs_accuracy": round(shipped["soil_test_needs_right"] / shipped["soil_test_needs"], 4),
             "onnx_sklearn_agreement": round(agreement, 6),
         },
         "created_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
-    (ART / "schema.json").write_text(json.dumps(schema, indent=2))
-    (ART / "labels.json").write_text(json.dumps({str(i): n for i, n in enumerate(names)}, indent=2))
+    (ART / "schema.json").write_text(json.dumps(schema, indent=2), encoding="utf-8")
+    (ART / "labels.json").write_text(json.dumps({str(i): n for i, n in enumerate(names)}, indent=2), encoding="utf-8")
     (ART / "manifest.json").write_text(json.dumps({
         MODEL_FILE: sha256(onnx_path),
         "schema.json": sha256(ART / "schema.json"),
         "labels.json": sha256(ART / "labels.json"),
+        "dose_table.json": sha256(ART / "dose_table.json"),
         "dataset": f"data/raw/{RAW.name}",
         "dataset_rows_after_dedupe": int(len(df)),
+        "distinct_npk_points": int(len(points)),
         "sklearn": sklearn.__version__,
-    }, indent=2))
+        "version": VERSION,
+    }, indent=2), encoding="utf-8")
     (RES / "metrics.json").write_text(json.dumps({
-        "cleaning": notes,
-        "tuning": {"split": "5-fold CV on 80 % train split", "chosen": BEST, "grid": tuning_rows},
-        "cv5": cv_metrics,
-        "holdout": hold_metrics,
-        "onnx_check_all_rows": {"label_agreement": round(agreement, 6), "max_abs_proba_diff": max_proba_diff},
+        "version": VERSION, "cleaning": notes, "recipes": compared, "shipped": SHIPPED, "holdout": holdout,
+        "onnx_check": {"rows": int(len(every)), "label_agreement": round(agreement, 6), "max_abs_proba_diff": max_diff},
         "classification_report_oof": report,
-    }, indent=2))
-    print(json.dumps({"cv5": cv_metrics, "holdout": hold_metrics,
-                      "onnx_agreement": agreement, "max_proba_diff": max_proba_diff}, indent=2))
+    }, indent=2), encoding="utf-8")
+    print(json.dumps({"holdout": holdout, "onnx_agreement": agreement, "max_proba_diff": max_diff,
+                      "onnx_KB": onnx_path.stat().st_size // 1024}))
 
 
 if __name__ == "__main__":

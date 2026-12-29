@@ -31,8 +31,12 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.text.NumberFormat
+import java.util.Locale
 import org.vrps.app.R
 import org.vrps.app.ml.ClassResult
+import org.vrps.app.ml.DoseCalculator
+import org.vrps.app.ml.DoseResult
 import org.vrps.app.ml.InputError
 import org.vrps.app.ml.MoistureResult
 import org.vrps.app.ml.Vrps
@@ -107,7 +111,6 @@ fun cropText(label: String): String {
         "little_millet" -> R.string.crop_little
         "pearl_millet" -> R.string.crop_pearl
         "proso_millet" -> R.string.crop_proso
-        "sorghum" -> R.string.crop_sorghum
         else -> null
     }
     return if (res != null) stringResource(res) else titleCase(label.replace('_', ' '))
@@ -141,17 +144,21 @@ fun HomeScreen(onOpen: (Screen) -> Unit, onSelfTest: () -> Unit) {
 @Composable
 fun SoilFertilityScreen(vrps: Vrps, onBack: () -> Unit) {
     val n = rememberField(); val p = rememberField(); val k = rememberField(); val ph = rememberField()
+    val unit = rememberField("kg/ha")
+    val cardUnit = stringResource(R.string.npk_unit_card)
+    val sensorUnit = stringResource(R.string.npk_unit_sensor)
     var showErr by remember { mutableStateOf(false) }
     var result by remember { mutableStateOf<ClassResult?>(null) }
     val runner = rememberRunner()
     ModuleScaffold(stringResource(R.string.m1_title), onBack) {
         Hint(R.string.m1_hint)
+        Dropdown(R.string.npk_unit, vrps.soilFertility.units, unit) { if (it == "mg/kg") sensorUnit else cardUnit }
         NumberRow(R.string.f_n, n, R.string.f_p, p, showErr)
         NumberRow(R.string.f_k, k, R.string.f_ph, ph, showErr)
         ActionButtons(runner.busy, onRun = {
             showErr = true
             val v = listOf(n, p, k, ph).map { it.number() }
-            if (v.all { it != null }) runner.run({ vrps.soilFertility.predict(v[0]!!, v[1]!!, v[2]!!, v[3]!!) }) { result = it }
+            if (v.all { it != null }) runner.run({ vrps.soilFertility.predict(v[0]!!, v[1]!!, v[2]!!, v[3]!!, unit.value) }) { result = it }
         }, onClear = { listOf(n, p, k, ph).forEach { it.value = "" }; result = null; showErr = false })
         ErrorText(runner.error)
         result?.let { r ->
@@ -242,6 +249,12 @@ fun FertilizerScreen(vrps: Vrps, onBack: () -> Unit) {
     val t = rememberField(); val hum = rememberField(); val moist = rememberField()
     val nit = rememberField(); val pot = rememberField(); val pho = rememberField()
     val soil = rememberField(); val crop = rememberField()
+    val unit = rememberField("kg/ha")
+    val unitNames = mapOf(
+        "need" to stringResource(R.string.npk_unit_need),
+        "kg/ha" to stringResource(R.string.npk_unit_card),
+        "mg/kg" to stringResource(R.string.npk_unit_sensor),
+    )
     val nums = listOf(t, hum, moist, nit, pot, pho)
     var showErr by remember { mutableStateOf(false) }
     var result by remember { mutableStateOf<ClassResult?>(null) }
@@ -251,6 +264,7 @@ fun FertilizerScreen(vrps: Vrps, onBack: () -> Unit) {
         Dropdown(R.string.f_soil_type, model.soilTypes, soil)
         NumberRow(R.string.f_temp, t, R.string.f_humidity, hum, showErr)
         NumberField(R.string.f_moisture, moist, showErr)
+        Dropdown(R.string.npk_unit, model.units, unit) { unitNames.getValue(it) }
         NumberRow(R.string.f_nitrogen, nit, R.string.f_phosphorous, pho, showErr)
         NumberField(R.string.f_potassium, pot, showErr)
         ActionButtons(runner.busy, onRun = {
@@ -259,7 +273,7 @@ fun FertilizerScreen(vrps: Vrps, onBack: () -> Unit) {
             if (v.all { it != null } && soil.value.isNotEmpty() && crop.value.isNotEmpty()) {
                 val names = listOf("Temperature", "Humidity", "Moisture", "Nitrogen", "Potassium", "Phosphorous")
                 val m = names.zip(v.map { it!! }).toMap()
-                runner.run({ model.predict(m, soil.value, crop.value) }) { result = it }
+                runner.run({ model.predict(m, soil.value, crop.value, unit.value) }) { result = it }
             }
         }, onClear = { (nums + soil + crop).forEach { it.value = "" }; result = null; showErr = false })
         ErrorText(runner.error)
@@ -268,10 +282,84 @@ fun FertilizerScreen(vrps: Vrps, onBack: () -> Unit) {
                 RankedResult(r.ranked)
                 OutOfRangeNote(r.outOfRange)
             }
-            InfoCard(R.string.advice, stringResource(R.string.m4_adv))
+            DoseCard(vrps.dose, r.best.label, crop.value)
         }
         AccuracyNote(R.string.m4_acc)
     }
+}
+
+/** Module 4: field size in; kg to buy, when to apply it and rough cost out (rules in dose_table.json). */
+@Composable
+fun DoseCard(calc: DoseCalculator, fertilizer: String, crop: String) {
+    val area = rememberField()
+    val unit = rememberField("acre")
+    val acreLabel = stringResource(R.string.unit_acre)
+    val bighaLabel = stringResource(R.string.unit_bigha)
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.dose_title), style = MaterialTheme.typography.labelLarge)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                NumberField(R.string.dose_field_size, area, showError = false, modifier = Modifier.weight(1f))
+                Box(Modifier.weight(1f)) {
+                    Dropdown(R.string.dose_unit, calc.units, unit) { if (it == "bigha") bighaLabel else acreLabel }
+                }
+            }
+            val a = area.number()
+            if (a == null || a <= 0 || crop.isEmpty()) {
+                Text(stringResource(R.string.dose_hint), style = MaterialTheme.typography.bodySmall)
+            } else {
+                runCatching { calc.calculate(fertilizer, crop, a, unit.value) }
+                    .onSuccess { DoseLines(it, area.value.trim()) }
+                    .onFailure { ErrorText(it.message) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DoseLines(d: DoseResult, areaText: String) {
+    val hi = stringResource(R.string.dose_lang) == "hi"
+    val rupees = NumberFormat.getNumberInstance(Locale("en", "IN"))
+    val unitName = stringResource(
+        when {
+            d.unit == "bigha" -> R.string.unit_bigha
+            d.area == 1.0 -> R.string.unit_acre
+            else -> R.string.unit_acres
+        }
+    )
+    Text(
+        stringResource(R.string.dose_per_acre, d.fertilizer, d.kgPerAcre),
+        style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
+    )
+    Text(stringResource(R.string.dose_total, areaText, unitName, d.totalKg), style = MaterialTheme.typography.titleMedium)
+    val bags = if (d.fullBags > 0) {
+        stringResource(R.string.dose_bags, d.fullBags, d.bagKg) +
+            (if (d.extraKg > 0) stringResource(R.string.dose_bags_extra, d.extraKg) else "")
+    } else {
+        stringResource(R.string.dose_less_bag, d.bagKg)
+    }
+    Text(bags, style = MaterialTheme.typography.bodySmall)
+
+    Text(stringResource(R.string.dose_when), style = MaterialTheme.typography.labelLarge)
+    Text(if (hi) d.timingHi else d.timingEn)
+    if (d.splits.size > 1) d.splits.forEach { s ->
+        Text("• " + stringResource(R.string.dose_split_line, if (hi) s.whenHi else s.whenEn, s.kg))
+    }
+
+    if (d.nGap) InfoCard(R.string.advice, stringResource(R.string.dose_n_gap, d.nSharePercent), warning = true)
+
+    Text(stringResource(R.string.dose_cost, rupees.format(d.costInr)), style = MaterialTheme.typography.labelLarge)
+    Text(
+        stringResource(R.string.dose_ref_price, rupees.format(d.pricePerBag), d.bagKg) + " " +
+            (if (hi) d.priceNoteHi else d.priceNoteEn),
+        style = MaterialTheme.typography.bodySmall,
+    )
+    val basis = stringResource(
+        R.string.dose_basis, d.crop, d.needN, d.needP, d.needK, d.fertilizer, d.grade,
+        if (d.doseBy == "N") "N" else "P₂O₅",
+    )
+    val unitNote = if (hi) d.unitNoteHi else d.unitNoteEn
+    Text(if (unitNote.isEmpty()) basis else "$basis $unitNote", style = MaterialTheme.typography.bodySmall)
 }
 
 // ------------------------------------------------------------------ module 5

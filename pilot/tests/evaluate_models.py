@@ -111,9 +111,22 @@ def eval_module_3() -> dict:
     pred = make_pipeline().fit(X_tr, y_tr).predict(X_te)
     ship = np.asarray(model.session.run(None, {model._input: X.to_numpy(np.float32)})[0]).reshape(-1)
     wrong = pd.Series([model.labels[t] for t, p in zip(y_te, pred) if t != p]).value_counts().to_dict()
+
+    # real places: never trained on, nor any other row from their districts
+    places = pd.read_csv(d / "data/reference/real_test_places.csv")
+    out = [model.predict_one({f: r[f] for f in FEATURES}) for r in places.to_dict("records")]
+    grown = sum(o["crop"] in g.split(";") for o, g in zip(out, places["grown_here"]))
+    top3 = sum(c in [t["crop"] for t in o["top3"]] for o, c in zip(out, places["recorded_crop"]))
     return {
         "module": "3 Crop recommendation", "task": "classification",
-        "tested_on": f"holdout 20% ({len(y_te)} rows), same recipe retrained on train split",
+        "real_places": {
+            "places": len(places),
+            "first_millet_grown_in_the_district_pct": pct(grown / len(places)),
+            "always_answering_pearl_millet_would_give_pct": pct(places["grown_here"].str.contains("pearl_millet").mean()),
+            "recorded_millet_in_top_3_pct": pct(top3 / len(places)),
+        },
+        "unseen_districts_main_millet_pct": pct(model.schema["metrics_holdout"]["unseen_districts_main_millet"]),
+        "tested_on": f"holdout 20% ({len(y_te)} dataset rows), same recipe retrained on train split; real places below",
         "accuracy_pct": pct(accuracy_score(y_te, pred)),
         "macro_f1": round(f1_score(y_te, pred, average="macro"), 4),
         "shipped_onnx_on_seen_data_pct": pct(np.mean(ship == y)),
@@ -124,25 +137,30 @@ def eval_module_3() -> dict:
 # ---------------------------------------------------------------- Module 4
 def eval_module_4() -> dict:
     from module_04_fertilizer_recommendation.src.infer import FertilizerModel
-    from module_04_fertilizer_recommendation.src.train import CATEGORICAL, NUMERIC, TARGET, load_clean, make_pipeline
+    from module_04_fertilizer_recommendation.src.train import (
+        CATEGORICAL, NUMERIC, TARGET, distinct_needs, load_clean, load_public, make_pipeline)
 
-    df, _ = load_clean()
+    df = distinct_needs(load_clean()[0])  # rows with the same N-P-K must not sit on both sides of a split
     names = sorted(df[TARGET].unique())
     X, y = df[NUMERIC + CATEGORICAL], df[TARGET].map({n: i for i, n in enumerate(names)}).to_numpy()
     oof = cross_val_predict(make_pipeline(), X, y, cv=StratifiedKFold(5, shuffle=True, random_state=SEED))
 
     model = FertilizerModel()
-    ship_ok = 0
-    for row, true in zip(df.to_dict("records"), df[TARGET]):
-        row = {**row, "Soil Type": row["Soil_Type"], "Crop Type": row["Crop_Type"]}
-        ship_ok += model.predict_one(row)["fertilizer"] == true
+
+    def right(rows: pd.DataFrame) -> int:
+        return sum(model.predict_one({**r, "Soil Type": r["Soil_Type"], "Crop Type": r["Crop_Type"]})["fertilizer"] == r[TARGET]
+                   for r in rows.to_dict("records"))
+
+    ship_ok, public = right(df), load_public()
     return {
         "module": "4 Fertilizer recommendation", "task": "classification",
-        "tested_on": f"5-fold cross-validation, every row predicted while held out ({len(y)} rows)",
+        "public_table_never_trained_on": f"{right(public)}/{len(public)} right",
+        "every_soil_test_need_pct": pct(model.schema["metrics"]["soil_test_needs_accuracy"]),
+        "tested_on": f"5-fold cross-validation, every row predicted while held out ({len(y)} different N-P-K values)",
         "accuracy_pct": pct(accuracy_score(y, oof)),
         "macro_f1": round(f1_score(y, oof, average="macro"), 4),
         "shipped_onnx_on_seen_data_pct": pct(ship_ok / len(df)),
-        "note": "14,000-row millet dataset; model uses N-P-K only",
+        "note": "labels of the 14,000-row dataset follow one rule (closest N-P-K proportion), so 100% here is not a field result",
     }
 
 

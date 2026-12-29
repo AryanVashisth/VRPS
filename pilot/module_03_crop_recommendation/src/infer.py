@@ -22,7 +22,6 @@ CROP_NAMES_HI: Dict[str, str] = {
     "little_millet": "कुटकी",
     "pearl_millet": "बाजरा",
     "proso_millet": "चीना",
-    "sorghum": "ज्वार",
 }
 
 
@@ -47,13 +46,25 @@ class CropRecommendationModel:
             providers=["CPUExecutionProvider"],
         )
         self._input = self.session.get_inputs()[0].name
+        self.npk_units = self.schema["npk_units"]
 
     def _vector(self, features: Mapping[str, float]) -> np.ndarray:
+        """One row for the model. N, P, K count only as a fertilizer dose: soil readings are left empty."""
         missing = [f for f in self.feature_order if f not in features]
         if missing:
             raise KeyError(f"Missing features: {missing}")
-        row = [float(features[f]) if features[f] is not None else np.nan for f in self.feature_order]
+        unit = features.get("npk_unit") or self.npk_units["model"]
+        if unit not in self.npk_units["to_model"]:
+            raise ValueError(f"Unknown npk_unit {unit!r}; use one of {list(self.npk_units['to_model'])}")
+        soil = unit != self.npk_units["model"]
+        row = [np.nan if features[f] is None or (soil and f in self.npk_units["largest_dose"]) else float(features[f])
+               for f in self.feature_order]
         return np.asarray([row], dtype=np.float32)
+
+    def _npk_used(self, x: np.ndarray) -> bool:
+        """The model itself skips N, P, K unless all three can be a dose (0 to the largest recommended one)."""
+        value = dict(zip(self.feature_order, x[0]))
+        return all(0 <= value[f] <= largest for f, largest in self.npk_units["largest_dose"].items())
 
     def predict_one(
         self, features: Mapping[str, float]
@@ -77,6 +88,7 @@ class CropRecommendationModel:
                 for name, prob in ranked[:3]
             ],
             "names_hi": {name: crop_name_hi(name) for name, _ in ranked},
+            "npk_used": self._npk_used(x),
             "model_version": self.schema.get("version"),
         }
 

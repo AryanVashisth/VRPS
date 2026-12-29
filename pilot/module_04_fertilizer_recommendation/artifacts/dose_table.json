@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "about": "Dose calculator for Module 4. The model names the fertilizer; this table turns it into kg for the farmer's field, when to apply it, and a rough cost. Rules: Urea is dosed to meet the crop's N need; every other product is dosed to meet the crop's P2O5 need (they are basal fertilizers). dose kg/ha = need kg/ha / (nutrient % / 100); kg/acre = kg/ha x 0.4047. Read by src/dose.py (dashboard) and DoseCalculator.kt (Android).",
+  "hectare_per_acre": 0.4047,
+  "area_units": {
+    "acre": {"acres": 1.0, "label_en": "acre", "label_hi": "एकड़"},
+    "bigha": {
+      "acres": 0.625,
+      "label_en": "bigha",
+      "label_hi": "बीघा",
+      "note_en": "1 bigha is taken as 0.625 acre (pucca bigha, UP / Rajasthan). Bigha size differs by area: check yours.",
+      "note_hi": "1 बीघा = 0.625 एकड़ माना है (पक्का बीघा, UP / राजस्थान). बीघा का नाप हर इलाके में अलग होता है: अपना नाप जाँच लें."
+    }
+  },
+  "crop_need_source": "Recommended N-P2O5-K2O (kg/ha) for rainfed millets: ICAR-IIMR (Hyderabad) and AICRP package of practices. Typical values; state recommendations differ, and irrigated fields need more.",
+  "crop_need_kg_per_ha": {
+    "Pearl Millet":    {"N": 60, "P2O5": 30, "K2O": 0},
+    "Sorghum":         {"N": 80, "P2O5": 40, "K2O": 40},
+    "Finger Millet":   {"N": 50, "P2O5": 40, "K2O": 25},
+    "Foxtail Millet":  {"N": 40, "P2O5": 20, "K2O": 0},
+    "Kodo Millet":     {"N": 40, "P2O5": 20, "K2O": 0},
+    "Little Millet":   {"N": 40, "P2O5": 20, "K2O": 0},
+    "Proso Millet":    {"N": 40, "P2O5": 20, "K2O": 0},
+    "Barnyard Millet": {"N": 40, "P2O5": 20, "K2O": 0}
+  },
+  "price_source": "Reference MRP per bag (government-fixed for Urea; typical maker MRP for the others), as of 2026. Local dealer price may differ.",
+  "soil_test": {
+    "about": "Turns a soil reading into the crop's need at sowing, so that the model gets a need and not the soil's content. Read by src/need.py (dashboard) and SoilNeed in TabularModels.kt (Android).",
+    "to_kg_per_ha": {"kg/ha": 1.0, "mg/kg": 2.24},
+    "limits_kg_per_ha": {"N": [280, 560], "P": [10, 25], "K": [140, 336]},
+    "limits_source": "Low below the first number, High from the second. Limits printed on Maharashtra Soil Health Cards, same as Module 1.",
+    "dose_factor": {"Low": 1.25, "Medium": 1.0, "High": 0.75},
+    "dose_factor_source": "Dose raised or lowered by 25% when the soil test is low or high: Rajendiran, Dotaniya and Coumar, Indian Farming 70(3), March 2020 (ICAR).",
+    "n_share_at_sowing": 0.5,
+    "largest_need_kg_per_ha": {"N": 150, "P2O5": 100, "K2O": 100}
+  },
+  "fertilizers": {
+    "Urea":     {"grade": "46-0-0",     "N": 46, "P2O5": 0,  "K2O": 0,  "dose_by": "N",    "bag_kg": 45, "price_per_bag": 267,  "split": true},
+    "DAP":      {"grade": "18-46-0",    "N": 18, "P2O5": 46, "K2O": 0,  "dose_by": "P2O5", "bag_kg": 50, "price_per_bag": 1350, "split": false},
+    "10-26-26": {"grade": "10-26-26",   "N": 10, "P2O5": 26, "K2O": 26, "dose_by": "P2O5", "bag_kg": 50, "price_per_bag": 1470, "split": false},
+    "14-35-14": {"grade": "14-35-14",   "N": 14, "P2O5": 35, "K2O": 14, "dose_by": "P2O5", "bag_kg": 50, "price_per_bag": 1500, "split": false},
+    "17-17-17": {"grade": "17-17-17",   "N": 17, "P2O5": 17, "K2O": 17, "dose_by": "P2O5", "bag_kg": 50, "price_per_bag": 1450, "split": false},
+    "20-20":    {"grade": "20-20-0-13", "N": 20, "P2O5": 20, "K2O": 0,  "dose_by": "P2O5", "bag_kg": 50, "price_per_bag": 1300, "split": false},
+    "28-28":    {"grade": "28-28-0",    "N": 28, "P2O5": 28, "K2O": 0,  "dose_by": "P2O5", "bag_kg": 50, "price_per_bag": 1700, "split": false}
+  },
+  "timing": {
+    "split_en": "Half at sowing (basal), half 25-30 days after sowing (top dressing).",
+    "split_hi": "आधा बुवाई के समय (बेसल), आधा बुवाई के 25-30 दिन बाद (टॉप ड्रेसिंग).",
+    "basal_en": "Apply all of it at sowing (basal), placed below the seed.",
+    "basal_hi": "पूरी मात्रा बुवाई के समय (बेसल) डालें, बीज के नीचे."
+  },
+  "price_note_en": "Approximate cost at a reference price. Your local dealer's price may differ.",
+  "price_note_hi": "अनुमानित लागत, तय reference दाम पर. आपके लोकल डीलर का दाम अलग हो सकता है."
+}

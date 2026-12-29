@@ -1,3 +1,11 @@
+# Reference data
+
+## For the model (v3.0)
+
+- **real_test_places.csv:** the 100 real places used to test the crop model. They, their districts and their weather cells are never trained on. `grown_here` lists the millets known to grow in that district; `named_records` only those named by the statistics or GBIF. `record` is the GBIF number (gbif.org/occurrence/<number>).
+- **millet_recommended_dose.csv:** fertilizer doses per millet and state, copied from the ICAR-IIMR GAP manual (2025) with table and PDF page. The rainfed dose for pearl millet in Rajasthan is left out: it is misprinted there ("20-2-:20").
+- **../processed/real_places_v1.csv:** the 1,316 training places, built by `scripts/build_real_places.py` from the statistics below, [GBIF](https://www.gbif.org) records, [NASA POWER](https://power.larc.nasa.gov) and [SoilGrids](https://soilgrids.org). 57 of 590 districts in the statistics were not found on the district map and are left out.
+
 # Reference data for the field context check
 
 The dashboard uses these files to check the model's millet against the user's district, season and soil type. They are **not** model inputs, and the model does not change.

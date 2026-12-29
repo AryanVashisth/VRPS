@@ -1,4 +1,11 @@
-"""On-device-style inference for Module 4 fertilizer recommendation (ONNX Runtime only)."""
+"""On-device-style inference for Module 4 fertilizer recommendation (ONNX Runtime only).
+
+Nitrogen, Phosphorous and Potassium can be given in three ways; say which with "npk_unit":
+  "need"   what the crop needs, N-P2O5-K2O in kg/ha (default, and what the model was trained on)
+  "kg/ha"  a Soil Health Card reading
+  "mg/kg"  an NPK sensor reading
+Soil readings are turned into the crop's need first (src/need.py).
+"""
 from __future__ import annotations
 
 import json
@@ -8,6 +15,12 @@ from typing import Dict, Mapping
 import numpy as np
 import onnxruntime as ort
 
+try:
+    from .need import load_table, need_from_soil
+except ImportError:  # the dashboard loads this file by its path, without a package
+    from need import load_table, need_from_soil
+
+NPK = ("Nitrogen", "Phosphorous", "Potassium")
 _ART = Path(__file__).resolve().parents[1] / "artifacts"
 
 
@@ -17,16 +30,42 @@ class FertilizerModel:
         self.schema = json.loads((art / "schema.json").read_text())
         self.labels = {int(k): v for k, v in json.loads((art / "labels.json").read_text()).items()}
         self.inputs = self.schema["inputs"]
+        self.npk_unit = self.schema["npk_units"]["model"]
+        self.npk_units = list(self.schema["npk_units"]["to_model"])
         self.session = ort.InferenceSession(
             str(art / self.schema["android"]["model_file"]), providers=["CPUExecutionProvider"]
         )
 
+    def _need(self, features: Mapping[str, object], unit: str) -> tuple:
+        """N, P2O5, K2O the crop needs, plus the soil's levels if the values are a soil reading."""
+        if unit not in self.npk_units:
+            raise ValueError(f"Unknown npk_unit {unit!r}; use one of {self.npk_units}")
+        missing = [f for f in NPK if features.get(f) is None]
+        if missing:
+            raise ValueError(f"No value for {', '.join(missing)}")
+        n, p, k = (float(features[f]) for f in NPK)
+        if min(n, p, k) < 0:
+            raise ValueError("N, P, K cannot be negative")
+        if max(n, p, k) == 0:
+            raise ValueError("N, P, K are all 0 (sensor disconnected?)")
+        if unit != self.npk_unit:
+            return need_from_soil(n, p, k, unit, features["Crop Type"])
+        largest = load_table()["soil_test"]["largest_need_kg_per_ha"]
+        if n > largest["N"] or p > largest["P2O5"] or k > largest["K2O"]:
+            raise ValueError("These N, P, K values are too high for a crop's need and look like a soil test. "
+                             "Choose the unit of your soil reading: kg/ha (Soil Health Card) or mg/kg (sensor).")
+        return {"N": n, "P2O5": p, "K2O": k}, None
+
     def predict_one(self, features: Mapping[str, object]) -> Dict[str, object]:
+        absent = [s["name"] for s in self.inputs if s["name"] not in features]
+        if absent:
+            raise KeyError(f"Missing feature: {absent[0]}")
+        unit = features.get("npk_unit") or self.npk_unit
+        need, levels = self._need(features, unit)
+        features = {**features, "Nitrogen": need["N"], "Phosphorous": need["P2O5"], "Potassium": need["K2O"]}
         feed = {}
         for spec in self.inputs:
             name = spec["name"]
-            if name not in features:
-                raise KeyError(f"Missing feature: {name}")
             if spec["dtype"] == "string":
                 feed[spec["onnx_input"]] = np.array([[str(features[name]).strip()]], dtype=object)
             else:
@@ -41,6 +80,9 @@ class FertilizerModel:
             "fertilizer": self.labels[fid],
             "confidence": float(p[fid]),
             "probabilities": prob_map,
+            "npk_unit": unit,
+            "need_kg_per_ha": {name: round(v, 2) for name, v in need.items()},
+            "soil_levels": levels,
             "model_version": self.schema["version"],
         }
 

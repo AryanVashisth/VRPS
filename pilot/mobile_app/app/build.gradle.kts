@@ -18,7 +18,7 @@ val generatedAssets = layout.buildDirectory.dir("generated/vrpsAssets")
 val syncModels by tasks.registering(Sync::class) {
     modelDirs.forEach { (key, module) ->
         from(rootProject.file("../$module/artifacts")) {
-            include("*.onnx", "schema.json", "labels.json")
+            include("*.onnx", "schema.json", "labels.json", "dose_table.json")
             into("models/$key")
         }
     }

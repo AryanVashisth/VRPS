@@ -3,6 +3,9 @@ const state = {
   current: null,
   inputs: {},  // module id -> values last typed on its page
   results: {}, // module id -> { result, at, source } last prediction
+  liveFields: {}, // module id -> fields last filled by a sensor or weather, not typed
+  typed: {}, // module id -> fields the user typed: auto-fill leaves them alone
+  failed: {},  // module id -> why the last refresh gave no result
   health: null, // last /api/health answer
 };
 
@@ -25,8 +28,6 @@ const els = {
   resultEmpty: document.getElementById("resultEmpty"),
   resultView: document.getElementById("resultView"),
   latency: document.getElementById("latencyChip"),
-  metricsRow: document.getElementById("metricsRow"),
-  schemaNote: document.getElementById("schemaNote"),
   allView: document.getElementById("allView"),
   allCards: document.getElementById("allCards"),
   allRunBtn: document.getElementById("allRunBtn"),
@@ -39,28 +40,6 @@ function fmt(n) {
   if (n === null || n === undefined) return "—";
   if (typeof n === "number") return Number.isInteger(n) ? String(n) : n.toFixed(4);
   return String(n);
-}
-
-function pickMetrics(mod) {
-  const m = mod.metrics || {};
-  const hold = (mod.schema && mod.schema.metrics_holdout) || m.metrics_holdout || m;
-  const rows = [];
-  // Module 3: the cleaned-file holdout is ~100% by construction; show the real-world check instead
-  if (hold.realworld_accuracy_mean != null) {
-    if (hold.realworld_top3_accuracy_mean != null) rows.push(["Top-3 accuracy", hold.realworld_top3_accuracy_mean]);
-    rows.push(["Top-1 accuracy", hold.realworld_accuracy_mean]);
-    if (hold.google_exact != null) rows.push(["Published cases", `${hold.google_exact}/${hold.google_cases}`]);
-    return rows;
-  }
-  if (hold.macro_f1 != null) rows.push(["Macro F1", hold.macro_f1]);
-  if (hold.accuracy != null) rows.push(["Accuracy", hold.accuracy]);
-  if (hold.mae != null) rows.push(["MAE", hold.mae]);
-  if (hold.persistence && hold.persistence.mae != null) rows.push(["Persistence MAE", hold.persistence.mae]);
-  if (hold.ridge && hold.ridge.mae != null) rows.push(["Ridge MAE", hold.ridge.mae]);
-  if (m.bajra_mae != null) rows.push(["Bajra MAE", m.bajra_mae]);
-  if (m.macro_f1 != null && !rows.find((r) => r[0] === "Macro F1")) rows.push(["Macro F1", m.macro_f1]);
-  if (m.mae != null && !rows.find((r) => r[0] === "MAE")) rows.push(["MAE", m.mae]);
-  return rows.slice(0, 3);
 }
 
 window.openModule = function openModule(id) {
@@ -137,7 +116,6 @@ function selectModule(id) {
   els.allView.hidden = true;
   setModuleHeader(mod);
   buildForm(mod);
-  renderMetrics(mod);
   clearResult();
   renderNav();
   refreshLiveBox();
@@ -177,12 +155,42 @@ function buildForm(mod) {
     }
     els.formGrid.appendChild(wrap);
   }
+  addNpkUnitField(mod);
   if (mod.id === CROP_MODULE) buildContextBlock();
   fillSample(mod);
   for (const [k, v] of Object.entries(state.inputs[mod.id] || {})) {
     const input = document.getElementById(`f_${k}`);
     if (input) input.value = v;
   }
+}
+
+// What the typed N, P, K are (Modules 1, 3, 4). The page never converts: it sends the unit with the
+// values and the module's infer.py does the rest, so it cannot happen twice.
+function addNpkUnitField(mod) {
+  const units = Object.keys(mod.schema?.npk_units?.to_model || {});
+  if (!units.length) return;
+  const wrap = el("div", "field");
+  const label = el("label", null, t("Unit of N, P, K"));
+  label.htmlFor = "f_npk_unit";
+  const sel = el("select");
+  sel.id = "f_npk_unit";
+  const names = {
+    "kg/ha": "kg/ha (Soil Health Card)", "mg/kg": "mg/kg (NPK sensor)",
+    need: "What the crop needs (kg/ha)", dose: "Recommended fertilizer dose (kg/ha)",
+  };
+  for (const u of units) sel.append(new Option(t(names[u] || u), u));
+  wrap.append(label, sel);
+  els.formGrid.append(wrap);
+}
+
+// Sensor values are always in the sensor's unit, so the unit is fixed while N, P or K is live.
+function lockNpkUnit() {
+  const sel = document.getElementById("f_npk_unit");
+  if (!sel) return;
+  const map = liveMap() || {}; // N, P, K are called Nitrogen, Phosphorous, Potassium in Module 4
+  const liveNpk = NPK_KEYS.some((k) => document.getElementById(`f_${map[k] || k}`)?.classList.contains("is-live"));
+  if (liveNpk) sel.value = live.config.npk_unit;
+  sel.disabled = liveNpk;
 }
 
 // Allowed values for a categorical input, from the module's schema.json (empty if none).
@@ -202,6 +210,7 @@ function fillSample(mod) {
       input.title = "";
     }
   }
+  lockNpkUnit();
 }
 
 function readFeatures(mod) {
@@ -214,24 +223,9 @@ function readFeatures(mod) {
     const numeric = !["Soil Type", "Crop Type", "Crop", "Season", "State"].includes(name);
     features[name] = numeric ? Number(raw) : raw;
   }
+  const unit = document.getElementById("f_npk_unit");
+  if (unit) features.npk_unit = unit.value;
   return features;
-}
-
-function renderMetrics(mod) {
-  const rows = pickMetrics(mod);
-  els.metricsRow.innerHTML = rows.length
-    ? rows.map(([k, v]) => `<div class="metric"><div class="k">${k}</div><div class="v">${fmt(v)}</div></div>`).join("")
-    : `<div class="metric"><div class="k">Status</div><div class="v">${mod.ready ? "Artifacts present" : "Pending build"}</div></div>`;
-
-  const honesty = [];
-  if (mod.schema?.recommended_policy) honesty.push(`policy: ${mod.schema.recommended_policy}`);
-  if (mod.schema?.train?.sources) honesty.push(`sources: ${(mod.schema.train.sources || []).join(", ")}`);
-  if (mod.schema?.honesty) honesty.push(mod.schema.honesty);
-  if (mod.id === "module_03_crop_recommendation") honesty.push("v2.2 QDA, 7 millets, real dataset rows only (no generated rows); real-world check 93.7%; published guidance test cases: 13/20 same crop, 16/20 within a published range");
-  if (mod.id === "module_06_pearl_millet_disease") honesty.push("v4 CNN, 8 classes; finger millet + pearl millet photos; small classes 150-230 train photos; not field-tested");
-  if (mod.id === "module_05_crop_yield") honesty.push("coconut dominates all-crop MAE; check Bajra slice");
-  if (mod.id === "module_04_fertilizer_recommendation") honesty.push("Millet dataset, 14,000 rows; model uses N-P-K only (soil, crop, weather are ignored)");
-  els.schemaNote.textContent = honesty.join("\n") || "schema loaded";
 }
 
 function clearResult() {
@@ -245,7 +239,7 @@ function showResult(result, ms, auto = false) {
   els.resultEmpty.hidden = true;
   els.resultView.hidden = false;
   const at = new Date().toLocaleTimeString();
-  els.latency.textContent = `${auto ? "live · " : ""}${at} · ${ms.toFixed(0)} ms`;
+  els.latency.textContent = `${auto ? "auto · " : ""}${at} · ${ms.toFixed(0)} ms`;
 
   const label = predictionLabel(result);
   const conf = result.confidence != null ? `${t("confidence")} ${fmt(result.confidence)}` : "";
@@ -259,16 +253,26 @@ function showResult(result, ms, auto = false) {
   }
 
   const top3 = cropTop3Html(result, version);
-  els.resultView.innerHTML = top3 ? `${top3}${probs}<pre class="note">${JSON.stringify(result, null, 2)}</pre>` : `
+  // Keep the dose box (and the cursor in it) when a live re-run gives the same answer.
+  const oldDose = els.resultView.querySelector(".dose-box");
+  const doseFocus = oldDose?.contains(document.activeElement) ? document.activeElement : null;
+  els.resultView.innerHTML = top3 ? `${top3}${probs}` : `
     <div class="answer">
       <div class="label">${t("Prediction")}</div>
-      <div class="value">${label ?? t("see raw")}</div>
+      <div class="value">${label ?? "—"}</div>
       <div class="sub">${[conf, version].filter(Boolean).join(" · ")}</div>
     </div>
     ${probs}
-    <pre class="note">${JSON.stringify(result, null, 2)}</pre>
   `;
-  if (result.fertilizer) els.resultView.querySelector(".answer").after(buyOnlineBox(result.fertilizer));
+  if (result.fertilizer) {
+    const answer = els.resultView.querySelector(".answer");
+    answer.after(buyOnlineBox(result.fertilizer));
+    if (state.current === FERT_MODULE) {
+      const key = doseKey(result.fertilizer);
+      answer.after(oldDose?.dataset.key === key ? oldDose : doseBox(result.fertilizer));
+      doseFocus?.focus();
+    }
+  }
   // Input-check warnings (e.g. Module 2): prediction ran, but say why to trust it less.
   if (Array.isArray(result.warnings) && result.warnings.length) {
     const box = document.createElement("div");
@@ -284,10 +288,37 @@ function showResult(result, ms, auto = false) {
     box.append(head, ul);
     els.resultView.querySelector(".answer").after(box);
   }
+  for (const note of [npkNote(result), weatherNote()]) {
+    if (note) els.resultView.querySelector(".answer").after(el("div", "npk-note", note));
+  }
   if (state.current === CROP_MODULE && result.crop && verifyState.features) addVerifyBox(result);
+  if (state.current === FERT_MODULE && result.fertilizer && fertOpinion.features) addFertOpinion(result);
 }
 
-// Module 3: show the 3 most likely millets, same size. Top-3 accuracy is measured on unseen raw rows.
+// How N, P, K were read: Module 3 leaves soil readings out, Module 4 turns them into the crop's need.
+function npkNote(result) {
+  if (state.current === CROP_MODULE && result.npk_used === false) {
+    return t("N, P, K were not used: they are a soil reading, and this model needs the fertilizer dose. The answer rests on pH and season weather.");
+  }
+  if (state.current === FERT_MODULE && result.soil_levels) {
+    const need = result.need_kg_per_ha;
+    const levels = ["N", "P", "K"].map((k) => `${k} ${t(result.soil_levels[k])}`).join(" · ");
+    return t("Your soil: {levels}. So the crop needs N {n}, P₂O₅ {p}, K₂O {k} kg/ha at sowing.", {
+      levels, n: Math.round(need.N), p: Math.round(need.P2O5), k: Math.round(need.K2O),
+    });
+  }
+  return "";
+}
+
+// Crop: the form shows the live temperature and humidity, so say next to the answer what the model got.
+function weatherNote() {
+  const s = state.current === CROP_MODULE && verifyState.season;
+  if (!s || !Object.keys(s).length) return "";
+  const used = [s.Temperature != null && `${s.Temperature} °C`, s.Humidity != null && `${s.Humidity} %`].filter(Boolean).join(" · ");
+  return t("Weather used for this answer: June-September average of this place, {w}, not the live values.", { w: used });
+}
+
+// Module 3: show the 3 most likely millets, same size. The figure is from real places kept out of training.
 function cropTop3Html(result, version) {
   if (state.current !== CROP_MODULE || !Array.isArray(result.top3) || result.top3.length < 2) return "";
   const mod = state.modules.find((m) => m.id === CROP_MODULE);
@@ -300,8 +331,8 @@ function cropTop3Html(result, version) {
       <div class="top3-en">${escapeHtml(LANG === "hi" ? pretty : r.crop_hi || "")}</div>
       <div class="top3-prob">${t("probability")} ${pct(r.probability)}</div></div>`;
   }).join("");
-  const acc = hold.realworld_top3_accuracy_mean != null
-    ? t("The right millet is among these 3 in {p} of unseen test rows (top-3 accuracy).", { p: pct(hold.realworld_top3_accuracy_mean) })
+  const acc = hold.test_places_grown_in_district != null
+    ? t("At {a} of {b} real places kept out of training, the first millet is grown in that district.", { a: hold.test_places_grown_in_district, b: hold.test_places })
     : "";
   return `<div class="answer answer-top3">
       <div class="label">${t("Top 3 millets for these conditions")}</div>
@@ -313,7 +344,7 @@ function cropTop3Html(result, version) {
 // ---------------------------------------------------------------- Module 3: result check
 // 1) published-range check (offline, runs automatically)  2) Gemini second opinion (button)
 const CROP_MODULE = "module_03_crop_recommendation";
-const verifyState = { features: null, key: null, range: null, ai: null, busyKey: null, gemini: null };
+const verifyState = { features: null, season: null, key: null, range: null, ai: null, busyKey: null, gemini: null };
 
 function cropName(result, crop) {
   if (!crop) return "";
@@ -362,40 +393,53 @@ async function addVerifyBox(result) {
         : t("No crop's published range fits all inputs.")));
     }
     drawContextCheck(ctxArea, result, verifyState.context);
-    aiArea.replaceChildren();
-    const ai = verifyState.ai;
-    if (ai && ai.ok) {
-      const label = {
-        agree: t("Gemini agrees: at least one of the 3 millets fits"),
-        uncertain: t("Gemini is not sure"),
-        disagree: t("Gemini disagrees: none of the 3 millets fits"),
-      }[ai.verdict];
-      aiArea.append(el("div", `verify-verdict v-${ai.verdict}`, `🤖 ${label}`));
-      if (ai.best_crop) aiArea.append(el("div", "verify-best", t("Best: {crop}", { crop: cropName(result, ai.best_crop) })));
-      if (ai.also_ok?.length) {
-        aiArea.append(el("div", "verify-sub", t("Can also be grown: {list}", { list: ai.also_ok.map((c) => cropName(result, c)).join(", ") })));
-      }
-      aiArea.append(el("div", null, (LANG === "hi" && ai.reason_hi) || ai.reason_en));
-      aiArea.append(el("div", "verify-sub", t("AI second opinion ({model}), not ground truth.", { model: ai.model })));
-    } else if (ai && !ai.ok) {
-      aiArea.append(el("div", "verify-warn", ai.error));
-    }
-    if (verifyState.gemini && !verifyState.gemini.gemini_configured) {
-      aiArea.append(el("div", "verify-sub", t("Gemini check is off: set GEMINI_API_KEY in dashboard/.env and restart.")));
-    } else if (!(ai && ai.ok)) {
-      const btn = el("button", "btn verify-btn", verifyState.busyKey === verifyState.key ? t("Asking Gemini…") : t("Ask Gemini (AI second opinion)"));
-      btn.type = "button";
-      btn.disabled = verifyState.busyKey === verifyState.key;
-      btn.addEventListener("click", () => runVerify(result, true, draw));
-      aiArea.append(btn);
-    }
+    drawAiOpinion(aiArea, verifyState, {
+      agree: t("Gemini agrees: at least one of the 3 millets fits"),
+      disagree: t("Gemini disagrees: none of the 3 millets fits"),
+      best: (c) => t("Best: {crop}", { crop: cropName(result, c) }),
+      also: (list) => t("Can also be grown: {list}", { list: list.map((c) => cropName(result, c)).join(", ") }),
+    }, () => runVerify(result, true, draw));
   };
 
   draw();
-  if (!verifyState.gemini) {
-    fetch("/api/verify/status").then((r) => r.json()).then((s) => { verifyState.gemini = s; draw(); }).catch(() => {});
-  }
+  loadGeminiStatus(draw);
   if (!verifyState.range) await runVerify(result, false, draw);
+}
+
+// Gemini's second opinion, for the crop and the fertilizer. `s` keeps the answer, `words` the module's own texts.
+function drawAiOpinion(area, s, words, ask) {
+  area.replaceChildren();
+  const ai = s.ai;
+  if (ai && ai.ok) {
+    const label = { agree: words.agree, uncertain: t("Gemini is not sure"), disagree: words.disagree }[ai.verdict];
+    const best = ai.best_crop || ai.best_product;
+    area.append(el("div", `verify-verdict v-${ai.verdict}`, `🤖 ${label}`));
+    if (best) area.append(el("div", "verify-best", words.best(best)));
+    if (ai.also_ok?.length) area.append(el("div", "verify-sub", words.also(ai.also_ok)));
+    area.append(el("div", null, (LANG === "hi" && ai.reason_hi) || ai.reason_en));
+    area.append(el("div", "verify-sub", t("AI second opinion ({model}), not ground truth.", { model: ai.model })));
+  } else if (ai) {
+    area.append(el("div", "verify-warn", (LANG === "hi" && ai.error_hi) || ai.error));
+  }
+  if (verifyState.gemini && !verifyState.gemini.gemini_configured) {
+    area.append(el("div", "verify-sub", t("Gemini check is off: set GEMINI_API_KEY in dashboard/.env and restart.")));
+  } else if (!(ai && ai.ok)) {
+    const busy = s.busyKey !== null && s.busyKey === s.key;
+    const btn = el("button", "btn verify-btn", busy ? t("Asking Gemini…") : t("Ask Gemini (AI second opinion)"));
+    btn.type = "button";
+    btn.disabled = busy;
+    btn.addEventListener("click", ask);
+    area.append(btn);
+  }
+}
+
+function loadGeminiStatus(draw) {
+  if (verifyState.gemini) return;
+  fetch("/api/verify/status").then((r) => r.json()).then((s) => { verifyState.gemini = s; draw(); }).catch(() => {});
+}
+
+function askFailed(err) {
+  return { ok: false, error: err.message || String(err), error_hi: "Gemini से नहीं पूछ पाए. फिर कोशिश करें." };
 }
 
 async function runVerify(result, ai, draw) {
@@ -414,11 +458,62 @@ async function runVerify(result, ai, draw) {
     verifyState.context = data.context_check || null;
     if (ai) verifyState.ai = data.ai;
   } catch (err) {
-    if (ai) verifyState.ai = { ok: false, error: err.message || String(err) };
+    if (ai) verifyState.ai = askFailed(err);
   } finally {
     if (ai && verifyState.busyKey === key) verifyState.busyKey = null;
     if (verifyState.key === key) draw();
   }
+}
+
+// ---------------------------------------------------------------- Module 4: Gemini second opinion
+// Same box, key and model as for the crop. Asked only when the button is pressed.
+const fertOpinion = { features: null, key: null, ai: null, busyKey: null };
+
+function addFertOpinion(result) {
+  const s = fertOpinion;
+  const key = JSON.stringify([s.features, result.fertilizer]);
+  if (s.key !== key) Object.assign(s, { key, ai: null });
+  const box = el("div", "verify-box");
+  const area = el("div", "verify-ai");
+  box.append(el("strong", null, t("Result check")), area);
+  (els.resultView.querySelector(".kv") || els.resultView.querySelector(".answer")).after(box);
+
+  const draw = () => drawAiOpinion(area, s, {
+    agree: t("Gemini agrees: this fertilizer fits"),
+    disagree: t("Gemini disagrees: this fertilizer does not fit"),
+    best: (f) => t("Best fertilizer: {f}", { f }),
+    also: (list) => t("Can also be used: {list}", { list: list.join(", ") }),
+  }, ask);
+
+  async function ask() {
+    s.busyKey = key;
+    draw();
+    let ai;
+    try {
+      const res = await fetch(`/api/verify/${FERT_MODULE}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ features: s.features, result, ai: true }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || "verify failed");
+      ai = data.ai;
+    } catch (err) {
+      ai = askFailed(err);
+    }
+    if (s.busyKey === key) s.busyKey = null;
+    if (s.key !== key) return; // inputs changed meanwhile
+    s.ai = ai;
+    // the result may have been drawn again while waiting (live re-run, language switch): draw the box on the page
+    if (area.isConnected) draw();
+    else if (state.current === FERT_MODULE && els.resultView.querySelector(".verify-box")) {
+      els.resultView.querySelector(".verify-box").remove();
+      addFertOpinion(result);
+    }
+  }
+
+  draw();
+  loadGeminiStatus(draw);
 }
 
 // ---------------------------------------------------------------- Module 3: field context
@@ -563,7 +658,9 @@ function drawContextCheck(area, result, cc) {
 
 els.sampleBtn.addEventListener("click", () => {
   const mod = state.modules.find((m) => m.id === state.current);
-  if (mod) fillSample(mod);
+  if (!mod) return;
+  typedFields(mod.id).clear();
+  fillSample(mod);
 });
 
 let inferBusy = false;
@@ -596,7 +693,8 @@ async function runInference(auto = false) {
       data = await res.json();
       if (!res.ok) throw new Error(data.detail || t("Image inference failed"));
     } else {
-      const features = readFeatures(mod);
+      const season = seasonFor(mod.id, liveInForm());
+      const features = { ...readFeatures(mod), ...season };
       const res = await fetch(`/api/infer/${mod.id}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -604,11 +702,12 @@ async function runInference(auto = false) {
       });
       data = await res.json();
       if (!res.ok) throw new Error(data.detail || t("Inference failed"));
-      if (mod.id === CROP_MODULE) verifyState.features = features;
+      if (mod.id === CROP_MODULE) Object.assign(verifyState, { features, season });
+      if (mod.id === FERT_MODULE) fertOpinion.features = features;
     }
     showResult(data.result, performance.now() - t0, auto);
     saveCurrentInputs();
-    recordResult(mod.id, data.result, auto ? "live on module page" : "module page");
+    recordResult(mod.id, data.result, auto ? "auto on module page" : "module page");
     if (!auto && typeof formSignature === "function") live.predictedSig = formSignature().sig; // manual Predict
     els.resultView.classList.remove("is-stale");
   } catch (err) {
@@ -669,6 +768,146 @@ function buyOnlineBox(fertilizer) {
   return box;
 }
 
+// ---------------------------------------------------------------- dose calculator (Module 4)
+// Field size in, then: kg to buy, when to apply it, rough cost. The numbers come from
+// /api/fertilizer/dose (module_04 .../src/dose.py + artifacts/dose_table.json), so the
+// dashboard and the Android app use the same rules.
+
+const FERT_MODULE = "module_04_fertilizer_recommendation";
+const DOSE_KEY = "vrps.dose";
+const doseState = (() => {
+  try {
+    return { area: "", unit: "acre", ...JSON.parse(localStorage.getItem(DOSE_KEY) || "{}") };
+  } catch {
+    return { area: "", unit: "acre" };
+  }
+})();
+let doseSeq = 0;
+
+function rupees(n) {
+  return `₹${Number(n).toLocaleString("en-IN")}`;
+}
+
+function doseKey(fertilizer) {
+  return `${LANG}|${fertilizer}|${document.getElementById("f_Crop Type")?.value || ""}`; // new language: new box
+}
+
+function doseBox(fertilizer) {
+  const crop = document.getElementById("f_Crop Type")?.value || "";
+  const box = el("div", "dose-box");
+  box.dataset.key = doseKey(fertilizer);
+  box.append(el("strong", null, t("Dose calculator")));
+
+  const row = el("div", "dose-row");
+  const label = el("label", null, t("Field size"));
+  const area = document.createElement("input");
+  area.type = "number";
+  area.min = "0";
+  area.step = "0.1";
+  area.inputMode = "decimal";
+  area.placeholder = "2";
+  area.value = doseState.area;
+  area.id = "dose_area";
+  label.htmlFor = area.id;
+  const unit = document.createElement("select");
+  for (const u of ["acre", "bigha"]) {
+    const o = el("option", null, t(u));
+    o.value = u;
+    unit.append(o);
+  }
+  unit.value = doseState.unit;
+  row.append(label, area, unit);
+  const out = el("div", "dose-out");
+  box.append(row, out);
+
+  let timer = null;
+  const update = async () => {
+    doseState.area = area.value;
+    doseState.unit = unit.value;
+    localStorage.setItem(DOSE_KEY, JSON.stringify(doseState));
+    const value = Number(area.value);
+    if (area.value === "" || !(value > 0)) {
+      out.replaceChildren(el("p", "dose-hint", t("Enter your field size to see how much to buy, when to apply it and the rough cost.")));
+      return;
+    }
+    if (!crop) {
+      out.replaceChildren(el("p", "dose-hint", t("Pick the crop type first.")));
+      return;
+    }
+    const seq = ++doseSeq;
+    try {
+      const res = await fetch("/api/fertilizer/dose", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fertilizer, crop, area: value, unit: unit.value }),
+      });
+      const data = await res.json();
+      if (seq !== doseSeq) return; // a newer request is on its way
+      if (!res.ok) throw new Error(data.detail || "dose failed");
+      out.replaceChildren(...doseLines(data.dose));
+    } catch (err) {
+      if (seq === doseSeq) out.replaceChildren(el("p", "dose-error", err.message || String(err)));
+    }
+  };
+  const later = () => {
+    clearTimeout(timer);
+    timer = setTimeout(update, 250);
+  };
+  area.addEventListener("input", later);
+  unit.addEventListener("change", update);
+  update();
+  return box;
+}
+
+function doseLines(d) {
+  const hi = LANG === "hi";
+  const lines = [];
+  const unitName = LANG === "en" && d.area !== 1 ? `${d.unit}s` : t(d.unit); // "2 acres"
+
+  const qty = el("div", "dose-qty");
+  qty.append(
+    el("div", "dose-main", t("{f}: {k} kg per acre", { f: d.fertilizer, k: d.kg_per_acre })),
+    el("div", "dose-total", t("For your {a} {u}: {kg} kg", { a: d.area, u: unitName, kg: d.total_kg })),
+  );
+  const bags = d.full_bags
+    ? t("About {b} bag(s) of {bk} kg", { b: d.full_bags, bk: d.bag_kg }) + (d.extra_kg ? t(" + {x} kg", { x: d.extra_kg }) : "")
+    : t("Less than one {bk} kg bag", { bk: d.bag_kg });
+  qty.append(el("div", "dose-sub", bags));
+  lines.push(qty);
+
+  const when = el("div", "dose-when");
+  when.append(el("div", "dose-head", t("When to apply")), el("div", null, hi ? d.timing_hi : d.timing_en));
+  if (d.splits.length > 1) {
+    const ul = el("ul");
+    for (const s of d.splits) ul.append(el("li", null, `${hi ? s.when_hi : s.when_en}: ${s.kg} kg`));
+    when.append(ul);
+  }
+  lines.push(when);
+
+  if (d.n_gap) {
+    lines.push(el("div", "dose-gap", t(
+      "This dose meets the crop's phosphorus (P) need, but gives only {p}% of its nitrogen (N) need. Ask your KVK whether to add Urea as top dressing.",
+      { p: Math.round(d.n_share_of_need * 100) },
+    )));
+  }
+
+  const cost = el("div", "dose-cost");
+  cost.append(
+    el("div", "dose-head", t("Approximate cost: {c}", { c: rupees(d.cost_inr) })),
+    el("div", "dose-sub", t("Reference price {p} per {bk} kg bag.", { p: rupees(d.price_per_bag), bk: d.bag_kg })
+      + " " + (hi ? d.price_note_hi : d.price_note_en)),
+  );
+  lines.push(cost);
+
+  const n = d.need_kg_per_ha;
+  const basis = t("Based on: {crop} needs {n}-{p}-{k} kg/ha of N-P₂O₅-K₂O; {f} ({g}) is dosed to meet the {by} need.", {
+    crop: d.crop, n: n.N, p: n.P2O5, k: n.K2O, f: d.fertilizer, g: d.grade, by: d.dose_by === "N" ? "N" : "P₂O₅",
+  });
+  const unitNote = hi ? d.unit_note_hi : d.unit_note_en;
+  lines.push(el("p", "dose-basis", unitNote ? `${basis} ${unitNote}` : basis));
+  return lines;
+}
+
 function predictionLabel(result) {
   return (
     result.fertility ||
@@ -702,7 +941,10 @@ function saveCurrentInputs() {
     const input = document.getElementById(`f_${name}`);
     if (input) vals[name] = input.value;
   }
+  const unit = document.getElementById("f_npk_unit");
+  if (unit) vals.npk_unit = unit.value;
   state.inputs[mod.id] = vals;
+  state.liveFields[mod.id] = Object.keys(vals).filter((k) => document.getElementById(`f_${k}`)?.classList.contains("is-live"));
 }
 
 function inputsFor(mod) {
@@ -710,6 +952,7 @@ function inputsFor(mod) {
 }
 
 function recordResult(modId, result, source) {
+  delete state.failed[modId];
   state.results[modId] = { result, at: Date.now(), source };
   if (state.current === ALL_VIEW) renderAllCard(state.modules.find((m) => m.id === modId));
 }
@@ -751,7 +994,11 @@ function renderAllCard(mod, error) {
     inputsEl.textContent = t("input: leaf image (upload on the module page)");
   } else {
     const vals = inputsFor(mod);
-    const used = Object.entries(vals).map(([k, v]) => `${t(k)} ${v === "" ? "—" : v}`).join(" · ");
+    const liveNow = state.liveFields[mod.id] || [];
+    const used = Object.entries({ ...vals, ...seasonFor(mod.id, liveNow) }).map(([k, v]) => {
+      const tag = valueTag(mod.id, k, liveNow);
+      return `${t(k === "npk_unit" ? "Unit of N, P, K" : k)} ${v === "" ? "—" : v}${tag && ` (${tag})`}`;
+    }).join(" · ");
     inputsEl.textContent = `${t(state.inputs[mod.id] ? "inputs" : "sample inputs")}: ${used || "—"}`;
   }
 
@@ -778,7 +1025,7 @@ function renderAllCard(mod, error) {
       : "";
   box.innerHTML = `<div class="answer">
       <div class="label">${t("Prediction")}</div>
-      <div class="value">${escapeHtml(predictionLabel(r) ?? t("see raw"))}</div>
+      <div class="value">${escapeHtml(predictionLabel(r) ?? "—")}</div>
       <div class="sub">${[conf, version].filter(Boolean).join(" · ")}</div>
     </div>${warn}`;
   timeEl.textContent = `${t(saved.source)} · ${new Date(saved.at).toLocaleTimeString()}`;
@@ -794,11 +1041,14 @@ async function refreshCard(mod) {
   for (const name of mod.feature_order || []) {
     const raw = vals[name];
     if (raw === undefined || raw === "") {
-      renderAllCard(mod, t("Missing {name}. Fill it on the module page.", { name: t(name) }));
+      state.failed[mod.id] = t("Missing {name}. Fill it on the module page.", { name: t(name) });
+      renderAllCard(mod, state.failed[mod.id]);
       return "error";
     }
     features[name] = CAT_FIELDS.includes(name) ? raw : Number(raw);
   }
+  if (vals.npk_unit) features.npk_unit = vals.npk_unit;
+  Object.assign(features, seasonFor(mod.id, state.liveFields[mod.id] || []));
   card && card.classList.add("is-busy");
   try {
     const res = await fetch(`/api/infer/${mod.id}`, {
@@ -812,16 +1062,39 @@ async function refreshCard(mod) {
     renderAllCard(mod);
     return "ok";
   } catch (err) {
-    renderAllCard(mod, err.message || String(err));
+    state.failed[mod.id] = err.message || String(err);
+    renderAllCard(mod, state.failed[mod.id]);
     return "error";
   } finally {
     card && card.classList.remove("is-busy");
   }
 }
 
+// Sensors are not polled on this page, so take their newest reading before a refresh.
+// Only fields a sensor or weather had filled are touched; typed values stay.
+async function refreshLiveValues() {
+  if (!lv.auto.checked || !live.config) return;
+  const waiting = [pollNpk()];
+  if (moistOn()) waiting.push(pollMoist());
+  if (lv.wxOn.checked && Object.values(state.liveFields).some((f) => f.includes("Temperature"))) waiting.push(loadWeather(false));
+  await Promise.all(waiting);
+  const npk = live.npk?.connected && !live.npk.stale && live.npk.complete ? live.npk.values : {};
+  const moist = moistOn() && live.moist && !live.moist.stale ? live.moist.history?.features || {} : {};
+  for (const [id, fields] of Object.entries(state.liveFields)) {
+    const fresh = { ...moist };
+    const wx = lv.wxOn.checked ? weatherFor(id).values : {};
+    for (const [key, field] of Object.entries(live.config.field_map[id] || {})) {
+      const v = { ...npk, ...wx }[key];
+      if (v != null) fresh[field] = v;
+    }
+    for (const f of fields) if (fresh[f] != null) state.inputs[id][f] = String(fresh[f]);
+  }
+}
+
 async function refreshAll() {
   els.allRunBtn.disabled = true;
   els.allStatus.textContent = t("refreshing…");
+  await refreshLiveValues();
   const outcomes = await Promise.all(state.modules.map((m) => refreshCard(m)));
   const n = (k) => outcomes.filter((o) => o === k).length;
   const failed = n("error") ? ` · ${t("{n} failed", { n: n("error") })}` : "";
@@ -883,6 +1156,9 @@ const NPK_POLL_MS = 2000;
 const WX_REFRESH_MS = 60000; // server caches 5 min anyway
 const WX_KEYS = ["Temperature", "Humidity", "Rainfall"];
 const NPK_KEYS = ["N", "P", "K"];
+const WX_SOURCE = "Open-Meteo";
+const SEASON_SOURCE = "NASA POWER, June-September average";
+const LIVE_SHOWN = ["Temperature", "Humidity"]; // crop page: shown live, but the model gets their season average
 
 // Stability gate: auto-predict runs only once the inputs stop moving.
 const STABLE_READS = 3;     // NPK: this many polls in a row (~6 s at 2 s/poll)...
@@ -941,6 +1217,45 @@ function liveMap() {
   return (live.config && live.config.field_map[state.current]) || null;
 }
 
+// Weather shown in a module's form. Crop page: the live temperature and humidity, and the season's rain.
+// Without the season's average nothing is filled there, or the model would get one day's weather.
+function weatherFor(moduleId) {
+  const season = !!live.config?.season_modules?.includes(moduleId);
+  const now = live.wx?.values || {};
+  const avg = live.wx?.season?.values;
+  if (!season) return { season, values: now };
+  return { season, values: avg ? { ...now, Rainfall: avg.Rainfall } : {} };
+}
+
+function fillWeather(moduleId, auto = false) {
+  const { season, values } = weatherFor(moduleId);
+  fillFields(values, season ? LIVE_SHOWN : WX_KEYS, WX_SOURCE, auto);
+  if (season) fillFields(values, ["Rainfall"], SEASON_SOURCE, auto);
+}
+
+function typedFields(moduleId) {
+  return (state.typed[moduleId] ??= new Set());
+}
+
+// What the model gets instead of a live value. The crop model learned whole-season weather, so for a live
+// temperature or humidity it gets the June-September average of the place. Typed values go as typed.
+function seasonFor(moduleId, liveFields) {
+  const avg = live.config?.season_modules?.includes(moduleId) ? live.wx?.season?.values : null;
+  if (!avg) return {};
+  return Object.fromEntries(LIVE_SHOWN.filter((k) => liveFields.includes(k) && avg[k] != null).map((k) => [k, avg[k]]));
+}
+
+// What a filled value is, for the overview card and the report ("" = typed or a plain live value).
+function valueTag(moduleId, key, liveFields) {
+  if (key in seasonFor(moduleId, liveFields)) return t("June-Sept average");
+  const seasonRain = key === "Rainfall" && liveFields.includes(key) && live.config?.season_modules?.includes(moduleId);
+  return seasonRain ? t("June-Sept total") : "";
+}
+
+function liveInForm() {
+  return [...els.formGrid.querySelectorAll("input.is-live")].map((i) => i.id.replace(/^f_/, ""));
+}
+
 function setDot(dot, status) {
   dot.className = `dot ${status}`;
 }
@@ -948,11 +1263,16 @@ function setDot(dot, status) {
 function markLive(input, source) {
   input.classList.add("is-live");
   input.dataset.liveSource = source;
+  // Say what the value is next to the field's name. The season's rain is not a live value.
+  const label = input.closest(".field")?.querySelector("label");
+  if (label) label.dataset.tag = t(source === SEASON_SOURCE ? "June-Sept total" : "live");
   input.title = t("Filled from {src}. Edit to override.", { src: source });
 }
 
-function fillFields(values, keys, source) {
+// auto: the regular refresh, which skips typed fields. The Fill buttons replace typed values as well.
+function fillFields(values, keys, source, auto = false) {
   const map = liveMap();
+  const typed = typedFields(state.current);
   if (!map) return 0;
   let n = 0;
   for (const key of keys) {
@@ -960,11 +1280,13 @@ function fillFields(values, keys, source) {
     const v = values[key];
     if (!field || v === null || v === undefined) continue;
     const input = document.getElementById(`f_${field}`);
-    if (!input) continue;
+    if (!input || (auto && typed.has(field))) continue;
+    typed.delete(field);
     if (input.value !== String(v) || !input.classList.contains("is-live")) n += 1;
     input.value = v;
     markLive(input, source);
   }
+  lockNpkUnit();
   return n; // how many fields actually changed
 }
 
@@ -979,7 +1301,7 @@ function renderNpk() {
   const v = s.values || {};
   lv.npkVal.textContent =
     ["N", "P", "K"].some((k) => v[k] != null)
-      ? `N ${fmt(v.N)} · P ${fmt(v.P)} · K ${fmt(v.K)}`
+      ? `N ${fmt(v.N)} · P ${fmt(v.P)} · K ${fmt(v.K)}${live.config ? ` ${live.config.npk_unit}` : ""}`
       : t(s.connected ? "waiting for data…" : "not connected");
   const ageMax = Object.values(s.age_s || {}).reduce((a, b) => Math.max(a, b), 0);
   const parts = [];
@@ -1004,8 +1326,17 @@ function renderWx(errMsg) {
   }
   const w = live.wx;
   if (!w) return;
+  const list = (from, keys) => keys.map((k) => `${from.values[k] ?? "—"} ${from.units[k] || ""}`.trim()).join(" · ");
   setDot(lv.wxDot, "ok");
-  lv.wxVal.textContent = WX_KEYS.map((k) => `${fmt(w.values[k])} ${w.units[k] || ""}`.trim()).join(" · ");
+  if (weatherFor(state.current).season) {
+    lv.wxVal.textContent = t("Now: {now}", { now: list(w, LIVE_SHOWN) });
+    lv.wxRaw.textContent = w.season
+      ? t("Temperature and humidity in the form are live. The prediction uses the June-September average of this place, {avg} (NASA POWER), because a crop grows through the whole season. A value you type yourself is used as typed.", { avg: list(w.season, WX_KEYS) })
+      : t("The season's weather could not be loaded. Type the June-September average temperature and humidity, and the total rainfall.");
+    lv.wxFill.disabled = !w.season;
+    return;
+  }
+  lv.wxVal.textContent = list(w, WX_KEYS);
   const rw = w.rain_window || {};
   const rain = rw.from ? ` · rain ${rw.from} → ${rw.to}` : "";
   lv.wxRaw.textContent = `obs ${w.time} (${w.timezone})${rain} · ${w.source}`;
@@ -1075,11 +1406,16 @@ function npkStableValues() {
 
 function formSignature() {
   const mod = state.modules.find((m) => m.id === state.current);
+  if (mod && mod.id === DISEASE_ID) { // the photo is the input
+    const f = els.leafImage.files[0];
+    return { sig: JSON.stringify([mod.id, f ? [f.name, f.size, f.lastModified] : null]), filled: !!f };
+  }
   const vals = (mod && mod.feature_order ? mod.feature_order : []).map((n) => {
     const el = document.getElementById(`f_${n}`);
     return el ? el.value.trim() : "";
   });
-  return { sig: JSON.stringify([state.current, vals]), filled: vals.length > 0 && vals.every((v) => v !== "") };
+  const unit = document.getElementById("f_npk_unit")?.value;
+  return { sig: JSON.stringify([state.current, vals, unit]), filled: vals.length > 0 && vals.every((v) => v !== "") };
 }
 
 function setStable(status, text) {
@@ -1195,10 +1531,15 @@ async function applyMoistOn() {
   }
 }
 
+// True while the form still holds the built-in sample, so its result is not taken for a real field.
+function isSampleForm() {
+  const sample = Object.entries(state.modules.find((m) => m.id === state.current)?.sample || {});
+  return sample.length > 0 && sample.every(([k, v]) => document.getElementById(`f_${k}`)?.value === String(v));
+}
+
 async function tick() {
-  const map = liveMap();
-  if (!map) return;
-  const keys = Object.keys(map);
+  if (!state.modules.some((m) => m.id === state.current)) return; // overview / all predictions
+  const keys = Object.keys(liveMap() || {}); // empty: no live inputs (yield, disease), typed values only
   const wantsNpk = keys.includes("N");
   const wantsWx = lv.wxOn.checked && WX_KEYS.some((k) => keys.includes(k));
   const wantsMoist = keys.includes("Moisture") && moistOn();
@@ -1216,11 +1557,11 @@ async function tick() {
     if (npk) {
       const moved = !live.npkFilled || NPK_KEYS.some((k) => Math.abs(npk[k] - live.npkFilled[k]) > npkTol(npk[k]));
       if (moved) {
-        fillFields(npk, NPK_KEYS, "serial NPK");
+        fillFields(npk, NPK_KEYS, "serial NPK", true);
         live.npkFilled = npk;
       }
     }
-    if (wantsWx && live.wx) fillFields(live.wx.values, WX_KEYS, "Open-Meteo");
+    if (wantsWx && live.wx) fillWeather(mod, true);
   }
 
   // 2. Whole form must be filled and unchanged for SETTLE_MS.
@@ -1232,21 +1573,23 @@ async function tick() {
   }
   markResultStale();
 
-  const autoNpk = wantsNpk && lv.auto.checked;
-  if (autoNpk && !(live.npk && live.npk.complete && !live.npk.stale)) return setStable("warn", t("Waiting for NPK sensor"));
-  if (autoNpk && !npk) return setStable("warn", t("Stabilizing NPK {a}/{b}", { a: live.npkHist.length, b: STABLE_READS }));
-  if (wantsWx && lv.auto.checked && !live.wx) return setStable("warn", t("Waiting for weather"));
+  // Wait for a sensor only while it is really sending. Not connected or silent:
+  // the typed values are the input, and they must still auto-predict.
+  const npkSending = wantsNpk && lv.auto.checked && !!live.npk && live.npk.connected && !live.npk.stale;
+  if (npkSending && !live.npk.complete) return setStable("warn", t("Waiting for NPK sensor"));
+  if (npkSending && !npk) return setStable("warn", t("Stabilizing NPK {a}/{b}", { a: live.npkHist.length, b: STABLE_READS }));
   const m = live.moist;
-  if (wantsMoist && lv.auto.checked && !(m && !m.stale && m.history && m.history.features)) {
+  const moistSending = wantsMoist && lv.auto.checked && !!m && m.connected && !m.stale;
+  if (moistSending && !m.history?.features) {
     return setStable("warn", t("Waiting for moisture sensor"));
   }
-  if (!filled) return setStable("warn", t("Fill all fields"));
+  if (!filled) return setStable("warn", t(mod === DISEASE_ID ? "Choose a leaf image" : "Fill all fields"));
   const left = SETTLE_MS - (now - live.sigSince);
   if (left > 0) return setStable("warn", t("Settling {s}s", { s: Math.ceil(left / 1000) }));
-  if (wantsMoist && lv.auto.checked && m.history.approx.length) {
+  if (moistSending && m.history.approx.length) {
     setStable("warn", `Approx · ${moistHistoryText(m.history)}`); // still predicts, flagged
   } else {
-    setStable("ok", t("Stable ✓"));
+    setStable("ok", t(isSampleForm() ? "Stable ✓ · sample values" : "Stable ✓"));
   }
 
   // 3. Stable and not yet predicted for these exact values -> predict once.
@@ -1260,13 +1603,15 @@ function refreshLiveBox() {
   const map = liveMap();
   clearInterval(live.timer);
   live.timer = null;
-  if (!map) {
-    // No live inputs for this module (e.g. Crop yield, Pearl millet disease).
-    lv.box.hidden = true;
+  if (!state.modules.some((m) => m.id === state.current)) {
+    lv.box.hidden = true; // overview / all predictions
     lv.box.style.display = "none";
     return;
   }
-  const keys = Object.keys(map);
+  // Crop yield and disease have no live inputs: only the auto-predict switch and badge show.
+  const keys = Object.keys(map || {});
+  lv.auto.parentElement.hidden = !map;
+  lv.box.querySelector('[data-i18n="Live inputs"]').hidden = !map;
   lv.box.hidden = false;
   lv.box.style.display = "";
   lv.npkRow.hidden = lv.npkRaw.hidden = !keys.includes("N");
@@ -1285,13 +1630,20 @@ function refreshLiveBox() {
   live.timer = setInterval(tick, NPK_POLL_MS);
 }
 
-// Typing in a live-filled field turns it back into a manual value.
+// Typing in a live-filled field turns it back into a manual value, which auto-fill then keeps.
+// An emptied field goes back to live.
 els.formGrid.addEventListener("input", (e) => {
   const t = e.target;
+  if (t.id?.startsWith("f_")) {
+    const typed = typedFields(state.current);
+    if (t.value === "") typed.delete(t.id.slice(2));
+    else typed.add(t.id.slice(2));
+  }
   if (t.classList && t.classList.contains("is-live")) {
     t.classList.remove("is-live");
     delete t.dataset.liveSource;
     t.title = "";
+    lockNpkUnit();
   }
 });
 
@@ -1310,7 +1662,7 @@ lv.connect.addEventListener("click", async () => {
 });
 lv.npkFill.addEventListener("click", () => live.npk && fillFields(live.npk.values, NPK_KEYS, "serial NPK"));
 lv.wxFetch.addEventListener("click", () => loadWeather(true));
-lv.wxFill.addEventListener("click", () => live.wx && fillFields(live.wx.values, WX_KEYS, "Open-Meteo"));
+lv.wxFill.addEventListener("click", () => live.wx && fillWeather(state.current));
 
 // Live weather on/off. Off: no Open-Meteo fetch, no auto-fill, and the weather
 // fields already in the form become plain manual values. Choice is remembered.
@@ -1322,7 +1674,7 @@ function applyWxOn() {
   lv.wxRaw.classList.toggle("is-off", !on);
   lv.wxLat.disabled = lv.wxLon.disabled = lv.wxFetch.disabled = !on;
   if (on) {
-    lv.wxFill.disabled = !(live.wx && live.wx.values.Temperature != null);
+    lv.wxFill.disabled = weatherFor(state.current).values.Temperature == null;
     return;
   }
   lv.wxFill.disabled = true;
@@ -1332,7 +1684,7 @@ function applyWxOn() {
   const map = liveMap() || {};
   for (const key of WX_KEYS) {
     const input = map[key] && document.getElementById(`f_${map[key]}`);
-    if (input && input.dataset.liveSource === "Open-Meteo") {
+    if (input && [WX_SOURCE, SEASON_SOURCE].includes(input.dataset.liveSource)) {
       input.classList.remove("is-live");
       delete input.dataset.liveSource;
       input.title = "";
@@ -1406,6 +1758,7 @@ function onLangChange() {
       card.querySelector("button").textContent = t("Change values");
       renderAllCard(mod);
     }
+    if (!rep.reportPanel.hidden) drawReport();
   } else if (state.current) {
     const mod = state.modules.find((m) => m.id === state.current);
     saveCurrentInputs();

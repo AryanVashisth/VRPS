@@ -2,26 +2,22 @@
   {
     "module": "1 Soil fertility",
     "task": "classification",
-    "tested_on": "holdout 20% (1179 rows), shipped ONNX",
-    "accuracy_pct": 98.22,
-    "macro_f1": 0.9102,
+    "tested_on": "holdout 20% (627 rows), shipped ONNX",
+    "accuracy_pct": 95.53,
+    "macro_f1": 0.8467,
     "per_class_accuracy_pct": {
-      "Less Fertile": 99.07,
-      "Fertile": 97.1,
-      "Highly Fertile": 86.67
+      "Less Fertile": 98.07,
+      "Fertile": 94.39,
+      "Highly Fertile": 61.54
     },
     "per_source_accuracy": {
-      "india_crop_recommendation_npk_rule": {
-        "rows": 138,
-        "accuracy_pct": 99.28
-      },
       "india_shc_ahmedpur_latur_mh": {
-        "rows": 881,
-        "accuracy_pct": 99.77
+        "rows": 463,
+        "accuracy_pct": 99.35
       },
       "public_soil_fertility_labeled": {
-        "rows": 160,
-        "accuracy_pct": 88.75
+        "rows": 164,
+        "accuracy_pct": 84.76
       }
     },
     "note": "only public_soil_fertility_labeled has lab-assigned labels; the other sources are labelled by rule"
@@ -42,28 +38,36 @@
   {
     "module": "3 Crop recommendation",
     "task": "classification",
-    "tested_on": "holdout 20% (480 rows), same recipe retrained on train split",
-    "accuracy_pct": 94.79,
-    "macro_f1": 0.9479,
-    "shipped_onnx_on_seen_data_pct": 95.42,
+    "real_places": {
+      "places": 100,
+      "first_millet_grown_in_the_district_pct": 90.0,
+      "always_answering_pearl_millet_would_give_pct": 81.0,
+      "recorded_millet_in_top_3_pct": 60.0
+    },
+    "unseen_districts_main_millet_pct": 78.96,
+    "tested_on": "holdout 20% (420 dataset rows), same recipe retrained on train split; real places below",
+    "accuracy_pct": 92.14,
+    "macro_f1": 0.9212,
+    "shipped_onnx_on_seen_data_pct": 95.05,
     "wrong_guesses_by_true_crop": {
-      "little_millet": 7,
-      "foxtail_millet": 5,
-      "barnyard_millet": 4,
-      "proso_millet": 3,
-      "pearl_millet": 3,
-      "kodo_millet": 2,
-      "sorghum": 1
+      "foxtail_millet": 10,
+      "barnyard_millet": 7,
+      "proso_millet": 6,
+      "little_millet": 6,
+      "kodo_millet": 3,
+      "pearl_millet": 1
     }
   },
   {
     "module": "4 Fertilizer recommendation",
     "task": "classification",
-    "tested_on": "5-fold cross-validation, every row predicted while held out (99 rows)",
-    "accuracy_pct": 97.98,
-    "macro_f1": 0.9682,
+    "public_table_never_trained_on": "97/99 right",
+    "every_soil_test_need_pct": 100.0,
+    "tested_on": "5-fold cross-validation, every row predicted while held out (3583 different N-P-K values)",
+    "accuracy_pct": 100.0,
+    "macro_f1": 1.0,
     "shipped_onnx_on_seen_data_pct": 100.0,
-    "note": "only 99 unique rows, so each wrong guess moves accuracy by ~1 point"
+    "note": "labels of the 14,000-row dataset follow one rule (closest N-P-K proportion), so 100% here is not a field result"
   },
   {
     "module": "5 Crop yield",
@@ -82,18 +86,18 @@
   {
     "module": "6 Millet disease",
     "task": "classification (image, 8 classes)",
-    "tested_on": "dataset's leak-free test split (1174 images), head trained on train+val as shipped",
-    "accuracy_pct": 97.79,
-    "macro_f1": 0.9247,
+    "tested_on": "test split (1174 images), exported ONNX v5.0.0",
+    "accuracy_pct": 94.04,
+    "macro_f1": 0.903,
     "per_class_accuracy_pct": {
-      "Blast": 100.0,
+      "Blast": 90.95,
       "Downy mildew": 100.0,
       "Healthy": 100.0,
-      "Mottle streak": 89.74,
-      "Rust": 99.1,
-      "Seedling blight": 57.5,
-      "Smut": 96.43,
-      "Wilt": 100.0
+      "Mottle streak": 100.0,
+      "Rust": 98.19,
+      "Seedling blight": 60.0,
+      "Smut": 98.21,
+      "Wilt": 75.0
     },
     "shipped_onnx_on_demo_images": "16/16 correct (test photos, picked where the model is right)"
   }

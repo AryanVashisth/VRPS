@@ -1,6 +1,6 @@
 {
   "module": "module_04_fertilizer_recommendation",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "task": "multiclass_classification",
   "framework": "onnxruntime",
   "android": {
@@ -47,7 +47,7 @@
         1,
         1
       ],
-      "unit": null
+      "unit": "N the crop needs, kg/ha"
     },
     {
       "name": "Potassium",
@@ -57,7 +57,7 @@
         1,
         1
       ],
-      "unit": null
+      "unit": "K2O the crop needs, kg/ha"
     },
     {
       "name": "Phosphorous",
@@ -67,7 +67,7 @@
         1,
         1
       ],
-      "unit": null
+      "unit": "P2O5 the crop needs, kg/ha"
     },
     {
       "name": "Soil Type",
@@ -105,13 +105,22 @@
       ]
     }
   ],
+  "npk_units": {
+    "model": "need",
+    "to_model": {
+      "need": 1.0,
+      "kg/ha": 1.0,
+      "mg/kg": 2.24
+    },
+    "note": "The model takes the crop's need. Soil Health Card (kg/ha) and sensor (mg/kg) readings are turned into a need by src/need.py first, with the rules in dose_table.json -> soil_test."
+  },
   "outputs": [
     "label (int64[1])",
     "probabilities (float32[1,7], index = label id)"
   ],
   "preprocessing": {
     "bundled_in_onnx": true,
-    "numeric": "median imputer + StandardScaler",
+    "numeric": "median imputer + shrink N, P, K together into the training range + StandardScaler",
     "categorical": "not used by the model",
     "features_used": [
       "Nitrogen",
@@ -152,21 +161,25 @@
   ],
   "train": {
     "seed": 42,
-    "algorithm": "LogisticRegression(C=10) on Nitrogen+Potassium+Phosphorous",
+    "algorithm": "SVC (RBF, C=10, gamma=0.2) with calibrated probabilities, on N, P, K",
+    "variant": "svc_C10_g0.2",
+    "selection": "all recipes read the dataset equally well; this one also gives the closest product for every need a soil test can give",
     "dataset": "millet_fertilizer_dataset_clean.csv",
     "n_rows": 14000,
+    "n_distinct_npk": 3583,
     "class_counts": {
-      "10-26-26": 2000,
-      "14-35-14": 2000,
-      "17-17-17": 2000,
-      "20-20": 2000,
-      "28-28": 2000,
-      "DAP": 2000,
-      "Urea": 2000
+      "10-26-26": 268,
+      "14-35-14": 358,
+      "17-17-17": 1275,
+      "20-20": 142,
+      "28-28": 737,
+      "DAP": 80,
+      "Urea": 723
     },
     "cleaning": [
       "exact duplicates dropped",
-      "whitespace stripped"
+      "whitespace stripped",
+      "one row per N-P-K point"
     ],
     "numeric_ranges": {
       "Temperature": [
@@ -193,15 +206,51 @@
         0.0,
         24.0
       ]
+    },
+    "recipes": {
+      "logreg_C10_v2.0": {
+        "cv5_accuracy": 0.9997,
+        "cv5_macro_f1": 0.9998,
+        "public_table_right": 93,
+        "public_table_rows": 99,
+        "soil_test_needs_right": 194,
+        "soil_test_needs": 216
+      },
+      "logreg_C10": {
+        "cv5_accuracy": 0.9997,
+        "cv5_macro_f1": 0.9998,
+        "public_table_right": 95,
+        "public_table_rows": 99,
+        "soil_test_needs_right": 198,
+        "soil_test_needs": 216
+      },
+      "forest_300": {
+        "cv5_accuracy": 0.9958,
+        "cv5_macro_f1": 0.9972,
+        "public_table_right": 96,
+        "public_table_rows": 99,
+        "soil_test_needs_right": 208,
+        "soil_test_needs": 216
+      },
+      "svc_C10_g0.2": {
+        "cv5_accuracy": 1.0,
+        "cv5_macro_f1": 1.0,
+        "public_table_right": 97,
+        "public_table_rows": 99,
+        "soil_test_needs_right": 216,
+        "soil_test_needs": 216
+      }
     }
   },
   "metrics": {
-    "cv5_accuracy_mean": 0.9999,
-    "cv5_macro_f1_mean": 0.9999,
-    "cv5_macro_f1_std": 0.0001,
+    "cv5_accuracy_mean": 1.0,
+    "cv5_macro_f1_mean": 1.0,
     "holdout_accuracy": 1.0,
     "holdout_macro_f1": 1.0,
+    "public_table_accuracy": 0.9798,
+    "public_table_rows": 99,
+    "soil_test_needs_accuracy": 1.0,
     "onnx_sklearn_agreement": 1.0
   },
-  "created_utc": "2026-12-15T10:48:23Z"
+  "created_utc": "2026-12-28T21:08:33Z"
 }

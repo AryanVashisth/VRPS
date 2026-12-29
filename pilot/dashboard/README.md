@@ -19,19 +19,21 @@ Every field can still be typed by hand. Four modules also get a **Live inputs** 
 
 | Live value | Source | Fills |
 | --- | --- | --- |
-| N, P, K | USB serial, Arduino port found automatically (Arduino / ESP32 printing the NPK sensor) | Module 1 `N P K`, Module 3 `N P K`, Module 4 `Nitrogen Phosphorous Potassium` |
-| Temperature, Humidity | Open-Meteo `current=temperature_2m,relative_humidity_2m` | Module 3, Module 4 |
-| Rainfall | Open-Meteo `daily=precipitation_sum`, total of the last 30 days (mm) | Module 3 |
+| N, P, K | USB serial, Arduino port found automatically (Arduino / ESP32 printing the NPK sensor) | Module 1 `N P K`, Module 4 `Nitrogen Phosphorous Potassium` |
+| Temperature, Humidity (now) | Open-Meteo `current=temperature_2m,relative_humidity_2m` | Module 4; shown on the Module 3 page |
+| Temperature, Humidity, Rainfall (season) | NASA POWER climatology: June–September mean and total of the place | Module 3 |
 | Soil moisture | Same USB serial line as NPK | Module 2, all 9 lag features (no NPK, no weather on this page) |
 
-Click **Fill NPK** or **Fill weather**, or leave **Auto-fill live** ticked (on by default; NPK refreshes every 2 s, weather every minute). A live-filled field shows a green border and `· live` next to its label. If you type in that field, it goes back to being a manual value.
+Click **Fill NPK** or **Fill weather**, or leave **Auto-fill live** ticked (on by default; NPK refreshes every 2 s, weather every minute). A live-filled field shows a green border and `· live` next to its label. If you type in that field, it goes back to being a manual value and auto-fill leaves it alone. Empty the field, or click a Fill button, to make it live again.
 
 **Stable-input gate (auto-predict)**
 - Auto-predict waits until the inputs stop moving. While they are moving it does not predict, and the last result is dimmed.
 - NPK must give 3 readings in a row (about 6 s) where each of N, P, K stays within ±2 mg/kg or ±5% of its mean, whichever is bigger. Only then is the averaged NPK written into the form. The form is not rewritten for small sensor jitter after that.
+- The sensor is waited for only while it is connected and sending. With no sensor (or a silent one), or if weather cannot be fetched, the typed values are used and auto-predict still runs. While the form holds the built-in sample, the badge says `Stable ✓ · sample values`.
+- Crop yield auto-predicts from typed values, and the disease page as soon as a photo is chosen.
 - Every field must be filled, and the whole form must stay unchanged for 3 s. That includes weather and any value you type by hand.
 - Then it predicts once for that set of values. It predicts again only when a value really changes and settles again.
-- The badge next to **Live inputs** shows the state: `Waiting for NPK sensor`, `Stabilizing NPK 2/3`, `Waiting for weather`, `Fill all fields`, `Settling 2s`, `Stable ✓`.
+- The badge next to **Live inputs** shows the state: `Waiting for NPK sensor`, `Stabilizing NPK 2/3`, `Fill all fields`, `Choose a leaf image`, `Settling 2s`, `Stable ✓`.
 - The **Predict** button still runs straight away. To tune the gate, change `STABLE_READS`, `NPK_TOL_ABS`, `NPK_TOL_REL` and `SETTLE_MS` at the top of the live section in `static/app.js`.
 
 **Serial NPK**
@@ -55,11 +57,28 @@ Click **Fill NPK** or **Fill weather**, or leave **Auto-fill live** ticked (on b
 - The default location is the ABESIT campus (28.6303, 77.4385). You can edit lat/lon in the strip.
 - The server caches each result for 5 minutes.
 - This is air temperature and humidity at 2 m from a weather model grid, not an on-field sensor.
-- Rainfall is the past 30 days' total. Module 3 was trained on a seasonal rainfall figure, so treat a dry-month 0 mm with care.
+- The crop page shows the live temperature and humidity in its fields, but Module 3 gets the place's June–September average for them, because it learned whole-season values. The page says so above the form and under the answer. A value you type yourself goes to the model as typed. Rainfall is filled with the June–September total. If NASA POWER cannot be reached, its weather fields stay as typed, and the server asks again after 10 minutes.
 
 **Optional env vars:** `VRPS_SERIAL_PORT=COM5` (fix one port instead of auto-detect), `VRPS_SERIAL_AUTO=0` (do not auto-connect at startup), `VRPS_SERIAL_BAUD`, `VRPS_LAT`, `VRPS_LON`.
 
-**Units:** the NPK sensor usually reports mg/kg. Module 3 and Module 4 were trained on different scales. Record the mismatch in the Sensor Schema Map, and do not quote live predictions as field accuracy.
+**Units:** the NPK sensor is taken as mg/kg. Module 1 has a **Unit of N, P, K** field: live values set it to mg/kg and lock it, for Soil Health Card values pick kg/ha. The page never converts; `infer.py` converts to kg/ha. Module 4 has the same field with one more choice, what the crop needs; soil readings are turned into that need by `src/need.py`. In Module 3, N, P, K are the recommended fertilizer dose, so the sensor does not fill them, and values marked as a soil reading are not used. Do not quote live predictions as field accuracy.
+
+## AI second opinion (Gemini)
+
+The crop and the fertilizer page have a button, **Ask Gemini (AI second opinion)**, under the result. Gemini says whether it agrees with the model, what it thinks is best and why, in the language of the page (Hindi or English).
+
+- Both pages use the same key: `GEMINI_API_KEY` in `dashboard/.env` (`GEMINI_MODEL` is optional). Without a key the button is off.
+- Nothing is sent until the button is pressed. Then the values on the page and the model's answer go to Google.
+- It is an opinion, not ground truth: it can be wrong and can change from one time to the next.
+
+## Farm report
+
+**All predictions > Report** puts every module's latest result on one page (**Report language**: Hindi or English, separate from the console's language), with "What to do now" at the top. **Download PDF** saves it.
+
+- Opening, **Update** and **Download PDF** all re-run the modules first. Fields that a sensor or weather had filled take the newest reading; typed values stay. A module that fails shows "Not checked", never an old result.
+- Results from the built-in sample values are marked SAMPLE and give no advice.
+- Fertilizer advice is held back when the soil is already High in that nutrient.
+- The PDF is printed by the local Chrome or Edge (`report.py`; `VRPS_BROWSER` sets another). Without one, the print dialog opens: choose "Save as PDF".
 
 ## What it is for
 

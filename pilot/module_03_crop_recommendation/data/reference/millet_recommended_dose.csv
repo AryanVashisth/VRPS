@@ -1,0 +1,52 @@
+crop,state,condition,N,P2O5,K2O,source,pdf_page
+pearl_millet,Rajasthan,irrigated,40,20,20,Table 9,31
+pearl_millet,Maharashtra,variety,40,20,20,Table 9,31
+pearl_millet,Maharashtra,hybrid,70,30,30,Table 9,31
+pearl_millet,Maharashtra,irrigated,60,20,40,Table 9,31
+pearl_millet,Gujarat,rainfed,80,40,20,Table 9,31
+pearl_millet,Uttar Pradesh,rainfed,40,20,20,Table 9,31
+pearl_millet,Uttar Pradesh,irrigated,60,20,40,Table 9,31
+pearl_millet,Haryana,rainfed,40,20,20,Table 9,31
+pearl_millet,Haryana,irrigated,120,60,40,Table 9,31
+pearl_millet,Karnataka,rainfed,40,20,20,Table 9,31
+pearl_millet,Andhra Pradesh,rainfed,20,20,20,Table 9,31
+pearl_millet,Andhra Pradesh,irrigated,40,20,20,Table 9,31
+pearl_millet,Tamil Nadu,rainfed,60,80,20,Table 9,31
+pearl_millet,Madhya Pradesh,rainfed,40,20,20,Table 9,31
+pearl_millet,Arid regions,sole crop,40,20,0,Text above Table 9,30
+pearl_millet,Semi-arid regions,sole crop,60,30,0,Text above Table 9,30
+finger_millet,Andhra Pradesh,rainfed,40,20,20,Table 22,79
+finger_millet,Andhra Pradesh,irrigated,60,30,30,Table 22,79
+finger_millet,Bihar,rainfed,40,20,20,Table 22,79
+finger_millet,Jharkhand,rainfed,40,20,20,Table 22,79
+finger_millet,Gujarat,rainfed,40,20,10,Table 22,79
+finger_millet,Himachal Pradesh,rainfed,40,20,0,Table 22,79
+finger_millet,Karnataka,rainfed,50,40,25,Table 22,79
+finger_millet,Karnataka,irrigated,100,50,50,Table 22,79
+finger_millet,Maharashtra,rainfed,25,20,0,Table 22,79
+finger_millet,Maharashtra,irrigated,50,25,0,Table 22,79
+finger_millet,Chhattisgarh,rainfed,60,30,20,Table 22,79
+finger_millet,Madhya Pradesh,rainfed,40,40,0,Table 22,79
+finger_millet,Odisha,rainfed,40,20,20,Table 22,79
+finger_millet,Odisha,irrigated,60,20,20,Table 22,79
+finger_millet,Tamil Nadu and Uttarakhand,"rainfed, low end",40,20,20,Table 22,79
+finger_millet,Tamil Nadu and Uttarakhand,"rainfed, high end",60,30,20,Table 22,79
+finger_millet,Tamil Nadu and Uttarakhand,irrigated,90,45,45,Table 22,79
+foxtail_millet,Andhra Pradesh,all,40,30,0,Table 26,90
+foxtail_millet,Jharkhand and Tamil Nadu,all,40,20,0,Table 26,90
+foxtail_millet,Karnataka,all,30,15,0,Table 26,90
+foxtail_millet,Maharashtra and other states,all,20,20,0,Table 26,90
+little_millet,Andhra Pradesh,all,20,20,0,Table 28,98
+little_millet,Bihar and Orissa,all,20,10,0,Table 28,98
+little_millet,Tamil Nadu,all,40,20,0,Table 28,98
+little_millet,Other states,all,20,20,0,Table 28,98
+little_millet,General,all,40,20,20,Text above Table 28,98
+proso_millet,Andhra Pradesh and other states,all,20,20,0,Table 30,104
+proso_millet,Bihar and Tamil Nadu,all,20,10,0,Table 30,104
+proso_millet,Uttar Pradesh,all,40,20,0,Table 30,104
+proso_millet,General,irrigated,50,30,20,Text above Table 30,104
+proso_millet,General,rainfed,25,15,10,Text above Table 30,104
+kodo_millet,General,all,40,20,20,Kodo millet chapter,112
+barnyard_millet,"Uttar Pradesh, Bihar and Tamil Nadu",all,40,20,0,Barnyard millet chapter,118
+barnyard_millet,Andhra Pradesh and other states,all,20,20,0,Barnyard millet chapter,118
+barnyard_millet,General,irrigated,40,20,20,Barnyard millet chapter,118

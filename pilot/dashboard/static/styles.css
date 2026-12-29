@@ -455,19 +455,6 @@ textarea {
   text-align: right;
 }
 
-.note {
-  margin: 0;
-  padding: 0.75rem 0.85rem;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  white-space: pre-wrap;
-  overflow: auto;
-  max-height: 280px;
-}
-
 .metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -631,6 +618,7 @@ textarea {
   font-weight: 600;
 }
 
+.live-auto[hidden],
 .live-switch[hidden] {
   display: none;
 }
@@ -735,7 +723,7 @@ textarea {
 }
 
 .field:has(input.is-live) label::after {
-  content: " · live";
+  content: " · " attr(data-tag);
   color: var(--ok);
 }
 
@@ -792,6 +780,12 @@ textarea {
 }
 
 /* Input-check warnings shown under a prediction */
+.npk-note {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
 .result-warn {
   margin-top: 0.6rem;
   padding: 0.5rem 0.7rem;
@@ -833,6 +827,70 @@ textarea {
   margin: 0;
   font-size: 0.78rem;
   opacity: 0.8;
+}
+
+/* dose calculator (Module 4) */
+.dose-box {
+  margin-top: 0.6rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--line, #d9d9d9);
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.dose-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dose-row input {
+  width: 6rem;
+}
+
+.dose-out {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.dose-main {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.dose-total {
+  font-size: 1rem;
+}
+
+.dose-head {
+  font-weight: 600;
+}
+
+.dose-when ul {
+  margin: 0.2rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.dose-sub,
+.dose-hint,
+.dose-basis {
+  margin: 0;
+  font-size: 0.78rem;
+  opacity: 0.8;
+}
+
+.dose-gap {
+  padding: 0.4rem 0.5rem;
+  border-left: 3px solid #c98a00;
+  font-size: 0.8rem;
+}
+
+.dose-error {
+  margin: 0;
+  color: #b3261e;
 }
 
 /* ---------------------------------------------------------------- all predictions */
@@ -891,7 +949,7 @@ textarea {
   padding: 0.6rem 0.1rem;
 }
 
-/* Module 3: result check (published ranges + Gemini second opinion) */
+/* Modules 3 and 4: result check (published ranges for the crop, Gemini second opinion for both) */
 .verify-box {
   margin-top: 0.6rem;
   padding: 0.6rem 0.7rem;
@@ -940,3 +998,13 @@ textarea {
 .top3-prob { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
 @media (max-width: 700px) { .answer-top3 .top3 { grid-template-columns: 1fr; } }
 .verify-best { font-weight: 600; }
+
+/* Farm report on the All predictions page */
+.report-panel[hidden] { display: none; }
+.report-panel { margin: 1rem 0; padding: 0.9rem; }
+.report-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.6rem; margin-bottom: 0.8rem; }
+.report-bar label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.78rem; color: var(--muted); }
+.report-bar input, .report-bar select { border: 1px solid var(--line); border-radius: var(--radius); background: #fff; padding: 0.45rem; font: inherit; color: var(--ink); }
+.report-area { display: flex; gap: 0.3rem; }
+.report-area input { width: 5rem; }
+#reportFrame { width: 100%; height: 75vh; border: 1px solid var(--line); background: #fff; }

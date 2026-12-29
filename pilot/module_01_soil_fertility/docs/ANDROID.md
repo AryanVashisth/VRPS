@@ -8,7 +8,7 @@ Assets to bundle:
 - `schema.json` (feature order)
 - `labels.json`
 
-Input shape: `float32[1][4]` (N, P, K, ph) in schema order. Missing values: `Float.NaN` (imputer is inside ONNX).
+Input shape: `float32[1][4]` (N, P, K, ph) in schema order, N, P, K in **kg/ha**. For sensor values in mg/kg, multiply N, P, K by `npk_units.to_model["mg/kg"]` from `schema.json` (2.24). Missing values: `Float.NaN` (imputer is inside ONNX).
 
 Outputs: class label + probability vector. Map label id with `labels.json`.
 

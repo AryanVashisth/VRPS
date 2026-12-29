@@ -1,6 +1,6 @@
 {
   "module": "module_01_soil_fertility",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "task": "multiclass_classification",
   "framework": "onnxruntime",
   "android": {
@@ -14,24 +14,28 @@
       "name": "N",
       "index": 0,
       "dtype": "float32",
+      "unit": "kg/ha",
       "source": "serial NPK sensor"
     },
     {
       "name": "P",
       "index": 1,
       "dtype": "float32",
+      "unit": "kg/ha",
       "source": "serial NPK sensor"
     },
     {
       "name": "K",
       "index": 2,
       "dtype": "float32",
+      "unit": "kg/ha",
       "source": "serial NPK sensor"
     },
     {
       "name": "ph",
       "index": 3,
       "dtype": "float32",
+      "unit": null,
       "source": "manual"
     }
   ],
@@ -41,6 +45,13 @@
     "K",
     "ph"
   ],
+  "npk_units": {
+    "model": "kg/ha",
+    "to_model": {
+      "kg/ha": 1.0,
+      "mg/kg": 2.24
+    }
+  },
   "labels": [
     {
       "id": 0,
@@ -67,23 +78,22 @@
     "max_depth": 12,
     "min_samples_leaf": 3,
     "class_weight": "balanced",
-    "n_rows_total": 5892,
-    "n_train": 4713,
-    "n_test": 1179,
+    "n_rows_total": 3133,
+    "n_train": 2506,
+    "n_test": 627,
     "sources": [
-      "india_crop_recommendation_npk_rule",
       "india_shc_ahmedpur_latur_mh",
       "public_soil_fertility_labeled"
     ]
   },
   "metrics_holdout": {
-    "accuracy": 0.9813,
-    "macro_precision": 0.884,
-    "macro_recall": 0.9423,
-    "macro_f1": 0.9096,
-    "cv5_macro_f1_mean": 0.8684,
-    "cv5_macro_f1_std": 0.0236,
-    "onnx_sklearn_agreement": 0.999152
+    "accuracy": 0.9553,
+    "macro_precision": 0.8468,
+    "macro_recall": 0.8467,
+    "macro_f1": 0.8467,
+    "cv5_macro_f1_mean": 0.8457,
+    "cv5_macro_f1_std": 0.0272,
+    "onnx_sklearn_agreement": 1.0
   },
-  "created_utc": "2026-12-04T06:16:23Z"
+  "created_utc": "2026-12-25T17:09:54Z"
 }
