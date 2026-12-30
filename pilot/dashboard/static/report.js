@@ -47,7 +47,8 @@ Object.assign(HI, {
   "Fill your own values on the module pages to get advice here.": "यहाँ सलाह पाने के लिए मॉड्यूल के पेज पर अपने मान भरें.",
   "Fertilizer advice is held back: {why}": "खाद की सलाह रोकी गई है: {why}",
   "your soil already has high {n}. Ask your Krishi Vigyan Kendra first.": "आपकी मिट्टी में {n} पहले से ज़्यादा है. पहले कृषि विज्ञान केंद्र (KVK) से पूछें.",
-  "This covers only {p}% of the nitrogen need; the rest needs Urea.": "इससे नाइट्रोजन की ज़रूरत का सिर्फ़ {p}% पूरा होगा; बाकी के लिए यूरिया चाहिए.",
+  "Also {f}: {k} kg in all, about {c}": "साथ में {f}: कुल {k} किलो, लगभग {c}",
+  "Also {f}: {k} kg per acre": "साथ में {f}: {k} किलो प्रति एकड़",
   "Unit as in government statistics (tonnes per hectare for most crops).": "इकाई सरकारी आँकड़ों जैसी (ज़्यादातर फसलों में टन प्रति हेक्टेयर).",
   "Photo result from {time}": "फोटो का नतीजा, समय {time}",
   "How far to trust this": "इस पर कितना भरोसा करें",
@@ -55,7 +56,8 @@ Object.assign(HI, {
   "“Highly Fertile” is much less reliable.": "“बहुत उपजाऊ” का नतीजा काफ़ी कम भरोसेमंद है.",
   "Within 20% of the true yield in about {p} of 100 tests: a rough guess only.": "100 में से लगभग {p} टेस्ट में असली उपज के 20% के अंदर: सिर्फ़ मोटा अंदाज़ा.",
   "Trained on sensors from Italy, not on Indian fields.": "इटली के सेंसर डेटा पर बना है, भारतीय खेतों पर नहीं.",
-  "The unit of its N, P, K inputs is not documented. Confirm with an expert.": "इसके N, P, K मान की इकाई दर्ज नहीं है. विशेषज्ञ से पुष्टि करें.",
+  "Dose from ICAR's usual figures, changed by your soil test if you gave one. State advice can differ: confirm with your Krishi Vigyan Kendra.":
+    "मात्रा ICAR के आम आँकड़ों से है, और मिट्टी की जाँच दी हो तो उसके हिसाब से बदली गई है. राज्य की सलाह अलग हो सकती है: कृषि विज्ञान केंद्र (KVK) से पुष्टि करें.",
   "Pilot report made by computer models. Not tested on real fields yet. Confirm with a soil test or your Krishi Vigyan Kendra before spending money.":
     "यह पायलट रिपोर्ट कंप्यूटर मॉडल से बनी है. असली खेतों पर अभी जाँची नहीं गई. पैसा खर्च करने से पहले मिट्टी जाँच या कृषि विज्ञान केंद्र (KVK) से पुष्टि करें.",
   "Low, Medium and High use the limits printed on Maharashtra Soil Health Cards (kg/ha): N 280 / 560, P 10 / 25, K 140 / 336.":
@@ -117,7 +119,7 @@ async function collectReport() {
       const res = await fetch("/api/fertilizer/dose", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fertilizer: fert.r.fertilizer, crop: cropType, area: area || 1, unit: area ? doseState.unit : "acre" }),
+        body: JSON.stringify({ fertilizer: fert.r.fertilizer, crop: cropType, area: area || 1, unit: area ? doseState.unit : "acre", soil_levels: fert.r.soil_levels }),
       });
       if (res.ok) dose = (await res.json()).dose;
     } catch { /* the report still shows the fertilizer's name */ }
@@ -136,10 +138,13 @@ function doseText(d) {
   const total = d.area
     ? " " + t("Total {k} kg for {a} {u}, about {c}.", { k: d.dose.total_kg, a: d.area, u: t(doseState.unit), c: rupees(d.dose.cost_inr) })
     : "";
-  const gap = d.dose.n_gap
-    ? " " + t("This covers only {p}% of the nitrogen need; the rest needs Urea.", { p: Math.round(d.dose.n_share_of_need * 100) })
-    : "";
-  return first + total + " " + (LANG === "hi" ? d.dose.timing_hi : d.dose.timing_en) + gap;
+  const hi = LANG === "hi";
+  const more = d.dose.top_ups.map((u) => " " + (d.area
+    ? t("Also {f}: {k} kg in all, about {c}", { f: hi ? u.name_hi : u.name_en, k: u.total_kg, c: rupees(u.cost_inr) })
+    : t("Also {f}: {k} kg per acre", { f: hi ? u.name_hi : u.name_en, k: u.kg_per_acre }))
+    + ` (${u.splits.map((s) => `${hi ? s.when_hi : s.when_en}${u.splits.length > 1 ? `: ${s.kg} kg` : ""}`).join("; ")}).`).join("");
+  const note = hi ? d.dose.crop_note_hi : d.dose.crop_note_en;
+  return first + total + " " + (hi ? d.dose.timing_hi : d.dose.timing_en) + more + (note ? " " + note : "");
 }
 
 function reportActions(d) {
@@ -198,7 +203,7 @@ function reportSection(title, item, body) {
 
 function buildReportHtml(d) {
   const h = escapeHtml;
-  const conf = (r) => `<div class="sub">${h(t("confidence"))} ${Math.round(r.confidence * 100)}%</div>`;
+  const conf = (r) => `<div class="sub">${h(t(r.fertilizer ? "match" : "confidence"))} ${Math.round(r.confidence * 100)}%</div>`;
   const acc = (item) => Math.round(item.mod.accuracy_pct);
   const pc = (v) => `${(v * 100).toFixed(1)}%`;
   const now = new Date();
@@ -212,7 +217,7 @@ function buildReportHtml(d) {
   const moist = d.moist.r && `<div class="big">${h(t("In 4 hours"))}: ${pc(d.moist.r.recommended)}</div>
     <div class="sub">${h(t("Now"))}: ${pc(d.moist.r.persistence_4h)}</div>${(d.moist.r.warnings || []).map((w) => `<div class="warn">${h(w)}</div>`).join("")}`;
 
-  const crop = d.crop.r && `<table>${d.crop.r.top3.map((x, i) => `<tr><td>${i + 1}. ${h(cropName(d.crop.r, x.crop))}</td><td>${Math.round(x.probability * 100)}%</td></tr>`).join("")}</table>`;
+  const crop = d.crop.r && `${warningsOf(d.crop.r).map((w) => `<div class="warn">${h(w)}</div>`).join("")}<table>${d.crop.r.top3.map((x, i) => `<tr><td>${i + 1}. ${h(cropName(d.crop.r, x.crop))}</td><td>${Math.round(x.probability * 100)}%</td></tr>`).join("")}</table>`;
 
   const fert = d.fert.r && `<div class="big">${h(d.fert.r.fertilizer)}</div>${conf(d.fert.r)}${d.hold
     ? `<div class="warn">${h(t("Fertilizer advice is held back: {why}", { why: d.hold() }))}</div>`
@@ -226,7 +231,7 @@ function buildReportHtml(d) {
     ["Soil", `${right(d.soil)} ${t("“Highly Fertile” is much less reliable.")}`],
     ["Soil moisture", t("Trained on sensors from Italy, not on Indian fields.")],
     ["Suitable millets", right(d.crop)],
-    ["Fertilizer", t("The unit of its N, P, K inputs is not documented. Confirm with an expert.")],
+    ["Fertilizer", t("Dose from ICAR's usual figures, changed by your soil test if you gave one. State advice can differ: confirm with your Krishi Vigyan Kendra.")],
     ["Expected yield", t("Within 20% of the true yield in about {p} of 100 tests: a rough guess only.", { p: acc(d.yld) })],
     ["Leaf disease", right(d.leaf)],
   ];

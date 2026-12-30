@@ -150,9 +150,9 @@ Predictions stay on your laptop (ONNX Runtime). No cloud call.
 
 ### Module 3 — Crop recommendation
 - **In:** N, P, K, pH, Temperature, Humidity, Rainfall. N, P, K are the **recommended fertilizer dose** in kg/ha (for example 40-20-20), not the soil test. Temperature and humidity are June–September averages, rainfall is the June–September total. The dashboard fills this season weather by itself.  
-- **Out:** one of 7 millets: barnyard, finger, foxtail, kodo, little, pearl, proso (v3.0, trained on the dataset and on 1,316 real places)  
-- **Quote this:** at **90 of 100** real places kept out of training, the first millet is grown in that district. Always answering pearl millet would give 81, so quote this next to it: in 309 districts it had not seen, it names the main millet (pearl, finger or a small millet) in **79%**, against 51% for always pearl millet.  
-- **Careful:** several millets suit the same place, so the exact millet collected at a place comes first in only 28 of 100 and is in the top 3 in 60. Show all three. On dataset rows it scores 91% (v2.2: 94%), because the dataset and real places disagree. On 34 published cases the answer fits the published range in 33, but the model has learned those ranges, so that is not independent proof. It knows only the kharif season.
+- **Out:** one of 7 millets: barnyard, finger, foxtail, kodo, little, pearl, proso (v3.1, trained on the dataset and on 1,278 real places)  
+- **Quote this:** at **91 of 100** real places kept out of training, the first millet is grown in that district. Always answering pearl millet would give 81, so quote this next to it: in 283 districts it had not seen, it names the main millet (pearl, finger or a small millet) in **82%**, against 50% for always pearl millet.  
+- **Careful:** several millets suit the same place, so the exact millet collected at a place comes first in only 27 of 100 and is in the top 3 in 61. Show all three. On dataset rows it scores 92% (v2.2: 94%), because the dataset and real places disagree. On 34 published cases the answer fits the published range in 33, but the model has learned those ranges, so that is not independent proof. It knows only the kharif season.
 - **Field context (dashboard, optional):** under the inputs, pick state, district, season (Kharif/Rabi/Zaid), and slide through the soil cards to pick a soil type. These are **not model inputs**. After a prediction, "Result check" shows for the top 3 millets whether each one is recorded as grown in that district and season (government records 1997–2015) and whether the soil is named as suitable (ICAR-IIMR GAP manual). The "Considering your field" pick differs from the model only when another likely millet (10% or more) has a district record for that season and a soil that is not ruled out, and the model's pick does not have both. Bajra and ragi are recorded in about 20 states, and the minor millets in 3 or none, so the pick leans towards bajra and ragi. This check has no measured accuracy. Say "district records show…", never "the model is 99% sure". Barnyard and proso millet have no district records, and foxtail, little and kodo millet are recorded in only 3 states. Source files: `module_03_crop_recommendation/data/reference/`.
 
 ### Module 4 — Fertilizer name
@@ -160,6 +160,7 @@ Predictions stay on your laptop (ONNX Runtime). No cloud call.
 - **Unit of N, P, K:** choose what your numbers are: what the crop needs (kg/ha), a Soil Health Card reading (kg/ha), or the NPK sensor (mg/kg). Soil readings are turned into the crop's need first.  
 - **Out:** the product whose N-P-K is closest in proportion to that need (Urea, DAP, grades, …)  
 - **Quote this:** right for 97 of 99 rows of a public table it was never trained on.  
+- **Dose:** the calculator adjusts the crop's dose to the soil test and adds Urea and MOP (potash) for what the product does not cover.  
 - **Careful:** the dataset's labels follow one rule, so its 100% cross-validation is not a field result. Nobody has tested the advice in a field: ask a KVK before a farmer buys.
 
 ### Module 5 — Crop yield

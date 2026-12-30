@@ -173,7 +173,7 @@ Model's answer: {result["fertilizer"]} (probability {probs.get(result["fertilize
 The model can only answer one of these products (N-P2O5-K2O grade in brackets):
 {names}
 
-Any nitrogen the product does not cover is given later as Urea top dressing.
+Nitrogen the product does not cover is given as Urea, and potash as MOP.
 Using your own agronomy knowledge of millets in India, and the data above, judge the model's product.
 Reply with JSON only, with these keys:
 - "verdict": "agree" if the product is a suitable choice at sowing for this need, "disagree" if it is not, "uncertain" if you cannot tell

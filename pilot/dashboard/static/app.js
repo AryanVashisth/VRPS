@@ -242,7 +242,7 @@ function showResult(result, ms, auto = false) {
   els.latency.textContent = `${auto ? "auto · " : ""}${at} · ${ms.toFixed(0)} ms`;
 
   const label = predictionLabel(result);
-  const conf = result.confidence != null ? `${t("confidence")} ${fmt(result.confidence)}` : "";
+  const conf = result.confidence != null ? `${scoreName(result)} ${fmt(result.confidence)}` : "";
   const version = result.model_version ? `v${result.model_version}` : "";
 
   let probs = "";
@@ -268,19 +268,20 @@ function showResult(result, ms, auto = false) {
     const answer = els.resultView.querySelector(".answer");
     answer.after(buyOnlineBox(result.fertilizer));
     if (state.current === FERT_MODULE) {
-      const key = doseKey(result.fertilizer);
-      answer.after(oldDose?.dataset.key === key ? oldDose : doseBox(result.fertilizer));
+      const key = doseKey(result);
+      answer.after(oldDose?.dataset.key === key ? oldDose : doseBox(result));
       doseFocus?.focus();
     }
   }
-  // Input-check warnings (e.g. Module 2): prediction ran, but say why to trust it less.
-  if (Array.isArray(result.warnings) && result.warnings.length) {
+  // Input-check warnings (Modules 2 and 3): prediction ran, but say why to trust it less.
+  const warnings = warningsOf(result);
+  if (warnings.length) {
     const box = document.createElement("div");
     box.className = "result-warn";
     const head = document.createElement("strong");
     head.textContent = t("Low confidence: check inputs");
     const ul = document.createElement("ul");
-    for (const w of result.warnings) {
+    for (const w of warnings) {
       const li = document.createElement("li");
       li.textContent = w;
       ul.appendChild(li);
@@ -293,6 +294,10 @@ function showResult(result, ms, auto = false) {
   }
   if (state.current === CROP_MODULE && result.crop && verifyState.features) addVerifyBox(result);
   if (state.current === FERT_MODULE && result.fertilizer && fertOpinion.features) addFertOpinion(result);
+}
+
+function warningsOf(result) {
+  return (LANG === "hi" && result.warnings_hi) || result.warnings || [];
 }
 
 // How N, P, K were read: Module 3 leaves soil readings out, Module 4 turns them into the crop's need.
@@ -329,7 +334,7 @@ function cropTop3Html(result, version) {
     return `<div class="top3-card"><div class="top3-rank">${i + 1}</div>
       <div class="top3-name">${escapeHtml(LANG === "hi" && r.crop_hi ? r.crop_hi : pretty)}</div>
       <div class="top3-en">${escapeHtml(LANG === "hi" ? pretty : r.crop_hi || "")}</div>
-      <div class="top3-prob">${t("probability")} ${pct(r.probability)}</div></div>`;
+      <div class="top3-prob">${t("match")} ${pct(r.probability)}</div></div>`;
   }).join("");
   const acc = hold.test_places_grown_in_district != null
     ? t("At {a} of {b} real places kept out of training, the first millet is grown in that district.", { a: hold.test_places_grown_in_district, b: hold.test_places })
@@ -338,6 +343,7 @@ function cropTop3Html(result, version) {
       <div class="label">${t("Top 3 millets for these conditions")}</div>
       <div class="top3">${cards}</div>
       <div class="sub">${[acc, version].filter(Boolean).join(" · ")}</div>
+      <div class="sub">${t("Match compares the 7 millets with each other. It is not the chance of a good harvest.")}</div>
     </div>`;
 }
 
@@ -788,14 +794,15 @@ function rupees(n) {
   return `₹${Number(n).toLocaleString("en-IN")}`;
 }
 
-function doseKey(fertilizer) {
-  return `${LANG}|${fertilizer}|${document.getElementById("f_Crop Type")?.value || ""}`; // new language: new box
+function doseKey(result) { // new language or new soil test: new box
+  return [LANG, result.fertilizer, document.getElementById("f_Crop Type")?.value || "", JSON.stringify(result.soil_levels)].join("|");
 }
 
-function doseBox(fertilizer) {
+function doseBox(result) {
+  const fertilizer = result.fertilizer;
   const crop = document.getElementById("f_Crop Type")?.value || "";
   const box = el("div", "dose-box");
-  box.dataset.key = doseKey(fertilizer);
+  box.dataset.key = doseKey(result);
   box.append(el("strong", null, t("Dose calculator")));
 
   const row = el("div", "dose-row");
@@ -839,7 +846,7 @@ function doseBox(fertilizer) {
       const res = await fetch("/api/fertilizer/dose", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fertilizer, crop, area: value, unit: unit.value }),
+        body: JSON.stringify({ fertilizer, crop, area: value, unit: unit.value, soil_levels: result.soil_levels }),
       });
       const data = await res.json();
       if (seq !== doseSeq) return; // a newer request is on its way
@@ -882,31 +889,43 @@ function doseLines(d) {
     for (const s of d.splits) ul.append(el("li", null, `${hi ? s.when_hi : s.when_en}: ${s.kg} kg`));
     when.append(ul);
   }
+  if (d.crop_note_en) when.append(el("div", "dose-sub", hi ? d.crop_note_hi : d.crop_note_en));
   lines.push(when);
 
-  if (d.n_gap) {
-    lines.push(el("div", "dose-gap", t(
-      "This dose meets the crop's phosphorus (P) need, but gives only {p}% of its nitrogen (N) need. Ask your KVK whether to add Urea as top dressing.",
-      { p: Math.round(d.n_share_of_need * 100) },
-    )));
+  // What the product does not cover: Urea for nitrogen, MOP for potash
+  for (const u of d.top_ups) {
+    const box = el("div", "dose-gap");
+    box.append(el("div", null, t("Also needed: {f}, {kg} kg in all ({k} kg per acre), about {c}. {main} does not cover the crop's {n} need.", {
+      f: hi ? u.name_hi : u.name_en, kg: u.total_kg, k: u.kg_per_acre, c: rupees(u.cost_inr), main: d.fertilizer, n: t(u.nutrient === "N" ? "N" : "K"),
+    })));
+    const ul = el("ul");
+    for (const s of u.splits) ul.append(el("li", null, `${hi ? s.when_hi : s.when_en}: ${s.kg} kg`));
+    box.append(ul);
+    lines.push(box);
   }
+  if (d.p_gap) lines.push(el("div", "dose-gap", t("{f} gives no phosphorus (P). Test your soil, then choose the unit of the soil reading above to get a product with phosphorus.", { f: d.fertilizer })));
 
   const cost = el("div", "dose-cost");
   cost.append(
-    el("div", "dose-head", t("Approximate cost: {c}", { c: rupees(d.cost_inr) })),
+    el("div", "dose-head", t("Approximate cost: {c}", { c: rupees(d.total_cost_inr) })
+      + (d.top_ups.length ? ` (${[[d.fertilizer, d.cost_inr], ...d.top_ups.map((u) => [u.fertilizer, u.cost_inr])].map(([f, c]) => `${f} ${rupees(c)}`).join(" + ")})` : "")),
     el("div", "dose-sub", t("Reference price {p} per {bk} kg bag.", { p: rupees(d.price_per_bag), bk: d.bag_kg })
       + " " + (hi ? d.price_note_hi : d.price_note_en)),
   );
   lines.push(cost);
 
   const n = d.need_kg_per_ha;
-  const basis = t("Based on: {crop} needs {n}-{p}-{k} kg/ha of N-P₂O₅-K₂O; {f} ({g}) is dosed to meet the {by} need.", {
+  const soil = t(d.soil_adjusted ? "The dose is set for your soil test." : "Usual dose for average soil: no soil test was used.");
+  const basis = soil + " " + t("Based on: {crop} needs {n}-{p}-{k} kg/ha of N-P₂O₅-K₂O; {f} ({g}) is dosed to meet the {by} need.", {
     crop: d.crop, n: n.N, p: n.P2O5, k: n.K2O, f: d.fertilizer, g: d.grade, by: d.dose_by === "N" ? "N" : "P₂O₅",
   });
   const unitNote = hi ? d.unit_note_hi : d.unit_note_en;
   lines.push(el("p", "dose-basis", unitNote ? `${basis} ${unitNote}` : basis));
   return lines;
 }
+
+// Crop and fertilizer scores compare the choices with each other; they are not a chance of being right.
+const scoreName = (r) => t(r.crop || r.fertilizer ? "match" : "confidence");
 
 function predictionLabel(result) {
   return (
@@ -1017,11 +1036,11 @@ function renderAllCard(mod, error) {
     return;
   }
   const r = saved.result || {};
-  const conf = r.confidence != null ? `${t("confidence")} ${fmt(r.confidence)}` : "";
+  const conf = r.confidence != null ? `${scoreName(r)} ${fmt(r.confidence)}` : "";
   const version = r.model_version ? `v${r.model_version}` : "";
   const warn =
-    Array.isArray(r.warnings) && r.warnings.length
-      ? `<div class="result-warn"><strong>${t("Low confidence: check inputs")}</strong><ul>${r.warnings.map((w) => `<li>${escapeHtml(w)}</li>`).join("")}</ul></div>`
+    warningsOf(r).length
+      ? `<div class="result-warn"><strong>${t("Low confidence: check inputs")}</strong><ul>${warningsOf(r).map((w) => `<li>${escapeHtml(w)}</li>`).join("")}</ul></div>`
       : "";
   box.innerHTML = `<div class="answer">
       <div class="label">${t("Prediction")}</div>

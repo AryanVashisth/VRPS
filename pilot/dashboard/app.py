@@ -69,6 +69,7 @@ DISPLAY = {
 
 app = FastAPI(title="VRPS Pilot Console", version="0.1.0")
 _loaders: dict[str, Any] = {}
+_models: dict[str, tuple[float, Any]] = {}  # module -> (time of its newest artifact, loaded model)
 
 
 def _load_schema(module_id: str) -> dict | None:
@@ -104,6 +105,15 @@ def _import_infer(module_id: str):
     spec.loader.exec_module(mod)
     _loaders[module_id] = mod
     return mod
+
+
+def _model(module_id: str, Model: Any) -> Any:
+    """The module's model, loaded once. A retrained model (newer artifacts) is loaded again."""
+    art = MODULE_DIRS[module_id] / "artifacts"
+    newest = max(f.stat().st_mtime for f in art.iterdir())
+    if module_id not in _models or _models[module_id][0] != newest:
+        _models[module_id] = (newest, Model(art))
+    return _models[module_id][1]
 
 
 class InferBody(BaseModel):
@@ -209,7 +219,7 @@ def infer(module_id: str, body: InferBody) -> dict:
     mod = _import_infer(module_id)
     try:
         if module_id == "module_01_soil_fertility":
-            model = mod.SoilFertilityModel()
+            model = _model(module_id, mod.SoilFertilityModel)
             return {"ok": True, "result": model.predict_one(body.features)}
         if module_id == "module_02_soil_moisture":
             # Prefer class name from module
@@ -219,25 +229,25 @@ def infer(module_id: str, body: InferBody) -> dict:
                 if hasattr(mod, "predict_one"):
                     return {"ok": True, "result": mod.predict_one(body.features)}
                 raise AttributeError("No moisture model class")
-            model = Model()
+            model = _model(module_id, Model)
             return {"ok": True, "result": model.predict_one(body.features)}
         if module_id == "module_03_crop_recommendation":
             Model = getattr(mod, "CropRecommendationModel", None) or getattr(mod, "CropModel", None)
             if Model is None and hasattr(mod, "predict_one"):
                 return {"ok": True, "result": mod.predict_one(body.features)}
-            model = Model()
+            model = _model(module_id, Model)
             return {"ok": True, "result": model.predict_one(body.features)}
         if module_id == "module_04_fertilizer_recommendation":
             Model = getattr(mod, "FertilizerModel", None) or getattr(mod, "FertilizerRecommendationModel", None)
-            model = Model()
+            model = _model(module_id, Model)
             return {"ok": True, "result": model.predict_one(body.features)}
         if module_id == "module_05_crop_yield":
             Model = getattr(mod, "YieldModel", None) or getattr(mod, "CropYieldModel", None)
-            model = Model()
+            model = _model(module_id, Model)
             return {"ok": True, "result": model.predict_one(body.features)}
         if module_id == "module_06_pearl_millet_disease":
             Model = getattr(mod, "DiseaseModel", None) or getattr(mod, "PearlMilletDiseaseModel", None)
-            model = Model()
+            model = _model(module_id, Model)
             if body.features:
                 if hasattr(model, "predict_from_features"):
                     return {"ok": True, "result": model.predict_from_features(body.features)}
@@ -259,6 +269,7 @@ class DoseBody(BaseModel):
     crop: str
     area: float
     unit: str = "acre"
+    soil_levels: dict[str, str | None] | None = None  # N, P, K as Low / Medium / High, from the fertilizer answer
 
 
 _dose_mod = None
@@ -279,7 +290,8 @@ def _dose_module():
 @app.post("/api/fertilizer/dose")
 def fertilizer_dose(body: DoseBody) -> dict:
     try:
-        return {"ok": True, "dose": _dose_module().calculate_dose(body.fertilizer, body.crop, body.area, body.unit)}
+        dose = _dose_module().calculate_dose(body.fertilizer, body.crop, body.area, body.unit, body.soil_levels)
+        return {"ok": True, "dose": dose}
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from exc
 
@@ -291,7 +303,7 @@ async def infer_image(module_id: str, file: UploadFile = File(...)) -> dict:
     _ensure_path(module_id)
     mod = _import_infer(module_id)
     Model = getattr(mod, "DiseaseModel", None) or getattr(mod, "PearlMilletDiseaseModel", None)
-    model = Model()
+    model = _model(module_id, Model)
     suffix = Path(file.filename or "leaf.jpg").suffix or ".jpg"
     with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as tmp:
         tmp.write(await file.read())

@@ -23,13 +23,11 @@ gbif,43143526,finger_millet,1.0,,427,Rajasthan,Bharatpur,27.21,77.49,7.78,31.94,
 gbif,43143572,finger_millet,1.0,,447,Rajasthan,Pali,26.17,73.99,7.76,30.54,61.95,388.4
 gbif,43143578,finger_millet,1.0,,443,Rajasthan,Jodhpur,26.2,73.73,7.63,30.54,61.95,388.4
 gbif,43152166,finger_millet,1.0,,388,Orissa,Keonjhar,21.68,85.26,6.16,27.43,83.65,1175.0
-gbif,43152188,finger_millet,1.0,,380,Orissa,Gajapati,18.96,84.16,5.94,27.37,84.51,937.6
 gbif,43153305,finger_millet,1.0,,483,Tamil Nadu,Tirunelveli Kattabo,8.72,77.69,6.76,25.53,84.02,468.9
 gbif,43153564,finger_millet,1.0,,113,Chhattisgarh,Raigarh,21.9,83.4,7.24,28.28,79.02,1157.1
 gbif,43156399,finger_millet,1.0,,224,Karnataka,Chitradurga,14.23,76.4,6.96,23.95,80.59,544.5
 gbif,1300513490,finger_millet,1.0,,457,Sikkim,West Sikkim,27.367,88.217,5.4,11.03,89.69,845.6
 gbif,1300920639,finger_millet,1.0,,485,Tamil Nadu,Vellore,12.933,79.133,7.07,28.46,68.06,444.8
-gbif,1300920936,finger_millet,1.0,,456,Sikkim,South Sikkim,27.23,88.43,5.36,22.28,86.84,1212.0
 gbif,1300920937,finger_millet,1.0,,23,Andhra Pradesh,Warangal,17.83,80.19,6.42,27.83,77.12,789.1
 gbif,1300922079,finger_millet,1.0,,5,Andhra Pradesh,Cuddapah,14.06,78.75,7.14,27.0,68.73,387.0
 gbif,1300922085,finger_millet,1.0,,333,Maharashtra,Sindhudurg,16.57,73.69,6.19,25.33,89.59,2027.1
@@ -945,15 +943,11 @@ government,Andhra Pradesh/East Godavari,little_millet,0.431,small,6,Andhra Prade
 government,Andhra Pradesh/Guntur,pearl_millet,0.838,pearl,7,Andhra Pradesh,Guntur,16.292,80.081,6.71,28.91,72.52,561.6
 government,Andhra Pradesh/Guntur,proso_millet,0.133,pearl,7,Andhra Pradesh,Guntur,16.292,80.081,6.71,28.91,72.52,561.6
 government,Andhra Pradesh/Karimnagar,pearl_millet,1.0,pearl,9,Andhra Pradesh,Karimnagar,18.546,79.235,6.98,27.58,76.96,782.4
-government,Andhra Pradesh/Nalgonda,pearl_millet,1.0,pearl,15,Andhra Pradesh,Nalgonda,17.062,79.281,6.9,27.85,73.67,604.1
 government,Andhra Pradesh/Nizamabad,pearl_millet,0.958,pearl,17,Andhra Pradesh,Nizamabad,18.524,78.139,7.22,26.93,76.16,695.2
 government,Andhra Pradesh/Prakasam,pearl_millet,0.774,pearl,18,Andhra Pradesh,Prakasam,15.611,79.51,6.9,29.14,69.52,448.8
 government,Andhra Pradesh/Prakasam,finger_millet,0.13,pearl,18,Andhra Pradesh,Prakasam,15.611,79.51,6.9,29.14,69.52,448.8
 government,Andhra Pradesh/Rangareddi,pearl_millet,0.138,finger,19,Andhra Pradesh,Rangareddi,17.286,78.179,6.8,26.87,73.69,557.9
 government,Andhra Pradesh/Rangareddi,finger_millet,0.792,finger,19,Andhra Pradesh,Rangareddi,17.286,78.179,6.8,26.87,73.69,557.9
-government,Andhra Pradesh/Vizianagaram,pearl_millet,0.161,finger,22,Andhra Pradesh,Vizianagaram,18.465,83.364,6.26,26.3,82.9,939.9
-government,Andhra Pradesh/Vizianagaram,finger_millet,0.56,finger,22,Andhra Pradesh,Vizianagaram,18.465,83.364,6.26,26.3,82.9,939.9
-government,Andhra Pradesh/Vizianagaram,little_millet,0.278,finger,22,Andhra Pradesh,Vizianagaram,18.465,83.364,6.26,26.3,82.9,939.9
 government,Arunachal Pradesh/East Kameng,foxtail_millet,1.0,small,26,Arunachal Pradesh,East Kameng,27.294,93.032,5.21,23.03,86.04,1371.3
 government,Arunachal Pradesh/East Siang,foxtail_millet,1.0,small,27,Arunachal Pradesh,East Siang,28.118,95.163,5.18,23.61,82.37,1713.8
 government,Arunachal Pradesh/Kurung Kumey,foxtail_millet,1.0,small,28,Arunachal Pradesh,Kurung Kumey,28.038,93.318,5.67,16.99,87.75,1268.2
@@ -1031,11 +1025,8 @@ government,Haryana/Jhajjar,pearl_millet,1.0,pearl,154,Haryana,Jhajjar,28.592,76.
 government,Haryana/Jind,pearl_millet,1.0,pearl,155,Haryana,Jind,29.442,76.294,8.21,32.27,55.39,454.0
 government,Haryana/Kaithal,pearl_millet,1.0,pearl,156,Haryana,Kaithal,29.816,76.408,8.28,32.19,55.27,497.7
 government,Haryana/Karnal,pearl_millet,1.0,pearl,157,Haryana,Karnal,29.697,76.881,8.1,31.53,59.66,610.5
-government,Haryana/Mahendragarh,pearl_millet,1.0,pearl,159,Haryana,Mahendragarh,28.178,76.136,7.55,31.48,57.47,446.9
 government,Haryana/Panchkula,pearl_millet,1.0,pearl,160,Haryana,Panchkula,30.71,76.959,6.43,29.94,63.39,848.9
 government,Haryana/Panipat,pearl_millet,1.0,pearl,161,Haryana,Panipat,29.337,76.915,8.79,31.53,59.66,610.5
-government,Haryana/Rewari,pearl_millet,1.0,pearl,162,Haryana,Rewari,28.21,76.555,7.63,31.48,57.47,446.9
-government,Haryana/Rohtak,pearl_millet,1.0,pearl,163,Haryana,Rohtak,28.914,76.511,8.08,32.34,55.53,444.1
 government,Haryana/Sirsa,pearl_millet,1.0,pearl,164,Haryana,Sirsa,29.616,74.892,7.85,33.46,49.22,321.1
 government,Haryana/Sonepat,pearl_millet,1.0,pearl,165,Haryana,Sonepat,29.065,76.864,8.42,31.84,58.36,554.9
 government,Haryana/Yamuna Nagar,pearl_millet,1.0,pearl,166,Haryana,Yamuna Nagar,30.258,77.33,6.85,26.96,69.33,1115.6
@@ -1061,8 +1052,6 @@ government,Jharkhand/Saraikela Kharsawan,finger_millet,1.0,finger,213,Jharkhand,
 government,Jharkhand/Simdega,finger_millet,1.0,finger,214,Jharkhand,Simdega,22.578,84.56,6.5,27.41,81.53,1162.7
 government,Karnataka/Bagalkot,pearl_millet,0.996,pearl,215,Karnataka,Bagalkot,16.218,75.627,7.28,25.72,75.58,404.9
 government,Karnataka/Bangalore Rural,finger_millet,0.999,finger,216,Karnataka,Bangalore Rural,12.887,77.422,6.5,24.31,76.55,412.3
-government,Karnataka/Belgaum,pearl_millet,0.815,pearl,218,Karnataka,Belgaum,16.118,74.828,6.84,24.26,85.97,1078.8
-government,Karnataka/Belgaum,foxtail_millet,0.103,pearl,218,Karnataka,Belgaum,16.118,74.828,6.84,24.26,85.97,1078.8
 government,Karnataka/Bidar,pearl_millet,0.974,pearl,220,Karnataka,Bidar,17.95,77.224,7.12,26.27,75.48,680.1
 government,Karnataka/Bijapur,pearl_millet,0.998,pearl,221,Karnataka,Bijapur,16.792,75.953,7.36,26.5,72.39,412.0
 government,Karnataka/Chamrajnagar,finger_millet,0.971,finger,222,Karnataka,Chamrajnagar,11.949,77.09,6.63,24.11,77.09,402.3
@@ -1080,7 +1069,6 @@ government,Karnataka/Kolar,finger_millet,0.995,finger,233,Karnataka,Kolar,13.356
 government,Karnataka/Koppal,pearl_millet,0.933,pearl,234,Karnataka,Koppal,15.558,76.22,7.11,25.89,74.32,368.2
 government,Karnataka/Mandya,finger_millet,1.0,finger,235,Karnataka,Mandya,12.604,76.79,6.8,23.86,79.65,471.1
 government,Karnataka/Mysore,finger_millet,1.0,finger,236,Karnataka,Mysore,12.202,76.436,6.55,22.31,87.93,1176.8
-government,Karnataka/Raichur,pearl_millet,0.994,pearl,237,Karnataka,Raichur,16.086,76.89,7.18,27.22,71.32,444.1
 government,Karnataka/Shimoga,finger_millet,0.998,finger,238,Karnataka,Shimoga,14.052,75.176,6.1,23.64,88.99,1913.5
 government,Karnataka/Tumkur,finger_millet,0.983,finger,239,Karnataka,Tumkur,13.419,76.897,6.86,24.09,77.47,426.6
 government,Kerala/Palakkad,finger_millet,0.913,finger,251,Kerala,Palakkad,10.787,76.548,5.54,24.22,90.33,1266.6
@@ -1097,12 +1085,8 @@ government,Madhya Pradesh/East Nimar,pearl_millet,0.208,small,272,Madhya Pradesh
 government,Madhya Pradesh/East Nimar,little_millet,0.792,small,272,Madhya Pradesh,East Nimar,21.939,76.57,7.33,27.8,77.31,984.5
 government,Madhya Pradesh/Gwalior,pearl_millet,1.0,pearl,274,Madhya Pradesh,Gwalior,26.045,78.139,7.44,30.78,65.01,617.2
 government,Madhya Pradesh/Hoshangabad,kodo_millet,0.972,small,276,Madhya Pradesh,Hoshangabad,22.591,77.984,7.06,27.38,78.72,1209.6
-government,Madhya Pradesh/Jhabua,pearl_millet,0.826,pearl,279,Madhya Pradesh,Jhabua,22.609,74.523,7.29,27.26,79.27,849.6
-government,Madhya Pradesh/Jhabua,little_millet,0.174,pearl,279,Madhya Pradesh,Jhabua,22.609,74.523,7.29,27.26,79.27,849.6
-government,Madhya Pradesh/Katni,kodo_millet,0.996,small,280,Madhya Pradesh,Katni,23.704,80.335,7.21,28.23,76.04,1084.9
 government,Madhya Pradesh/Mandla,kodo_millet,1.0,small,281,Madhya Pradesh,Mandla,22.666,80.447,6.92,27.0,78.85,1186.9
 government,Madhya Pradesh/Morena,pearl_millet,1.0,pearl,283,Madhya Pradesh,Morena,26.419,77.861,7.66,31.57,62.76,581.2
-government,Madhya Pradesh/Narsinghpur,kodo_millet,0.99,small,284,Madhya Pradesh,Narsinghpur,22.937,79.081,7.29,27.93,77.14,1192.6
 government,Madhya Pradesh/Panna,kodo_millet,0.975,small,286,Madhya Pradesh,Panna,24.425,80.185,7.29,28.65,74.88,1013.0
 government,Madhya Pradesh/Raisen,little_millet,0.99,small,287,Madhya Pradesh,Raisen,23.221,78.113,7.19,27.86,77.19,1204.8
 government,Madhya Pradesh/Rajgarh,little_millet,0.992,small,288,Madhya Pradesh,Rajgarh,23.865,76.731,7.38,28.25,74.15,903.6
@@ -1115,7 +1099,6 @@ government,Madhya Pradesh/Sidhi,kodo_millet,0.999,small,299,Madhya Pradesh,Sidhi
 government,Madhya Pradesh/Tikamgarh,little_millet,0.957,small,300,Madhya Pradesh,Tikamgarh,24.993,78.94,7.37,29.67,70.92,790.5
 government,Madhya Pradesh/Umaria,kodo_millet,1.0,small,302,Madhya Pradesh,Umaria,23.606,80.914,6.98,27.65,77.06,1087.1
 government,Madhya Pradesh/West Nimar,pearl_millet,0.928,pearl,304,Madhya Pradesh,West Nimar,21.923,75.774,7.36,27.53,77.39,783.2
-government,Maharashtra/Ahmednagar,pearl_millet,0.981,pearl,305,Maharashtra,Ahmednagar,19.233,74.646,7.18,25.37,79.88,809.9
 government,Maharashtra/Akola,pearl_millet,0.909,pearl,306,Maharashtra,Akola,20.75,77.045,7.33,27.45,76.64,790.8
 government,Maharashtra/Amravati,pearl_millet,0.478,small,307,Maharashtra,Amravati,21.189,77.569,7.18,27.32,77.85,888.0
 government,Maharashtra/Amravati,foxtail_millet,0.522,small,307,Maharashtra,Amravati,21.189,77.569,7.18,27.32,77.85,888.0
@@ -1137,10 +1120,7 @@ government,Maharashtra/Nanded,pearl_millet,0.392,small,323,Maharashtra,Nanded,19
 government,Maharashtra/Nanded,foxtail_millet,0.608,small,323,Maharashtra,Nanded,19.115,77.621,7.18,27.13,75.92,742.5
 government,Maharashtra/Nandurbar,pearl_millet,0.8,pearl,324,Maharashtra,Nandurbar,21.547,74.22,7.1,27.0,80.69,836.6
 government,Maharashtra/Nandurbar,little_millet,0.187,pearl,324,Maharashtra,Nandurbar,21.547,74.22,7.1,27.0,80.69,836.6
-government,Maharashtra/Nashik,pearl_millet,0.85,pearl,325,Maharashtra,Nashik,20.26,74.078,6.97,25.15,83.48,1109.2
-government,Maharashtra/Nashik,finger_millet,0.124,pearl,325,Maharashtra,Nashik,20.26,74.078,6.97,25.15,83.48,1109.2
 government,Maharashtra/Osmanabad,pearl_millet,0.965,pearl,326,Maharashtra,Osmanabad,18.188,76.039,7.3,26.16,74.17,549.6
-government,Maharashtra/Sangli,pearl_millet,0.993,pearl,331,Maharashtra,Sangli,17.111,74.775,7.11,25.33,77.97,562.3
 government,Maharashtra/Sindhudurg,finger_millet,0.929,finger,333,Maharashtra,Sindhudurg,16.132,73.743,6.09,25.66,89.27,2091.2
 government,Maharashtra/Thane,finger_millet,0.83,finger,335,Maharashtra,Thane,19.618,73.166,6.54,26.63,87.39,2280.4
 government,Maharashtra/Thane,little_millet,0.17,finger,335,Maharashtra,Thane,19.618,73.166,6.54,26.63,87.39,2280.4
@@ -1162,14 +1142,10 @@ government,Nagaland/Tuensang,foxtail_millet,0.874,small,368,Nagaland,Tuensang,26
 government,Nagaland/Wokha,foxtail_millet,0.892,small,369,Nagaland,Wokha,26.19,94.193,5.28,24.5,81.87,933.8
 government,Nagaland/Zunheboto,pearl_millet,0.111,small,370,Nagaland,Zunheboto,26.008,94.487,5.3,24.5,81.87,933.8
 government,Nagaland/Zunheboto,foxtail_millet,0.889,small,370,Nagaland,Zunheboto,26.008,94.487,5.3,24.5,81.87,933.8
-government,Orissa/Gajapati,finger_millet,0.782,finger,380,Orissa,Gajapati,19.165,84.153,5.94,27.37,84.51,937.6
-government,Orissa/Gajapati,little_millet,0.12,finger,380,Orissa,Gajapati,19.165,84.153,5.94,27.37,84.51,937.6
 government,Orissa/Kalahandi,finger_millet,0.858,finger,385,Orissa,Kalahandi,19.862,83.102,6.34,27.13,81.05,1094.9
 government,Orissa/Kalahandi,little_millet,0.132,finger,385,Orissa,Kalahandi,19.862,83.102,6.34,27.13,81.05,1094.9
 government,Orissa/Kandhamal,finger_millet,0.372,small,386,Orissa,Kandhamal,20.123,84.04,5.91,26.49,83.37,1147.1
 government,Orissa/Kandhamal,little_millet,0.567,small,386,Orissa,Kandhamal,20.123,84.04,5.91,26.49,83.37,1147.1
-government,Orissa/Koraput,finger_millet,0.897,finger,390,Orissa,Koraput,18.811,82.707,6.14,24.86,84.97,1179.2
-government,Orissa/Malkangiri,finger_millet,0.915,finger,391,Orissa,Malkangiri,18.251,81.948,6.21,26.0,84.81,1105.7
 government,Orissa/Mayurbhanj,little_millet,0.973,small,392,Orissa,Mayurbhanj,21.891,86.406,6.07,27.33,85.8,1152.9
 government,Orissa/Nabarangpur,finger_millet,0.928,finger,393,Orissa,Nabarangpur,19.583,82.33,6.32,25.83,82.66,1225.5
 government,Orissa/Nuapada,finger_millet,0.488,small,395,Orissa,Nuapada,20.461,82.571,6.63,26.93,80.92,1181.2
@@ -1206,7 +1182,6 @@ government,Rajasthan/Ganganagar,pearl_millet,1.0,pearl,436,Rajasthan,Ganganagar,
 government,Rajasthan/Hanumangarh,pearl_millet,1.0,pearl,437,Rajasthan,Hanumangarh,29.24,74.597,7.98,33.95,45.78,287.5
 government,Rajasthan/Jalor,pearl_millet,0.998,pearl,440,Rajasthan,Jalor,25.095,72.217,7.56,30.89,63.14,449.8
 government,Rajasthan/Jhunjhunun,pearl_millet,1.0,pearl,442,Rajasthan,Jhunjhunun,28.096,75.545,7.54,32.2,52.33,383.9
-government,Rajasthan/Jodhpur,pearl_millet,1.0,pearl,443,Rajasthan,Jodhpur,26.749,72.788,7.78,32.4,52.3,281.3
 government,Rajasthan/Karauli,pearl_millet,1.0,pearl,444,Rajasthan,Karauli,26.522,76.94,7.35,30.94,63.01,539.4
 government,Rajasthan/Pali,pearl_millet,0.999,pearl,447,Rajasthan,Pali,25.709,73.521,7.52,30.13,63.89,431.9
 government,Rajasthan/Rajsamand,pearl_millet,0.712,pearl,448,Rajasthan,Rajsamand,25.197,73.875,7.35,27.73,69.71,535.5
@@ -1220,9 +1195,6 @@ government,Rajasthan/Udaipur,kodo_millet,0.947,small,453,Rajasthan,Udaipur,24.39
 government,Sikkim/North Sikkim,foxtail_millet,1.0,small,455,Sikkim,North Sikkim,27.744,88.526,6.52,9.89,84.7,649.4
 government,Sikkim/South Sikkim,foxtail_millet,1.0,small,456,Sikkim,South Sikkim,27.287,88.38,5.6,11.03,89.69,845.6
 government,Sikkim/West Sikkim,foxtail_millet,1.0,small,457,Sikkim,West Sikkim,27.347,88.174,5.69,11.03,89.69,845.6
-government,Tamil Nadu/Dindigul,pearl_millet,0.825,pearl,463,Tamil Nadu,Dindigul,10.379,77.805,6.76,26.7,70.25,309.1
-government,Tamil Nadu/Dindigul,little_millet,0.143,pearl,463,Tamil Nadu,Dindigul,10.379,77.805,6.76,26.7,70.25,309.1
-government,Tamil Nadu/Kancheepuram,finger_millet,0.976,finger,465,Tamil Nadu,Kancheepuram,12.681,79.936,6.81,29.4,70.84,440.4
 government,Tamil Nadu/Kanniyakumari,little_millet,1.0,small,466,Tamil Nadu,Kanniyakumari,8.306,77.346,5.85,25.53,84.02,468.9
 government,Tamil Nadu/Namakkal,finger_millet,0.133,small,470,Tamil Nadu,Namakkal,11.305,78.122,6.89,27.74,67.55,307.8
 government,Tamil Nadu/Namakkal,little_millet,0.774,small,470,Tamil Nadu,Namakkal,11.305,78.122,6.89,27.74,67.55,307.8
@@ -1235,13 +1207,7 @@ government,Tamil Nadu/Salem,finger_millet,0.55,finger,475,Tamil Nadu,Salem,11.66
 government,Tamil Nadu/Salem,little_millet,0.327,finger,475,Tamil Nadu,Salem,11.663,78.209,6.76,28.02,66.9,329.6
 government,Tamil Nadu/Theni,pearl_millet,0.784,pearl,478,Tamil Nadu,Theni,9.881,77.424,6.28,23.79,77.23,462.6
 government,Tamil Nadu/Theni,little_millet,0.189,pearl,478,Tamil Nadu,Theni,9.881,77.424,6.28,23.79,77.23,462.6
-government,Tamil Nadu/Thiruvallur,pearl_millet,0.574,pearl,479,Tamil Nadu,Thiruvallur,13.23,79.925,6.89,29.39,70.37,453.3
-government,Tamil Nadu/Thiruvallur,finger_millet,0.425,pearl,479,Tamil Nadu,Thiruvallur,13.23,79.925,6.89,29.39,70.37,453.3
 government,Tamil Nadu/Thiruvarur,kodo_millet,0.996,small,480,Tamil Nadu,Thiruvarur,10.67,79.534,6.62,29.87,65.83,276.8
-government,Tamil Nadu/Vellore,pearl_millet,0.194,finger,485,Tamil Nadu,Vellore,12.801,78.998,6.81,27.22,69.71,436.8
-government,Tamil Nadu/Vellore,finger_millet,0.569,finger,485,Tamil Nadu,Vellore,12.801,78.998,6.81,27.22,69.71,436.8
-government,Tamil Nadu/Vellore,kodo_millet,0.237,finger,485,Tamil Nadu,Vellore,12.801,78.998,6.81,27.22,69.71,436.8
-government,Tamil Nadu/Villupuram,pearl_millet,0.806,pearl,486,Tamil Nadu,Villupuram,11.96,79.284,6.93,29.47,66.07,379.5
 government,Uttar Pradesh/Agra,pearl_millet,1.0,pearl,492,Uttar Pradesh,Agra,27.008,78.063,8.13,31.92,60.94,532.0
 government,Uttar Pradesh/Aligarh,pearl_millet,1.0,pearl,493,Uttar Pradesh,Aligarh,27.926,78.077,8.6,31.48,62.46,615.4
 government,Uttar Pradesh/Allahabad,pearl_millet,0.996,pearl,494,Uttar Pradesh,Allahabad,25.3,81.965,7.32,30.99,69.83,748.5
@@ -1264,8 +1230,6 @@ government,Uttar Pradesh/Etawah,pearl_millet,1.0,pearl,513,Uttar Pradesh,Etawah,
 government,Uttar Pradesh/Farrukhabad,pearl_millet,0.984,pearl,515,Uttar Pradesh,Farrukhabad,27.436,79.451,7.78,31.34,64.97,659.3
 government,Uttar Pradesh/Fatehpur,pearl_millet,0.997,pearl,516,Uttar Pradesh,Fatehpur,25.878,80.798,7.29,31.12,68.35,721.7
 government,Uttar Pradesh/Firozabad,pearl_millet,1.0,pearl,517,Uttar Pradesh,Firozabad,27.206,78.457,8.5,31.84,61.83,529.6
-government,Uttar Pradesh/Gautam Buddha Nagar,pearl_millet,1.0,pearl,518,Uttar Pradesh,Gautam Buddha Nagar,28.396,77.537,8.35,31.56,60.99,621.3
-government,Uttar Pradesh/Ghaziabad,pearl_millet,1.0,pearl,519,Uttar Pradesh,Ghaziabad,28.745,77.696,7.86,31.56,60.99,621.3
 government,Uttar Pradesh/Ghazipur,pearl_millet,0.999,pearl,520,Uttar Pradesh,Ghazipur,25.625,83.548,7.27,30.86,71.12,762.0
 government,Uttar Pradesh/Hardoi,pearl_millet,0.998,pearl,524,Uttar Pradesh,Hardoi,27.334,80.152,7.45,31.14,66.81,732.9
 government,Uttar Pradesh/Hathras,pearl_millet,1.0,pearl,525,Uttar Pradesh,Hathras,27.576,78.144,8.51,31.83,60.94,535.3
@@ -1300,10 +1264,8 @@ government,Uttaranchal/Bageshwar,finger_millet,0.898,finger,563,Uttaranchal,Bage
 government,Uttaranchal/Bageshwar,little_millet,0.102,finger,563,Uttaranchal,Bageshwar,29.997,79.846,5.98,17.9,77.79,714.7
 government,Uttaranchal/Chamoli,finger_millet,0.763,finger,564,Uttaranchal,Chamoli,30.499,79.558,6.11,12.34,78.37,707.4
 government,Uttaranchal/Chamoli,little_millet,0.237,finger,564,Uttaranchal,Chamoli,30.499,79.558,6.11,12.34,78.37,707.4
-government,Uttaranchal/Champawat,finger_millet,0.912,finger,565,Uttaranchal,Champawat,29.303,80.062,5.87,22.7,77.07,974.7
 government,Uttaranchal/Dehra Dun,finger_millet,0.691,finger,566,Uttaranchal,Dehra Dun,30.469,77.96,6.02,28.5,69.14,1080.9
 government,Uttaranchal/Dehra Dun,little_millet,0.309,finger,566,Uttaranchal,Dehra Dun,30.469,77.96,6.02,28.5,69.14,1080.9
-government,Uttaranchal/Naini Tal,finger_millet,0.904,finger,568,Uttaranchal,Naini Tal,29.317,79.455,5.99,25.0,73.96,1076.9
 government,Uttaranchal/Rudra Prayag,finger_millet,0.792,finger,571,Uttaranchal,Rudra Prayag,30.595,79.098,5.93,12.98,80.4,734.9
 government,Uttaranchal/Rudra Prayag,little_millet,0.208,finger,571,Uttaranchal,Rudra Prayag,30.595,79.098,5.93,12.98,80.4,734.9
 government,Uttaranchal/Tehri Garhwal,finger_millet,0.569,finger,572,Uttaranchal,Tehri Garhwal,30.443,78.57,5.93,21.04,75.81,1062.0

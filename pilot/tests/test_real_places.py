@@ -45,6 +45,15 @@ def test_test_places_and_their_districts_are_not_trained_on(places):
     assert not set(train["record"].astype(str)) & set(places["record"].astype(str))
 
 
+def test_test_places_do_not_share_their_weather_with_training_rows(places):
+    """A district's weather is the mean of its weather cells, so a district next to a test place can hold the same cell."""
+    train = pd.read_csv(M3 / "data/processed/real_places_v1.csv")
+    weather, digits = ["Temperature", "Humidity", "Rainfall"], [0.0501, 0.0501, 0.501]  # precision of the test file
+    rows = train[weather].to_numpy(float)
+    same = [i for i, r in enumerate(places[weather].to_numpy(float)) if (np.abs(rows - r) <= digits).all(axis=1).any()]
+    assert not same, places.loc[same, ["district", "recorded_crop"]].to_dict("records")
+
+
 def test_answer_is_grown_in_the_district(model, places):
     out = _answers(model, places)
     right = sum(o["crop"] in g.split(";") for o, g in zip(out, places["grown_here"]))

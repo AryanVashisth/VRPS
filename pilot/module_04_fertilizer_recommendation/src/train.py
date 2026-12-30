@@ -4,8 +4,9 @@ Dataset: data/raw/millet_fertilizer_dataset_clean.csv (14,000 rows, 8 millet cro
 depends only on N, P, K: it is the product whose N-P2O5-K2O grade is closest in proportion to the crop's need
 (20-20 and 28-28 have the same proportion; 28-28 is for the larger need). The other five inputs do not change it.
 
-v3.0: v2.0 learned amounts, not proportions, so a need larger than the training maximum (N 53, P 24, K 24) could
-get another product than the same need at half the size. ShrinkToRange now scales N, P, K down together first.
+v3.1: v3.0 learned where the products meet from the dataset's own points, so it missed about 3% of other needs, all near-ties.
+GradeMatch now gives the model how close the need is to every product's grade in proportion, plus the amount, which is
+all the label depends on. v3.0's recipe is kept below for comparison.
 Rows that repeat the same N-P-K are dropped before training and scoring: only 3,583 of the 14,000 points differ,
 so v2.0's cross-validation had the same point on both sides of the split.
 data/raw/fertilizer_prediction.csv (the public table) is never trained on; it is an outside check.
@@ -28,13 +29,14 @@ import onnxruntime as ort
 import pandas as pd
 import sklearn
 from skl2onnx import convert_sklearn, update_registered_converter
-from skl2onnx.algebra.onnx_ops import OnnxDiv, OnnxMax, OnnxReduceMax
+from skl2onnx.algebra.onnx_ops import (
+    OnnxConcat, OnnxDiv, OnnxExp, OnnxMatMul, OnnxMax, OnnxMin, OnnxMul, OnnxReduceMax, OnnxReduceSumApi11, OnnxSqrt, OnnxSub,
+)
 from skl2onnx.common.data_types import FloatTensorType, StringTensorType
 from skl2onnx.proto import onnx_proto
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import RandomForestClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
@@ -50,13 +52,18 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 
+try:
+    from .dose import crop_need
+except ImportError:  # python src/train.py
+    from dose import crop_need
+
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data/raw/millet_fertilizer_dataset_clean.csv"
 PUBLIC = ROOT / "data/raw/fertilizer_prediction.csv"
 ART, RES = ROOT / "artifacts", ROOT / "results"
 MODULE = "module_04_fertilizer_recommendation"
 MODEL_FILE = "model.onnx"
-VERSION = "3.0.0"
+VERSION = "3.1.0"
 SEED = 42
 
 NUMERIC = ["Temperature", "Humidity", "Moisture", "Nitrogen", "Potassium", "Phosphorous"]
@@ -65,6 +72,7 @@ TARGET = "Fertilizer Name"
 DISPLAY = {c: c.replace("_", " ") for c in NUMERIC + CATEGORICAL}
 NPK = ["Nitrogen", "Potassium", "Phosphorous"]
 NUTRIENTS = {"Nitrogen": "N", "Potassium": "K2O", "Phosphorous": "P2O5"}
+LIMITS = {"Temperature": [-10, 60], "Humidity": [0, 100], "Moisture": [0, 100]}  # outside these a value is a mistake
 
 
 def sha256(path: Path) -> str:
@@ -104,7 +112,7 @@ def load_public() -> pd.DataFrame:
 
 # ---------------------------------------------------------------- model
 class ShrinkToRange(TransformerMixin, BaseEstimator):
-    """Scale N, K, P down together when any is above its training maximum. Proportions decide the product."""
+    """v3.0's step: scale N, K, P down together when any is above its training maximum."""
 
     def fit(self, X, y=None):
         X = np.asarray(X, dtype=float)
@@ -116,34 +124,68 @@ class ShrinkToRange(TransformerMixin, BaseEstimator):
         return X / np.maximum(1.0, (X / self.largest_).max(axis=1, keepdims=True))
 
 
-def _shrink_shape(operator) -> None:
-    operator.outputs[0].type = FloatTensorType([None, operator.raw_operator.n_features_in_])
+def grade_mixes() -> list[list[float]]:
+    """N-K-P direction of every product's grade; 20-20 and 28-28 are the same mix and appear once."""
+    rows = [np.array([f["N"], f["K2O"], f["P2O5"]], float) for f in dose_table()["fertilizers"].values()]
+    return sorted({tuple(np.round(v / np.linalg.norm(v), 9)) for v in rows})
 
 
-def _shrink_convert(scope, operator, container) -> None:
-    opv, x = container.target_opset, operator.inputs[0]
-    share = OnnxDiv(x, operator.raw_operator.largest_.astype(np.float32), op_version=opv)
-    over = OnnxMax(OnnxReduceMax(share, axes=[1], keepdims=1, op_version=opv), np.array([1.0], dtype=np.float32), op_version=opv)
-    OnnxDiv(x, over, op_version=opv, output_names=operator.outputs[:1]).add_to(scope, container)
+class GradeMatch(TransformerMixin, BaseEstimator):
+    """How close the need N-K-P is to each product's mix: 1 for the closest, falling to 0 for others; `width` is the
+    difference in cosine at which two mixes count as nearly the same. The last column is the amount, only for needs with
+    the mix 1-0-1, where the amount decides between 20-20 and 28-28.
+    """
+
+    def __init__(self, mixes, width=0.002):
+        self.mixes, self.width = mixes, width
+
+    def fit(self, X, y=None):
+        X = np.asarray(X, dtype=float)
+        self.largest_, self.n_features_in_ = float(X.sum(axis=1).max()), X.shape[1]
+        self.equal_ = int(np.argmax(np.asarray(self.mixes) @ np.array([1.0, 0.0, 1.0])))
+        return self
+
+    def transform(self, X):
+        X = np.asarray(X, dtype=float)
+        size = np.maximum(np.sqrt((X * X).sum(axis=1, keepdims=True)), 1e-6)
+        match = (X / size) @ np.asarray(self.mixes).T
+        match = np.exp((match - match.max(axis=1, keepdims=True)) / self.width)
+        amount = np.minimum(X.sum(axis=1, keepdims=True) / self.largest_, 1.0)
+        return np.hstack([match, match[:, [self.equal_]] * amount])
 
 
-update_registered_converter(ShrinkToRange, "VrpsShrinkToRange", _shrink_shape, _shrink_convert)
+def _match_shape(operator) -> None:
+    operator.outputs[0].type = FloatTensorType([None, len(operator.raw_operator.mixes) + 1])
 
 
-def _recipe(estimator, shrink: bool = True) -> Pipeline:
-    steps = [("imputer", SimpleImputer(strategy="median")), ("shrink", ShrinkToRange()), ("scaler", StandardScaler())]
-    if not shrink:
-        del steps[1]
-    return Pipeline([("prep", ColumnTransformer([("npk", Pipeline(steps), NPK)], remainder="drop")), ("model", estimator)])
+def _match_convert(scope, operator, container) -> None:
+    opv, x, m = container.target_opset, operator.inputs[0], operator.raw_operator
+    f = lambda v: np.asarray(v, dtype=np.float32)  # noqa: E731
+    total = lambda v: OnnxReduceSumApi11(v, axes=[1], keepdims=1, op_version=opv)  # noqa: E731
+    size = OnnxMax(OnnxSqrt(total(OnnxMul(x, x, op_version=opv)), op_version=opv), f([1e-6]), op_version=opv)
+    match = OnnxMatMul(OnnxDiv(x, size, op_version=opv), f(m.mixes).T, op_version=opv)
+    best = OnnxReduceMax(match, axes=[1], keepdims=1, op_version=opv)
+    match = OnnxExp(OnnxDiv(OnnxSub(match, best, op_version=opv), f([m.width]), op_version=opv), op_version=opv)
+    amount = OnnxMin(OnnxDiv(total(x), f([m.largest_]), op_version=opv), f([1.0]), op_version=opv)
+    pick = f(np.eye(len(m.mixes))[:, [m.equal_]])
+    last = OnnxMul(OnnxMatMul(match, pick, op_version=opv), amount, op_version=opv)
+    OnnxConcat(match, last, axis=1, op_version=opv, output_names=operator.outputs[:1]).add_to(scope, container)
+
+
+update_registered_converter(GradeMatch, "VrpsGradeMatch", _match_shape, _match_convert)
+
+
+def _recipe(estimator, *prepare) -> Pipeline:
+    npk = Pipeline([("imputer", SimpleImputer(strategy="median")), *prepare])
+    return Pipeline([("prep", ColumnTransformer([("npk", npk, NPK)], remainder="drop")), ("model", estimator)])
 
 
 RECIPES = {
-    "logreg_C10_v2.0": lambda: _recipe(LogisticRegression(C=10, max_iter=5000), shrink=False),
-    "logreg_C10": lambda: _recipe(LogisticRegression(C=10, max_iter=5000)),
-    "forest_300": lambda: _recipe(RandomForestClassifier(300, min_samples_leaf=2, random_state=SEED, n_jobs=-1)),
-    "svc_C10_g0.2": lambda: _recipe(CalibratedClassifierCV(SVC(C=10, gamma=0.2), ensemble=False, cv=5)),
+    "svc_C10_g0.2_v3.0": lambda: _recipe(CalibratedClassifierCV(SVC(C=10, gamma=0.2), ensemble=False, cv=5),
+                                         ("shrink", ShrinkToRange()), ("scaler", StandardScaler())),
+    "grade_match": lambda: _recipe(LogisticRegression(C=1000, max_iter=5000), ("match", GradeMatch(grade_mixes()))),
 }
-SHIPPED = "svc_C10_g0.2"  # the only recipe that also follows the rule on every need a soil test can give
+SHIPPED = "grade_match"
 
 
 def make_pipeline() -> Pipeline:
@@ -168,20 +210,28 @@ def closest_products(need: dict, grades: dict) -> set[str]:
 
 def soil_test_needs(table: dict) -> list[dict]:
     """Every need a soil test can give: 8 crops x low, medium or high N, P and K."""
-    factor, share = table["soil_test"]["dose_factor"].values(), table["soil_test"]["n_share_at_sowing"]
-    return [{"N": dose["N"] * n * share, "P2O5": dose["P2O5"] * p, "K2O": dose["K2O"] * k}
-            for dose in table["crop_need_kg_per_ha"].values() for n, p, k in product(factor, repeat=3)]
+    factor, share = table["soil_test"]["dose_factor"], table["soil_test"]["n_share_at_sowing"]
+    return [{**(need := crop_need(crop, dict(zip("NPK", levels)))), "N": need["N"] * share}
+            for crop in table["crop_need_kg_per_ha"] for levels in product(factor, repeat=3)]
+
+
+def random_needs(n: int = 20000) -> list[dict]:
+    """Needs of any size and mix, up to the largest the module accepts."""
+    top = dose_table()["soil_test"]["largest_need_kg_per_ha"]
+    values = np.random.default_rng(SEED + 1).uniform(0, 1, (n, 3))
+    return [{"N": a * top["N"], "P2O5": b * top["P2O5"], "K2O": c * top["K2O"]} for a, b, c in values]
 
 
 def check(name: str, points: pd.DataFrame, public: pd.DataFrame, table: dict) -> dict:
     oof = cross_val_predict(RECIPES[name](), points, points[TARGET], cv=StratifiedKFold(5, shuffle=True, random_state=SEED))
     fitted = RECIPES[name]().fit(points, points[TARGET])
-    needs = soil_test_needs(table)
-    right = [p in closest_products(n, table["fertilizers"]) for p, n in zip(fitted.predict(_frame(needs)), needs)]
+    follows = lambda needs: [p in closest_products(n, table["fertilizers"]) for p, n in zip(fitted.predict(_frame(needs)), needs)]  # noqa: E731
+    right = follows(soil_test_needs(table))
     return {"cv5_accuracy": round(float(accuracy_score(points[TARGET], oof)), 4),
             "cv5_macro_f1": round(float(f1_score(points[TARGET], oof, average="macro")), 4),
             "public_table_right": int((fitted.predict(public) == public[TARGET]).sum()), "public_table_rows": int(len(public)),
-            "soil_test_needs_right": int(sum(right)), "soil_test_needs": len(needs)}
+            "soil_test_needs_right": int(sum(right)), "soil_test_needs": len(right),
+            "random_needs_right": round(float(np.mean(follows(random_needs()))), 4)}
 
 
 def scores(y, p) -> dict:
@@ -268,7 +318,8 @@ def main() -> None:
         },
         "inputs": (
             [{"name": DISPLAY[c], "onnx_input": c, "dtype": "float32", "shape": [1, 1],
-              "unit": f"{NUTRIENTS[c]} the crop needs, kg/ha" if c in NPK else None} for c in NUMERIC]
+              "unit": f"{NUTRIENTS[c]} the crop needs, kg/ha" if c in NPK else None,
+              **({"limits": LIMITS[c]} if c in LIMITS else {})} for c in NUMERIC]
             + [{"name": DISPLAY[c], "onnx_input": c, "dtype": "string", "shape": [1, 1],
                 "allowed": sorted(df[c].unique().tolist())} for c in CATEGORICAL]
         ),
@@ -281,7 +332,7 @@ def main() -> None:
         "outputs": ["label (int64[1])", "probabilities (float32[1,7], index = label id)"],
         "preprocessing": {
             "bundled_in_onnx": True,
-            "numeric": "median imputer + shrink N, P, K together into the training range + StandardScaler",
+            "numeric": "median imputer + closeness of the need to every product's N-K-P mix, and the amount",
             "categorical": "not used by the model",
             "features_used": NPK,
             "note": "All 8 inputs are required by the ONNX graph; features not in features_used are ignored.",
@@ -289,9 +340,9 @@ def main() -> None:
         "labels": [{"id": i, "name": n} for i, n in enumerate(names)],
         "train": {
             "seed": SEED,
-            "algorithm": "SVC (RBF, C=10, gamma=0.2) with calibrated probabilities, on N, P, K",
+            "algorithm": "logistic regression (C=1000) on the closeness of N, P, K to every product's grade",
             "variant": SHIPPED,
-            "selection": "all recipes read the dataset equally well; this one also gives the closest product for every need a soil test can give",
+            "selection": "both recipes read the dataset equally well; this one also gives the closest product for needs far from the dataset's points",
             "dataset": RAW.name,
             "n_rows": int(len(df)),
             "n_distinct_npk": int(len(points)),
@@ -308,6 +359,7 @@ def main() -> None:
             "public_table_accuracy": round(shipped["public_table_right"] / shipped["public_table_rows"], 4),
             "public_table_rows": shipped["public_table_rows"],
             "soil_test_needs_accuracy": round(shipped["soil_test_needs_right"] / shipped["soil_test_needs"], 4),
+            "random_needs_accuracy": shipped["random_needs_right"],
             "onnx_sklearn_agreement": round(agreement, 6),
         },
         "created_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

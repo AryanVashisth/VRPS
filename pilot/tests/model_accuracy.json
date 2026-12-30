@@ -40,20 +40,20 @@
     "task": "classification",
     "real_places": {
       "places": 100,
-      "first_millet_grown_in_the_district_pct": 90.0,
+      "first_millet_grown_in_the_district_pct": 91.0,
       "always_answering_pearl_millet_would_give_pct": 81.0,
-      "recorded_millet_in_top_3_pct": 60.0
+      "recorded_millet_in_top_3_pct": 61.0
     },
-    "unseen_districts_main_millet_pct": 78.96,
+    "unseen_districts_main_millet_pct": 81.98,
     "tested_on": "holdout 20% (420 dataset rows), same recipe retrained on train split; real places below",
-    "accuracy_pct": 92.14,
-    "macro_f1": 0.9212,
-    "shipped_onnx_on_seen_data_pct": 95.05,
+    "accuracy_pct": 91.9,
+    "macro_f1": 0.9187,
+    "shipped_onnx_on_seen_data_pct": 94.24,
     "wrong_guesses_by_true_crop": {
       "foxtail_millet": 10,
-      "barnyard_millet": 7,
-      "proso_millet": 6,
+      "barnyard_millet": 9,
       "little_millet": 6,
+      "proso_millet": 5,
       "kodo_millet": 3,
       "pearl_millet": 1
     }

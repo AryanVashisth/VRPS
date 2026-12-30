@@ -11,10 +11,11 @@
  },
  "millets": {
   "pearl_millet": {
-   "soils": ["black", "alluvial", "red"],
+   "soils": ["black", "alluvial", "red", "sandy", "loamy"],
    "less_suitable": [],
    "other_terms": ["light-textured soil of low inherent fertility and mild salinity", "deep, free from stones", "does not tolerate soil acidity"],
-   "sources": [{"url": "https://millets.res.in/pub/2026/GAP-English.pdf", "page": 26, "quote": "Pearl millet can be raised on a variety of soils but the crop prefers light-textured soil of low inherent fertility and mild salinity. The soil should be deep and free from stones and concretes. This crop does not tolerate soil acidity. In India, pearl millet is successfully cultivated in black cotton soil, alluvial soil and red soil."}]
+   "sources": [{"url": "https://millets.res.in/pub/2026/GAP-English.pdf", "page": 26, "quote": "Pearl millet can be raised on a variety of soils but the crop prefers light-textured soil of low inherent fertility and mild salinity. The soil should be deep and free from stones and concretes. This crop does not tolerate soil acidity. In India, pearl millet is successfully cultivated in black cotton soil, alluvial soil and red soil."},
+               {"url": "https://millets.res.in/pub/2026/GAP-English.pdf", "page": 25, "quote": "north Rajasthan, with less than 400 mm rainfall and sandy soils, is A1; south Rajasthan, Haryana, Gujarat and Uttar Pradesh with more than 400 mm rainfall and sandy loam soils are A"}]
   },
   "finger_millet": {
    "soils": ["alluvial", "loamy"],

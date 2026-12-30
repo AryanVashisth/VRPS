@@ -38,15 +38,16 @@ From soil to need (`src/need.py`, numbers in `artifacts/dose_table.json` -> `soi
 
 The model only names the product. `src/dose.py` turns it into a dose for the farmer's field, using the rules in `artifacts/dose_table.json`:
 
-- **Quantity.** Urea is dosed to meet the crop's N need. Every other product is dosed to meet the crop's P2O5 need. Formula: kg/ha = need / (nutrient % / 100), then kg/acre = kg/ha × 0.4047. Crop needs are typical rainfed values from ICAR-IIMR / AICRP. Field size can be in acres or bigha (1 bigha = 0.625 acre, pucca bigha).
-- **Timing.** Urea goes half at sowing and half 25-30 days after sowing. Every other product goes in fully at sowing.
-- **Cost.** kg / bag size × a fixed reference price per bag, with a note that the dealer's price may differ.
-- **N gap.** If the product gives less than 90 % of the crop's N need, the calculator says so and suggests asking the KVK about Urea.
+- **Crop need.** Typical rainfed doses from ICAR-IIMR / AICRP. With a soil test (`soil_levels`, as the model returns them) each nutrient is raised by 25% when Low and lowered by 25% when High. Pearl, foxtail, little, proso and barnyard millet get potash only when the soil is Low in it.
+- **Quantity.** Urea is dosed to meet the crop's N need. Every other product is dosed to meet the crop's P2O5 need. Formula: kg/ha = need / (nutrient % / 100), then kg/acre = kg/ha × 0.4047. Field size can be in acres or bigha (1 bigha = 0.625 acre, pucca bigha).
+- **Top-ups.** If the product gives less than 90% of the N or K2O need, `top_ups` says how much Urea or MOP to add, when, and the cost. `p_gap` is true if Urea alone leaves P2O5 uncovered.
+- **Timing.** Urea goes half at sowing and half 25-30 days after sowing (kodo millet: 35-40 days, and only with irrigation or good rain). Every other product goes in fully at sowing.
+- **Cost.** kg / bag size × a fixed reference price per bag, with a note that the dealer's price may differ. Only Urea and DAP have official prices; `price_source` says where the others come from.
 
 ```python
 from src.dose import calculate_dose
-calculate_dose("DAP", "Pearl Millet", 2, "acre")
-# kg_per_acre 26, total_kg 53, splits [{At sowing: 53 kg}], cost_inr 1430, n_gap True
+calculate_dose("DAP", "Pearl Millet", 2, "acre", {"N": "Low", "P": "Medium", "K": "High"})
+# DAP: total_kg 53, all at sowing, cost_inr 1430; top_ups: Urea 111 kg (45 at sowing, 66 after 25-30 days), cost_inr 660; total_cost_inr 2090
 ```
 
 The dashboard calls it through `POST /api/fertilizer/dose`. The Android app reads the same `dose_table.json` (`DoseCalculator.kt`). To change a price or a crop's need, edit the JSON only. Tests: `tests/test_dose.py`.
@@ -61,19 +62,18 @@ Copy `artifacts/model.onnx`, `schema.json`, `labels.json`, `dose_table.json`. In
 python -m src.train
 ```
 
-## Results (v3.0.0)
+## Results (v3.1.0)
 
-Each label in the dataset is the product whose grade is closest in proportion to the need. v2.0 learned amounts, so it could fail on needs larger than the training data, and soil readings went in as if they were needs: on real Soil Health Cards it answered Urea where the soil had the most nitrogen. v3.0 scales N, P, K down together into the training range and turns soil readings into a need.
+Each label in the dataset is the product whose grade is closest in proportion to the need. v3.1 compares the need with the grade of every product and learns from those distances (`GradeMatch`, then logistic regression). v3.0 used an SVC on the amounts, which was less sure near ties.
 
-| Recipe | 5-fold CV, 3,583 different N-P-K values | Public table, 99 rows, never trained on | Every need a soil test can give (216) |
-| --- | --- | --- | --- |
-| **SVC C=10, gamma 0.2 (shipped)** | **100%** | **97** | **216** |
-| Random forest | 99.6% | 96 | 208 |
-| Logistic regression C=10 | 99.97% | 95 | 198 |
-| Logistic regression C=10, no scaling (v2.0 recipe) | 99.97% | 93 | 194 |
+| Recipe | 5-fold CV, 3,583 different N-P-K values | Public table, 99 rows, never trained on | Every need a soil test can give (216) | 20,000 random needs |
+| --- | --- | --- | --- | --- |
+| **GradeMatch + logistic regression (shipped)** | **100%** | **97** | **216** | **99.7%** |
+| SVC C=10, gamma 0.2 (v3.0) | 100% | 97 | 216 | 96.8% |
 
-- The last column compares with the closest-proportion rule, worked out without the model.
+- The last two columns compare with the closest-proportion rule, worked out without the model.
+- The 2 misses in the public table are labels that break the rule.
 - 100% means the model has learned that rule. It is not a field result: no field trial has tested these products.
 - Of the 14,000 rows only 3,583 have different N-P-K values. v2.0's 99.99% had the same values on both sides of the split.
 
-Full numbers: `results/metrics.json`. Tests: `tests/test_module4_real_inputs.py`.
+Full numbers: `results/metrics.json`. Tests: `tests/test_module4_real_inputs.py`, `tests/test_dose.py`.

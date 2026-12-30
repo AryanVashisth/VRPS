@@ -144,6 +144,9 @@ const HI = {
     "इनपुट भरें और चलाएँ. नतीजा पायलट `infer.py` जैसा ही है.",
   "Prediction": "प्रेडिक्शन",
   "confidence": "भरोसा",
+  "match": "मेल",
+  "Match compares the 7 millets with each other. It is not the chance of a good harvest.":
+    "मेल सिर्फ़ 7 मिलेट की आपस में तुलना है. यह अच्छी फसल होने की संभावना नहीं है.",
   "Low confidence: check inputs": "कम भरोसा: इनपुट जाँचें",
   "Online purchase link: {f}": "ऑनलाइन ख़रीदें: {f}",
   // dose calculator (Module 4)
@@ -160,8 +163,12 @@ const HI = {
   " + {x} kg": " + {x} किलो",
   "Less than one {bk} kg bag": "{bk} किलो की एक बोरी से कम",
   "When to apply": "कब डालें",
-  "This dose meets the crop's phosphorus (P) need, but gives only {p}% of its nitrogen (N) need. Ask your KVK whether to add Urea as top dressing.":
-    "यह मात्रा फसल की फ़ॉस्फ़ोरस (P) की ज़रूरत पूरी करती है, पर नाइट्रोजन (N) की ज़रूरत का सिर्फ़ {p}% देती है. ऊपर से यूरिया डालना है या नहीं, KVK से पूछें.",
+  "Also needed: {f}, {kg} kg in all ({k} kg per acre), about {c}. {main} does not cover the crop's {n} need.":
+    "साथ में चाहिए: {f}, कुल {kg} किलो ({k} किलो प्रति एकड़), लगभग {c}. {main} से फसल की {n} की ज़रूरत पूरी नहीं होती.",
+  "{f} gives no phosphorus (P). Test your soil, then choose the unit of the soil reading above to get a product with phosphorus.":
+    "{f} में फ़ॉस्फ़ोरस (P) नहीं होता. मिट्टी की जाँच कराएँ, फिर ऊपर जाँच की इकाई चुनें, ताकि फ़ॉस्फ़ोरस वाली खाद मिले.",
+  "The dose is set for your soil test.": "मात्रा आपकी मिट्टी की जाँच के हिसाब से है.",
+  "Usual dose for average soil: no soil test was used.": "यह औसत मिट्टी की आम मात्रा है: मिट्टी की जाँच नहीं दी गई.",
   "Approximate cost: {c}": "अनुमानित लागत: {c}",
   "Reference price {p} per {bk} kg bag.": "Reference दाम {p} प्रति {bk} किलो बोरी.",
   "Based on: {crop} needs {n}-{p}-{k} kg/ha of N-P₂O₅-K₂O; {f} ({g}) is dosed to meet the {by} need.":
@@ -232,7 +239,6 @@ const HI = {
 
   // Module 3: top 3 millets
   "Top 3 millets for these conditions": "इन हालात के लिए सबसे सही 3 मिलेट",
-  "probability": "संभावना",
   "At {a} of {b} real places kept out of training, the first millet is grown in that district.": "ट्रेनिंग से बाहर रखी {b} असली जगहों में से {a} पर पहला मिलेट उस ज़िले में सच में उगता है.",
 
   // Module 3: field context (district, season, soil type)

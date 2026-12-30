@@ -29,7 +29,7 @@ python -m pip install -r requirements.txt
 python -m src.train
 ```
 
-Trains on the 2,100 millet rows of the dataset and on 1,316 real places, compares with the v2 recipe, and writes `artifacts/crop_recommendation_v1.onnx` (about 5 MB), `results/metrics.json`, the confusion matrix and permutation importance. Also refreshes `models/crop_rf.onnx` (same file, old name). To rebuild the real places first: `python scripts/build_real_places.py`. See `docs/MODULE_NOTES.md`.
+Trains on the 2,100 millet rows of the dataset and on 1,278 real places, compares with the v2 recipe, and writes `artifacts/crop_recommendation_v1.onnx` (about 5 MB), `results/metrics.json`, the confusion matrix and permutation importance. Also refreshes `models/crop_rf.onnx` (same file, old name). To rebuild the real places first: `python scripts/build_real_places.py`. See `docs/MODULE_NOTES.md`.
 
 ## Predict
 
@@ -47,6 +47,12 @@ Or the JSON API demo:
 ```powershell
 python -m src.infer
 ```
+
+What comes back besides the millets:
+
+- **An error** when a value cannot be true (for example humidity 150 or pH 0), when only some values are given on the command line, or when there is nothing to base an answer on.
+- **`warnings`** (and `warnings_hi`) when a value lies outside what 99% of the training rows cover. The answer is then a guess, and may be that no millet suits the place.
+- **`probabilities`** compare the 7 millets with each other. They are not the chance of a good harvest.
 
 ## Field context check (dashboard)
 

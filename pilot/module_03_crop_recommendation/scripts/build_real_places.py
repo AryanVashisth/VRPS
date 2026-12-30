@@ -12,7 +12,8 @@ Sources (downloaded once into data/cache/, which git ignores)
 - District outlines: https://github.com/geohacker/india (used only to join the sources, not stored)
 
 No row is generated: every row is a recorded millet at a real location. Rows in a district or a weather
-cell that holds one of the 100 test places are left out, so the test stays unseen.
+cell that holds one of the 100 test places are left out, so the test stays unseen. This includes districts whose
+mean weather is taken from such a cell.
 
 Statistics often say only "Small millets". There the millet is the one that the ICAR-IIMR manual lists for
 that state and that GBIF records most around the district (see STATE_SMALL_MILLETS).
@@ -206,7 +207,7 @@ class Districts:
             if not inside.any():  # small district: use the nearest weather cell
                 inside = np.arange(len(cell_xy)) == ((cell_xy - [lon, lat]) ** 2).sum(axis=1).argmin()
             self.rows.append({"district_id": i, "state": prop["NAME_1"], "district": prop["NAME_2"], "latitude": lat,
-                              "longitude": lon, "polygons": polygons, "box": box, "pH": ph.over(polygons, box),
+                              "longitude": lon, "polygons": polygons, "box": box, "cells": set(np.flatnonzero(inside)), "pH": ph.over(polygons, box),
                               **weather.loc[inside, ["Temperature", "Humidity", "Rainfall"]].mean().to_dict()})
             alternatives = (prop.get("VARNAME_2") or "").split("|")
             for name in [prop["NAME_2"], *alternatives]:
@@ -283,7 +284,10 @@ def build() -> tuple[pd.DataFrame, pd.DataFrame]:
     test = pd.read_csv(TEST)
     test["district_id"] = [districts.at(a, b) for a, b in zip(test["latitude"], test["longitude"])]
     held_districts = set(test["district_id"]) - {-1}
-    held_cells = {cell_of(a, b) for a, b in zip(test["latitude"], test["longitude"])}
+    held_cells = set()
+    for a, b in zip(test["latitude"], test["longitude"]):  # a place halfway between two cells holds out both
+        distance = ((cell_xy - [a, b]) ** 2).sum(axis=1)
+        held_cells |= set(np.flatnonzero(distance <= distance.min() + 1e-9))
 
     # one GBIF row per millet and 0.1 degree square, outside the held-out districts and weather cells
     places = gbif.assign(sq=[(round(a, 1), round(b, 1)) for a, b in zip(gbif["latitude"], gbif["longitude"])])
@@ -300,10 +304,11 @@ def build() -> tuple[pd.DataFrame, pd.DataFrame]:
                      **weather.loc[cell, ["Temperature", "Humidity", "Rainfall"]].to_dict()})
 
     # one row per millet with a real share of a district's millet area
+    # outside the held-out districts and weather cells as well
     small_records = places[places["crop"].isin(SMALL) & ~places["record"].isin(test["record"])]
     for i, a in area.iterrows():
         d, total = districts.rows[i], a.sum()
-        if total < MIN_AREA_HA or np.isnan(d["pH"]) or i in held_districts:
+        if total < MIN_AREA_HA or np.isnan(d["pH"]) or i in held_districts or d["cells"] & held_cells:
             continue
         share = {"pearl_millet": a.get("pearl_millet", 0) / total, "finger_millet": a.get("finger_millet", 0) / total}
         share["small"] = 1 - sum(share.values())

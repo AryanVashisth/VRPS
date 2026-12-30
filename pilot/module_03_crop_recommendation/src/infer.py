@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
+import sys
 from pathlib import Path
-from typing import Dict, List, Mapping, Sequence, Union
+from typing import Dict, List, Mapping, Sequence, Tuple, Union
 
 import numpy as np
 import onnxruntime as ort
@@ -25,9 +27,25 @@ CROP_NAMES_HI: Dict[str, str] = {
 }
 
 
+INPUT_NAMES_HI = {"pH": "pH", "Temperature": "तापमान", "Humidity": "हवा में नमी", "Rainfall": "बारिश"}
+
+
 def crop_name_hi(label: str) -> str:
     """Hindi name of a crop label; falls back to the label itself."""
     return CROP_NAMES_HI.get(label, label)
+
+
+def _number(name: str, value: object) -> float:
+    """The value as a number; None (not measured) becomes NaN."""
+    if value is None:
+        return math.nan
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        number = math.nan
+    if not math.isfinite(number):
+        raise ValueError(f"{name} is not a number: {value!r}")
+    return number
 
 
 class CropRecommendationModel:
@@ -47,6 +65,8 @@ class CropRecommendationModel:
         )
         self._input = self.session.get_inputs()[0].name
         self.npk_units = self.schema["npk_units"]
+        self.limits: Dict[str, List[float]] = self.schema["input_checks"]["limits"]
+        self.seen: Dict[str, List[float]] = self.schema["input_checks"]["seen"]
 
     def _vector(self, features: Mapping[str, float]) -> np.ndarray:
         """One row for the model. N, P, K count only as a fertilizer dose: soil readings are left empty."""
@@ -57,9 +77,31 @@ class CropRecommendationModel:
         if unit not in self.npk_units["to_model"]:
             raise ValueError(f"Unknown npk_unit {unit!r}; use one of {list(self.npk_units['to_model'])}")
         soil = unit != self.npk_units["model"]
-        row = [np.nan if features[f] is None or (soil and f in self.npk_units["largest_dose"]) else float(features[f])
-               for f in self.feature_order]
+        value = {f: _number(f, features[f]) for f in self.feature_order}
+        for f, (low, high) in self.limits.items():
+            if value[f] < low or value[f] > high:
+                raise ValueError(f"{f} = {value[f]:g} cannot be right: it must be between {low:g} and {high:g}")
+        if all(math.isnan(value[f]) for f in self.limits):
+            raise ValueError(f"Nothing to base a recommendation on: give at least one of {', '.join(self.limits)}")
+        row = [np.nan if soil and f in self.npk_units["largest_dose"] else value[f] for f in self.feature_order]
         return np.asarray([row], dtype=np.float32)
+
+    def _warnings(self, x: np.ndarray) -> Tuple[List[str], List[str]]:
+        """Why to trust the answer less, in English and Hindi. Empty for an ordinary field."""
+        english, hindi = [], []
+        for f, value in zip(self.feature_order, x[0].tolist()):
+            if f not in self.seen:
+                continue
+            (low, high), name = self.seen[f], INPUT_NAMES_HI[f]
+            if math.isnan(value):
+                english.append(f"No value for {f}: a typical value was used, so the answer is less certain.")
+                hindi.append(f"{name} की वैल्यू नहीं दी: एक आम वैल्यू मानी गई है, इसलिए नतीजा कम पक्का है.")
+            elif not low <= value <= high:
+                english.append(f"{f} {value:g} is outside {low:g} to {high:g}, the range of nearly all places this model "
+                               "knows. These millets may not suit this place.")
+                hindi.append(f"{name} {value:g}, {low:g} से {high:g} के बाहर है. मॉडल ने ऐसी जगहें लगभग नहीं देखीं: "
+                             "हो सकता है ये मिलेट यहाँ ठीक न हों.")
+        return english, hindi
 
     def _npk_used(self, x: np.ndarray) -> bool:
         """The model itself skips N, P, K unless all three can be a dose (0 to the largest recommended one)."""
@@ -77,6 +119,7 @@ class CropRecommendationModel:
         prob_map = {self.labels[i]: float(probs[i]) for i in range(len(self.labels))}
         ranked = sorted(prob_map.items(), key=lambda item: item[1], reverse=True)
         crop = self.labels[label_id]
+        warnings, warnings_hi = self._warnings(x)
         return {
             "crop_id": label_id,
             "crop": crop,
@@ -89,6 +132,8 @@ class CropRecommendationModel:
             ],
             "names_hi": {name: crop_name_hi(name) for name, _ in ranked},
             "npk_used": self._npk_used(x),
+            "warnings": warnings,
+            "warnings_hi": warnings_hi,
             "model_version": self.schema.get("version"),
         }
 
@@ -131,12 +176,21 @@ def main() -> None:
         "Humidity": args.humidity,
         "Rainfall": args.rainfall,
     }
-    if any(v is None for v in values.values()):
+    if hasattr(sys.stdout, "reconfigure"):  # Hindi names also when Windows saves the output to a file
+        sys.stdout.reconfigure(encoding="utf-8")
+    missing = [f"--{name.lower()}" for name, v in values.items() if v is None]
+    if len(missing) == len(values):
+        print("No values given: this is an example field, not yours.", file=sys.stderr)
         demo()
         return
+    if missing:
+        parser.error(f"missing values: {' '.join(missing)}")
 
     model = CropRecommendationModel(args.artifacts)
-    print(json.dumps(model.predict_one(values), indent=2, ensure_ascii=False))
+    try:
+        print(json.dumps(model.predict_one(values), indent=2, ensure_ascii=False))
+    except ValueError as exc:
+        parser.error(str(exc))
 
 
 if __name__ == "__main__":

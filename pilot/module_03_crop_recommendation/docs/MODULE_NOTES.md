@@ -1,7 +1,32 @@
 # Crop recommendation — design notes
 
-Version: 3.0.0 (29 December 2026)  
+Version: 3.1.0 (30 December 2026)  
 Aligned with: [VRPS `module_01_soil_fertility`](https://github.com/AryanVashisth/VRPS/tree/pilot/pilot/module_01_soil_fertility)
+
+## v3.1: fixes after the QA validation (30 December 2026)
+
+The QA run (`qa_validation/`) found faults in v3.0. What changed:
+
+| Finding | Change |
+| --- | --- |
+| Empty, impossible or infinite inputs got a normal answer | Limits per input in `schema.json` (`input_checks`); such values are refused |
+| No sign that a place suits none of the 7 millets | `warnings` when a value lies outside the range that 99% of the training rows cover |
+| Pearl millet became more likely as rain rose | Above 800 mm (June–September) pearl millet counts less: exp(-(rain-800)/500) |
+| The weather model was jumpy near its limits | The extra trees (70%) are blended with a smooth logistic regression (30%) |
+| 38 training rows shared a weather cell with a test place | Left out: 1,278 real places remain |
+
+| Check | v3.0 | v3.1 |
+| --- | --- | --- |
+| 100 real places: the first millet is grown in that district | 90 | **91** |
+| 100 real places: the recorded millet is in the top 3 / comes first | 60 / 28 | **61 / 27** |
+| Unseen districts: main millet named | 79% of 309 | **82% of 283** |
+| 34 published cases: fits the published range / same crop | 33 / 24 | **33 / 24** |
+| Unseen dataset rows | 91.3% | **91.8%** |
+
+- The unseen districts are a different set in each version, because rows were left out. On the same splits of the training data the change was 80.7% to 81.6%.
+- The settings were chosen on training rows. The 100 test places were scored once, after the choice. A change of one place in 100 is not a real difference.
+- **Not better everywhere:** of 32 districts that ICAR or the crop statistics name for a millet, v3.1 has that millet in the top 3 in 25; v3.0 had 28. The lost ones (Anantapur, Mahabubnagar, Samastipur) are borderline: with three random seeds v3.0 gives 26 to 28 and v3.1 gives 25 each time. The settings were not changed to win them back, because that would be tuning on the test.
+- **Not solved:** barnyard and proso millet are still rarely found at places the model has not seen (9 and 6 GBIF training places). No setting changed that. It needs field records. Where only named records count, v3.1 is still not better than always answering pearl millet.
 
 ## v3.0: real places (29 December 2026)
 
@@ -59,9 +84,10 @@ Do not reorder. Python and Android must follow `artifacts/schema.json`.
 
 ## Pipeline (inside ONNX)
 
-1. pH and season weather: median imputer, then extra trees (100 trees), trained on the dataset (half of the weight), the official statistics (0.4) and GBIF places (0.1)  
+1. pH and season weather: median imputer, then extra trees (100 trees, 70%) blended with a quadratic logistic regression (30%), trained on the dataset (half of the weight), the official statistics (0.4) and GBIF places (0.1)  
 2. N, P, K: one Gaussian per millet, as a vote; skipped when they cannot be a fertilizer dose  
-3. Published ranges: if all inputs fit some millet, the others are multiplied by 0.3
+3. Published ranges: if all inputs fit some millet, the others are multiplied by 0.3  
+4. Rain: above 800 mm in the season, pearl millet counts less
 
 ONNX file is about 5 MB. Same input and outputs as before: output 0 = label (int64), output 1 = probabilities.
 

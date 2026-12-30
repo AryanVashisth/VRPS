@@ -1,6 +1,6 @@
 {
   "module": "module_04_fertilizer_recommendation",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "task": "multiclass_classification",
   "framework": "onnxruntime",
   "android": {
@@ -17,7 +17,11 @@
         1,
         1
       ],
-      "unit": null
+      "unit": null,
+      "limits": [
+        -10,
+        60
+      ]
     },
     {
       "name": "Humidity",
@@ -27,7 +31,11 @@
         1,
         1
       ],
-      "unit": null
+      "unit": null,
+      "limits": [
+        0,
+        100
+      ]
     },
     {
       "name": "Moisture",
@@ -37,7 +45,11 @@
         1,
         1
       ],
-      "unit": null
+      "unit": null,
+      "limits": [
+        0,
+        100
+      ]
     },
     {
       "name": "Nitrogen",
@@ -120,7 +132,7 @@
   ],
   "preprocessing": {
     "bundled_in_onnx": true,
-    "numeric": "median imputer + shrink N, P, K together into the training range + StandardScaler",
+    "numeric": "median imputer + closeness of the need to every product's N-K-P mix, and the amount",
     "categorical": "not used by the model",
     "features_used": [
       "Nitrogen",
@@ -161,9 +173,9 @@
   ],
   "train": {
     "seed": 42,
-    "algorithm": "SVC (RBF, C=10, gamma=0.2) with calibrated probabilities, on N, P, K",
-    "variant": "svc_C10_g0.2",
-    "selection": "all recipes read the dataset equally well; this one also gives the closest product for every need a soil test can give",
+    "algorithm": "logistic regression (C=1000) on the closeness of N, P, K to every product's grade",
+    "variant": "grade_match",
+    "selection": "both recipes read the dataset equally well; this one also gives the closest product for needs far from the dataset's points",
     "dataset": "millet_fertilizer_dataset_clean.csv",
     "n_rows": 14000,
     "n_distinct_npk": 3583,
@@ -208,37 +220,23 @@
       ]
     },
     "recipes": {
-      "logreg_C10_v2.0": {
-        "cv5_accuracy": 0.9997,
-        "cv5_macro_f1": 0.9998,
-        "public_table_right": 93,
-        "public_table_rows": 99,
-        "soil_test_needs_right": 194,
-        "soil_test_needs": 216
-      },
-      "logreg_C10": {
-        "cv5_accuracy": 0.9997,
-        "cv5_macro_f1": 0.9998,
-        "public_table_right": 95,
-        "public_table_rows": 99,
-        "soil_test_needs_right": 198,
-        "soil_test_needs": 216
-      },
-      "forest_300": {
-        "cv5_accuracy": 0.9958,
-        "cv5_macro_f1": 0.9972,
-        "public_table_right": 96,
-        "public_table_rows": 99,
-        "soil_test_needs_right": 208,
-        "soil_test_needs": 216
-      },
-      "svc_C10_g0.2": {
+      "svc_C10_g0.2_v3.0": {
         "cv5_accuracy": 1.0,
         "cv5_macro_f1": 1.0,
         "public_table_right": 97,
         "public_table_rows": 99,
         "soil_test_needs_right": 216,
-        "soil_test_needs": 216
+        "soil_test_needs": 216,
+        "random_needs_right": 0.9684
+      },
+      "grade_match": {
+        "cv5_accuracy": 1.0,
+        "cv5_macro_f1": 1.0,
+        "public_table_right": 97,
+        "public_table_rows": 99,
+        "soil_test_needs_right": 216,
+        "soil_test_needs": 216,
+        "random_needs_right": 0.9968
       }
     }
   },
@@ -250,7 +248,8 @@
     "public_table_accuracy": 0.9798,
     "public_table_rows": 99,
     "soil_test_needs_accuracy": 1.0,
+    "random_needs_accuracy": 0.9968,
     "onnx_sklearn_agreement": 1.0
   },
-  "created_utc": "2026-12-28T21:08:33Z"
+  "created_utc": "2026-12-30T01:36:44Z"
 }

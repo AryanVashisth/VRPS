@@ -9,6 +9,7 @@ Soil readings are turned into the crop's need first (src/need.py).
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 from typing import Dict, Mapping
 
@@ -16,12 +17,24 @@ import numpy as np
 import onnxruntime as ort
 
 try:
-    from .need import load_table, need_from_soil
+    from .dose import crop_name, load_table
+    from .need import need_from_soil
 except ImportError:  # the dashboard loads this file by its path, without a package
-    from need import load_table, need_from_soil
+    from dose import crop_name, load_table
+    from need import need_from_soil
 
 NPK = ("Nitrogen", "Phosphorous", "Potassium")
 _ART = Path(__file__).resolve().parents[1] / "artifacts"
+
+
+def _number(name: str, value: object) -> float:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        raise ValueError(f"{name} is not a number: {value!r}") from None
+    if not math.isfinite(number):
+        raise ValueError(f"{name} is not a number: {value!r}")
+    return number
 
 
 class FertilizerModel:
@@ -43,7 +56,7 @@ class FertilizerModel:
         missing = [f for f in NPK if features.get(f) is None]
         if missing:
             raise ValueError(f"No value for {', '.join(missing)}")
-        n, p, k = (float(features[f]) for f in NPK)
+        n, p, k = (_number(f, features[f]) for f in NPK)
         if min(n, p, k) < 0:
             raise ValueError("N, P, K cannot be negative")
         if max(n, p, k) == 0:
@@ -56,10 +69,30 @@ class FertilizerModel:
                              "Choose the unit of your soil reading: kg/ha (Soil Health Card) or mg/kg (sensor).")
         return {"N": n, "P2O5": p, "K2O": k}, None
 
+    def _check(self, features: Mapping[str, object]) -> Dict[str, object]:
+        """Inputs the model does not use may be empty, but a value that cannot be true is an error, not an answer."""
+        out = dict(features)
+        if out["Crop Type"] is not None:
+            out["Crop Type"] = crop_name(out["Crop Type"]) if str(out["Crop Type"]).strip() else None
+        for spec in self.inputs:
+            name, value = spec["name"], out[spec["name"]]
+            if value is None or name in NPK:
+                continue
+            if spec["dtype"] == "string":
+                out[name] = str(value).strip() or None
+                if out[name] is not None and out[name] not in spec["allowed"]:
+                    raise ValueError(f"Unknown {name}: {value} (use one of {spec['allowed']})")
+            else:
+                low, high = spec["limits"]
+                if not low <= _number(name, value) <= high:
+                    raise ValueError(f"{name} must be between {low:g} and {high:g}")
+        return out
+
     def predict_one(self, features: Mapping[str, object]) -> Dict[str, object]:
         absent = [s["name"] for s in self.inputs if s["name"] not in features]
         if absent:
             raise KeyError(f"Missing feature: {absent[0]}")
+        features = self._check(features)
         unit = features.get("npk_unit") or self.npk_unit
         need, levels = self._need(features, unit)
         features = {**features, "Nitrogen": need["N"], "Phosphorous": need["P2O5"], "Potassium": need["K2O"]}
@@ -67,7 +100,7 @@ class FertilizerModel:
         for spec in self.inputs:
             name = spec["name"]
             if spec["dtype"] == "string":
-                feed[spec["onnx_input"]] = np.array([[str(features[name]).strip()]], dtype=object)
+                feed[spec["onnx_input"]] = np.array([[features[name] or ""]], dtype=object)
             else:
                 v = features[name]
                 feed[spec["onnx_input"]] = np.array([[np.nan if v is None else float(v)]], dtype=np.float32)

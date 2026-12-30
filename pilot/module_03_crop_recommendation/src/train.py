@@ -1,5 +1,9 @@
 """Train the millet recommender, check it on real places, export ONNX + metrics.
 
+v3.1: three changes, chosen on training rows only (see docs/MODULE_NOTES.md):
+- The trees are blended with a smooth model (30%), so the answer changes less from one place to the next.
+- Pearl millet loses weight above 800 mm of season rain (ICAR: 100-750 mm, no waterlogging).
+- Districts that share a weather cell with a test place are no longer trained on.
 v3.0: real places join the training data. v2.2 learned only the dataset, whose source is unknown. On districts
 it had not seen it named the main millet 45% of the time, against about 80% now. Two causes, two changes:
 - Weather. The dataset's weather per millet does not match real fields (pearl millet: humidity 33-59% in the
@@ -44,6 +48,7 @@ from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis
 from sklearn.ensemble import ExtraTreesClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.inspection import permutation_importance
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     ConfusionMatrixDisplay,
     accuracy_score,
@@ -54,6 +59,7 @@ from sklearn.metrics import (
 )
 from sklearn.model_selection import GroupKFold, StratifiedKFold, train_test_split
 from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import PolynomialFeatures, StandardScaler
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -65,7 +71,7 @@ FEATURES = ["N", "P", "K", "pH", "Temperature", "Humidity", "Rainfall"]
 NPK, PLACE = FEATURES[:3], FEATURES[3:]
 TARGET = "crop"
 SEED = 42
-VERSION = "3.0.0"
+VERSION = "3.1.0"
 MILLET_SUFFIX = "_millet"
 DATASET_CSV = DATA / "processed" / "crop_recommendation_v1.csv"
 PLACES_CSV = DATA / "processed" / "real_places_v1.csv"
@@ -89,6 +95,8 @@ PUBLISHED_RANGES = {
     "proso_millet":    dict(N=(20, 60), P=(10, 30), K=(10, 20), pH=(5.5, 7.0), Temperature=(22, 30), Humidity=(40, 55), Rainfall=(200, 500)),
 }
 CLASS_NAMES = sorted(PUBLISHED_RANGES)
+# Outside these a value is a typing mistake and is refused. Rainfall: June-September in Cherrapunji can pass 9,000 mm.
+LIMITS = {"pH": (3.0, 11.0), "Temperature": (-10.0, 50.0), "Humidity": (0.0, 100.0), "Rainfall": (0.0, 12000.0)}
 RANGE_EPS = 1e-3  # so that a value on the edge of a range counts as inside in float32 as well
 
 # Share of the training weight per source, and how far millets are evened out inside it (1 = every millet counts
@@ -116,7 +124,7 @@ def load_places() -> pd.DataFrame:
 
 # ---------------------------------------------------------------- model
 class MilletModel(ClassifierMixin, BaseEstimator):
-    """Extra trees on pH and season weather, times a vote from N, P, K.
+    """Extra trees blended with a smooth model on pH and season weather, times a vote from N, P, K.
 
     fit() takes dataset rows (all 7 features) and adds the real places itself.
     The vote is one Gaussian per millet on the dataset's N, P, K. It counts only when N, P and K can all be a
@@ -125,9 +133,12 @@ class MilletModel(ClassifierMixin, BaseEstimator):
     when N and P are a dose that ICAR recommends for it.
     MISFIT: if all seven inputs lie inside the published range of some millet, the millets they do not fit are
     multiplied by this. Real field weather rarely fits a published range, so it changes little there.
+    SMOOTH: share of the smooth model (logistic regression on squares and products of the inputs) in the blend.
+    PEARL_WET: pearl millet is multiplied by exp(-(rain - start) / scale) above `start` mm, at most `most` scales.
     """
 
     VOTE_FLOOR, OFFICIAL_VOTE, SAME_DOSE_KG, MISFIT = 0.02, 0.5, 1.0, 0.3
+    SMOOTH, PEARL_WET = 0.3, dict(start=800.0, scale=500.0, most=3.0)
 
     def __init__(self, n_estimators: int = 100, min_samples_leaf: int = 5, max_features: int = 3,
                  places: pd.DataFrame | None = None, random_state: int = SEED):
@@ -153,12 +164,21 @@ class MilletModel(ClassifierMixin, BaseEstimator):
             rows.append(part[PLACE].to_numpy(float))
             labels.append(crops)
             weights.append(self._weight(crops, part["weight"].to_numpy(float), source))
-        weight = np.concatenate(weights)
+        # pH and weather of 99% of the dataset rows and of 99% of the real places, whichever is wider: for the warnings
+        tails = np.array([np.percentile(part, [0.5, 99.5], axis=0) for part in (rows[0], np.vstack(rows[1:]))])
+        self.seen_ = np.c_[tails[:, 0].min(axis=0), tails[:, 1].max(axis=0)]
+        rows, labels, weight = np.vstack(rows), np.concatenate(labels), np.concatenate(weights)
+        weight = weight * len(weight)
         self.place_model_ = Pipeline([
             ("imputer", SimpleImputer(strategy="median")),
             ("trees", ExtraTreesClassifier(self.n_estimators, min_samples_leaf=self.min_samples_leaf,
                                            max_features=self.max_features, random_state=self.random_state, n_jobs=-1)),
-        ]).fit(np.vstack(rows), np.concatenate(labels), trees__sample_weight=weight * len(weight))
+        ]).fit(rows, labels, trees__sample_weight=weight)
+        self.smooth_model_ = Pipeline([
+            ("imputer", SimpleImputer(strategy="median")), ("scale", StandardScaler()),
+            ("curves", PolynomialFeatures(2, include_bias=False)), ("rescale", StandardScaler()),
+            ("logistic", LogisticRegression(C=1.0, max_iter=3000)),
+        ]).fit(rows, labels, logistic__sample_weight=weight)
 
         dose = X[NPK].to_numpy()
         self.low_, self.high_ = dose.min(axis=0), dose.max(axis=0)
@@ -169,6 +189,7 @@ class MilletModel(ClassifierMixin, BaseEstimator):
         owner = encode(official[TARGET].to_numpy(dtype=object))
         self.official_owner_ = (owner[:, None] == self.classes_[None, :]).astype(np.float32)  # doses x classes
         names = [CLASS_NAMES[c] if as_ids else c for c in self.classes_]
+        self.is_pearl_ = np.array([c == "pearl_millet" for c in names], float)
         self.published_ = np.array([[PUBLISHED_RANGES[c][f] for f in FEATURES] for c in names], float)  # classes x inputs x 2
         return self
 
@@ -178,7 +199,11 @@ class MilletModel(ClassifierMixin, BaseEstimator):
 
     def predict_proba(self, X) -> np.ndarray:
         X = pd.DataFrame(X, columns=FEATURES).astype(float)
-        p, used = self.place_model_.predict_proba(X[PLACE].to_numpy()), self.npk_used(X)
+        place, used = X[PLACE].to_numpy(), self.npk_used(X)
+        p = (1 - self.SMOOTH) * self.place_model_.predict_proba(place) + self.SMOOTH * self.smooth_model_.predict_proba(place)
+        rain, wet = np.nan_to_num(X["Rainfall"].to_numpy(), nan=0.0), self.PEARL_WET
+        over = np.clip((rain - wet["start"]) / wet["scale"], 0.0, wet["most"])
+        p = p * np.exp(-over[:, None] * self.is_pearl_)
         if used.any():
             npk = X.loc[used, NPK].to_numpy()
             vote = np.clip(self.vote_model_.predict_proba(np.clip(npk, self.low_, self.high_)), self.VOTE_FLOOR, 1.0)
@@ -194,7 +219,7 @@ class MilletModel(ClassifierMixin, BaseEstimator):
         return self.classes_[self.predict_proba(X).argmax(axis=1)]
 
 
-BASELINE, SHIPPED = "qda_dataset_only_v2", "real_places_v3"
+BASELINE, SHIPPED = "qda_dataset_only_v2", "real_places_blend_v3.1"
 
 
 def make_baseline() -> Pipeline:
@@ -218,12 +243,16 @@ def export_onnx(model: MilletModel) -> onnx.ModelProto:
                             options={"zipmap": False})
         return compose.add_prefix(m, f"{name}_")
 
-    trees, vote = part(model.place_model_, "place", len(PLACE)), part(model.vote_model_, "vote", len(NPK))
+    trees, vote = part(model.place_model_, "trees", len(PLACE)), part(model.vote_model_, "vote", len(NPK))
+    smooth = part(model.smooth_model_, "smooth", len(PLACE))
     f32 = lambda name, v: numpy_helper.from_array(np.asarray(v, dtype=np.float32), name)  # noqa: E731
     i64 = lambda name, v: numpy_helper.from_array(np.asarray(v, dtype=np.int64), name)  # noqa: E731
     node = helper.make_node
     constants = [
         i64("npk_columns", [0, 1, 2]), i64("np_columns", [0, 1]), i64("place_columns", [3, 4, 5, 6]), i64("axis_1", [1]),
+        i64("rain_column", [6]), f32("tree_share", 1 - model.SMOOTH), f32("smooth_share", model.SMOOTH),
+        f32("wet_start", model.PEARL_WET["start"]), f32("wet_scale", model.PEARL_WET["scale"]),
+        f32("wet_most", model.PEARL_WET["most"]), f32("minus_pearl", -model.is_pearl_[None]),
         f32("zero", 0.0), f32("one", 1.0), f32("largest_dose", model.largest_dose_), f32("low", model.low_),
         f32("high", model.high_), f32("vote_floor", model.VOTE_FLOOR), f32("official_vote", model.OFFICIAL_VOTE),
         f32("official", model.official_[None]), f32("official_owner", model.official_owner_),
@@ -231,7 +260,8 @@ def export_onnx(model: MilletModel) -> onnx.ModelProto:
         f32("range_low", model.published_[None, ..., 0] - RANGE_EPS), f32("range_high", model.published_[None, ..., 1] + RANGE_EPS),
     ]
     before = [
-        node("Gather", ["features", "place_columns"], ["place_x"], axis=1),
+        node("Gather", ["features", "place_columns"], ["trees_x"], axis=1),
+        node("Identity", ["trees_x"], ["smooth_x"]),
         node("Gather", ["features", "npk_columns"], ["npk"], axis=1),
         # is it a dose? N, P and K all between 0 and the largest dose (a missing value is not)
         node("GreaterOrEqual", ["npk", "zero"], ["not_negative"]),
@@ -245,6 +275,19 @@ def export_onnx(model: MilletModel) -> onnx.ModelProto:
         node("Min", ["dose_from_low", "high"], ["vote_x"]),
     ]
     after = [
+        # blend of the two place models; pearl millet loses weight in a very wet season
+        node("Mul", ["trees_probabilities", "tree_share"], ["trees_part"]),
+        node("Mul", ["smooth_probabilities", "smooth_share"], ["smooth_part"]),
+        node("Add", ["trees_part", "smooth_part"], ["blend"]),
+        node("Gather", ["features", "rain_column"], ["rain"], axis=1),
+        node("IsNaN", ["rain"], ["no_rain"]),
+        node("Where", ["no_rain", "zero", "rain"], ["rain_mm"]),
+        node("Sub", ["rain_mm", "wet_start"], ["rain_over"]),
+        node("Div", ["rain_over", "wet_scale"], ["rain_scaled"]),
+        node("Clip", ["rain_scaled", "zero", "wet_most"], ["wetness"]),
+        node("Mul", ["wetness", "minus_pearl"], ["wet_log"]),
+        node("Exp", ["wet_log"], ["wet_factor"]),
+        node("Mul", ["blend", "wet_factor"], ["place_probabilities"]),
         node("Clip", ["vote_probabilities", "vote_floor", "one"], ["vote_clipped"]),
         # official doses equal to this N and P: their millets get at least official_vote
         node("Gather", ["dose", "np_columns"], ["dose_np"], axis=1),
@@ -277,14 +320,14 @@ def export_onnx(model: MilletModel) -> onnx.ModelProto:
         node("ArgMax", ["probabilities"], ["label"], axis=1, keepdims=0),
     ]
     graph = helper.make_graph(
-        [*before, *trees.graph.node, *vote.graph.node, *after], "millet_model",
+        [*before, *trees.graph.node, *smooth.graph.node, *vote.graph.node, *after], "millet_model",
         [helper.make_tensor_value_info("features", TensorProto.FLOAT, [None, len(FEATURES)])],
         [helper.make_tensor_value_info("label", TensorProto.INT64, [None]),
          helper.make_tensor_value_info("probabilities", TensorProto.FLOAT, [None, len(model.classes_)])],
-        initializer=[*constants, *trees.graph.initializer, *vote.graph.initializer])
-    opsets = {o.domain: o.version for m in (trees, vote) for o in m.opset_import} | {"": 15}
+        initializer=[*constants, *trees.graph.initializer, *smooth.graph.initializer, *vote.graph.initializer])
+    opsets = {o.domain: o.version for m in (trees, smooth, vote) for o in m.opset_import} | {"": 15}
     out = helper.make_model(graph, opset_imports=[helper.make_opsetid(d, v) for d, v in opsets.items()],
-                            ir_version=min(trees.ir_version, vote.ir_version), producer_name="vrps")
+                            ir_version=min(m.ir_version for m in (trees, smooth, vote)), producer_name="vrps")
     onnx.checker.check_model(out)
     return out
 
@@ -431,6 +474,11 @@ def main() -> None:
             "note": ("N, P, K are the recommended fertilizer dose in kg/ha. Soil Health Card (kg/ha) and sensor (mg/kg) "
                      "readings are soil content: they are not used to choose the millet."),
         },
+        "input_checks": {
+            "limits": {f: list(v) for f, v in LIMITS.items()},
+            "seen": {f: [round(v, 1) for v in r] for f, r in zip(PLACE, model.seen_.tolist())},
+            "note": "outside limits: refused; outside seen (99% of the training rows): answered with a warning",
+        },
         "weather": "Temperature and Humidity: June-September mean. Rainfall: June-September total in mm.",
         "preprocessing": {
             "missing": "median for pH and weather; without N, P, K the answer rests on pH and weather",
@@ -439,7 +487,7 @@ def main() -> None:
         },
         "train": {
             "seed": SEED,
-            "algorithm": "ExtraTreesClassifier (pH, weather) x QuadraticDiscriminantAnalysis vote (N, P, K) x published-range fit",
+            "algorithm": "ExtraTreesClassifier 70% + quadratic LogisticRegression 30% (pH, weather) x QuadraticDiscriminantAnalysis vote (N, P, K) x published-range fit x pearl millet rain limit",
             "variant": SHIPPED,
             "selection": ("settings chosen on training rows for three things at once: unseen districts of the official crop "
                           "statistics, unseen dataset rows, published cases"),

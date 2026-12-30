@@ -1,6 +1,6 @@
 # Module 4 pilot: fertilizer recommendation
 
-Version 3.0.0 (29 December 2026). Path: `pilot/module_04_fertilizer_recommendation/`. Usage and results: see the module README.
+Version 3.1.0 (30 December 2026). Path: `pilot/module_04_fertilizer_recommendation/`. Usage and results: see the module README.
 
 ## Data
 
@@ -9,7 +9,7 @@ Version 3.0.0 (29 December 2026). Path: `pilot/module_04_fertilizer_recommendati
 
 ## Model
 
-Median imputer, `ShrinkToRange` (scales N, P, K down together when one is above its training maximum), standard scaler, then an RBF support vector classifier (C=10, gamma=0.2) with calibrated probabilities. ONNX: 19 KB, same 8 inputs and 2 outputs as before. ONNX and Python give the same label on all 16,000 checked rows.
+Median imputer, `GradeMatch` (how close the need's N-P-K proportion is to each product's grade, plus the amount, which decides between 20-20 and 28-28), then logistic regression (C=1000). ONNX: 2 KB, same 8 inputs and 2 outputs as before. ONNX and Python give the same label on all 16,000 checked rows.
 
 ## Honest limits
 
