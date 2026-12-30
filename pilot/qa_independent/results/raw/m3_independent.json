@@ -1,0 +1,902 @@
+{
+ "suite": "m3_independent",
+ "seconds": 2.1,
+ "cases": [
+  {
+   "id": "M3-IND-01",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "Kullu, Himachal Pradesh: finger millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 5.7, \"Temperature\": 18.3, \"Humidity\": 73.9, \"Rainfall\": 811}",
+   "expected": "finger in the top 3. ICAR, Millets in the Indian Himalaya (2019) p.27: ragi is mainly grown in Kullu, Mandi, Kangra and Sirmour",
+   "actual": "finger, barnyard, foxtail (named millet at rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S20, S17, S18",
+   "note": "district or its weather cell was in the training data",
+   "duration_ms": 7.34
+  },
+  {
+   "id": "M3-IND-02",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "Mandi, Himachal Pradesh: finger millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.4, \"Temperature\": 24.6, \"Humidity\": 68.1, \"Rainfall\": 864}",
+   "expected": "finger in the top 3. ICAR, Millets in the Indian Himalaya (2019) p.27: ragi is mainly grown in Kullu, Mandi, Kangra and Sirmour",
+   "actual": "finger, kodo, barnyard (named millet at rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S20, S17, S18",
+   "note": "district or its weather cell was in the training data",
+   "duration_ms": 4.41
+  },
+  {
+   "id": "M3-IND-03",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "Kangra, Himachal Pradesh: finger millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.2, \"Temperature\": 26.2, \"Humidity\": 63.5, \"Rainfall\": 791}",
+   "expected": "finger in the top 3. ICAR, Millets in the Indian Himalaya (2019) p.27: ragi is mainly grown in Kullu, Mandi, Kangra and Sirmour",
+   "actual": "finger, kodo, little (named millet at rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S20, S17, S18",
+   "note": "district not in the training data",
+   "duration_ms": 3.42
+  },
+  {
+   "id": "M3-IND-04",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "Sirmaur, Himachal Pradesh: finger millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.0, \"Temperature\": 27.0, \"Humidity\": 69.3, \"Rainfall\": 1116}",
+   "expected": "finger in the top 3. ICAR, Millets in the Indian Himalaya (2019) p.27: ragi is mainly grown in Kullu, Mandi, Kangra and Sirmour",
+   "actual": "finger, kodo, little (named millet at rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S20, S17, S18",
+   "note": "district or its weather cell was in the training data",
+   "duration_ms": 5.07
+  },
+  {
+   "id": "M3-IND-05",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "Shimla, Himachal Pradesh: kodo millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.0, \"Temperature\": 26.9, \"Humidity\": 66.0, \"Rainfall\": 860}",
+   "expected": "kodo in the top 3. ICAR, Millets in the Indian Himalaya (2019) p.28: kodo is only grown in Simla district",
+   "actual": "finger, kodo, little (named millet at rank 2 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S20, S17, S18",
+   "note": "district not in the training data",
+   "duration_ms": 4.77
+  },
+  {
+   "id": "M3-IND-06",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "Darjeeling, West Bengal: finger millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 5.4, \"Temperature\": 22.3, \"Humidity\": 86.8, \"Rainfall\": 1212}",
+   "expected": "finger in the top 3. ICAR, Millets in the Indian Himalaya (2019) p.38: nearly 0.1 lakh ha under ragi",
+   "actual": "foxtail, barnyard, finger (named millet at rank 3 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S20, S17, S18",
+   "note": "district not in the training data",
+   "duration_ms": 4.7
+  },
+  {
+   "id": "M3-IND-07",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "Cooch Behar, West Bengal: foxtail millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 5.4, \"Temperature\": 27.9, \"Humidity\": 85.4, \"Rainfall\": 1522}",
+   "expected": "foxtail in the top 3. ICAR, Millets in the Indian Himalaya (2019) p.38: foxtail millet grown in limited areas",
+   "actual": "foxtail, finger, kodo (named millet at rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S20, S17, S18",
+   "note": "district not in the training data",
+   "duration_ms": 0.64
+  },
+  {
+   "id": "M3-IND-08",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "Doda, Jammu and Kashmir: foxtail or proso millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.5, \"Temperature\": 20.2, \"Humidity\": 67.5, \"Rainfall\": 502}",
+   "expected": "foxtail or proso in the top 3. ICAR, Millets in the Indian Himalaya (2019) p.24: foxtail and proso millet",
+   "actual": "foxtail, barnyard, finger (named millet at rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S20, S17, S18",
+   "note": "district or its weather cell was in the training data",
+   "duration_ms": 1.01
+  },
+  {
+   "id": "M3-IND-09",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "Kishtwar, Jammu and Kashmir: foxtail or proso millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.6, \"Temperature\": 14.7, \"Humidity\": 67.5, \"Rainfall\": 308}",
+   "expected": "foxtail or proso in the top 3. ICAR, Millets in the Indian Himalaya (2019) p.24: foxtail and proso millet",
+   "actual": "foxtail, proso, finger (named millet at rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S20, S17, S18",
+   "note": "district not in the training data",
+   "duration_ms": 5.04
+  },
+  {
+   "id": "M3-IND-10",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "Dang, Gujarat: finger millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.7, \"Temperature\": 26.3, \"Humidity\": 84.8, \"Rainfall\": 1316}",
+   "expected": "finger in the top 3. ODOP list: Finger Millet (Ragi) based products",
+   "actual": "finger, kodo, little (named millet at rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S21, S17, S18",
+   "note": "district not in the training data",
+   "duration_ms": 0.67
+  },
+  {
+   "id": "M3-IND-11",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "Balaghat, Madhya Pradesh: kodo or little millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 7.4, \"Temperature\": 27.1, \"Humidity\": 79.5, \"Rainfall\": 1194}",
+   "expected": "kodo or little in the top 3. ODOP list: Kodo-Kutki",
+   "actual": "kodo, little, foxtail (named millet at rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S21, S17, S18",
+   "note": "district or its weather cell was in the training data",
+   "duration_ms": 0.79
+  },
+  {
+   "id": "M3-IND-12",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "Sukma, Chhattisgarh: kodo or little millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.3, \"Temperature\": 26.2, \"Humidity\": 84.4, \"Rainfall\": 1189}",
+   "expected": "kodo or little in the top 3. ODOP list: millet based products (Jowar, Kodo-kutki)",
+   "actual": "finger, little, kodo (named millet at rank 2 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S21, S17, S18",
+   "note": "district or its weather cell was in the training data",
+   "duration_ms": 0.58
+  },
+  {
+   "id": "M3-IND-13",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "Nandurbar, Maharashtra: finger millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 7.4, \"Temperature\": 27.0, \"Humidity\": 80.7, \"Rainfall\": 837}",
+   "expected": "finger in the top 3. ODOP list: hill millet, finger millet",
+   "actual": "pearl, foxtail, little (named millet at rank 4 of 7)",
+   "status": "FAIL",
+   "severity": "High",
+   "basis": "external",
+   "evidence": "S21, S17, S18",
+   "note": "district or its weather cell was in the training data",
+   "duration_ms": 0.64
+  },
+  {
+   "id": "M3-IND-14",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "Thane, Maharashtra: finger millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.5, \"Temperature\": 26.9, \"Humidity\": 87.0, \"Rainfall\": 2351}",
+   "expected": "finger in the top 3. ODOP list: hill millet / ragi",
+   "actual": "finger, little, kodo (named millet at rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S21, S17, S18",
+   "note": "district or its weather cell was in the training data",
+   "duration_ms": 1.54
+  },
+  {
+   "id": "M3-IND-15",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "Bhind, Madhya Pradesh: pearl millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 8.3, \"Temperature\": 31.7, \"Humidity\": 63.1, \"Rainfall\": 585}",
+   "expected": "pearl in the top 3. ODOP list: Bajra",
+   "actual": "pearl, foxtail, kodo (named millet at rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S21, S17, S18",
+   "note": "district or its weather cell was in the training data",
+   "duration_ms": 0.58
+  },
+  {
+   "id": "M3-IND-16",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "Almora, Uttarakhand: finger millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.2, \"Temperature\": 25.0, \"Humidity\": 74.0, \"Rainfall\": 1077}",
+   "expected": "finger in the top 3. NITI Aayog 2023, table 6: 852 quintals of finger millet procured, Hawalbagh block",
+   "actual": "finger, kodo, little (named millet at rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S22, S17, S18",
+   "note": "district not in the training data",
+   "duration_ms": 4.34
+  },
+  {
+   "id": "M3-IND-17",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "Kurnool, Andhra Pradesh: little or barnyard millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 7.5, \"Temperature\": 27.3, \"Humidity\": 72.7, \"Rainfall\": 517}",
+   "expected": "little or barnyard in the top 3. NITI Aayog 2023: little and barnyard millet from 150 acres under buyback",
+   "actual": "pearl, kodo, foxtail (named millet at rank 5 of 7)",
+   "status": "FAIL",
+   "severity": "High",
+   "basis": "external",
+   "evidence": "S22, S17, S18",
+   "note": "district not in the training data",
+   "duration_ms": 0.49
+  },
+  {
+   "id": "M3-IND-18",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "Gajapati, Odisha: finger millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 5.8, \"Temperature\": 27.4, \"Humidity\": 84.5, \"Rainfall\": 938}",
+   "expected": "finger in the top 3. NITI Aayog 2023: record procurement of 1,400 quintals of ragi in 2019",
+   "actual": "little, finger, foxtail (named millet at rank 2 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S22, S17, S18",
+   "note": "district not in the training data",
+   "duration_ms": 0.5
+  },
+  {
+   "id": "M3-IND-19",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "Koraput, Odisha: finger millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.1, \"Temperature\": 24.8, \"Humidity\": 85.3, \"Rainfall\": 1271}",
+   "expected": "finger in the top 3. among the highest ragi procurement, kharif 2022-23",
+   "actual": "finger, little, foxtail (named millet at rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S23, S17, S18",
+   "note": "district or its weather cell was in the training data",
+   "duration_ms": 0.62
+  },
+  {
+   "id": "M3-IND-20",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "Rayagada, Odisha: finger millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.1, \"Temperature\": 24.9, \"Humidity\": 84.6, \"Rainfall\": 1087}",
+   "expected": "finger in the top 3. among the highest ragi procurement, kharif 2022-23",
+   "actual": "little, finger, barnyard (named millet at rank 2 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S23, S17, S18",
+   "note": "district not in the training data",
+   "duration_ms": 0.61
+  },
+  {
+   "id": "M3-IND-21",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "Malkangiri, Odisha: finger millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.5, \"Temperature\": 26.2, \"Humidity\": 84.4, \"Rainfall\": 1189}",
+   "expected": "finger in the top 3. among the highest ragi procurement, kharif 2022-23",
+   "actual": "finger, little, kodo (named millet at rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S23, S17, S18",
+   "note": "district not in the training data",
+   "duration_ms": 1.86
+  },
+  {
+   "id": "M3-IND-22",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "Kalahandi, Odisha: finger millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.5, \"Temperature\": 27.1, \"Humidity\": 81.1, \"Rainfall\": 1095}",
+   "expected": "finger in the top 3. among the highest ragi procurement, kharif 2022-23",
+   "actual": "finger, little, kodo (named millet at rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S23, S17, S18",
+   "note": "district or its weather cell was in the training data",
+   "duration_ms": 0.55
+  },
+  {
+   "id": "M3-IND-23",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "Sundargarh, Odisha: finger millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.6, \"Temperature\": 28.2, \"Humidity\": 79.7, \"Rainfall\": 1177}",
+   "expected": "finger in the top 3. among the highest ragi procurement, kharif 2022-23",
+   "actual": "finger, little, kodo (named millet at rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S23, S17, S18",
+   "note": "district or its weather cell was in the training data",
+   "duration_ms": 0.41
+  },
+  {
+   "id": "M3-IND-24",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "All new places together: better than three random millets",
+   "input": "the 23 places above",
+   "expected": "more hits than chance, p < 0.05",
+   "actual": "21/23; 11.3 expected by chance, p < 0.001",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S20, S21, S22, S23",
+   "note": "Places outside the training data: 10/11. A fixed answer of finger, foxtail, kodo would get 21/23, because 17 of the 23 places are named for finger millet",
+   "duration_ms": 31.79
+  },
+  {
+   "id": "M3-IND-25",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "FAO optimum for barnyard millet leads to barnyard millet",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.0, \"Temperature\": 27.5, \"Humidity\": null, \"Rainfall\": 625.0}",
+   "expected": "barnyard in the top 3 at the middle of FAO's optimal temperature, rain and pH (Echinochloa frumentacea)",
+   "actual": "little, finger, kodo (rank 4 of 7)",
+   "status": "FAIL",
+   "severity": "Medium",
+   "basis": "external",
+   "evidence": "S25",
+   "note": "FAO gives yearly rain; the model takes June-September rain",
+   "duration_ms": 0.76
+  },
+  {
+   "id": "M3-IND-26",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "FAO optimum for finger millet leads to finger millet",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.5, \"Temperature\": 24.0, \"Humidity\": null, \"Rainfall\": 800.0}",
+   "expected": "finger in the top 3 at the middle of FAO's optimal temperature, rain and pH (Eleusine coracana ssp. coracana)",
+   "actual": "finger, barnyard, kodo (rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S25",
+   "note": "FAO gives yearly rain; the model takes June-September rain",
+   "duration_ms": 0.39
+  },
+  {
+   "id": "M3-IND-27",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "FAO optimum for foxtail millet leads to foxtail millet",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.4, \"Temperature\": 21.0, \"Humidity\": null, \"Rainfall\": 600.0}",
+   "expected": "foxtail in the top 3 at the middle of FAO's optimal temperature, rain and pH (Setaria italica)",
+   "actual": "barnyard, finger, foxtail (rank 3 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S25",
+   "note": "FAO gives yearly rain; the model takes June-September rain",
+   "duration_ms": 2.16
+  },
+  {
+   "id": "M3-IND-28",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "FAO optimum for kodo millet leads to kodo millet",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 5.4, \"Temperature\": 26.0, \"Humidity\": null, \"Rainfall\": 1300.0}",
+   "expected": "kodo in the top 3 at the middle of FAO's optimal temperature, rain and pH (Paspalum scrobiculatum)",
+   "actual": "finger, little, kodo (rank 3 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S25",
+   "note": "FAO gives yearly rain; the model takes June-September rain",
+   "duration_ms": 0.37
+  },
+  {
+   "id": "M3-IND-29",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "FAO optimum for little millet leads to little millet",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 5.85, \"Temperature\": 24.5, \"Humidity\": null, \"Rainfall\": 425.0}",
+   "expected": "little in the top 3 at the middle of FAO's optimal temperature, rain and pH (Panicum sumatrense)",
+   "actual": "proso, finger, little (rank 3 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S25",
+   "note": "The project used EcoCrop for little millet's range, so this one is not independent. FAO gives yearly rain; the model takes June-September rain",
+   "duration_ms": 0.32
+  },
+  {
+   "id": "M3-IND-30",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "FAO optimum for pearl millet leads to pearl millet",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 5.75, \"Temperature\": 30.0, \"Humidity\": null, \"Rainfall\": 650.0}",
+   "expected": "pearl in the top 3 at the middle of FAO's optimal temperature, rain and pH (Pennisetum glaucum)",
+   "actual": "little, finger, kodo (rank 4 of 7)",
+   "status": "FAIL",
+   "severity": "Medium",
+   "basis": "external",
+   "evidence": "S25",
+   "note": "FAO gives yearly rain; the model takes June-September rain",
+   "duration_ms": 0.29
+  },
+  {
+   "id": "M3-IND-31",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "FAO optimum for proso millet leads to proso millet",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.25, \"Temperature\": 26.0, \"Humidity\": null, \"Rainfall\": 625.0}",
+   "expected": "proso in the top 3 at the middle of FAO's optimal temperature, rain and pH (Panicum miliaceum)",
+   "actual": "finger, little, barnyard (rank 7 of 7)",
+   "status": "FAIL",
+   "severity": "Medium",
+   "basis": "external",
+   "evidence": "S25",
+   "note": "FAO gives yearly rain; the model takes June-September rain",
+   "duration_ms": 0.25
+  },
+  {
+   "id": "M3-IND-32",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "First choice stays inside FAO's absolute limits at real places",
+   "input": "155 real places of all test sets",
+   "expected": ">= 95% inside FAO's limits for temperature, pH and highest rain",
+   "actual": "148/155 inside",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S25",
+   "note": "Outside: foxtail: pH 5.2-5.4 (5 places); little: pH 7.2-7.3 (2 places); little: Rainfall 1927-1927 (1 places)",
+   "duration_ms": 151.7
+  },
+  {
+   "id": "M3-IND-33",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "No unwarned advice for conditions FAO calls impossible for that crop",
+   "input": "5,000 random inputs inside the range the model calls normal",
+   "expected": "<= 5% of first choices outside FAO's absolute limits",
+   "actual": "35.4% of answers are outside FAO's limits and carry no warning",
+   "status": "FAIL",
+   "severity": "Medium",
+   "basis": "external",
+   "evidence": "S25",
+   "note": "Most frequent: little: pH 563; little: Rainfall 498; foxtail: pH 433; little: Temperature 316",
+   "duration_ms": 110.71
+  },
+  {
+   "id": "M3-IND-34",
+   "module": "M3 Crop",
+   "category": "Independent agronomic validation",
+   "title": "Tamil Nadu: the three millets shown are ones TNAU lists for the district",
+   "input": "held-out places in districts of TNAU's lists",
+   "expected": ">= 80% of the millets shown are listed, and more than chance",
+   "actual": "46/48 = 96% of the millets shown are on TNAU's list; 36 expected by chance, p < 0.001",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S24",
+   "note": "TNAU lists 3 to 7 millets per district; ragi and cumbu are listed almost everywhere",
+   "duration_ms": 1184.45
+  }
+ ],
+ "metrics": {
+  "m3_new_places": {
+   "n": 23,
+   "top3": 21,
+   "top3_ci95": [
+    0.732,
+    0.976
+   ],
+   "top1": 16,
+   "unseen_n": 11,
+   "unseen_top3": 10,
+   "unseen_ci95": [
+    0.623,
+    0.984
+   ],
+   "chance": 11.3,
+   "p_against_chance": 1e-05,
+   "best_constant_top3": [
+    21,
+    [
+     "finger",
+     "foxtail",
+     "kodo"
+    ]
+   ],
+   "rows": [
+    {
+     "district": "Kullu",
+     "state": "Himachal Pradesh",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 1,
+     "in_training": true,
+     "top3": [
+      "finger_millet",
+      "barnyard_millet",
+      "foxtail_millet"
+     ]
+    },
+    {
+     "district": "Mandi",
+     "state": "Himachal Pradesh",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 1,
+     "in_training": true,
+     "top3": [
+      "finger_millet",
+      "kodo_millet",
+      "barnyard_millet"
+     ]
+    },
+    {
+     "district": "Kangra",
+     "state": "Himachal Pradesh",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 1,
+     "in_training": false,
+     "top3": [
+      "finger_millet",
+      "kodo_millet",
+      "little_millet"
+     ]
+    },
+    {
+     "district": "Sirmaur",
+     "state": "Himachal Pradesh",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 1,
+     "in_training": true,
+     "top3": [
+      "finger_millet",
+      "kodo_millet",
+      "little_millet"
+     ]
+    },
+    {
+     "district": "Shimla",
+     "state": "Himachal Pradesh",
+     "accepted": [
+      "kodo_millet"
+     ],
+     "rank": 2,
+     "in_training": false,
+     "top3": [
+      "finger_millet",
+      "kodo_millet",
+      "little_millet"
+     ]
+    },
+    {
+     "district": "Darjeeling",
+     "state": "West Bengal",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 3,
+     "in_training": false,
+     "top3": [
+      "foxtail_millet",
+      "barnyard_millet",
+      "finger_millet"
+     ]
+    },
+    {
+     "district": "Cooch Behar",
+     "state": "West Bengal",
+     "accepted": [
+      "foxtail_millet"
+     ],
+     "rank": 1,
+     "in_training": false,
+     "top3": [
+      "foxtail_millet",
+      "finger_millet",
+      "kodo_millet"
+     ]
+    },
+    {
+     "district": "Doda",
+     "state": "Jammu and Kashmir",
+     "accepted": [
+      "foxtail_millet",
+      "proso_millet"
+     ],
+     "rank": 1,
+     "in_training": true,
+     "top3": [
+      "foxtail_millet",
+      "barnyard_millet",
+      "finger_millet"
+     ]
+    },
+    {
+     "district": "Kishtwar",
+     "state": "Jammu and Kashmir",
+     "accepted": [
+      "foxtail_millet",
+      "proso_millet"
+     ],
+     "rank": 1,
+     "in_training": false,
+     "top3": [
+      "foxtail_millet",
+      "proso_millet",
+      "finger_millet"
+     ]
+    },
+    {
+     "district": "Dang",
+     "state": "Gujarat",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 1,
+     "in_training": false,
+     "top3": [
+      "finger_millet",
+      "kodo_millet",
+      "little_millet"
+     ]
+    },
+    {
+     "district": "Balaghat",
+     "state": "Madhya Pradesh",
+     "accepted": [
+      "kodo_millet",
+      "little_millet"
+     ],
+     "rank": 1,
+     "in_training": true,
+     "top3": [
+      "kodo_millet",
+      "little_millet",
+      "foxtail_millet"
+     ]
+    },
+    {
+     "district": "Sukma",
+     "state": "Chhattisgarh",
+     "accepted": [
+      "kodo_millet",
+      "little_millet"
+     ],
+     "rank": 2,
+     "in_training": true,
+     "top3": [
+      "finger_millet",
+      "little_millet",
+      "kodo_millet"
+     ]
+    },
+    {
+     "district": "Nandurbar",
+     "state": "Maharashtra",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 4,
+     "in_training": true,
+     "top3": [
+      "pearl_millet",
+      "foxtail_millet",
+      "little_millet"
+     ]
+    },
+    {
+     "district": "Thane",
+     "state": "Maharashtra",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 1,
+     "in_training": true,
+     "top3": [
+      "finger_millet",
+      "little_millet",
+      "kodo_millet"
+     ]
+    },
+    {
+     "district": "Bhind",
+     "state": "Madhya Pradesh",
+     "accepted": [
+      "pearl_millet"
+     ],
+     "rank": 1,
+     "in_training": true,
+     "top3": [
+      "pearl_millet",
+      "foxtail_millet",
+      "kodo_millet"
+     ]
+    },
+    {
+     "district": "Almora",
+     "state": "Uttarakhand",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 1,
+     "in_training": false,
+     "top3": [
+      "finger_millet",
+      "kodo_millet",
+      "little_millet"
+     ]
+    },
+    {
+     "district": "Kurnool",
+     "state": "Andhra Pradesh",
+     "accepted": [
+      "little_millet",
+      "barnyard_millet"
+     ],
+     "rank": 5,
+     "in_training": false,
+     "top3": [
+      "pearl_millet",
+      "kodo_millet",
+      "foxtail_millet"
+     ]
+    },
+    {
+     "district": "Gajapati",
+     "state": "Odisha",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 2,
+     "in_training": false,
+     "top3": [
+      "little_millet",
+      "finger_millet",
+      "foxtail_millet"
+     ]
+    },
+    {
+     "district": "Koraput",
+     "state": "Odisha",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 1,
+     "in_training": true,
+     "top3": [
+      "finger_millet",
+      "little_millet",
+      "foxtail_millet"
+     ]
+    },
+    {
+     "district": "Rayagada",
+     "state": "Odisha",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 2,
+     "in_training": false,
+     "top3": [
+      "little_millet",
+      "finger_millet",
+      "barnyard_millet"
+     ]
+    },
+    {
+     "district": "Malkangiri",
+     "state": "Odisha",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 1,
+     "in_training": false,
+     "top3": [
+      "finger_millet",
+      "little_millet",
+      "kodo_millet"
+     ]
+    },
+    {
+     "district": "Kalahandi",
+     "state": "Odisha",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 1,
+     "in_training": true,
+     "top3": [
+      "finger_millet",
+      "little_millet",
+      "kodo_millet"
+     ]
+    },
+    {
+     "district": "Sundargarh",
+     "state": "Odisha",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 1,
+     "in_training": true,
+     "top3": [
+      "finger_millet",
+      "little_millet",
+      "kodo_millet"
+     ]
+    }
+   ]
+  },
+  "m3_fao_limits_places": {
+   "places": 155,
+   "outside": 7,
+   "why": {
+    "little: pH": 2,
+    "little: Rainfall": 1,
+    "foxtail: pH": 5
+   }
+  },
+  "m3_fao_limits_grid": {
+   "inputs": 5000,
+   "outside": 1769,
+   "why": {
+    "little: pH": 563,
+    "little: Rainfall": 498,
+    "foxtail: pH": 433,
+    "little: Temperature": 316,
+    "kodo: pH": 217,
+    "finger: pH": 175,
+    "proso: Rainfall": 133,
+    "kodo: Temperature": 81
+   }
+  },
+  "m3_tnau_districts": {
+   "places": 16,
+   "shown": 48,
+   "listed_by_tnau": 46,
+   "chance": 36.0,
+   "p": 0.0
+  }
+ }
+}

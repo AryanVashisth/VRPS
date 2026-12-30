@@ -1,0 +1,7 @@
+# Only for the test harness, on top of the project's own requirements. Install them outside the project, e.g.
+#   python -m pip install --target C:\qa_extras -r qa_independent\requirements-qa.txt     then set PYTHONPATH=C:\qa_extras
+httpx>=0.28
+psutil>=7
+pytest>=8
+websockets>=13
+pymupdf>=1.24

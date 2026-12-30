@@ -1,0 +1,1147 @@
+{
+ "suite": "m3_external",
+ "seconds": 0.5,
+ "cases": [
+  {
+   "id": "M3-EXT-01",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Barmer, Rajasthan: pearl millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 7.9, \"Temperature\": 32.5, \"Humidity\": 52.6, \"Rainfall\": 257}",
+   "expected": "pearl_millet in the top 3: largest mean kharif bajra area in the DES records (898,196 ha)",
+   "actual": "pearl, proso, foxtail (rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S02, S17, S18",
+   "note": "district not in the training places",
+   "duration_ms": 1.83
+  },
+  {
+   "id": "M3-EXT-02",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Jodhpur, Rajasthan: pearl millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 7.3, \"Temperature\": 31.8, \"Humidity\": 56.1, \"Rainfall\": 308}",
+   "expected": "pearl_millet in the top 3: 2nd largest mean kharif bajra area (545,573 ha)",
+   "actual": "pearl, proso, foxtail (rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S02, S17, S18",
+   "note": "district was in the training places",
+   "duration_ms": 0.64
+  },
+  {
+   "id": "M3-EXT-03",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Nagaur, Rajasthan: pearl millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 7.7, \"Temperature\": 31.7, \"Humidity\": 54.9, \"Rainfall\": 314}",
+   "expected": "pearl_millet in the top 3: 3rd largest mean kharif bajra area (451,933 ha)",
+   "actual": "pearl, foxtail, proso (rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S02, S17, S18",
+   "note": "district not in the training places",
+   "duration_ms": 0.46
+  },
+  {
+   "id": "M3-EXT-04",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Churu, Rajasthan: pearl millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 7.8, \"Temperature\": 33.2, \"Humidity\": 48.2, \"Rainfall\": 337}",
+   "expected": "pearl_millet in the top 3: 4th largest mean kharif bajra area (421,325 ha)",
+   "actual": "pearl, foxtail, finger (rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S02, S17, S18",
+   "note": "district was in the training places",
+   "duration_ms": 0.39
+  },
+  {
+   "id": "M3-EXT-05",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Jaipur, Rajasthan: pearl millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 7.5, \"Temperature\": 30.7, \"Humidity\": 59.5, \"Rainfall\": 455}",
+   "expected": "pearl_millet in the top 3: 7th largest mean kharif bajra area (269,143 ha)",
+   "actual": "pearl, foxtail, kodo (rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S02, S17, S18",
+   "note": "district not in the training places",
+   "duration_ms": 0.4
+  },
+  {
+   "id": "M3-EXT-06",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Tumakuru, Karnataka: finger millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.5, \"Temperature\": 23.9, \"Humidity\": 77.8, \"Rainfall\": 432}",
+   "expected": "finger_millet in the top 3: largest mean kharif ragi area in the DES records (172,762 ha)",
+   "actual": "finger, barnyard, little (rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S02, S17, S18",
+   "note": "district was in the training places",
+   "duration_ms": 0.51
+  },
+  {
+   "id": "M3-EXT-07",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Kolar, Karnataka: finger millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.8, \"Temperature\": 24.1, \"Humidity\": 75.5, \"Rainfall\": 435}",
+   "expected": "finger_millet in the top 3: 3rd largest mean kharif ragi area (79,950 ha)",
+   "actual": "finger, barnyard, pearl (rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S02, S17, S18",
+   "note": "district was in the training places",
+   "duration_ms": 0.4
+  },
+  {
+   "id": "M3-EXT-08",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Hassan, Karnataka: finger millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 7.0, \"Temperature\": 22.3, \"Humidity\": 85.3, \"Rainfall\": 1014}",
+   "expected": "finger_millet in the top 3: 4th largest mean kharif ragi area (79,499 ha)",
+   "actual": "barnyard, foxtail, finger (rank 3 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S02, S17, S18",
+   "note": "district was in the training places",
+   "duration_ms": 0.4
+  },
+  {
+   "id": "M3-EXT-09",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Ramanagara, Karnataka: finger millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.4, \"Temperature\": 24.3, \"Humidity\": 76.6, \"Rainfall\": 412}",
+   "expected": "finger_millet in the top 3: 5th largest mean kharif ragi area (71,669 ha)",
+   "actual": "finger, little, barnyard (rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S02, S17, S18",
+   "note": "district not in the training places",
+   "duration_ms": 0.43
+  },
+  {
+   "id": "M3-EXT-10",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Mandya, Karnataka: finger millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.7, \"Temperature\": 23.9, \"Humidity\": 79.6, \"Rainfall\": 471}",
+   "expected": "finger_millet in the top 3: 6th largest mean kharif ragi area (58,517 ha)",
+   "actual": "finger, barnyard, pearl (rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S02, S17, S18",
+   "note": "district was in the training places",
+   "duration_ms": 0.79
+  },
+  {
+   "id": "M3-EXT-11",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Kurnool, Andhra Pradesh: foxtail millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 7.5, \"Temperature\": 27.3, \"Humidity\": 72.7, \"Rainfall\": 517}",
+   "expected": "foxtail_millet in the top 3: named as a major foxtail district, PDF p.88",
+   "actual": "pearl, kodo, foxtail (rank 3 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S01, S17, S18",
+   "note": "district not in the training places",
+   "duration_ms": 0.43
+  },
+  {
+   "id": "M3-EXT-12",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Kadapa, Andhra Pradesh: foxtail millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.8, \"Temperature\": 28.4, \"Humidity\": 66.8, \"Rainfall\": 379}",
+   "expected": "foxtail_millet in the top 3: named as a major foxtail district, PDF p.88",
+   "actual": "finger, pearl, proso (rank 6 of 7)",
+   "status": "FAIL",
+   "severity": "High",
+   "basis": "external",
+   "evidence": "S01, S17, S18",
+   "note": "district not in the training places",
+   "duration_ms": 0.41
+  },
+  {
+   "id": "M3-EXT-13",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Anantapur, Andhra Pradesh: foxtail millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 7.0, \"Temperature\": 26.7, \"Humidity\": 70.5, \"Rainfall\": 352}",
+   "expected": "foxtail_millet in the top 3: named as a major foxtail district, PDF p.88",
+   "actual": "pearl, finger, proso (rank 4 of 7)",
+   "status": "FAIL",
+   "severity": "High",
+   "basis": "external",
+   "evidence": "S01, S17, S18",
+   "note": "district not in the training places",
+   "duration_ms": 0.49
+  },
+  {
+   "id": "M3-EXT-14",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Mahabubnagar, Telangana: foxtail millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.6, \"Temperature\": 26.7, \"Humidity\": 74.4, \"Rainfall\": 537}",
+   "expected": "foxtail_millet in the top 3: named as a major foxtail district, PDF p.88",
+   "actual": "finger, little, pearl (rank 4 of 7)",
+   "status": "FAIL",
+   "severity": "High",
+   "basis": "external",
+   "evidence": "S01, S17, S18",
+   "note": "district not in the training places",
+   "duration_ms": 0.5
+  },
+  {
+   "id": "M3-EXT-15",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Ballari, Karnataka: foxtail millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 7.0, \"Temperature\": 26.3, \"Humidity\": 72.3, \"Rainfall\": 345}",
+   "expected": "foxtail_millet in the top 3: named as a major foxtail district, PDF p.88",
+   "actual": "pearl, foxtail, finger (rank 2 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S01, S17, S18",
+   "note": "district not in the training places",
+   "duration_ms": 1.46
+  },
+  {
+   "id": "M3-EXT-16",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Koppal, Karnataka: foxtail millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 7.1, \"Temperature\": 25.9, \"Humidity\": 74.3, \"Rainfall\": 368}",
+   "expected": "foxtail_millet in the top 3: named as a major foxtail district, PDF p.88",
+   "actual": "pearl, foxtail, finger (rank 2 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S01, S17, S18",
+   "note": "district was in the training places",
+   "duration_ms": 0.7
+  },
+  {
+   "id": "M3-EXT-17",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Chitradurga, Karnataka: foxtail millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.9, \"Temperature\": 23.9, \"Humidity\": 80.6, \"Rainfall\": 544}",
+   "expected": "foxtail_millet in the top 3: named as a major foxtail district, PDF p.88",
+   "actual": "finger, foxtail, barnyard (rank 2 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S01, S17, S18",
+   "note": "district was in the training places",
+   "duration_ms": 0.52
+  },
+  {
+   "id": "M3-EXT-18",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Gadag, Karnataka: foxtail millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 7.6, \"Temperature\": 25.0, \"Humidity\": 78.3, \"Rainfall\": 440}",
+   "expected": "foxtail_millet in the top 3: named as a major foxtail district, PDF p.88",
+   "actual": "pearl, foxtail, finger (rank 2 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S01, S17, S18",
+   "note": "district was in the training places",
+   "duration_ms": 0.64
+  },
+  {
+   "id": "M3-EXT-19",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Davanagere, Karnataka: foxtail millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.8, \"Temperature\": 24.0, \"Humidity\": 85.4, \"Rainfall\": 1049}",
+   "expected": "foxtail_millet in the top 3: named as a major foxtail district, PDF p.88",
+   "actual": "foxtail, finger, barnyard (rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S01, S17, S18",
+   "note": "district not in the training places",
+   "duration_ms": 0.37
+  },
+  {
+   "id": "M3-EXT-20",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Dharwad, Karnataka: foxtail millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.6, \"Temperature\": 24.0, \"Humidity\": 84.9, \"Rainfall\": 811}",
+   "expected": "foxtail_millet in the top 3: named as a major foxtail district, PDF p.88",
+   "actual": "finger, barnyard, foxtail (rank 3 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S01, S17, S18",
+   "note": "district was in the training places",
+   "duration_ms": 1.12
+  },
+  {
+   "id": "M3-EXT-21",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "East Siang, Arunachal Pradesh: foxtail millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 5.5, \"Temperature\": 28.7, \"Humidity\": 75.6, \"Rainfall\": 1793}",
+   "expected": "foxtail_millet in the top 3: named as a major foxtail district, PDF p.88",
+   "actual": "finger, foxtail, little (rank 2 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S01, S17, S18",
+   "note": "district was in the training places",
+   "duration_ms": 0.42
+  },
+  {
+   "id": "M3-EXT-22",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "West Garo Hills, Meghalaya: foxtail millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 5.3, \"Temperature\": 28.1, \"Humidity\": 86.4, \"Rainfall\": 1463}",
+   "expected": "foxtail_millet in the top 3: named as a major foxtail district, PDF p.88",
+   "actual": "foxtail, finger, kodo (rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S01, S17, S18",
+   "note": "district was in the training places",
+   "duration_ms": 0.88
+  },
+  {
+   "id": "M3-EXT-23",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Dindori, Madhya Pradesh: kodo millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 7.3, \"Temperature\": 26.1, \"Humidity\": 79.4, \"Rainfall\": 1044}",
+   "expected": "kodo_millet in the top 3: highest area and production of kodo millet, PDF p.110",
+   "actual": "kodo, little, pearl (rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S01, S17, S18",
+   "note": "district was in the training places",
+   "duration_ms": 0.88
+  },
+  {
+   "id": "M3-EXT-24",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Mandla, Madhya Pradesh: kodo millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.3, \"Temperature\": 26.5, \"Humidity\": 80.0, \"Rainfall\": 1161}",
+   "expected": "kodo_millet in the top 3: highest area and production of kodo millet, PDF p.110",
+   "actual": "finger, little, kodo (rank 3 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S01, S17, S18",
+   "note": "district was in the training places",
+   "duration_ms": 0.83
+  },
+  {
+   "id": "M3-EXT-25",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Koraput, Odisha: little millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.1, \"Temperature\": 24.8, \"Humidity\": 85.3, \"Rainfall\": 1271}",
+   "expected": "little_millet in the top 3: little millet mostly cultivated in Koraput, Ganjam, Nuapada",
+   "actual": "finger, little, foxtail (rank 2 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S10, S17, S18",
+   "note": "district was in the training places",
+   "duration_ms": 0.54
+  },
+  {
+   "id": "M3-EXT-26",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Nuapada, Odisha: little millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.9, \"Temperature\": 27.6, \"Humidity\": 79.9, \"Rainfall\": 1182}",
+   "expected": "little_millet in the top 3: little millet mostly cultivated in Koraput, Ganjam, Nuapada",
+   "actual": "little, kodo, barnyard (rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S10, S17, S18",
+   "note": "district was in the training places",
+   "duration_ms": 0.41
+  },
+  {
+   "id": "M3-EXT-27",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Dharmapuri, Tamil Nadu: little millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.9, \"Temperature\": 26.5, \"Humidity\": 70.7, \"Rainfall\": 370}",
+   "expected": "little_millet in the top 3: largest mean kharif samai area in the DES records (34,400 ha)",
+   "actual": "pearl, finger, proso (rank 5 of 7)",
+   "status": "FAIL",
+   "severity": "High",
+   "basis": "external",
+   "evidence": "S02, S17, S18",
+   "note": "district not in the training places",
+   "duration_ms": 0.42
+  },
+  {
+   "id": "M3-EXT-28",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Almora, Uttarakhand: barnyard millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.2, \"Temperature\": 25.0, \"Humidity\": 74.0, \"Rainfall\": 1077}",
+   "expected": "barnyard_millet in the top 3: Uttarakhand hills, PDF p.116-118 (state-level evidence)",
+   "actual": "finger, kodo, little (rank 4 of 7)",
+   "status": "FAIL",
+   "severity": "High",
+   "basis": "external",
+   "evidence": "S01, S17, S18",
+   "note": "district not in the training places",
+   "duration_ms": 1.47
+  },
+  {
+   "id": "M3-EXT-29",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Pithoragarh, Uttarakhand: barnyard millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.1, \"Temperature\": 22.7, \"Humidity\": 77.1, \"Rainfall\": 975}",
+   "expected": "barnyard_millet in the top 3: Uttarakhand hills, PDF p.116-118 (state-level evidence)",
+   "actual": "barnyard, finger, little (rank 1 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S01, S17, S18",
+   "note": "district not in the training places",
+   "duration_ms": 1.01
+  },
+  {
+   "id": "M3-EXT-30",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Chamoli, Uttarakhand: barnyard millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 5.6, \"Temperature\": 13.0, \"Humidity\": 80.4, \"Rainfall\": 735}",
+   "expected": "barnyard_millet in the top 3: Uttarakhand hills, PDF p.116-118 (state-level evidence)",
+   "actual": "foxtail, finger, barnyard (rank 3 of 7)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S01, S17, S18",
+   "note": "district was in the training places",
+   "duration_ms": 4.46
+  },
+  {
+   "id": "M3-EXT-31",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Samastipur, Bihar: proso millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 6.9, \"Temperature\": 30.4, \"Humidity\": 74.3, \"Rainfall\": 890}",
+   "expected": "proso_millet in the top 3: Bihar, PDF p.102 (state-level evidence)",
+   "actual": "finger, barnyard, little (rank 6 of 7)",
+   "status": "FAIL",
+   "severity": "High",
+   "basis": "external",
+   "evidence": "S01, S17, S18",
+   "note": "district was in the training places",
+   "duration_ms": 0.52
+  },
+  {
+   "id": "M3-EXT-32",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Ballia, Uttar Pradesh: proso millet is recommended",
+   "input": "{\"N\": null, \"P\": null, \"K\": null, \"pH\": 7.3, \"Temperature\": 30.6, \"Humidity\": 73.2, \"Rainfall\": 858}",
+   "expected": "proso_millet in the top 3: eastern Uttar Pradesh, PDF p.102 (state-level evidence)",
+   "actual": "pearl, kodo, barnyard (rank 7 of 7)",
+   "status": "FAIL",
+   "severity": "High",
+   "basis": "external",
+   "evidence": "S01, S17, S18",
+   "note": "district was in the training places",
+   "duration_ms": 0.4
+  },
+  {
+   "id": "M3-RNG-01",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Built-in Rainfall range of pearl millet agrees with the ICAR manual",
+   "input": "schema.json published_ranges.pearl_millet.Rainfall",
+   "expected": "covers 500-600: requires 500-600 mm (p.25)",
+   "actual": "300-800",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S01",
+   "note": "",
+   "duration_ms": 0.0
+  },
+  {
+   "id": "M3-RNG-02",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Built-in Temperature range of pearl millet agrees with the ICAR manual",
+   "input": "schema.json published_ranges.pearl_millet.Temperature",
+   "expected": "covers 25-30: optimum 25-30 C (p.25)",
+   "actual": "28-35",
+   "status": "UNVERIFIED",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S01",
+   "note": "Only part of the ICAR range is covered; published figures vary, an agronomist should decide",
+   "duration_ms": 0.0
+  },
+  {
+   "id": "M3-RNG-03",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Built-in Rainfall range of finger millet agrees with the ICAR manual",
+   "input": "schema.json published_ranges.finger_millet.Rainfall",
+   "expected": "covers 1000-1000: about 100 cm (p.74)",
+   "actual": "500-1000",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S01",
+   "note": "",
+   "duration_ms": 0.0
+  },
+  {
+   "id": "M3-RNG-04",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Built-in Temperature range of finger millet agrees with the ICAR manual",
+   "input": "schema.json published_ranges.finger_millet.Temperature",
+   "expected": "covers 26-29: optimum 26-29 C (p.74)",
+   "actual": "24-30",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S01",
+   "note": "",
+   "duration_ms": 0.0
+  },
+  {
+   "id": "M3-RNG-05",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Built-in pH range of finger millet agrees with the ICAR manual",
+   "input": "schema.json published_ranges.finger_millet.pH",
+   "expected": "covers 4.5-7.5: pH 4.5-7.5 (p.75)",
+   "actual": "4.5-7.5",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S01",
+   "note": "",
+   "duration_ms": 0.0
+  },
+  {
+   "id": "M3-RNG-06",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Built-in Rainfall range of foxtail millet agrees with the ICAR manual",
+   "input": "schema.json published_ranges.foxtail_millet.Rainfall",
+   "expected": "covers 500-750: 50-75 cm (p.88)",
+   "actual": "300-700",
+   "status": "UNVERIFIED",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S01",
+   "note": "Only part of the ICAR range is covered; published figures vary, an agronomist should decide",
+   "duration_ms": 0.0
+  },
+  {
+   "id": "M3-RNG-07",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Built-in Temperature range of foxtail millet agrees with the ICAR manual",
+   "input": "schema.json published_ranges.foxtail_millet.Temperature",
+   "expected": "covers 16-26: better at 16-26 C (p.88)",
+   "actual": "22-30",
+   "status": "UNVERIFIED",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S01",
+   "note": "Only part of the ICAR range is covered; published figures vary, an agronomist should decide",
+   "duration_ms": 0.0
+  },
+  {
+   "id": "M3-RNG-08",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Built-in pH range of foxtail millet agrees with the ICAR manual",
+   "input": "schema.json published_ranges.foxtail_millet.pH",
+   "expected": "covers 5.5-7.5: pH 5.5-7.5 (p.89)",
+   "actual": "5.5-8.3",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S01",
+   "note": "",
+   "duration_ms": 0.0
+  },
+  {
+   "id": "M3-RNG-09",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Built-in Rainfall range of kodo millet agrees with the ICAR manual",
+   "input": "schema.json published_ranges.kodo_millet.Rainfall",
+   "expected": "covers 400-500: thrives at 40-50 cm (p.111)",
+   "actual": "500-1200",
+   "status": "UNVERIFIED",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S01, S19",
+   "note": "Contradicts S01, but S19 gives 500-900 mm: authorities disagree",
+   "duration_ms": 0.0
+  },
+  {
+   "id": "M3-RNG-10",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Built-in Temperature range of kodo millet agrees with the ICAR manual",
+   "input": "schema.json published_ranges.kodo_millet.Temperature",
+   "expected": "covers 25-35: best at 25-35 C (p.110)",
+   "actual": "25-28",
+   "status": "UNVERIFIED",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S01",
+   "note": "Only part of the ICAR range is covered; published figures vary, an agronomist should decide",
+   "duration_ms": 0.0
+  },
+  {
+   "id": "M3-RNG-11",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Built-in Rainfall range of proso millet agrees with the ICAR manual",
+   "input": "schema.json published_ranges.proso_millet.Rainfall",
+   "expected": "covers 330-350: seeds at 330-350 mm (p.102)",
+   "actual": "200-500",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S01",
+   "note": "",
+   "duration_ms": 0.0
+  },
+  {
+   "id": "M3-RNG-12",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Built-in Temperature range of proso millet agrees with the ICAR manual",
+   "input": "schema.json published_ranges.proso_millet.Temperature",
+   "expected": "covers 20-30: optimum 20-30 C (p.103)",
+   "actual": "22-30",
+   "status": "UNVERIFIED",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S01",
+   "note": "Only part of the ICAR range is covered; published figures vary, an agronomist should decide",
+   "duration_ms": 0.0
+  },
+  {
+   "id": "M3-RNG-13",
+   "module": "M3 Crop",
+   "category": "External agronomic validation",
+   "title": "Built-in pH range of proso millet agrees with the ICAR manual",
+   "input": "schema.json published_ranges.proso_millet.pH",
+   "expected": "covers 5.5-6.5: best at pH 5.5-6.5 (p.103)",
+   "actual": "5.5-7.0",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S01",
+   "note": "",
+   "duration_ms": 0.0
+  }
+ ],
+ "metrics": {
+  "m3_external_places": {
+   "n": 32,
+   "top3": 25,
+   "top1": 14,
+   "unseen_n": 13,
+   "unseen_top3": 8,
+   "unseen_top1": 6,
+   "constant_top3_pearl_finger_foxtail": 22,
+   "by_crop": {
+    "barnyard_millet": [
+     2,
+     1,
+     3
+    ],
+    "finger_millet": [
+     5,
+     4,
+     5
+    ],
+    "foxtail_millet": [
+     9,
+     2,
+     12
+    ],
+    "kodo_millet": [
+     2,
+     1,
+     2
+    ],
+    "little_millet": [
+     2,
+     1,
+     3
+    ],
+    "pearl_millet": [
+     5,
+     5,
+     5
+    ],
+    "proso_millet": [
+     0,
+     0,
+     2
+    ]
+   },
+   "rows": [
+    {
+     "millet": "pearl_millet",
+     "district": "Barmer",
+     "state": "Rajasthan",
+     "evidence_level": "district",
+     "rank": 1,
+     "district_in_training": false,
+     "top3": [
+      "pearl_millet",
+      "proso_millet",
+      "foxtail_millet"
+     ]
+    },
+    {
+     "millet": "pearl_millet",
+     "district": "Jodhpur",
+     "state": "Rajasthan",
+     "evidence_level": "district",
+     "rank": 1,
+     "district_in_training": true,
+     "top3": [
+      "pearl_millet",
+      "proso_millet",
+      "foxtail_millet"
+     ]
+    },
+    {
+     "millet": "pearl_millet",
+     "district": "Nagaur",
+     "state": "Rajasthan",
+     "evidence_level": "district",
+     "rank": 1,
+     "district_in_training": false,
+     "top3": [
+      "pearl_millet",
+      "foxtail_millet",
+      "proso_millet"
+     ]
+    },
+    {
+     "millet": "pearl_millet",
+     "district": "Churu",
+     "state": "Rajasthan",
+     "evidence_level": "district",
+     "rank": 1,
+     "district_in_training": true,
+     "top3": [
+      "pearl_millet",
+      "foxtail_millet",
+      "finger_millet"
+     ]
+    },
+    {
+     "millet": "pearl_millet",
+     "district": "Jaipur",
+     "state": "Rajasthan",
+     "evidence_level": "district",
+     "rank": 1,
+     "district_in_training": false,
+     "top3": [
+      "pearl_millet",
+      "foxtail_millet",
+      "kodo_millet"
+     ]
+    },
+    {
+     "millet": "finger_millet",
+     "district": "Tumakuru",
+     "state": "Karnataka",
+     "evidence_level": "district",
+     "rank": 1,
+     "district_in_training": true,
+     "top3": [
+      "finger_millet",
+      "barnyard_millet",
+      "little_millet"
+     ]
+    },
+    {
+     "millet": "finger_millet",
+     "district": "Kolar",
+     "state": "Karnataka",
+     "evidence_level": "district",
+     "rank": 1,
+     "district_in_training": true,
+     "top3": [
+      "finger_millet",
+      "barnyard_millet",
+      "pearl_millet"
+     ]
+    },
+    {
+     "millet": "finger_millet",
+     "district": "Hassan",
+     "state": "Karnataka",
+     "evidence_level": "district",
+     "rank": 3,
+     "district_in_training": true,
+     "top3": [
+      "barnyard_millet",
+      "foxtail_millet",
+      "finger_millet"
+     ]
+    },
+    {
+     "millet": "finger_millet",
+     "district": "Ramanagara",
+     "state": "Karnataka",
+     "evidence_level": "district",
+     "rank": 1,
+     "district_in_training": false,
+     "top3": [
+      "finger_millet",
+      "little_millet",
+      "barnyard_millet"
+     ]
+    },
+    {
+     "millet": "finger_millet",
+     "district": "Mandya",
+     "state": "Karnataka",
+     "evidence_level": "district",
+     "rank": 1,
+     "district_in_training": true,
+     "top3": [
+      "finger_millet",
+      "barnyard_millet",
+      "pearl_millet"
+     ]
+    },
+    {
+     "millet": "foxtail_millet",
+     "district": "Kurnool",
+     "state": "Andhra Pradesh",
+     "evidence_level": "district",
+     "rank": 3,
+     "district_in_training": false,
+     "top3": [
+      "pearl_millet",
+      "kodo_millet",
+      "foxtail_millet"
+     ]
+    },
+    {
+     "millet": "foxtail_millet",
+     "district": "Kadapa",
+     "state": "Andhra Pradesh",
+     "evidence_level": "district",
+     "rank": 6,
+     "district_in_training": false,
+     "top3": [
+      "finger_millet",
+      "pearl_millet",
+      "proso_millet"
+     ]
+    },
+    {
+     "millet": "foxtail_millet",
+     "district": "Anantapur",
+     "state": "Andhra Pradesh",
+     "evidence_level": "district",
+     "rank": 4,
+     "district_in_training": false,
+     "top3": [
+      "pearl_millet",
+      "finger_millet",
+      "proso_millet"
+     ]
+    },
+    {
+     "millet": "foxtail_millet",
+     "district": "Mahabubnagar",
+     "state": "Telangana",
+     "evidence_level": "district",
+     "rank": 4,
+     "district_in_training": false,
+     "top3": [
+      "finger_millet",
+      "little_millet",
+      "pearl_millet"
+     ]
+    },
+    {
+     "millet": "foxtail_millet",
+     "district": "Ballari",
+     "state": "Karnataka",
+     "evidence_level": "district",
+     "rank": 2,
+     "district_in_training": false,
+     "top3": [
+      "pearl_millet",
+      "foxtail_millet",
+      "finger_millet"
+     ]
+    },
+    {
+     "millet": "foxtail_millet",
+     "district": "Koppal",
+     "state": "Karnataka",
+     "evidence_level": "district",
+     "rank": 2,
+     "district_in_training": true,
+     "top3": [
+      "pearl_millet",
+      "foxtail_millet",
+      "finger_millet"
+     ]
+    },
+    {
+     "millet": "foxtail_millet",
+     "district": "Chitradurga",
+     "state": "Karnataka",
+     "evidence_level": "district",
+     "rank": 2,
+     "district_in_training": true,
+     "top3": [
+      "finger_millet",
+      "foxtail_millet",
+      "barnyard_millet"
+     ]
+    },
+    {
+     "millet": "foxtail_millet",
+     "district": "Gadag",
+     "state": "Karnataka",
+     "evidence_level": "district",
+     "rank": 2,
+     "district_in_training": true,
+     "top3": [
+      "pearl_millet",
+      "foxtail_millet",
+      "finger_millet"
+     ]
+    },
+    {
+     "millet": "foxtail_millet",
+     "district": "Davanagere",
+     "state": "Karnataka",
+     "evidence_level": "district",
+     "rank": 1,
+     "district_in_training": false,
+     "top3": [
+      "foxtail_millet",
+      "finger_millet",
+      "barnyard_millet"
+     ]
+    },
+    {
+     "millet": "foxtail_millet",
+     "district": "Dharwad",
+     "state": "Karnataka",
+     "evidence_level": "district",
+     "rank": 3,
+     "district_in_training": true,
+     "top3": [
+      "finger_millet",
+      "barnyard_millet",
+      "foxtail_millet"
+     ]
+    },
+    {
+     "millet": "foxtail_millet",
+     "district": "East Siang",
+     "state": "Arunachal Pradesh",
+     "evidence_level": "district",
+     "rank": 2,
+     "district_in_training": true,
+     "top3": [
+      "finger_millet",
+      "foxtail_millet",
+      "little_millet"
+     ]
+    },
+    {
+     "millet": "foxtail_millet",
+     "district": "West Garo Hills",
+     "state": "Meghalaya",
+     "evidence_level": "district",
+     "rank": 1,
+     "district_in_training": true,
+     "top3": [
+      "foxtail_millet",
+      "finger_millet",
+      "kodo_millet"
+     ]
+    },
+    {
+     "millet": "kodo_millet",
+     "district": "Dindori",
+     "state": "Madhya Pradesh",
+     "evidence_level": "district",
+     "rank": 1,
+     "district_in_training": true,
+     "top3": [
+      "kodo_millet",
+      "little_millet",
+      "pearl_millet"
+     ]
+    },
+    {
+     "millet": "kodo_millet",
+     "district": "Mandla",
+     "state": "Madhya Pradesh",
+     "evidence_level": "district",
+     "rank": 3,
+     "district_in_training": true,
+     "top3": [
+      "finger_millet",
+      "little_millet",
+      "kodo_millet"
+     ]
+    },
+    {
+     "millet": "little_millet",
+     "district": "Koraput",
+     "state": "Odisha",
+     "evidence_level": "district",
+     "rank": 2,
+     "district_in_training": true,
+     "top3": [
+      "finger_millet",
+      "little_millet",
+      "foxtail_millet"
+     ]
+    },
+    {
+     "millet": "little_millet",
+     "district": "Nuapada",
+     "state": "Odisha",
+     "evidence_level": "district",
+     "rank": 1,
+     "district_in_training": true,
+     "top3": [
+      "little_millet",
+      "kodo_millet",
+      "barnyard_millet"
+     ]
+    },
+    {
+     "millet": "little_millet",
+     "district": "Dharmapuri",
+     "state": "Tamil Nadu",
+     "evidence_level": "district",
+     "rank": 5,
+     "district_in_training": false,
+     "top3": [
+      "pearl_millet",
+      "finger_millet",
+      "proso_millet"
+     ]
+    },
+    {
+     "millet": "barnyard_millet",
+     "district": "Almora",
+     "state": "Uttarakhand",
+     "evidence_level": "state",
+     "rank": 4,
+     "district_in_training": false,
+     "top3": [
+      "finger_millet",
+      "kodo_millet",
+      "little_millet"
+     ]
+    },
+    {
+     "millet": "barnyard_millet",
+     "district": "Pithoragarh",
+     "state": "Uttarakhand",
+     "evidence_level": "state",
+     "rank": 1,
+     "district_in_training": false,
+     "top3": [
+      "barnyard_millet",
+      "finger_millet",
+      "little_millet"
+     ]
+    },
+    {
+     "millet": "barnyard_millet",
+     "district": "Chamoli",
+     "state": "Uttarakhand",
+     "evidence_level": "state",
+     "rank": 3,
+     "district_in_training": true,
+     "top3": [
+      "foxtail_millet",
+      "finger_millet",
+      "barnyard_millet"
+     ]
+    },
+    {
+     "millet": "proso_millet",
+     "district": "Samastipur",
+     "state": "Bihar",
+     "evidence_level": "state",
+     "rank": 6,
+     "district_in_training": true,
+     "top3": [
+      "finger_millet",
+      "barnyard_millet",
+      "little_millet"
+     ]
+    },
+    {
+     "millet": "proso_millet",
+     "district": "Ballia",
+     "state": "Uttar Pradesh",
+     "evidence_level": "state",
+     "rank": 7,
+     "district_in_training": true,
+     "top3": [
+      "pearl_millet",
+      "kodo_millet",
+      "barnyard_millet"
+     ]
+    }
+   ]
+  }
+ }
+}

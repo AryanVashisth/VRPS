@@ -1,0 +1,612 @@
+{
+ "suite": "m3_accuracy",
+ "seconds": 8.3,
+ "cases": [
+  {
+   "id": "M3-ACC-01",
+   "module": "M3 Crop",
+   "category": "Prediction accuracy",
+   "title": "Holdout accuracy claim is reproducible",
+   "input": "same recipe retrained on 80%, 420 unseen dataset rows",
+   "expected": "0.9190 +/- 0.01",
+   "actual": "0.919",
+   "status": "PASS",
+   "severity": "",
+   "basis": "documented claim",
+   "evidence": "P01",
+   "note": "",
+   "duration_ms": 0.02
+  },
+  {
+   "id": "M3-ACC-02",
+   "module": "M3 Crop",
+   "category": "Prediction accuracy",
+   "title": "5-fold cross-validation claim is reproducible",
+   "input": "2,100 dataset rows",
+   "expected": "0.9181 +/- 0.01",
+   "actual": "0.9181 +/- 0.0086",
+   "status": "PASS",
+   "severity": "",
+   "basis": "documented claim",
+   "evidence": "P01",
+   "note": "",
+   "duration_ms": 2721.06
+  },
+  {
+   "id": "M3-ACC-03",
+   "module": "M3 Crop",
+   "category": "Prediction accuracy",
+   "title": "Holdout result does not depend on the chosen split",
+   "input": "5 other random splits",
+   "expected": "mean within 0.02 of 0.9190",
+   "actual": "mean 0.9138, range 0.9048-0.9262",
+   "status": "PASS",
+   "severity": "",
+   "basis": "QA criterion",
+   "evidence": "QA",
+   "note": "",
+   "duration_ms": 2130.31
+  },
+  {
+   "id": "M3-ACC-04",
+   "module": "M3 Crop",
+   "category": "Prediction accuracy",
+   "title": "Every millet is recognised, not only the easy ones",
+   "input": "recall per crop, 60 unseen rows each",
+   "expected": "every recall >= 0.80",
+   "actual": "{\"barnyard_millet\": 0.85, \"finger_millet\": 1.0, \"foxtail_millet\": 0.833, \"kodo_millet\": 0.95, \"little_millet\": 0.9, \"pearl_millet\": 0.983, \"proso_millet\": 0.917}",
+   "status": "PASS",
+   "severity": "",
+   "basis": "QA criterion",
+   "evidence": "QA",
+   "note": "",
+   "duration_ms": 0.0
+  },
+  {
+   "id": "M3-ACC-05",
+   "module": "M3 Crop",
+   "category": "Prediction accuracy",
+   "title": "Shipped ONNX on the rows it was trained on",
+   "input": "2,100 seen rows",
+   "expected": "94.24% (+/- 0.2), documented as seen data",
+   "actual": "94.24%",
+   "status": "PASS",
+   "severity": "",
+   "basis": "documented claim",
+   "evidence": "P01",
+   "note": "",
+   "duration_ms": 0.52
+  },
+  {
+   "id": "M3-ACC-06",
+   "module": "M3 Crop",
+   "category": "Prediction accuracy",
+   "title": "Shipped ONNX equals the recipe retrained from the repository",
+   "input": "2,300 rows, retrained model vs ONNX",
+   "expected": "labels >= 99.9% equal, gap < 1e-4",
+   "actual": "labels equal 1.0000, largest probability gap 3.7e-07",
+   "status": "PASS",
+   "severity": "",
+   "basis": "documented claim",
+   "evidence": "P01",
+   "note": "",
+   "duration_ms": 488.28
+  },
+  {
+   "id": "M3-ACC-07",
+   "module": "M3 Crop",
+   "category": "Prediction accuracy",
+   "title": "100 real places: first choice is grown in the district (claim)",
+   "input": "100 held-out places, shipped ONNX",
+   "expected": "91/100 +/- 1",
+   "actual": "91/100",
+   "status": "PASS",
+   "severity": "",
+   "basis": "documented claim",
+   "evidence": "P01",
+   "note": "",
+   "duration_ms": 0.01
+  },
+  {
+   "id": "M3-ACC-08",
+   "module": "M3 Crop",
+   "category": "Prediction accuracy",
+   "title": "100 real places: recorded millet is in the top 3 (claim)",
+   "input": "100 held-out places, shipped ONNX",
+   "expected": "61/100 +/- 1",
+   "actual": "61/100",
+   "status": "PASS",
+   "severity": "",
+   "basis": "documented claim",
+   "evidence": "P01",
+   "note": "",
+   "duration_ms": 0.0
+  },
+  {
+   "id": "M3-ACC-09",
+   "module": "M3 Crop",
+   "category": "Prediction accuracy",
+   "title": "100 real places: recorded millet comes first (claim)",
+   "input": "100 held-out places, shipped ONNX",
+   "expected": "27/100 +/- 1",
+   "actual": "27/100",
+   "status": "PASS",
+   "severity": "",
+   "basis": "documented claim",
+   "evidence": "P01",
+   "note": "",
+   "duration_ms": 0.0
+  },
+  {
+   "id": "M3-ACC-10",
+   "module": "M3 Crop",
+   "category": "Prediction accuracy",
+   "title": "Better than always answering pearl millet (all evidence)",
+   "input": "100 real places, column grown_here",
+   "expected": "more places right, p < 0.05",
+   "actual": "model 91, always pearl millet 81; only model right 14, only baseline right 4, exact McNemar p = 0.031",
+   "status": "PASS",
+   "severity": "",
+   "basis": "QA criterion",
+   "evidence": "QA",
+   "note": "",
+   "duration_ms": 0.07
+  },
+  {
+   "id": "M3-ACC-11",
+   "module": "M3 Crop",
+   "category": "Prediction accuracy",
+   "title": "Better than always answering pearl millet (named records only)",
+   "input": "100 real places, column named_records (statistics or GBIF name the millet there)",
+   "expected": "more places right, p < 0.05",
+   "actual": "model 80, always pearl millet 81; only model right 10, only baseline right 11, exact McNemar p = 1.000",
+   "status": "FAIL",
+   "severity": "High",
+   "basis": "QA criterion",
+   "evidence": "QA",
+   "note": "",
+   "duration_ms": 0.06
+  },
+  {
+   "id": "M3-ACC-12",
+   "module": "M3 Crop",
+   "category": "Prediction accuracy",
+   "title": "Top 3 is better than three random millets",
+   "input": "recorded millet in top 3, 100 places",
+   "expected": "above 43/100, p < 0.05",
+   "actual": "61/100 vs 43 by chance, p = 0.0002",
+   "status": "PASS",
+   "severity": "",
+   "basis": "QA criterion",
+   "evidence": "QA",
+   "note": "",
+   "duration_ms": 0.05
+  },
+  {
+   "id": "M3-ACC-13",
+   "module": "M3 Crop",
+   "category": "Prediction accuracy",
+   "title": "Real places where barnyard_millet is recorded: it is in the top 3",
+   "input": "14 held-out places",
+   "expected": "in the top 3 more often than chance (3/7 = 43%)",
+   "actual": "3/14 = 21%",
+   "status": "FAIL",
+   "severity": "High",
+   "basis": "QA criterion",
+   "evidence": "QA",
+   "note": "Only 14 places: read as an indication",
+   "duration_ms": 0.01
+  },
+  {
+   "id": "M3-ACC-14",
+   "module": "M3 Crop",
+   "category": "Prediction accuracy",
+   "title": "Real places where finger_millet is recorded: it is in the top 3",
+   "input": "15 held-out places",
+   "expected": "in the top 3 more often than chance (3/7 = 43%)",
+   "actual": "14/15 = 93%",
+   "status": "PASS",
+   "severity": "",
+   "basis": "QA criterion",
+   "evidence": "QA",
+   "note": "Only 15 places: read as an indication",
+   "duration_ms": 0.01
+  },
+  {
+   "id": "M3-ACC-15",
+   "module": "M3 Crop",
+   "category": "Prediction accuracy",
+   "title": "Real places where foxtail_millet is recorded: it is in the top 3",
+   "input": "14 held-out places",
+   "expected": "in the top 3 more often than chance (3/7 = 43%)",
+   "actual": "6/14 = 43%",
+   "status": "FAIL",
+   "severity": "High",
+   "basis": "QA criterion",
+   "evidence": "QA",
+   "note": "Only 14 places: read as an indication",
+   "duration_ms": 0.0
+  },
+  {
+   "id": "M3-ACC-16",
+   "module": "M3 Crop",
+   "category": "Prediction accuracy",
+   "title": "Real places where kodo_millet is recorded: it is in the top 3",
+   "input": "14 held-out places",
+   "expected": "in the top 3 more often than chance (3/7 = 43%)",
+   "actual": "12/14 = 86%",
+   "status": "PASS",
+   "severity": "",
+   "basis": "QA criterion",
+   "evidence": "QA",
+   "note": "Only 14 places: read as an indication",
+   "duration_ms": 0.0
+  },
+  {
+   "id": "M3-ACC-17",
+   "module": "M3 Crop",
+   "category": "Prediction accuracy",
+   "title": "Real places where little_millet is recorded: it is in the top 3",
+   "input": "14 held-out places",
+   "expected": "in the top 3 more often than chance (3/7 = 43%)",
+   "actual": "8/14 = 57%",
+   "status": "PASS",
+   "severity": "",
+   "basis": "QA criterion",
+   "evidence": "QA",
+   "note": "Only 14 places: read as an indication",
+   "duration_ms": 0.0
+  },
+  {
+   "id": "M3-ACC-18",
+   "module": "M3 Crop",
+   "category": "Prediction accuracy",
+   "title": "Real places where pearl_millet is recorded: it is in the top 3",
+   "input": "15 held-out places",
+   "expected": "in the top 3 more often than chance (3/7 = 43%)",
+   "actual": "14/15 = 93%",
+   "status": "PASS",
+   "severity": "",
+   "basis": "QA criterion",
+   "evidence": "QA",
+   "note": "Only 15 places: read as an indication",
+   "duration_ms": 0.0
+  },
+  {
+   "id": "M3-ACC-19",
+   "module": "M3 Crop",
+   "category": "Prediction accuracy",
+   "title": "Real places where proso_millet is recorded: it is in the top 3",
+   "input": "14 held-out places",
+   "expected": "in the top 3 more often than chance (3/7 = 43%)",
+   "actual": "4/14 = 29%",
+   "status": "FAIL",
+   "severity": "High",
+   "basis": "QA criterion",
+   "evidence": "QA",
+   "note": "Only 14 places: read as an indication",
+   "duration_ms": 0.0
+  },
+  {
+   "id": "M3-ACC-20",
+   "module": "M3 Crop",
+   "category": "Prediction accuracy",
+   "title": "Unseen-district claim is reproducible",
+   "input": "283 districts, grouped 5-fold, own implementation",
+   "expected": "0.8198 +/- 0.01",
+   "actual": "0.8198",
+   "status": "PASS",
+   "severity": "",
+   "basis": "documented claim",
+   "evidence": "P01",
+   "note": "",
+   "duration_ms": 0.0
+  },
+  {
+   "id": "M3-ACC-21",
+   "module": "M3 Crop",
+   "category": "Prediction accuracy",
+   "title": "Unseen districts: each group is found, not only pearl millet",
+   "input": "recall for pearl, finger, small millets",
+   "expected": "every recall >= 0.60",
+   "actual": "{\"pearl_millet\": 0.894, \"finger_millet\": 0.625, \"small\": 0.806}",
+   "status": "PASS",
+   "severity": "",
+   "basis": "QA criterion",
+   "evidence": "QA",
+   "note": "",
+   "duration_ms": 0.0
+  },
+  {
+   "id": "M3-ACC-22",
+   "module": "M3 Crop",
+   "category": "Prediction accuracy",
+   "title": "Shown confidence matches the hit rate on dataset rows",
+   "input": "420 unseen rows, 10 bins",
+   "expected": "expected calibration error <= 0.10",
+   "actual": "0.132: mean confidence 79%, accuracy 92%",
+   "status": "FAIL",
+   "severity": "Medium",
+   "basis": "QA criterion",
+   "evidence": "QA",
+   "note": "Confidence is lower than the accuracy, so the error is on the cautious side",
+   "duration_ms": 0.07
+  },
+  {
+   "id": "M3-ACC-23",
+   "module": "M3 Crop",
+   "category": "Prediction accuracy",
+   "title": "Shown confidence matches the hit rate at real places",
+   "input": "100 real places, recorded millet as truth",
+   "expected": "expected calibration error <= 0.10",
+   "actual": "0.253: mean confidence 52%, recorded millet first 27%",
+   "status": "FAIL",
+   "severity": "Medium",
+   "basis": "QA criterion",
+   "evidence": "QA",
+   "note": "",
+   "duration_ms": 0.05
+  },
+  {
+   "id": "M3-LEK-01",
+   "module": "M3 Crop",
+   "category": "Data leakage",
+   "title": "No test district is in the training places",
+   "input": "district ids",
+   "expected": "0 shared",
+   "actual": "0 shared",
+   "status": "PASS",
+   "severity": "",
+   "basis": "documented claim",
+   "evidence": "P01",
+   "note": "",
+   "duration_ms": 0.0
+  },
+  {
+   "id": "M3-LEK-02",
+   "module": "M3 Crop",
+   "category": "Data leakage",
+   "title": "No test place shares its weather cell with training",
+   "input": "temperature, humidity and rainfall equal to a training row, at the stored precision",
+   "expected": "0 shared: MODULE_NOTES.md says the weather cells were kept out of training",
+   "actual": "0/100 places have the weather of a training row (0 of a government row)",
+   "status": "PASS",
+   "severity": "",
+   "basis": "documented claim",
+   "evidence": "P01",
+   "note": "",
+   "duration_ms": 0.01
+  },
+  {
+   "id": "M3-LEK-03",
+   "module": "M3 Crop",
+   "category": "Data leakage",
+   "title": "No test record is in the training places",
+   "input": "GBIF record numbers",
+   "expected": "0 shared",
+   "actual": "0 shared",
+   "status": "PASS",
+   "severity": "",
+   "basis": "documented claim",
+   "evidence": "P01",
+   "note": "",
+   "duration_ms": 1.32
+  },
+  {
+   "id": "M3-DAT-01",
+   "module": "M3 Crop",
+   "category": "Dataset quality",
+   "title": "No repeated or contradictory dataset rows",
+   "input": "2,100 rows",
+   "expected": "0 duplicates, 0 conflicts",
+   "actual": "0 duplicates, 0 conflicts",
+   "status": "PASS",
+   "severity": "",
+   "basis": "QA criterion",
+   "evidence": "QA",
+   "note": "",
+   "duration_ms": 0.0
+  },
+  {
+   "id": "M3-DAT-02",
+   "module": "M3 Crop",
+   "category": "Dataset quality",
+   "title": "Pearl millet rows cover the climate of the main bajra districts",
+   "input": "NASA POWER June-September of 5 Rajasthan districts vs dataset range",
+   "expected": "all 5 districts inside the dataset's range",
+   "actual": "5/5 districts inside; dataset humidity 31-63%, districts 48-60%; dataset rain 229-614 mm, districts 257-455 mm",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S02, S17",
+   "note": "",
+   "duration_ms": 3.33
+  },
+  {
+   "id": "M3-DAT-03",
+   "module": "M3 Crop",
+   "category": "Dataset quality",
+   "title": "Dataset rows are real field records",
+   "input": "provenance and statistical signature of 2,100 rows",
+   "expected": "a named, checkable source",
+   "actual": "exactly [300] rows per crop; mean |correlation| between inputs inside a crop 0.174",
+   "status": "UNVERIFIED",
+   "severity": "",
+   "basis": "external",
+   "evidence": "P01",
+   "note": "Exactly equal class sizes are unusual for field records, but the file alone proves neither a real nor a generated origin. Project notes say the source is not recorded.",
+   "duration_ms": 8.9
+  }
+ ],
+ "metrics": {
+  "m3_holdout": {
+   "rows": 420,
+   "accuracy": 0.919,
+   "macro_f1": 0.9187,
+   "claimed": 0.919,
+   "labels": [
+    "barnyard_millet",
+    "finger_millet",
+    "foxtail_millet",
+    "kodo_millet",
+    "little_millet",
+    "pearl_millet",
+    "proso_millet"
+   ],
+   "confusion": [
+    [
+     51,
+     0,
+     6,
+     0,
+     3,
+     0,
+     0
+    ],
+    [
+     0,
+     60,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     50,
+     1,
+     0,
+     2,
+     6
+    ],
+    [
+     0,
+     0,
+     1,
+     57,
+     1,
+     1,
+     0
+    ],
+    [
+     2,
+     1,
+     0,
+     3,
+     54,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     0,
+     59,
+     0
+    ],
+    [
+     0,
+     0,
+     3,
+     0,
+     2,
+     0,
+     55
+    ]
+   ],
+   "recall": {
+    "barnyard_millet": 0.85,
+    "finger_millet": 1.0,
+    "foxtail_millet": 0.833,
+    "kodo_millet": 0.95,
+    "little_millet": 0.9,
+    "pearl_millet": 0.983,
+    "proso_millet": 0.917
+   }
+  },
+  "m3_cv5": {
+   "mean": 0.9181,
+   "std": 0.0086,
+   "claimed": 0.9181
+  },
+  "m3_other_seeds": [
+   0.9119,
+   0.9048,
+   0.9143,
+   0.9119,
+   0.9262
+  ],
+  "m3_places": {
+   "grown_in_district": 91,
+   "named_evidence_only": 80,
+   "always_pearl_grown": 81,
+   "always_pearl_named": 81,
+   "recorded_first": 27,
+   "recorded_top3": 61
+  },
+  "m3_places_top3_by_crop": {
+   "barnyard_millet": [
+    3,
+    14
+   ],
+   "finger_millet": [
+    14,
+    15
+   ],
+   "foxtail_millet": [
+    6,
+    14
+   ],
+   "kodo_millet": [
+    12,
+    14
+   ],
+   "little_millet": [
+    8,
+    14
+   ],
+   "pearl_millet": [
+    14,
+    15
+   ],
+   "proso_millet": [
+    4,
+    14
+   ]
+  },
+  "m3_unseen_districts": {
+   "n": 283,
+   "accuracy": 0.8198,
+   "claimed": 0.8198,
+   "always_pearl": 0.5018,
+   "recall": {
+    "pearl_millet": 0.894,
+    "finger_millet": 0.625,
+    "small": 0.806
+   }
+  },
+  "m3_calibration": {
+   "ece_dataset": 0.132,
+   "ece_real_places_first_choice": 0.253,
+   "mean_confidence_real_places": 0.523,
+   "first_choice_right_real_places": 0.27
+  },
+  "m3_shared_weather": {
+   "places": 0,
+   "with_government_rows": 0,
+   "grown_shared": 0,
+   "grown_not_shared": 91,
+   "n_not_shared": 100
+  },
+  "m3_dataset_forensics": {
+   "rows_per_crop": [
+    300
+   ],
+   "mean_abs_within_crop_correlation": 0.1742
+  }
+ }
+}

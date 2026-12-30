@@ -1,0 +1,249 @@
+{
+ "suite": "m4_accuracy",
+ "seconds": 2.1,
+ "cases": [
+  {
+   "id": "M4-ACC-01",
+   "module": "M4 Fertilizer",
+   "category": "Prediction accuracy",
+   "title": "5-fold cross-validation claim is reproducible",
+   "input": "3583 different N-P-K values",
+   "expected": "1.0000 +/- 0.005",
+   "actual": "1.0",
+   "status": "PASS",
+   "severity": "",
+   "basis": "documented claim",
+   "evidence": "P01",
+   "note": "",
+   "duration_ms": 0.04
+  },
+  {
+   "id": "M4-ACC-02",
+   "module": "M4 Fertilizer",
+   "category": "Prediction accuracy",
+   "title": "Holdout claim is reproducible",
+   "input": "20% of the different values",
+   "expected": "1.0000 +/- 0.005",
+   "actual": "1.0000 on 717 rows",
+   "status": "PASS",
+   "severity": "",
+   "basis": "documented claim",
+   "evidence": "P01",
+   "note": "",
+   "duration_ms": 57.04
+  },
+  {
+   "id": "M4-ACC-03",
+   "module": "M4 Fertilizer",
+   "category": "Prediction accuracy",
+   "title": "Public fertilizer table, never trained on (claim)",
+   "input": "99 rows of fertilizer_prediction.csv, shipped ONNX",
+   "expected": "97/99",
+   "actual": "97/99",
+   "status": "PASS",
+   "severity": "",
+   "basis": "documented claim",
+   "evidence": "P01",
+   "note": "",
+   "duration_ms": 0.01
+  },
+  {
+   "id": "M4-ACC-04",
+   "module": "M4 Fertilizer",
+   "category": "Prediction accuracy",
+   "title": "Dataset labels follow the closest-proportion rule (claim)",
+   "input": "3583 different values, own implementation of the rule",
+   "expected": "all rows",
+   "actual": "3583/3583",
+   "status": "PASS",
+   "severity": "",
+   "basis": "documented claim",
+   "evidence": "P01",
+   "note": "The label carries no agronomic information beyond this formula",
+   "duration_ms": 0.0
+  },
+  {
+   "id": "M4-ACC-05",
+   "module": "M4 Fertilizer",
+   "category": "Prediction accuracy",
+   "title": "Model follows the rule on needs it never saw, over the whole allowed range",
+   "input": "20,000 random needs up to 150-100-100",
+   "expected": ">= 97% equal the closest product",
+   "actual": "99.67%",
+   "status": "PASS",
+   "severity": "",
+   "basis": "QA criterion",
+   "evidence": "QA",
+   "note": "100% of the misses are near-ties (similarity within 0.01 of the best product)",
+   "duration_ms": 0.11
+  },
+  {
+   "id": "M4-ACC-06",
+   "module": "M4 Fertilizer",
+   "category": "Prediction accuracy",
+   "title": "Model follows its rule on every ICAR-IIMR state dose",
+   "input": "51 published N-P2O5-K2O doses (manual tables 9, 22, 26, 28, 30)",
+   "expected": "all rows",
+   "actual": "51/51",
+   "status": "PASS",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S01",
+   "note": "",
+   "duration_ms": 0.01
+  },
+  {
+   "id": "M4-DAT-01",
+   "module": "M4 Fertilizer",
+   "category": "Dataset quality",
+   "title": "Repeated rows are counted correctly (claim)",
+   "input": "14,000 rows",
+   "expected": "{\"rows\": 14000, \"different N-P-K\": 3583}",
+   "actual": "{\"rows\": 14000, \"different N-P-K\": 3583}",
+   "status": "PASS",
+   "severity": "",
+   "basis": "documented claim",
+   "evidence": "P01",
+   "note": "",
+   "duration_ms": 0.01
+  },
+  {
+   "id": "M4-DAT-02",
+   "module": "M4 Fertilizer",
+   "category": "Dataset quality",
+   "title": "Training needs cover the doses ICAR recommends",
+   "input": "largest training values vs 51 ICAR doses",
+   "expected": ">= 90% of ICAR doses inside the training range",
+   "actual": "65% inside; training maximum 53-24-24, largest ICAR dose 120-80-50",
+   "status": "FAIL",
+   "severity": "Low",
+   "basis": "external",
+   "evidence": "S01",
+   "note": "The model compares proportions, so a need above the training range still gets the closest product (M4-ACC-05, M4-ACC-06)",
+   "duration_ms": 0.14
+  },
+  {
+   "id": "M4-DAT-03",
+   "module": "M4 Fertilizer",
+   "category": "Dataset quality",
+   "title": "Dataset labels come from a real source (trial, soil laboratory or expert)",
+   "input": "provenance of millet_fertilizer_dataset_clean.csv",
+   "expected": "a named, checkable source",
+   "actual": "no source recorded; project notes say the data is probably generated",
+   "status": "UNVERIFIED",
+   "severity": "",
+   "basis": "external",
+   "evidence": "P01",
+   "note": "",
+   "duration_ms": 0.0
+  },
+  {
+   "id": "M4-DAT-04",
+   "module": "M4 Fertilizer",
+   "category": "Dataset quality",
+   "title": "Choosing one product by N-P-K proportion is a published fertilizer method",
+   "input": "search of ICAR, TNAU and state guidance",
+   "expected": "an authority that describes this rule",
+   "actual": "no authority found; ICAR and TNAU give nutrient doses in kg/ha, not one product by proportion",
+   "status": "UNVERIFIED",
+   "severity": "",
+   "basis": "external",
+   "evidence": "S01, S05",
+   "note": "",
+   "duration_ms": 0.0
+  }
+ ],
+ "metrics": {
+  "m4_cv5": {
+   "rows": 3583,
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "claimed": 1.0,
+   "labels": [
+    "10-26-26",
+    "14-35-14",
+    "17-17-17",
+    "20-20",
+    "28-28",
+    "DAP",
+    "Urea"
+   ],
+   "confusion": [
+    [
+     268,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     358,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1275,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     142,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     737,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     80,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     723
+    ]
+   ]
+  },
+  "m4_holdout": 1.0,
+  "m4_public_table": [
+   97,
+   99
+  ],
+  "m4_random_needs": 0.9968,
+  "m4_random_misses_near_tie": 1.0,
+  "m4_icar_doses": [
+   51,
+   51
+  ]
+ }
+}

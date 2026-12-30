@@ -1,0 +1,132 @@
+{
+ "suite": "m3_generalization",
+ "seconds": 14.2,
+ "cases": [
+  {
+   "id": "M3-GEN-01",
+   "module": "M3 Crop",
+   "category": "Generalization and baselines",
+   "title": "Whole states never seen: better than always answering pearl millet",
+   "input": "283 districts, one state left out at a time (25 states)",
+   "expected": "more districts right, p < 0.05",
+   "actual": "model 70.0%, always pearl 50.2%; only the first right 77, only the second right 21, McNemar p = 1.09e-08",
+   "status": "PASS",
+   "severity": "",
+   "basis": "QA criterion",
+   "evidence": "QA",
+   "note": "",
+   "duration_ms": 0.05
+  },
+  {
+   "id": "M3-GEN-02",
+   "module": "M3 Crop",
+   "category": "Generalization and baselines",
+   "title": "The accuracy published for new districts (82%) also holds for whole states never seen",
+   "input": "published 82.0%, measured on random districts (reproduced in M3-ACC-20)",
+   "expected": ">= 72% (10 points of tolerance)",
+   "actual": "70.0% (95% CI 64%-75%)",
+   "status": "FAIL",
+   "severity": "High",
+   "basis": "QA criterion",
+   "evidence": "P01",
+   "note": "Random districts leave neighbours with nearly the same weather in the training data, so 82% describes gaps inside known states, not new states",
+   "duration_ms": 0.03
+  },
+  {
+   "id": "M3-GEN-03",
+   "module": "M3 Crop",
+   "category": "Generalization and baselines",
+   "title": "Whole states never seen: every group is found",
+   "input": "recall of pearl, finger and small millets",
+   "expected": "every recall >= 0.50",
+   "actual": "{\"pearl\": 0.852, \"finger\": 0.146, \"small\": 0.753}",
+   "status": "FAIL",
+   "severity": "High",
+   "basis": "QA criterion",
+   "evidence": "QA",
+   "note": "",
+   "duration_ms": 0.0
+  },
+  {
+   "id": "M3-GEN-04",
+   "module": "M3 Crop",
+   "category": "Generalization and baselines",
+   "title": "Unseen districts: at least as good as a map lookup",
+   "input": "same 5 folds; rival: commonest main millet of the 5 nearest training districts",
+   "expected": "model >= lookup",
+   "actual": "model 80.2%, map lookup 80.2%; only the first right 34, only the second right 34, McNemar p = 1",
+   "status": "PASS",
+   "severity": "",
+   "basis": "QA criterion",
+   "evidence": "QA",
+   "note": "The lookup uses only latitude and longitude, no soil and no weather",
+   "duration_ms": 0.04
+  },
+  {
+   "id": "M3-GEN-05",
+   "module": "M3 Crop",
+   "category": "Generalization and baselines",
+   "title": "Retraining with another random seed gives the same advice",
+   "input": "seeds 1, 2, 3 on the 100 test places",
+   "expected": "first choice unchanged at >= 90%",
+   "actual": "first choice unchanged at 94%, 90%, 92% of 100 places",
+   "status": "PASS",
+   "severity": "",
+   "basis": "QA criterion",
+   "evidence": "QA",
+   "note": "",
+   "duration_ms": 1398.68
+  },
+  {
+   "id": "M3-GEN-06",
+   "module": "M3 Crop",
+   "category": "Generalization and baselines",
+   "title": "The 33 of 34 published cases do not depend on the answers being built in",
+   "input": "34 cases with the range rule on and off",
+   "expected": "at most 2 cases fewer without the rule",
+   "actual": "33/34 with the built-in ranges, 30/34 without them",
+   "status": "FAIL",
+   "severity": "Medium",
+   "basis": "QA criterion",
+   "evidence": "P01",
+   "note": "The model multiplies crops outside the published ranges by 0.3, and the cases are judged by the same ranges. MODULE_NOTES.md says so too",
+   "duration_ms": 405.96
+  }
+ ],
+ "metrics": {
+  "m3_unseen_states": {
+   "districts": 283,
+   "states": 25,
+   "accuracy": 0.6996,
+   "ci95": [
+    0.644,
+    0.75
+   ],
+   "always_pearl": 0.5018,
+   "map_lookup": 0.6184,
+   "recall": {
+    "pearl": 0.852,
+    "finger": 0.146,
+    "small": 0.753
+   },
+   "unseen_districts": 0.8021,
+   "unseen_districts_ci95": [
+    0.752,
+    0.844
+   ],
+   "unseen_districts_map_lookup": 0.8021,
+   "claimed_unseen_districts": 0.8198
+  },
+  "m3_seed_stability": [
+   0.94,
+   0.9,
+   0.92
+  ],
+  "m3_published_cases": {
+   "cases": 34,
+   "shipped": 33,
+   "without_range_rule": 30,
+   "without_range_and_dose_rules": 28
+  }
+ }
+}
