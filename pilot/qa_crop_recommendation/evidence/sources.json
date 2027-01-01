@@ -1,0 +1,92 @@
+{
+ "ICAR-2025": {
+  "title": "Gangaiah & Tara Satyavathi (2025), Good Agricultural Practices (GAP) Manual for Sustainable Millets Production in India, ICAR-Indian Institute of Millets Research",
+  "type": "ICAR",
+  "url": "https://millets.res.in/pub/2026/GAP-English.pdf",
+  "access": "PDF read in full text"
+ },
+ "ICAR-2020": {
+  "title": "ICAR-IIMR (2020), Latest Millets Production and Processing Technologies (Farmer FIRST)",
+  "type": "ICAR",
+  "url": "https://www.millets.res.in/farmer/Latest_Millet_English_Full_Book_2020.pdf",
+  "access": "PDF read, pp. 31, 37, 49 (printed)"
+ },
+ "KUMAR-2018": {
+  "title": "Kumar et al. (2018), Millets: a solution to agrarian and nutritional challenges, Agriculture & Food Security 7:31, Table 1",
+  "type": "Peer-reviewed review",
+  "url": "https://agricultureandfoodsecurity.biomedcentral.com/articles/10.1186/s40066-018-0183-3/tables/1",
+  "access": "Table page downloaded and read"
+ },
+ "FAO-ECOCROP": {
+  "title": "FAO EcoCrop, optimal and absolute crop limits",
+  "type": "FAO",
+  "url": "https://raw.githubusercontent.com/OpenCLIM/ecocrop/main/EcoCrop_DB.csv",
+  "access": "Values frozen by the project's earlier QA run (qa_independent/evidence/fao_ecocrop.json); not downloaded again"
+ },
+ "AICRP-SM": {
+  "title": "ICAR AICRP on Small Millets, location-wise trial results, kharif 2019, 2020 and 2022",
+  "type": "ICAR",
+  "url": "https://millets.res.in/aicsip19_sm.php",
+  "access": "Workbooks downloaded and parsed"
+ },
+ "AICRP-PM": {
+  "title": "ICAR AICRP on Pearl Millet, breeding trials 2024 and 2025",
+  "type": "ICAR",
+  "url": "http://www.aicpmip.res.in/breeding24-25.pdf",
+  "access": "PDFs downloaded and parsed (2025: https://millets.res.in/pearlmillet/SRE_2025-26.pdf)"
+ },
+ "ICAR-IF": {
+  "title": "Indian Farming (ICAR), article 172139: little millet in Odisha",
+  "type": "ICAR",
+  "url": "https://epubs.icar.org.in/index.php/IndFarm/article/download/172139/66226/527943",
+  "access": "Search extract only, frozen by the earlier QA run (ICAR e-Pubs under maintenance)"
+ },
+ "DES": {
+  "title": "District-wise, season-wise crop production statistics 1997-2015, Directorate of Economics and Statistics, Government of India",
+  "type": "Government",
+  "url": "https://www.data.gov.in/catalog/district-wise-season-wise-crop-production-statistics-0",
+  "access": "Project copy; the application also trains on this source"
+ },
+ "ICAR-HIM": {
+  "title": "ICAR-IIMR (2019), Millets in the Indian Himalaya",
+  "type": "ICAR",
+  "url": "https://www.millets.res.in/pub/2019/Millets_Indian_Himalaya.pdf",
+  "access": "Frozen by the earlier QA run"
+ },
+ "ODOP": {
+  "title": "Ministry of Food Processing Industries, One District One Product list",
+  "type": "Government (secondary copy)",
+  "url": "https://www.global-agriculture.com/india-region/identification-of-districts-under-pmfmes-scheme/",
+  "access": "Frozen by the earlier QA run"
+ },
+ "NITI-2023": {
+  "title": "NITI Aayog (2023), Promoting Millets in Diets: Best Practices across States/UTs of India",
+  "type": "Government",
+  "url": "https://niti.gov.in/sites/default/files/2023-06/Report-on-Promoting-Best-practices-on-Millet-26_4_23.pdf",
+  "access": "Frozen by the earlier QA run"
+ },
+ "OMM": {
+  "title": "Down To Earth, Odisha Millets Mission: ragi procurement by district",
+  "type": "News (secondary)",
+  "url": "https://www.downtoearth.org.in/agriculture/mission-millet-odisha-employed-a-holistic-agri-strategy-to-procure-600-000-quintals-of-ragi-89341",
+  "access": "Search extract only, frozen by the earlier QA run"
+ },
+ "TNAU": {
+  "title": "TNAU Agritech Portal, season and varieties of small millets (districts)",
+  "type": "Agricultural university",
+  "url": "https://agritech.tnau.ac.in/agriculture/CropProduction/Millets/minormillets_kudiraivaali.html",
+  "access": "Page downloaded and read"
+ },
+ "NASA": {
+  "title": "NASA POWER, June-September weather",
+  "type": "Research data",
+  "url": "https://power.larc.nasa.gov/",
+  "access": "API values frozen in the evidence files"
+ },
+ "SOILGRIDS": {
+  "title": "ISRIC SoilGrids 2.0, topsoil pH",
+  "type": "Research data",
+  "url": "https://soilgrids.org/",
+  "access": "Values frozen in the evidence files"
+ }
+}

@@ -1,0 +1,150 @@
+============================= test session starts =============================
+
+platform win32 -- Python 3.14.2, pytest-9.1.1, pluggy-1.6.0 -- python
+
+rootdir: pilot
+
+plugins: anyio-4.13.0
+
+collecting ... collected 67 items
+
+
+
+tests/test_module3_real_data.py::test_training_rows_are_all_from_the_dataset PASSED [  1%]
+
+tests/test_module3_real_data.py::test_every_real_place_names_its_record PASSED [  2%]
+
+tests/test_module3_real_data.py::test_legacy_copy_has_no_generated_rows PASSED [  4%]
+
+tests/test_module3_real_data.py::test_shipped_artifacts_say_no_synthetic_rows PASSED [  5%]
+
+tests/test_module3_real_data.py::test_top3_accuracy_is_measured_on_unseen_raw_rows PASSED [  7%]
+
+tests/test_module4_real_inputs.py::test_rule_explains_the_training_labels PASSED [  8%]
+
+tests/test_module4_real_inputs.py::test_same_proportion_same_product_at_any_size[need0] PASSED [ 10%]
+
+tests/test_module4_real_inputs.py::test_same_proportion_same_product_at_any_size[need1] PASSED [ 11%]
+
+tests/test_module4_real_inputs.py::test_same_proportion_same_product_at_any_size[need2] PASSED [ 13%]
+
+tests/test_module4_real_inputs.py::test_same_proportion_same_product_at_any_size[need3] PASSED [ 14%]
+
+tests/test_module4_real_inputs.py::test_same_proportion_same_product_at_any_size[need4] PASSED [ 16%]
+
+tests/test_module4_real_inputs.py::test_same_proportion_same_product_at_any_size[need5] PASSED [ 17%]
+
+tests/test_module4_real_inputs.py::test_public_table_that_is_never_trained_on PASSED [ 19%]
+
+tests/test_module4_real_inputs.py::test_soil_card_reading_becomes_the_crop_need PASSED [ 20%]
+
+tests/test_module4_real_inputs.py::test_sensor_and_card_values_of_the_same_soil_agree PASSED [ 22%]
+
+tests/test_module4_real_inputs.py::test_nitrogen_rich_soil_is_not_told_to_buy_urea[Barnyard Millet] PASSED [ 23%]
+
+tests/test_module4_real_inputs.py::test_nitrogen_rich_soil_is_not_told_to_buy_urea[Finger Millet] PASSED [ 25%]
+
+tests/test_module4_real_inputs.py::test_nitrogen_rich_soil_is_not_told_to_buy_urea[Foxtail Millet] PASSED [ 26%]
+
+tests/test_module4_real_inputs.py::test_nitrogen_rich_soil_is_not_told_to_buy_urea[Kodo Millet] PASSED [ 28%]
+
+tests/test_module4_real_inputs.py::test_nitrogen_rich_soil_is_not_told_to_buy_urea[Little Millet] PASSED [ 29%]
+
+tests/test_module4_real_inputs.py::test_nitrogen_rich_soil_is_not_told_to_buy_urea[Pearl Millet] PASSED [ 31%]
+
+tests/test_module4_real_inputs.py::test_nitrogen_rich_soil_is_not_told_to_buy_urea[Proso Millet] PASSED [ 32%]
+
+tests/test_module4_real_inputs.py::test_nitrogen_rich_soil_is_not_told_to_buy_urea[Sorghum] PASSED [ 34%]
+
+tests/test_module4_real_inputs.py::test_every_kind_of_soil_gets_the_closest_product PASSED [ 35%]
+
+tests/test_module4_real_inputs.py::test_real_soil_cards PASSED           [ 37%]
+
+tests/test_module4_real_inputs.py::test_need_is_still_the_default PASSED [ 38%]
+
+tests/test_module4_real_inputs.py::test_soil_values_typed_as_a_need_are_refused PASSED [ 40%]
+
+tests/test_module4_real_inputs.py::test_bad_input_is_refused[bad0] PASSED [ 41%]
+
+tests/test_module4_real_inputs.py::test_bad_input_is_refused[bad1] PASSED [ 43%]
+
+tests/test_module4_real_inputs.py::test_bad_input_is_refused[bad2] PASSED [ 44%]
+
+tests/test_module4_real_inputs.py::test_bad_input_is_refused[bad3] PASSED [ 46%]
+
+tests/test_module4_real_inputs.py::test_soil_limits_are_the_same_as_in_module_1 PASSED [ 47%]
+
+tests/test_module4_real_inputs.py::test_unreadable_or_impossible_npk_is_refused[npk0-None] PASSED [ 49%]
+
+tests/test_module4_real_inputs.py::test_unreadable_or_impossible_npk_is_refused[npk1-kg/ha] PASSED [ 50%]
+
+tests/test_module4_real_inputs.py::test_unreadable_or_impossible_npk_is_refused[npk2-mg/kg] PASSED [ 52%]
+
+tests/test_module4_real_inputs.py::test_unreadable_or_impossible_npk_is_refused[npk3-kg/ha] PASSED [ 53%]
+
+tests/test_module4_real_inputs.py::test_unreadable_or_impossible_npk_is_refused[npk4-kg/ha] PASSED [ 55%]
+
+tests/test_module4_real_inputs.py::test_unreadable_or_impossible_npk_is_refused[npk5-mg/kg] PASSED [ 56%]
+
+tests/test_module4_real_inputs.py::test_other_fields_are_checked_too[change0] PASSED [ 58%]
+
+tests/test_module4_real_inputs.py::test_other_fields_are_checked_too[change1] PASSED [ 59%]
+
+tests/test_module4_real_inputs.py::test_other_fields_are_checked_too[change2] PASSED [ 61%]
+
+tests/test_module4_real_inputs.py::test_other_fields_are_checked_too[change3] PASSED [ 62%]
+
+tests/test_module4_real_inputs.py::test_other_fields_are_checked_too[change4] PASSED [ 64%]
+
+tests/test_module4_real_inputs.py::test_other_fields_are_checked_too[change5] PASSED [ 65%]
+
+tests/test_module4_real_inputs.py::test_other_fields_are_checked_too[change6] PASSED [ 67%]
+
+tests/test_module4_real_inputs.py::test_fields_the_model_does_not_use_may_be_empty PASSED [ 68%]
+
+tests/test_module4_real_inputs.py::test_module_3_crop_name_is_accepted PASSED [ 70%]
+
+tests/test_module4_real_inputs.py::test_random_needs_get_the_closest_product PASSED [ 71%]
+
+tests/test_module4_real_inputs.py::test_every_published_icar_dose_gets_the_closest_product PASSED [ 73%]
+
+tests/test_real_places.py::test_test_places_and_their_districts_are_not_trained_on PASSED [ 74%]
+
+tests/test_real_places.py::test_test_places_do_not_share_their_weather_with_training_rows PASSED [ 76%]
+
+tests/test_real_places.py::test_answer_is_grown_in_the_district PASSED   [ 77%]
+
+tests/test_real_places.py::test_recorded_millet_is_in_the_top_3 PASSED   [ 79%]
+
+tests/test_real_places.py::test_soil_readings_do_not_choose_the_millet[mg/kg] PASSED [ 80%]
+
+tests/test_real_places.py::test_soil_readings_do_not_choose_the_millet[kg/ha] PASSED [ 82%]
+
+tests/test_real_places.py::test_sensor_values_sent_without_a_unit_are_also_ignored PASSED [ 83%]
+
+tests/test_real_places.py::test_dose_is_used_when_it_is_a_dose PASSED    [ 85%]
+
+tests/test_real_places.py::test_unknown_unit_is_rejected PASSED          [ 86%]
+
+tests/test_real_places.py::test_typical_published_values_give_that_millet[barnyard_millet] PASSED [ 88%]
+
+tests/test_real_places.py::test_typical_published_values_give_that_millet[finger_millet] PASSED [ 89%]
+
+tests/test_real_places.py::test_typical_published_values_give_that_millet[foxtail_millet] PASSED [ 91%]
+
+tests/test_real_places.py::test_typical_published_values_give_that_millet[kodo_millet] PASSED [ 92%]
+
+tests/test_real_places.py::test_typical_published_values_give_that_millet[little_millet] PASSED [ 94%]
+
+tests/test_real_places.py::test_typical_published_values_give_that_millet[pearl_millet] PASSED [ 95%]
+
+tests/test_real_places.py::test_typical_published_values_give_that_millet[proso_millet] PASSED [ 97%]
+
+tests/test_real_places.py::test_published_cases PASSED                   [ 98%]
+
+tests/test_real_places.py::test_values_inside_one_published_range_only PASSED [100%]
+
+
+
+============================= 67 passed in 17.54s =============================
+

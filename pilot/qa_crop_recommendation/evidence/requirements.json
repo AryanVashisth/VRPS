@@ -1,0 +1,574 @@
+{
+ "ICAR-2025": {
+  "pearl_millet": {
+   "Temperature": {
+    "optimum": [
+     25,
+     30
+    ],
+    "tolerated": [
+     25,
+     42
+    ],
+    "where": "optimum 25-30 C; endures up to 42 C"
+   },
+   "Rainfall": {
+    "optimum": [
+     500,
+     600
+    ],
+    "tolerated": [
+     100,
+     750
+    ],
+    "where": "requires 500-600 mm; cultivated with 100-750 mm"
+   }
+  },
+  "finger_millet": {
+   "Temperature": {
+    "optimum": [
+     26,
+     29
+    ],
+    "tolerated": [
+     20,
+     null
+    ],
+    "where": "optimum 26-29 C; yields decline below 20 C"
+   },
+   "Rainfall": {
+    "optimum": [
+     1000,
+     1000
+    ],
+    "tolerated": null,
+    "where": "rainfall of about 100 cm"
+   }
+  },
+  "foxtail_millet": {
+   "Temperature": {
+    "optimum": [
+     16,
+     26
+    ],
+    "tolerated": [
+     16,
+     35
+    ],
+    "where": "better at 16-26 C; tolerates up to 35 C"
+   },
+   "Rainfall": {
+    "optimum": [
+     500,
+     750
+    ],
+    "tolerated": null,
+    "where": "50-75 cm"
+   },
+   "pH": {
+    "optimum": null,
+    "tolerated": [
+     5.5,
+     7.5
+    ],
+    "where": "pH range of 5.5-7.5"
+   }
+  },
+  "proso_millet": {
+   "Temperature": {
+    "optimum": [
+     20,
+     30
+    ],
+    "tolerated": null,
+    "where": "optimum 20-30 C"
+   },
+   "pH": {
+    "optimum": [
+     5.5,
+     6.5
+    ],
+    "tolerated": null,
+    "where": "grows best at pH 5.5-6.5"
+   },
+   "Rainfall": {
+    "optimum": null,
+    "tolerated": [
+     330,
+     null
+    ],
+    "where": "annual precipitation as low as 330-350 mm"
+   }
+  },
+  "kodo_millet": {
+   "Temperature": {
+    "optimum": [
+     25,
+     35
+    ],
+    "tolerated": [
+     20,
+     40
+    ],
+    "where": "best at 25-35 C; slow below 20, losses above 40"
+   },
+   "Rainfall": {
+    "optimum": [
+     400,
+     500
+    ],
+    "tolerated": null,
+    "where": "thrives with only 40-50 cm annual rainfall"
+   }
+  },
+  "barnyard_millet": {
+   "Temperature": {
+    "optimum": [
+     27,
+     33
+    ],
+    "tolerated": [
+     15,
+     null
+    ],
+    "where": "optimum day temperature 27-33 C; 15 C restricts growth"
+   }
+  }
+ },
+ "ICAR-2020": {
+  "finger_millet": {
+   "Temperature": {
+    "optimum": [
+     26,
+     30
+    ],
+    "tolerated": null,
+    "where": "mean temperature 26-30 C is best"
+   }
+  },
+  "foxtail_millet": {
+   "Rainfall": {
+    "optimum": [
+     500,
+     750
+    ],
+    "tolerated": null,
+    "where": "50-75 cm annual rainfall"
+   }
+  },
+  "kodo_millet": {
+   "Rainfall": {
+    "optimum": [
+     400,
+     500
+    ],
+    "tolerated": null,
+    "where": "only 40 to 50 cm annual rainfall"
+   }
+  }
+ },
+ "KUMAR-2018": {
+  "pearl_millet": {
+   "Temperature": {
+    "optimum": [
+     30,
+     34
+    ],
+    "tolerated": [
+     30,
+     46
+    ],
+    "where": "30-34 C, can grow up to 46 C"
+   },
+   "pH": {
+    "optimum": [
+     6.0,
+     7.0
+    ],
+    "tolerated": [
+     6.0,
+     8.0
+    ],
+    "where": "6.0-7.0, up to 8.0"
+   },
+   "Rainfall": {
+    "optimum": [
+     200,
+     600
+    ],
+    "tolerated": null,
+    "where": "20-60 cm"
+   }
+  },
+  "finger_millet": {
+   "Temperature": {
+    "optimum": [
+     26,
+     29
+    ],
+    "tolerated": [
+     20,
+     null
+    ],
+    "where": "26-29 C, lower productivity below 20 C"
+   },
+   "pH": {
+    "optimum": [
+     4.5,
+     7.5
+    ],
+    "tolerated": null,
+    "where": "4.5 to 7.5"
+   },
+   "Rainfall": {
+    "optimum": [
+     500,
+     600
+    ],
+    "tolerated": null,
+    "where": "50-60 cm"
+   }
+  },
+  "proso_millet": {
+   "Temperature": {
+    "optimum": [
+     20,
+     30
+    ],
+    "tolerated": null,
+    "where": "20-30 C"
+   },
+   "pH": {
+    "optimum": [
+     5.5,
+     6.5
+    ],
+    "tolerated": null,
+    "where": "5.5 to 6.5"
+   },
+   "Rainfall": {
+    "optimum": [
+     200,
+     500
+    ],
+    "tolerated": null,
+    "where": "20-50 cm"
+   }
+  },
+  "foxtail_millet": {
+   "Temperature": {
+    "optimum": [
+     16,
+     25
+    ],
+    "tolerated": [
+     5,
+     35
+    ],
+    "where": "range 5-35 C, average 16-25 C"
+   },
+   "pH": {
+    "optimum": [
+     5.5,
+     7.0
+    ],
+    "tolerated": null,
+    "where": "5.5-7.0"
+   },
+   "Rainfall": {
+    "optimum": [
+     300,
+     700
+    ],
+    "tolerated": null,
+    "where": "30-70 cm"
+   }
+  },
+  "barnyard_millet": {
+   "Temperature": {
+    "optimum": [
+     27,
+     33
+    ],
+    "tolerated": [
+     15,
+     33
+    ],
+    "where": "range 15-33 C, average 27-33 C"
+   },
+   "pH": {
+    "optimum": [
+     4.6,
+     7.4
+    ],
+    "tolerated": null,
+    "where": "4.6-7.4"
+   }
+  },
+  "kodo_millet": {
+   "Temperature": {
+    "optimum": [
+     25,
+     27
+    ],
+    "tolerated": null,
+    "where": "25-27 C"
+   },
+   "Rainfall": {
+    "optimum": [
+     800,
+     1200
+    ],
+    "tolerated": null,
+    "where": "800-1200 mm"
+   }
+  }
+ },
+ "FAO-ECOCROP": {
+  "finger_millet": {
+   "Temperature": {
+    "optimum": [
+     18.0,
+     30.0
+    ],
+    "tolerated": [
+     8.0,
+     35.0
+    ],
+    "where": "EcoCrop"
+   },
+   "pH": {
+    "optimum": [
+     6.0,
+     7.0
+    ],
+    "tolerated": [
+     5.5,
+     8.2
+    ],
+    "where": "EcoCrop"
+   },
+   "Rainfall": {
+    "optimum": [
+     500.0,
+     1100.0
+    ],
+    "tolerated": [
+     300.0,
+     4300.0
+    ],
+    "where": "EcoCrop"
+   }
+  },
+  "proso_millet": {
+   "Temperature": {
+    "optimum": [
+     20.0,
+     32.0
+    ],
+    "tolerated": [
+     15.0,
+     45.0
+    ],
+    "where": "EcoCrop"
+   },
+   "pH": {
+    "optimum": [
+     6.0,
+     6.5
+    ],
+    "tolerated": [
+     5.2,
+     8.2
+    ],
+    "where": "EcoCrop"
+   },
+   "Rainfall": {
+    "optimum": [
+     500.0,
+     750.0
+    ],
+    "tolerated": [
+     200.0,
+     1000.0
+    ],
+    "where": "EcoCrop"
+   }
+  },
+  "little_millet": {
+   "Temperature": {
+    "optimum": [
+     22.0,
+     27.0
+    ],
+    "tolerated": [
+     15.0,
+     45.0
+    ],
+    "where": "EcoCrop"
+   },
+   "pH": {
+    "optimum": [
+     5.5,
+     6.2
+    ],
+    "tolerated": [
+     5.0,
+     7.0
+    ],
+    "where": "EcoCrop"
+   },
+   "Rainfall": {
+    "optimum": [
+     350.0,
+     500.0
+    ],
+    "tolerated": [
+     150.0,
+     1200.0
+    ],
+    "where": "EcoCrop"
+   }
+  },
+  "pearl_millet": {
+   "Temperature": {
+    "optimum": [
+     25.0,
+     35.0
+    ],
+    "tolerated": [
+     12.0,
+     40.0
+    ],
+    "where": "EcoCrop"
+   },
+   "pH": {
+    "optimum": [
+     5.0,
+     6.5
+    ],
+    "tolerated": [
+     4.5,
+     8.3
+    ],
+    "where": "EcoCrop"
+   },
+   "Rainfall": {
+    "optimum": [
+     400.0,
+     900.0
+    ],
+    "tolerated": [
+     200.0,
+     1700.0
+    ],
+    "where": "EcoCrop"
+   }
+  },
+  "foxtail_millet": {
+   "Temperature": {
+    "optimum": [
+     16.0,
+     26.0
+    ],
+    "tolerated": [
+     5.0,
+     35.0
+    ],
+    "where": "EcoCrop"
+   },
+   "pH": {
+    "optimum": [
+     6.0,
+     6.8
+    ],
+    "tolerated": [
+     5.5,
+     8.3
+    ],
+    "where": "EcoCrop"
+   },
+   "Rainfall": {
+    "optimum": [
+     500.0,
+     700.0
+    ],
+    "tolerated": [
+     300.0,
+     4000.0
+    ],
+    "where": "EcoCrop"
+   }
+  },
+  "barnyard_millet": {
+   "Temperature": {
+    "optimum": [
+     25.0,
+     30.0
+    ],
+    "tolerated": [
+     10.0,
+     35.0
+    ],
+    "where": "EcoCrop"
+   },
+   "pH": {
+    "optimum": [
+     5.5,
+     6.5
+    ],
+    "tolerated": [
+     4.8,
+     7.2
+    ],
+    "where": "EcoCrop"
+   },
+   "Rainfall": {
+    "optimum": [
+     500.0,
+     750.0
+    ],
+    "tolerated": [
+     450.0,
+     1000.0
+    ],
+    "where": "EcoCrop"
+   }
+  },
+  "kodo_millet": {
+   "Temperature": {
+    "optimum": [
+     25.0,
+     27.0
+    ],
+    "tolerated": [
+     5.0,
+     33.0
+    ],
+    "where": "EcoCrop"
+   },
+   "pH": {
+    "optimum": [
+     4.8,
+     6.0
+    ],
+    "tolerated": [
+     4.3,
+     8.0
+    ],
+    "where": "EcoCrop"
+   },
+   "Rainfall": {
+    "optimum": [
+     1000.0,
+     1600.0
+    ],
+    "tolerated": [
+     800.0,
+     4300.0
+    ],
+    "where": "EcoCrop"
+   }
+  }
+ }
+}
