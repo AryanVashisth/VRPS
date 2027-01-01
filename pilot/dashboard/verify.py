@@ -119,13 +119,14 @@ def _prompt(features: dict, result: dict, check: dict, context_check: dict | Non
     npk = "N, P, K are the fertilizer dose planned for the crop. " if "N" in judged else ""
     top_txt = "\n".join(f"- {c}: {p:.0%}" for c, p in top) or f"- {result.get('crop')}"
     outside = "; ".join(f"{o['feature']} {o['value']} (range {o['low']}-{o['high']})" for o in check["outside"]) or "none"
+    n = len(top)
     return f"""A crop recommendation model for Indian farms picked a millet from these field conditions.
 
 Field conditions:
 {inputs}
 ({npk}Temperature and humidity are growing-season averages, rainfall is the season's total.)
 
-Model's answer, top 3 with probability:
+Model's answer, {n} millet(s) with probability:
 {top_txt}
 
 Published-range check for the model's answer: inputs outside the range: {outside}.
@@ -136,12 +137,12 @@ Published ranges used by the model (low-high):
 
 The model can only answer one of: {", ".join(sorted(ranges))}.
 {_context_text(context_check)}
-The farmer is shown all 3 of the model's top millets as equal options.
-Using your own agronomy knowledge of these millets in India, and the data above, judge the 3 together.
+The farmer is shown {"these " + str(n) + " millets as options" if n > 1 else "this millet"}.
+Using your own agronomy knowledge of these millets in India, and the data above, judge {"them together" if n > 1 else "it"}.
 Reply with JSON only, with these keys:
-- "verdict": "agree" if at least one of the 3 is suitable for these conditions, "disagree" if none is, "uncertain" if you cannot tell
-- "best_crop": the most suitable of the 3 (if none is suitable, the most suitable crop from the names listed above)
-- "also_ok": a list of the other millets from the 3 that are also suitable (can be empty)
+- "verdict": "agree" if at least one of the millets shown is suitable for these conditions, "disagree" if none is, "uncertain" if you cannot tell
+- "best_crop": the most suitable of the millets shown (if none is suitable, the most suitable crop from the names listed above)
+- "also_ok": a list of the other millets shown that are also suitable (can be empty)
 - "reason_en": at most 2 short sentences in simple English: which one is best and why, and whether the others can also be grown
 - "reason_hi": the same reason in simple Hindi (Devanagari)"""
 
@@ -185,7 +186,7 @@ Reply with JSON only, with these keys:
 
 def ask_gemini(features: dict, result: dict, check: dict, timeout: float = 30,
                context_check: dict | None = None) -> dict:
-    """Gemini's opinion on the crop model's 3 millets."""
+    """Gemini's opinion on the millets the crop page shows."""
     return _ask(_prompt(features, result, check, context_check),
                 lambda answer, model: _clean_answer(answer, model, result), timeout)
 
@@ -277,7 +278,10 @@ def _ask_model(model: str, prompt: str, clean, timeout: float, schema: dict | No
 
 
 def _top3(result: dict) -> list[str]:
-    """The 3 millets the dashboard shows: result.top3, else the 3 highest probabilities."""
+    """The millets the dashboard shows: result.top3, else the 3 highest probabilities.
+    For looked-up values: every millet whose published range fits them."""
+    if result.get("fits_published_range"):
+        return list(result["fits_published_range"])
     top = [r.get("crop") for r in result.get("top3") or [] if isinstance(r, dict) and r.get("crop")]
     if not top:
         probs = result.get("probabilities") or {}

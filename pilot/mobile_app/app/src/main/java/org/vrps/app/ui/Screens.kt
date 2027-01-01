@@ -33,6 +33,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.text.NumberFormat
 import java.util.Locale
+import kotlin.math.roundToInt
 import org.vrps.app.R
 import org.vrps.app.ml.ClassResult
 import org.vrps.app.ml.DoseCalculator
@@ -234,7 +235,7 @@ fun CropRecommendationScreen(vrps: Vrps, onBack: () -> Unit) {
         result?.let { r ->
             ResultCard {
                 Text(stringResource(R.string.m3_best), style = MaterialTheme.typography.labelMedium)
-                RankedResult(r.ranked) { cropText(it) }
+                RankedResult(r.ranked, match = true) { cropText(it) }
                 OutOfRangeNote(r.outOfRange)
             }
         }
@@ -279,10 +280,10 @@ fun FertilizerScreen(vrps: Vrps, onBack: () -> Unit) {
         ErrorText(runner.error)
         result?.let { r ->
             ResultCard {
-                RankedResult(r.ranked)
+                RankedResult(r.ranked, match = true)
                 OutOfRangeNote(r.outOfRange)
             }
-            DoseCard(vrps.dose, r.best.label, crop.value)
+            DoseCard(vrps.dose, r.best.label, crop.value, r.soilLevels)
         }
         AccuracyNote(R.string.m4_acc)
     }
@@ -290,7 +291,7 @@ fun FertilizerScreen(vrps: Vrps, onBack: () -> Unit) {
 
 /** Module 4: field size in; kg to buy, when to apply it and rough cost out (rules in dose_table.json). */
 @Composable
-fun DoseCard(calc: DoseCalculator, fertilizer: String, crop: String) {
+fun DoseCard(calc: DoseCalculator, fertilizer: String, crop: String, soilLevels: Map<String, String>?) {
     val area = rememberField()
     val unit = rememberField("acre")
     val acreLabel = stringResource(R.string.unit_acre)
@@ -308,7 +309,7 @@ fun DoseCard(calc: DoseCalculator, fertilizer: String, crop: String) {
             if (a == null || a <= 0 || crop.isEmpty()) {
                 Text(stringResource(R.string.dose_hint), style = MaterialTheme.typography.bodySmall)
             } else {
-                runCatching { calc.calculate(fertilizer, crop, a, unit.value) }
+                runCatching { calc.calculate(fertilizer, crop, a, unit.value, soilLevels) }
                     .onSuccess { DoseLines(it, area.value.trim()) }
                     .onFailure { ErrorText(it.message) }
             }
@@ -346,20 +347,32 @@ private fun DoseLines(d: DoseResult, areaText: String) {
         Text("• " + stringResource(R.string.dose_split_line, if (hi) s.whenHi else s.whenEn, s.kg))
     }
 
-    if (d.nGap) InfoCard(R.string.advice, stringResource(R.string.dose_n_gap, d.nSharePercent), warning = true)
+    val cropNote = if (hi) d.cropNoteHi else d.cropNoteEn
+    if (cropNote.isNotEmpty()) Text(cropNote, style = MaterialTheme.typography.bodySmall)
 
-    Text(stringResource(R.string.dose_cost, rupees.format(d.costInr)), style = MaterialTheme.typography.labelLarge)
+    // What the product does not cover: Urea for nitrogen, MOP for potash
+    d.topUps.forEach { u ->
+        val nutrient = stringResource(if (u.nutrient == "N") R.string.f_nitrogen else R.string.f_potassium)
+        val lines = listOf(
+            stringResource(R.string.dose_top_up, if (hi) u.nameHi else u.nameEn, u.totalKg, u.kgPerAcre, rupees.format(u.costInr), d.fertilizer, nutrient),
+        ) + u.splits.map { "• " + stringResource(R.string.dose_split_line, if (hi) it.whenHi else it.whenEn, it.kg) }
+        InfoCard(R.string.dose_also, lines.joinToString("\n"), warning = true)
+    }
+    if (d.pGap) InfoCard(R.string.advice, stringResource(R.string.dose_p_gap, d.fertilizer), warning = true)
+
+    Text(stringResource(R.string.dose_cost, rupees.format(d.totalCostInr)), style = MaterialTheme.typography.labelLarge)
     Text(
         stringResource(R.string.dose_ref_price, rupees.format(d.pricePerBag), d.bagKg) + " " +
             (if (hi) d.priceNoteHi else d.priceNoteEn),
         style = MaterialTheme.typography.bodySmall,
     )
     val basis = stringResource(
-        R.string.dose_basis, d.crop, d.needN, d.needP, d.needK, d.fertilizer, d.grade,
+        R.string.dose_basis, d.crop, d.need.n.roundToInt(), d.need.p2o5.roundToInt(), d.need.k2o.roundToInt(), d.fertilizer, d.grade,
         if (d.doseBy == "N") "N" else "P₂O₅",
     )
     val unitNote = if (hi) d.unitNoteHi else d.unitNoteEn
-    Text(if (unitNote.isEmpty()) basis else "$basis $unitNote", style = MaterialTheme.typography.bodySmall)
+    val soilNote = stringResource(if (d.soilAdjusted) R.string.dose_soil_yes else R.string.dose_soil_no)
+    Text(listOf(soilNote, basis, unitNote).filter { it.isNotEmpty() }.joinToString(" "), style = MaterialTheme.typography.bodySmall)
 }
 
 // ------------------------------------------------------------------ module 5

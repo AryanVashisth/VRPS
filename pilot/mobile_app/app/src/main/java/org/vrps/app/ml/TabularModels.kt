@@ -38,16 +38,17 @@ class SoilFertilityModel(private val store: ModelStore) {
 class CropRecommendationModel(private val store: ModelStore) {
     private val labels = store.labels("m3")
     private val largestDose = store.schema("m3").getJSONObject("npk_units").getJSONObject("largest_dose")
-    val ranges = listOf("N", "P", "K").map { FeatureRange(it, 0.0, largestDose.getDouble(it)) } + listOf(
-        // 99% of the v3 training rows (dataset and real places)
-        FeatureRange("pH", 5.1, 8.4), FeatureRange("Temperature", 13.0, 34.2),
-        FeatureRange("Humidity", 36.6, 89.6), FeatureRange("Rainfall", 200.0, 1710.0),
-    )
+    private val checks = store.schema("m3").getJSONObject("input_checks")
+    private val limits = checks.getJSONObject("limits").pairs()
+    /** Dose limits, and the pH and weather of 99% of the training rows. */
+    val ranges = listOf("N", "P", "K").map { FeatureRange(it, 0.0, largestDose.getDouble(it)) } +
+        checks.getJSONObject("seen").pairs().map { (name, r) -> FeatureRange(name, r.first, r.second) }
 
     fun predict(n: Double, p: Double, k: Double, ph: Double, temp: Double, humidity: Double, rain: Double): ClassResult {
         val row = doubleArrayOf(n, p, k, ph, temp, humidity, rain)
+        val values = listOf("N", "P", "K", "pH", "Temperature", "Humidity", "Rainfall").zip(row.toList()).toMap()
+        requireInLimits(values, limits)
         val probs = store.runRow("m3", FloatArray(7) { row[it].toFloat() }, outputIndex = 1)
-        val values = ranges.map { it.name }.zip(row.toList()).toMap()
         return ClassResult(store.rank(labels, probs), outOfRange(values, ranges))
     }
 }
@@ -56,25 +57,27 @@ class CropRecommendationModel(private val store: ModelStore) {
  * From a soil reading to what the crop needs at sowing. Same rules and same table (dose_table.json) as
  * module_04 .../src/need.py: rate the soil Low / Medium / High, change the crop's dose by 25%, half of N at sowing.
  */
-class SoilNeed(private val table: JSONObject) {
+class SoilNeed(table: JSONObject) {
     private val rules = table.getJSONObject("soil_test")
+    private val calculator = DoseCalculator(table)
 
-    private fun factor(nutrient: String, kgPerHa: Double): Double {
+    private fun level(nutrient: String, kgPerHa: Double): String {
         val limits = rules.getJSONObject("limits_kg_per_ha").getJSONArray(nutrient)
-        val level = if (kgPerHa < limits.getDouble(0)) "Low" else if (kgPerHa < limits.getDouble(1)) "Medium" else "High"
-        return rules.getJSONObject("dose_factor").getDouble(level)
+        return if (kgPerHa < limits.getDouble(0)) "Low" else if (kgPerHa < limits.getDouble(1)) "Medium" else "High"
     }
 
-    /** Need of N, P2O5 and K2O in kg/ha, keyed by the model's input names. */
-    fun need(n: Double, p: Double, k: Double, unit: String, crop: String): Map<String, Double> {
-        val dose = table.getJSONObject("crop_need_kg_per_ha").optJSONObject(crop)
-            ?: throw InputError(listOf("Unknown crop: $crop"))
+    /** N, P, K of the soil as Low, Medium or High. */
+    fun levels(n: Double, p: Double, k: Double, unit: String): Map<String, String> {
         val f = rules.getJSONObject("to_kg_per_ha").getDouble(unit)
-        return mapOf(
-            "Nitrogen" to dose.getDouble("N") * factor("N", n * f) * rules.getDouble("n_share_at_sowing"),
-            "Phosphorous" to dose.getDouble("P2O5") * factor("P", p * f),
-            "Potassium" to dose.getDouble("K2O") * factor("K", k * f),
-        )
+        val largest = 0.0 to rules.getDouble("largest_soil_kg_per_ha") / f
+        requireInLimits(mapOf("N" to n, "P" to p, "K" to k), mapOf("N" to largest, "P" to largest, "K" to largest))
+        return mapOf("N" to level("N", n * f), "P" to level("P", p * f), "K" to level("K", k * f))
+    }
+
+    /** Need of N, P2O5 and K2O at sowing in kg/ha, keyed by the model's input names. */
+    fun need(levels: Map<String, String>, crop: String): Map<String, Double> {
+        val need = calculator.cropNeed(crop, levels)
+        return mapOf("Nitrogen" to need.n * rules.getDouble("n_share_at_sowing"), "Phosphorous" to need.p2o5, "Potassium" to need.k2o)
     }
 
     /** Larger values cannot be a crop's need: they are a soil reading. */
@@ -109,18 +112,22 @@ class FertilizerModel(private val store: ModelStore) {
         return emptyList()
     }
 
-    /** What the crop needs of N, P2O5 and K2O, from the typed values and their [unit]. */
-    private fun need(numbers: Map<String, Double>, cropType: String, unit: String): Map<String, Double> {
+    private val limits: Map<String, Pair<Double, Double>> = (0 until inputs.length()).map { inputs.getJSONObject(it) }
+        .filter { it.has("limits") }
+        .associate { it.getString("name") to it.getJSONArray("limits").let { a -> a.getDouble(0) to a.getDouble(1) } }
+
+    /** Soil levels (null for a typed need) and what the crop needs of N, P2O5 and K2O, from the typed values and their [unit]. */
+    private fun need(numbers: Map<String, Double>, cropType: String, unit: String): Pair<Map<String, String>?, Map<String, Double>> {
         val n = numbers.getValue("Nitrogen")
         val p = numbers.getValue("Phosphorous")
         val k = numbers.getValue("Potassium")
         if (n < 0 || p < 0 || k < 0) throw InputError(listOf("N, P, K cannot be negative"))
         if (n == 0.0 && p == 0.0 && k == 0.0) throw InputError(listOf("N, P, K are all 0"))
-        if (unit != "need") return soilNeed.need(n, p, k, unit, cropType.trim())
+        if (unit != "need") return soilNeed.levels(n, p, k, unit).let { it to soilNeed.need(it, cropType.trim()) }
         if (n > soilNeed.largestNeed("N") || p > soilNeed.largestNeed("P2O5") || k > soilNeed.largestNeed("K2O")) {
             throw InputError(listOf("These N, P, K values look like a soil test. Choose kg/ha (Soil Health Card) or mg/kg (sensor) as the unit."))
         }
-        return mapOf("Nitrogen" to n, "Phosphorous" to p, "Potassium" to k)
+        return null to mapOf("Nitrogen" to n, "Phosphorous" to p, "Potassium" to k)
     }
 
     /**
@@ -128,7 +135,9 @@ class FertilizerModel(private val store: ModelStore) {
      * [unit] says what N, P, K are: "need", "kg/ha" or "mg/kg".
      */
     fun predict(typed: Map<String, Double>, soilType: String, cropType: String, unit: String = "need"): ClassResult {
-        val numbers = typed + need(typed, cropType, unit)
+        requireInLimits(typed, limits)
+        val (levels, need) = need(typed, cropType, unit)
+        val numbers = typed + need
         val feed = LinkedHashMap<String, OnnxTensor>()
         for (i in 0 until inputs.length()) {
             val spec = inputs.getJSONObject(i)
@@ -142,7 +151,7 @@ class FertilizerModel(private val store: ModelStore) {
             }
         }
         val probs = store.runClassifier("m4", feed)
-        return ClassResult(store.rank(labels, probs), outOfRange(numbers, ranges))
+        return ClassResult(store.rank(labels, probs), outOfRange(numbers, ranges), levels)
     }
 }
 

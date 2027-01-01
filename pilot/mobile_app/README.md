@@ -34,7 +34,7 @@ The ONNX models are **not copied by hand**: each build copies `*.onnx`,
 ## Self-test
 
 Home > "Model self-test" runs saved inputs through the app's own model code
-and compares with Python ONNX Runtime. It should end with `SUMMARY: 40/40 passed`.
+and compares with Python ONNX Runtime. It should end with `SUMMARY: 129/129 passed`.
 From a computer:
 ```
 adb shell am start -n org.vrps.app/.MainActivity --ez selftest true
@@ -48,6 +48,7 @@ app/src/main/java/org/vrps/app/
   MainActivity.kt          screen switching
   ml/Models.kt             model loading (ModelStore), shared result types
   ml/TabularModels.kt      modules 1-5: input building, range checks, module 2 input checks
+  ml/DoseCalculator.kt     module 4 dose, top-ups and cost (same rules as src/dose.py)
   ml/Disease.kt            module 6 + LeafImage (Pillow-identical resize)
   ml/SelfTest.kt           on-device comparison with Python outputs
   ui/                      Compose screens and shared components

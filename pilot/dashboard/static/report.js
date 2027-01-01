@@ -153,7 +153,7 @@ function reportActions(d) {
     for (const k of ["N", "P", "K"]) if (d.soil.r.nutrients?.[k] === "Low") out.push(t("{n} is low in your soil.", { n: t(NUTRIENTS[k]) }));
   }
   if (d.crop.r && !d.crop.sample) {
-    out.push(t("Millets that suit these conditions: {list}.", { list: d.crop.r.top3.filter((x) => x.probability >= 0.05).map((x) => cropName(d.crop.r, x.crop)).join(", ") }));
+    out.push(t("Millets that suit these conditions: {list}.", { list: d.crop.r.recommended.filter((x) => x.probability >= 0.05 || d.crop.r.fits_published_range.length).map((x) => cropName(d.crop.r, x.crop)).join(", ") }));
   }
   if (d.fert.r && !d.fert.sample) {
     if (d.hold) out.push(t("Fertilizer advice is held back: {why}", { why: d.hold() }));
@@ -195,6 +195,7 @@ function reportSection(title, item, body) {
     const liveNow = state.liveFields[item.mod.id] || [];
     const tag = (k) => valueTag(item.mod.id, k, liveNow) || (liveNow.includes(k) ? t("sensor / weather") : "");
     vals = Object.entries({ ...inputsFor(item.mod), ...seasonFor(item.mod.id, liveNow) }).map(([k, v]) => // what the model got
+      k === "value_source" ? t("values from Google or a guide book") :
       `${t({ npk_unit: "Unit of N, P, K", State: "Indian state" }[k] || k).replaceAll("_", " ")}: ${CAT_FIELDS.includes(k) ? tBoth(v) : v}${tag(k) && ` (${tag(k)})`}`).join(" · ");
     vals = `<div class="vals">${h(t("Values used"))}: ${h(vals)}</div>`;
   }
@@ -217,7 +218,7 @@ function buildReportHtml(d) {
   const moist = d.moist.r && `<div class="big">${h(t("In 4 hours"))}: ${pc(d.moist.r.recommended)}</div>
     <div class="sub">${h(t("Now"))}: ${pc(d.moist.r.persistence_4h)}</div>${(d.moist.r.warnings || []).map((w) => `<div class="warn">${h(w)}</div>`).join("")}`;
 
-  const crop = d.crop.r && `${warningsOf(d.crop.r).map((w) => `<div class="warn">${h(w)}</div>`).join("")}<table>${d.crop.r.top3.map((x, i) => `<tr><td>${i + 1}. ${h(cropName(d.crop.r, x.crop))}</td><td>${Math.round(x.probability * 100)}%</td></tr>`).join("")}</table>`;
+  const crop = d.crop.r && `${warningsOf(d.crop.r).map((w) => `<div class="warn">${h(w)}</div>`).join("")}<table>${cropsShown(d.crop.r).map((x, i) => `<tr><td>${i + 1}. ${h(cropName(d.crop.r, x.crop))}</td><td>${Math.round(x.probability * 100)}%</td></tr>`).join("")}</table>`;
 
   const fert = d.fert.r && `<div class="big">${h(d.fert.r.fertilizer)}</div>${conf(d.fert.r)}${d.hold
     ? `<div class="warn">${h(t("Fertilizer advice is held back: {why}", { why: d.hold() }))}</div>`

@@ -27,7 +27,10 @@ CROP_NAMES_HI: Dict[str, str] = {
 }
 
 
-INPUT_NAMES_HI = {"pH": "pH", "Temperature": "तापमान", "Humidity": "हवा में नमी", "Rainfall": "बारिश"}
+# Where the values come from. "guide": looked up (Google, a guide book), so they describe a crop, not a field.
+VALUE_SOURCES = ("field", "guide")
+
+INPUT_NAMES_HI = {"N": "N", "P": "P", "K": "K", "pH": "pH", "Temperature": "तापमान", "Humidity": "हवा में नमी", "Rainfall": "बारिश"}
 
 
 def crop_name_hi(label: str) -> str:
@@ -67,6 +70,7 @@ class CropRecommendationModel:
         self.npk_units = self.schema["npk_units"]
         self.limits: Dict[str, List[float]] = self.schema["input_checks"]["limits"]
         self.seen: Dict[str, List[float]] = self.schema["input_checks"]["seen"]
+        self.ranges: Dict[str, Dict[str, List[float]]] = self.schema["train"]["published_ranges"]
 
     def _vector(self, features: Mapping[str, float]) -> np.ndarray:
         """One row for the model. N, P, K count only as a fertilizer dose: soil readings are left empty."""
@@ -103,6 +107,22 @@ class CropRecommendationModel:
                              "हो सकता है ये मिलेट यहाँ ठीक न हों.")
         return english, hindi
 
+    def _outside(self, features: Mapping[str, float]) -> Dict[str, List[str]]:
+        """Per millet, the given inputs that lie outside its published range. A soil reading of N, P, K is not judged."""
+        soil = (features.get("npk_unit") or self.npk_units["model"]) != self.npk_units["model"]
+        value = {f: _number(f, features[f]) for f in self.feature_order
+                 if features[f] is not None and not (soil and f in self.npk_units["largest_dose"])}
+        return {crop: [f for f, v in value.items() if not r[f][0] <= v <= r[f][1]] for crop, r in self.ranges.items()}
+
+    def _no_fit_warning(self, features: Mapping[str, float], crop: str, outside: List[str]) -> Tuple[str, str]:
+        """Looked-up values that fit no millet: name the nearest one and what does not fit it."""
+        def gaps(names: Mapping[str, str], template: str) -> str:
+            return ", ".join(template.format(names.get(f, f), float(features[f]), *self.ranges[crop][f]) for f in outside)
+        return (f"No millet's published range fits all of these values, so this is the model's own answer. Nearest: "
+                f"{crop.replace('_', ' ')}, except {gaps({}, '{} {:g} (range {:g} to {:g})')}.",
+                f"ये सभी वैल्यू किसी भी मिलेट की प्रकाशित रेंज में नहीं आतीं, इसलिए यह मॉडल का अपना जवाब है. सबसे पास: "
+                f"{crop_name_hi(crop)}, सिवाय {gaps(INPUT_NAMES_HI, '{} {:g} (रेंज {:g} से {:g})')}.")
+
     def _npk_used(self, x: np.ndarray) -> bool:
         """The model itself skips N, P, K unless all three can be a dose (0 to the largest recommended one)."""
         value = dict(zip(self.feature_order, x[0]))
@@ -111,6 +131,12 @@ class CropRecommendationModel:
     def predict_one(
         self, features: Mapping[str, float]
     ) -> Dict[str, Union[int, str, float, Dict[str, float]]]:
+        """`recommended` is the answer to show: the 2 likeliest millets. With value_source "guide" it is every
+        millet whose published range fits all the values, likeliest first (if none fits: the 2 likeliest), and
+        `near_range` adds the millets that miss by a single input: published guides differ by about that much."""
+        source = features.get("value_source") or "field"
+        if source not in VALUE_SOURCES:
+            raise ValueError(f"Unknown value_source {source!r}; use one of {list(VALUE_SOURCES)}")
         x = self._vector(features)
         outs = self.session.run(None, {self._input: x})
         label_id = int(np.asarray(outs[0]).reshape(-1)[0])
@@ -120,12 +146,35 @@ class CropRecommendationModel:
         ranked = sorted(prob_map.items(), key=lambda item: item[1], reverse=True)
         crop = self.labels[label_id]
         warnings, warnings_hi = self._warnings(x)
+        shown = ranked[:2]
+        fits: List[str] = []
+        near: List[Dict] = []
+        if source == "guide":
+            outside = self._outside(features)
+            fits = [name for name, _ in ranked if not outside[name]]
+            if fits:
+                shown = [(name, prob_map[name]) for name in fits]
+                near = [{"crop": name, "crop_hi": crop_name_hi(name), "probability": prob, "input": f,
+                         "value": float(features[f]), "low": self.ranges[name][f][0], "high": self.ranges[name][f][1]}
+                        for name, prob in ranked if len(outside[name]) == 1 for f in outside[name]]
+                crop = fits[0]
+                label_id = next(i for i, name in self.labels.items() if name == crop)
+            else:
+                nearest = min(prob_map, key=lambda name: (len(outside[name]), -prob_map[name]))
+                english, hindi = self._no_fit_warning(features, nearest, outside[nearest])
+                warnings, warnings_hi = [english, *warnings], [hindi, *warnings_hi]
         return {
             "crop_id": label_id,
             "crop": crop,
             "crop_hi": crop_name_hi(crop),
             "confidence": float(prob_map[self.labels[label_id]]),
             "probabilities": dict(ranked),
+            "recommended": [
+                {"crop": name, "crop_hi": crop_name_hi(name), "probability": prob} for name, prob in shown
+            ],
+            "value_source": source,
+            "fits_published_range": fits,
+            "near_range": near,
             "top3": [
                 {"crop": name, "crop_hi": crop_name_hi(name), "probability": prob}
                 for name, prob in ranked[:3]
@@ -164,6 +213,8 @@ def main() -> None:
     parser.add_argument("--temperature", type=float)
     parser.add_argument("--humidity", type=float)
     parser.add_argument("--rainfall", type=float)
+    parser.add_argument("--source", choices=VALUE_SOURCES, default="field",
+                        help="guide: the values were looked up (Google, a guide book), not measured at a field")
     parser.add_argument("--artifacts", type=Path, default=_ART)
     args = parser.parse_args()
 
@@ -188,7 +239,7 @@ def main() -> None:
 
     model = CropRecommendationModel(args.artifacts)
     try:
-        print(json.dumps(model.predict_one(values), indent=2, ensure_ascii=False))
+        print(json.dumps(model.predict_one({**values, "value_source": args.source}), indent=2, ensure_ascii=False))
     except ValueError as exc:
         parser.error(str(exc))
 

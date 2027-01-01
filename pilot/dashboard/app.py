@@ -421,7 +421,11 @@ def verify_crop(body: VerifyBody) -> dict:
     except (KeyError, TypeError, ValueError) as exc:
         raise HTTPException(400, f"Range check failed: {exc}") from exc
     out: dict[str, Any] = {"range_check": check}
-    cc = context.context_check(body.context, body.result.get("probabilities") or {}, model_pick=crop) if body.context else None
+    probs = body.result.get("probabilities") or {}
+    fits = body.result.get("fits_published_range")
+    if fits:  # looked-up values: choose only among the millets that are shown
+        probs = {c: p for c, p in probs.items() if c in fits}
+    cc = context.context_check(body.context, probs, model_pick=crop) if body.context else None
     if cc:
         out["context_check"] = cc
     if body.ai:

@@ -23,6 +23,7 @@
     <string name="back">वापस</string>
     <string name="result">नतीजा</string>
     <string name="confidence">भरोसा %1$d%%</string>
+    <string name="match">मेल %1$d%%</string>
     <string name="other_possibilities">अन्य संभावनाएँ</string>
     <string name="advice">क्या करें</string>
     <string name="how_accurate">यह कितना सही है?</string>
@@ -78,7 +79,7 @@
     <string name="crop_little">कुटकी (Little millet)</string>
     <string name="crop_pearl">बाजरा (Pearl millet)</string>
     <string name="crop_proso">चीना (Proso millet)</string>
-    <string name="m3_acc">ट्रेनिंग से बाहर रखी 100 असली जगहों पर जाँचा गया: 90 जगहों पर पहला मिलेट उस ज़िले में सच में उगता है। एक ही जगह पर अक्सर कई मिलेट उग सकते हैं, इसलिए दूसरा और तीसरा विकल्प भी देखें।</string>
+    <string name="m3_acc">ट्रेनिंग से बाहर रखी 100 असली जगहों पर जाँचा गया: 91 जगहों पर पहला मिलेट उस ज़िले में सच में उगता है। एक ही जगह पर अक्सर कई मिलेट उग सकते हैं, इसलिए दूसरा और तीसरा विकल्प भी देखें।</string>
 
     <string name="f_moisture">मिट्टी की नमी (%)</string>
     <string name="f_nitrogen">नाइट्रोजन</string>
@@ -136,7 +137,11 @@
     <string name="dose_less_bag">%1$d किलो की एक बोरी से कम</string>
     <string name="dose_when">कब डालें</string>
     <string name="dose_split_line">%1$s: %2$d किलो</string>
-    <string name="dose_n_gap">यह मात्रा फसल की फ़ॉस्फ़ोरस (P) की ज़रूरत पूरी करती है, पर नाइट्रोजन (N) की ज़रूरत का सिर्फ़ %1$d%% देती है। ऊपर से यूरिया डालना है या नहीं, KVK से पूछें।</string>
+    <string name="dose_also">साथ में चाहिए</string>
+    <string name="dose_top_up">%1$s: कुल %2$d किलो (%3$d किलो प्रति एकड़), लगभग ₹%4$s। %5$s से फसल की %6$s की ज़रूरत पूरी नहीं होती।</string>
+    <string name="dose_p_gap">%1$s में फ़ॉस्फ़ोरस (P) नहीं होता। मिट्टी की जाँच कराएँ, फिर ऊपर जाँच की इकाई चुनें, ताकि फ़ॉस्फ़ोरस वाली खाद मिले।</string>
+    <string name="dose_soil_yes">मात्रा आपकी मिट्टी की जाँच के हिसाब से है।</string>
+    <string name="dose_soil_no">यह औसत मिट्टी की आम मात्रा है: मिट्टी की जाँच नहीं दी गई।</string>
     <string name="dose_cost">अनुमानित लागत: ₹%1$s</string>
     <string name="dose_ref_price">Reference दाम ₹%1$s प्रति %2$d किलो बोरी।</string>
     <string name="dose_basis">आधार: %1$s को %2$d-%3$d-%4$d किलो/हेक्टेयर N-P₂O₅-K₂O चाहिए; %5$s (%6$s) की मात्रा %7$s की ज़रूरत से तय की गई है।</string>

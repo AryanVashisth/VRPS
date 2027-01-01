@@ -63,6 +63,8 @@ Click **Fill NPK** or **Fill weather**, or leave **Auto-fill live** ticked (on b
 
 **Units:** the NPK sensor is taken as mg/kg. Module 1 has a **Unit of N, P, K** field: live values set it to mg/kg and lock it, for Soil Health Card values pick kg/ha. The page never converts; `infer.py` converts to kg/ha. Module 4 has the same field with one more choice, what the crop needs; soil readings are turned into that need by `src/need.py`. In Module 3, N, P, K are the recommended fertilizer dose, so the sensor does not fill them, and values marked as a soil reading are not used. Do not quote live predictions as field accuracy.
 
+**Crop page, where the values are from:** pick *Google or a guide book* for looked-up values. Live weather then stays out of the form, and the answer is every millet whose published range fits the values, plus those that miss by one input. With *My field* the page shows the top 2 millets and the third in small.
+
 ## AI second opinion (Gemini)
 
 The crop and the fertilizer page have a button, **Ask Gemini (AI second opinion)**, under the result. Gemini says whether it agrees with the model, what it thinks is best and why, in the language of the page (Hindi or English).

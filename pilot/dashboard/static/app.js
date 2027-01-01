@@ -156,7 +156,10 @@ function buildForm(mod) {
     els.formGrid.appendChild(wrap);
   }
   addNpkUnitField(mod);
-  if (mod.id === CROP_MODULE) buildContextBlock();
+  if (mod.id === CROP_MODULE) {
+    addValueSourceField();
+    buildContextBlock();
+  }
   fillSample(mod);
   for (const [k, v] of Object.entries(state.inputs[mod.id] || {})) {
     const input = document.getElementById(`f_${k}`);
@@ -181,6 +184,42 @@ function addNpkUnitField(mod) {
   for (const u of units) sel.append(new Option(t(names[u] || u), u));
   wrap.append(label, sel);
   els.formGrid.append(wrap);
+}
+
+// Crop: are the values from the field, or looked up (Google, a guide book)? Looked-up values describe a crop,
+// so the answer is then every millet whose published range fits them (module_03 .../src/infer.py).
+function addValueSourceField() {
+  const wrap = el("div", "field span-2");
+  const label = el("label", null, t("Where are these values from?"));
+  label.htmlFor = "f_value_source";
+  const sel = el("select");
+  sel.id = "f_value_source";
+  sel.append(new Option(t("My field (sensor, soil report, weather)"), "field"), new Option(t("Google or a guide book"), "guide"));
+  sel.value = state.inputs[CROP_MODULE]?.value_source || "field";
+  sel.addEventListener("change", () => {
+    if (sel.value === "guide") clearLiveFields();
+    else typedFields(CROP_MODULE).clear(); // back to the field: live weather may replace the looked-up values
+    refreshLiveBox();
+  });
+  wrap.append(label, sel);
+  els.formGrid.append(wrap);
+}
+
+// True while the crop page's values are looked up: live weather must then not fill or replace them.
+function isGuide(moduleId) {
+  if (moduleId !== CROP_MODULE) return false;
+  const sel = state.current === CROP_MODULE && document.getElementById("f_value_source");
+  return (sel ? sel.value : state.inputs[CROP_MODULE]?.value_source) === "guide";
+}
+
+// Today's weather is not a looked-up value: empty those fields, so that they get typed.
+function clearLiveFields() {
+  for (const input of els.formGrid.querySelectorAll("input.is-live")) {
+    input.value = "";
+    input.classList.remove("is-live");
+    delete input.dataset.liveSource;
+    input.title = "";
+  }
 }
 
 // Sensor values are always in the sensor's unit, so the unit is fixed while N, P or K is live.
@@ -225,6 +264,7 @@ function readFeatures(mod) {
   }
   const unit = document.getElementById("f_npk_unit");
   if (unit) features.npk_unit = unit.value;
+  if (isGuide(mod.id)) features.value_source = "guide";
   return features;
 }
 
@@ -323,26 +363,41 @@ function weatherNote() {
   return t("Weather used for this answer: June-September average of this place, {w}, not the live values.", { w: used });
 }
 
-// Module 3: show the 3 most likely millets, same size. The figure is from real places kept out of training.
+// Module 3: the 2 likeliest millets, with the third in small below. Looked-up values: every millet whose
+// published range fits. The first figure is from real places kept out of training, the second from the dataset.
 function cropTop3Html(result, version) {
-  if (state.current !== CROP_MODULE || !Array.isArray(result.top3) || result.top3.length < 2) return "";
+  if (state.current !== CROP_MODULE || !result.recommended?.length) return "";
   const mod = state.modules.find((m) => m.id === CROP_MODULE);
   const hold = mod?.schema?.metrics_holdout || {};
   const pct = (v) => `${(v * 100).toFixed(1)}%`;
-  const cards = result.top3.map((r, i) => {
-    const pretty = r.crop.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  const fits = result.fits_published_range?.length > 0;
+  const prettyName = (r) => r.crop.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  const cards = result.recommended.map((r, i) => {
+    const pretty = prettyName(r);
     return `<div class="top3-card"><div class="top3-rank">${i + 1}</div>
       <div class="top3-name">${escapeHtml(LANG === "hi" && r.crop_hi ? r.crop_hi : pretty)}</div>
       <div class="top3-en">${escapeHtml(LANG === "hi" ? pretty : r.crop_hi || "")}</div>
       <div class="top3-prob">${t("match")} ${pct(r.probability)}</div></div>`;
   }).join("");
-  const acc = hold.test_places_grown_in_district != null
+  const title = !fits ? t("Top 2 millets for these conditions")
+    : result.recommended.length > 1 ? t("These millets' published ranges fit your values: any of them can be right")
+      : t("The only millet whose published range fits your values");
+  const shortName = (r) => escapeHtml(LANG === "hi" && r.crop_hi ? r.crop_hi : prettyName(r));
+  const third = fits ? null : result.top3[2];
+  const more = third ? [`${t("Also possible: {crop}", { crop: shortName(third) })} · ${t("match")} ${pct(third.probability)}`]
+    : (result.near_range || []).map((r) => t("Close too: {crop}, only {f} {v} is outside its range ({a}–{b})",
+      { crop: shortName(r), f: t(r.input), v: r.value, a: r.low, b: r.high }));
+  const top2 = !fits && hold.realworld_top2_accuracy_mean != null
+    ? t("On dataset rows kept out of training, the right millet is one of the first 2 in {p} of 100.", { p: Math.round(hold.realworld_top2_accuracy_mean * 100) })
+    : "";
+  const acc = !fits && hold.test_places_grown_in_district != null
     ? t("At {a} of {b} real places kept out of training, the first millet is grown in that district.", { a: hold.test_places_grown_in_district, b: hold.test_places })
     : "";
   return `<div class="answer answer-top3">
-      <div class="label">${t("Top 3 millets for these conditions")}</div>
+      <div class="label">${title}</div>
       <div class="top3">${cards}</div>
-      <div class="sub">${[acc, version].filter(Boolean).join(" · ")}</div>
+      ${more.map((line) => `<div class="top3-third">${line}</div>`).join("")}
+      <div class="sub">${[top2, acc, version].filter(Boolean).join(" · ")}</div>
       <div class="sub">${t("Match compares the 7 millets with each other. It is not the chance of a good harvest.")}</div>
     </div>`;
 }
@@ -351,6 +406,11 @@ function cropTop3Html(result, version) {
 // 1) published-range check (offline, runs automatically)  2) Gemini second opinion (button)
 const CROP_MODULE = "module_03_crop_recommendation";
 const verifyState = { features: null, season: null, key: null, range: null, ai: null, busyKey: null, gemini: null };
+
+// The millets on the page: top 2 and the third below them, or all that fit looked-up values.
+function cropsShown(result) {
+  return (result.fits_published_range?.length ? result.recommended : result.top3) || [];
+}
 
 function cropName(result, crop) {
   if (!crop) return "";
@@ -400,8 +460,8 @@ async function addVerifyBox(result) {
     }
     drawContextCheck(ctxArea, result, verifyState.context);
     drawAiOpinion(aiArea, verifyState, {
-      agree: t("Gemini agrees: at least one of the 3 millets fits"),
-      disagree: t("Gemini disagrees: none of the 3 millets fits"),
+      agree: t("Gemini agrees: at least one of these millets fits"),
+      disagree: t("Gemini disagrees: none of these millets fits"),
       best: (c) => t("Best: {crop}", { crop: cropName(result, c) }),
       also: (list) => t("Can also be grown: {list}", { list: list.map((c) => cropName(result, c)).join(", ") }),
     }, () => runVerify(result, true, draw));
@@ -636,7 +696,7 @@ function drawContextCheck(area, result, cc) {
   const head = el("tr");
   for (const h of [t("Millet"), t("Your district and season"), t("Your soil")]) head.append(el("th", null, h));
   table.append(head);
-  const top = (result.top3 || []).map((r) => r.crop);
+  const top = cropsShown(result).map((r) => r.crop);
   for (const crop of top) {
     const i = cc.millets[crop];
     if (!i) continue;
@@ -930,7 +990,7 @@ const scoreName = (r) => t(r.crop || r.fertilizer ? "match" : "confidence");
 function predictionLabel(result) {
   return (
     result.fertility ||
-    (Array.isArray(result.top3) && result.top3.length ? result.top3.map((r) => r.crop_hi ? `${r.crop} (${r.crop_hi})` : r.crop).join(" · ") : null) ||
+    (Array.isArray(result.recommended) && result.recommended.length ? result.recommended.map((r) => r.crop_hi ? `${r.crop} (${r.crop_hi})` : r.crop).join(" · ") : null) ||
     (result.crop && result.crop_hi ? `${result.crop} (${result.crop_hi})` : result.crop) ||
     result.fertilizer ||
     result.disease ||
@@ -962,6 +1022,7 @@ function saveCurrentInputs() {
   }
   const unit = document.getElementById("f_npk_unit");
   if (unit) vals.npk_unit = unit.value;
+  if (isGuide(mod.id)) vals.value_source = "guide";
   state.inputs[mod.id] = vals;
   state.liveFields[mod.id] = Object.keys(vals).filter((k) => document.getElementById(`f_${k}`)?.classList.contains("is-live"));
 }
@@ -1016,6 +1077,7 @@ function renderAllCard(mod, error) {
     const liveNow = state.liveFields[mod.id] || [];
     const used = Object.entries({ ...vals, ...seasonFor(mod.id, liveNow) }).map(([k, v]) => {
       const tag = valueTag(mod.id, k, liveNow);
+      if (k === "value_source") return t("values from Google or a guide book");
       return `${t(k === "npk_unit" ? "Unit of N, P, K" : k)} ${v === "" ? "—" : v}${tag && ` (${tag})`}`;
     }).join(" · ");
     inputsEl.textContent = `${t(state.inputs[mod.id] ? "inputs" : "sample inputs")}: ${used || "—"}`;
@@ -1067,6 +1129,7 @@ async function refreshCard(mod) {
     features[name] = CAT_FIELDS.includes(name) ? raw : Number(raw);
   }
   if (vals.npk_unit) features.npk_unit = vals.npk_unit;
+  if (vals.value_source) features.value_source = vals.value_source;
   Object.assign(features, seasonFor(mod.id, state.liveFields[mod.id] || []));
   card && card.classList.add("is-busy");
   try {
@@ -1233,6 +1296,7 @@ const lv = {
 };
 
 function liveMap() {
+  if (isGuide(state.current)) return null;
   return (live.config && live.config.field_map[state.current]) || null;
 }
 
@@ -1259,6 +1323,7 @@ function typedFields(moduleId) {
 // What the model gets instead of a live value. The crop model learned whole-season weather, so for a live
 // temperature or humidity it gets the June-September average of the place. Typed values go as typed.
 function seasonFor(moduleId, liveFields) {
+  if (isGuide(moduleId)) return {};
   const avg = live.config?.season_modules?.includes(moduleId) ? live.wx?.season?.values : null;
   if (!avg) return {};
   return Object.fromEntries(LIVE_SHOWN.filter((k) => liveFields.includes(k) && avg[k] != null).map((k) => [k, avg[k]]));
@@ -1434,7 +1499,7 @@ function formSignature() {
     return el ? el.value.trim() : "";
   });
   const unit = document.getElementById("f_npk_unit")?.value;
-  return { sig: JSON.stringify([state.current, vals, unit]), filled: vals.length > 0 && vals.every((v) => v !== "") };
+  return { sig: JSON.stringify([state.current, vals, unit, isGuide(mod?.id)]), filled: vals.length > 0 && vals.every((v) => v !== "") };
 }
 
 function setStable(status, text) {

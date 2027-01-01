@@ -225,9 +225,9 @@ const HI = {
   "Asking Gemini…": "Gemini से पूछ रहे हैं…",
   "Ask Gemini (AI second opinion)": "Gemini से पूछें (AI की दूसरी राय)",
 
-  // Gemini judges the top 3
-  "Gemini agrees: at least one of the 3 millets fits": "Gemini सहमत है: 3 में से कम से कम एक मिलेट सही है",
-  "Gemini disagrees: none of the 3 millets fits": "Gemini असहमत है: 3 में से कोई भी मिलेट सही नहीं है",
+  // Gemini judges the millets shown
+  "Gemini agrees: at least one of these millets fits": "Gemini सहमत है: इनमें से कम से कम एक मिलेट सही है",
+  "Gemini disagrees: none of these millets fits": "Gemini असहमत है: इनमें से कोई भी मिलेट सही नहीं है",
   "Best: {crop}": "सबसे अच्छा: {crop}",
   "Can also be grown: {list}": "ये भी उगा सकते हैं: {list}",
 
@@ -237,8 +237,17 @@ const HI = {
   "Best fertilizer: {f}": "सबसे सही खाद: {f}",
   "Can also be used: {list}": "ये खाद भी चल सकती हैं: {list}",
 
-  // Module 3: top 3 millets
-  "Top 3 millets for these conditions": "इन हालात के लिए सबसे सही 3 मिलेट",
+  // Module 3: top 2 millets, or all that fit looked-up values
+  "Top 2 millets for these conditions": "इन हालात के लिए सबसे सही 2 मिलेट",
+  "Also possible: {crop}": "यह भी हो सकता है: {crop}",
+  "Close too: {crop}, only {f} {v} is outside its range ({a}–{b})": "यह भी पास है: {crop}, सिर्फ़ {f} {v} इसकी रेंज ({a}–{b}) से बाहर है",
+  "These millets' published ranges fit your values: any of them can be right": "आपकी वैल्यू इन मिलेट की प्रकाशित रेंज में आती हैं: इनमें से कोई भी सही हो सकता है",
+  "The only millet whose published range fits your values": "सिर्फ़ इसी मिलेट की प्रकाशित रेंज में आपकी सभी वैल्यू आती हैं",
+  "On dataset rows kept out of training, the right millet is one of the first 2 in {p} of 100.": "ट्रेनिंग से बाहर रखी डेटासेट की 100 में से {p} पंक्तियों में सही मिलेट पहले 2 में होता है.",
+  "Where are these values from?": "ये वैल्यू कहाँ से हैं?",
+  "My field (sensor, soil report, weather)": "मेरे खेत से (सेंसर, मिट्टी रिपोर्ट, मौसम)",
+  "Google or a guide book": "Google या किसी गाइड से",
+  "values from Google or a guide book": "वैल्यू Google या गाइड से",
   "At {a} of {b} real places kept out of training, the first millet is grown in that district.": "ट्रेनिंग से बाहर रखी {b} असली जगहों में से {a} पर पहला मिलेट उस ज़िले में सच में उगता है.",
 
   // Module 3: field context (district, season, soil type)

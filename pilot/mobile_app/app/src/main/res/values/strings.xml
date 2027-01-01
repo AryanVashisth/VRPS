@@ -25,6 +25,7 @@
     <string name="back">Back</string>
     <string name="result">Result</string>
     <string name="confidence">Confidence %1$d%%</string>
+    <string name="match">Match %1$d%%</string>
     <string name="other_possibilities">Other possibilities</string>
     <string name="advice">What to do</string>
     <string name="how_accurate">How accurate is this?</string>
@@ -83,7 +84,7 @@
     <string name="crop_little">Little millet (कुटकी)</string>
     <string name="crop_pearl">Pearl millet (बाजरा)</string>
     <string name="crop_proso">Proso millet (चीना)</string>
-    <string name="m3_acc">Tested on 100 real places kept out of training: at 90 of them the first millet is grown in that district. Several millets often suit the same place, so look at the second and third choice too.</string>
+    <string name="m3_acc">Tested on 100 real places kept out of training: at 91 of them the first millet is grown in that district. Several millets often suit the same place, so look at the second and third choice too.</string>
 
     <!-- module 4 -->
     <string name="f_moisture">Soil moisture (%)</string>
@@ -144,7 +145,11 @@
     <string name="dose_less_bag">Less than one %1$d kg bag</string>
     <string name="dose_when">When to apply</string>
     <string name="dose_split_line">%1$s: %2$d kg</string>
-    <string name="dose_n_gap">This dose meets the crop\'s phosphorus (P) need, but gives only %1$d%% of its nitrogen (N) need. Ask your KVK whether to add Urea as top dressing.</string>
+    <string name="dose_also">Also needed</string>
+    <string name="dose_top_up">%1$s: %2$d kg in all (%3$d kg per acre), about ₹%4$s. %5$s does not cover the crop\'s need of %6$s.</string>
+    <string name="dose_p_gap">%1$s gives no phosphorus (P). Test your soil, then choose the unit of the soil reading above to get a product with phosphorus.</string>
+    <string name="dose_soil_yes">The dose is set for your soil test.</string>
+    <string name="dose_soil_no">Usual dose for average soil: no soil test was used.</string>
     <string name="dose_cost">Approximate cost: ₹%1$s</string>
     <string name="dose_ref_price">Reference price ₹%1$s per %2$d kg bag.</string>
     <string name="dose_basis">Based on: %1$s needs %2$d-%3$d-%4$d kg/ha of N-P₂O₅-K₂O; %5$s (%6$s) is dosed to meet the %7$s need.</string>

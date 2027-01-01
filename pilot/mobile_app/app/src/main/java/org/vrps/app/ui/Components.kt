@@ -198,12 +198,12 @@ fun BigAnswer(text: String) {
     Text(text, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
 }
 
-/** Best class large, then the next few as bars. */
+/** Best class large, then the next few as bars. [match]: the score only compares the choices, it is not a chance of being right. */
 @Composable
-fun RankedResult(ranked: List<Ranked>, show: Int = 3, display: @Composable (String) -> String = { it }) {
+fun RankedResult(ranked: List<Ranked>, show: Int = 3, match: Boolean = false, display: @Composable (String) -> String = { it }) {
     val best = ranked.first()
     BigAnswer(display(best.label))
-    Text(stringResource(R.string.confidence, (best.prob * 100).roundToInt()))
+    Text(stringResource(if (match) R.string.match else R.string.confidence, (best.prob * 100).roundToInt()))
     val rest = ranked.drop(1).take(show - 1).filter { it.prob >= 0.01f }
     if (rest.isNotEmpty()) {
         Spacer(Modifier.height(4.dp))

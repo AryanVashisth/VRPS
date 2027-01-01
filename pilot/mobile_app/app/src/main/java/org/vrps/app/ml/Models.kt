@@ -9,8 +9,12 @@ import org.json.JSONObject
 /** One class and its probability. */
 data class Ranked(val label: String, val prob: Float)
 
-/** Classifier output: best class first. */
-data class ClassResult(val ranked: List<Ranked>, val outOfRange: List<String> = emptyList()) {
+/** Classifier output: best class first. [soilLevels]: N, P, K as Low / Medium / High when module 4 got a soil test. */
+data class ClassResult(
+    val ranked: List<Ranked>,
+    val outOfRange: List<String> = emptyList(),
+    val soilLevels: Map<String, String>? = null,
+) {
     val best: Ranked get() = ranked.first()
 }
 
@@ -19,6 +23,21 @@ class InputError(val problems: List<String>) : Exception(problems.joinToString("
 
 /** Range of a feature seen in training. Values outside still run but get a warning. */
 data class FeatureRange(val name: String, val min: Double, val max: Double)
+
+/** Refuses values that cannot be true. [limits]: feature name -> [lowest, highest], from schema.json. */
+fun requireInLimits(values: Map<String, Double>, limits: Map<String, Pair<Double, Double>>) {
+    val problems = values.mapNotNull { (name, v) ->
+        val (low, high) = limits[name] ?: (-Double.MAX_VALUE to Double.MAX_VALUE)
+        if (v.isFinite() && v in low..high) null else "$name = ${short(v)} cannot be right (allowed: ${short(low)} to ${short(high)})"
+    }
+    if (problems.isNotEmpty()) throw InputError(problems)
+}
+
+/** 5000.0 -> "5000", 6.5 -> "6.5" */
+private fun short(v: Double) = v.toString().removeSuffix(".0")
+
+fun JSONObject.pairs(): Map<String, Pair<Double, Double>> =
+    keys().asSequence().associateWith { getJSONArray(it).let { a -> a.getDouble(0) to a.getDouble(1) } }
 
 fun outOfRange(values: Map<String, Double>, ranges: List<FeatureRange>): List<String> =
     ranges.filter { r -> values[r.name]?.let { it < r.min || it > r.max } == true }.map { it.name }

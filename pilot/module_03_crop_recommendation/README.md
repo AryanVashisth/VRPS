@@ -48,6 +48,11 @@ Or the JSON API demo:
 python -m src.infer
 ```
 
+**Which millets to show:** `recommended`.
+
+- **Values from a field (default):** the 2 likeliest millets. On dataset rows kept out of training the right millet is one of the first 2 in 98% (first: 92%). At 100 real places the first 3 hold the recorded millet in 61, so the dashboard also shows the third, in small.
+- **Values looked up on Google or in a guide book** (`value_source` = `"guide"`, or `--source guide`): every millet whose published range (in `schema.json`) fits all the values, likeliest first. Millets that miss by one input are in `near_range` with that input, because published guides differ. If no range fits, the answer is the model's 2 likeliest, with a warning. In the 34 published cases the looked-up millet is listed in 29, is named as close in 4, and is missing in 1. This is a check against stored ranges, not an accuracy for fields.
+
 What comes back besides the millets:
 
 - **An error** when a value cannot be true (for example humidity 150 or pH 0), when only some values are given on the command line, or when there is nothing to base an answer on.

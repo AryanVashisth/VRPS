@@ -989,8 +989,9 @@ textarea {
 .ctx-pick { font-weight: 600; }
 .ctx-pick.moved { color: var(--accent-ink); }
 
-/* Module 3: top 3 millets, equal size */
-.answer-top3 .top3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin: 0.5rem 0; }
+/* Module 3: the millets shown (2, or all that fit looked-up values), equal size; the third in small */
+.answer-top3 .top3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.6rem; margin: 0.5rem 0; }
+.top3-third { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.4rem; }
 .top3-card { border: 1px solid var(--line); border-radius: var(--radius); background: #fff; padding: 0.7rem 0.6rem; display: flex; flex-direction: column; gap: 0.2rem; align-items: flex-start; }
 .top3-rank { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
 .top3-name { font-size: 1.35rem; font-weight: 600; line-height: 1.2; }
