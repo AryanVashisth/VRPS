@@ -1,0 +1,262 @@
+============================= test session starts =============================
+
+platform win32 -- Python 3.14.2, pytest-9.1.1, pluggy-1.6.0 -- python
+
+rootdir: pilot
+
+plugins: anyio-4.13.0
+
+collecting ... collected 123 items
+
+
+
+tests/test_context.py::test_build_maps_crops_and_seasons PASSED          [  0%]
+
+tests/test_context.py::test_build_rejects_unknown_season PASSED          [  1%]
+
+tests/test_context.py::test_committed_reference_table PASSED             [  2%]
+
+tests/test_context.py::test_soils_file_valid PASSED                      [  3%]
+
+tests/test_context.py::test_region_states PASSED                         [  4%]
+
+tests/test_context.py::test_whole_year_counts_for_every_season PASSED    [  4%]
+
+tests/test_context.py::test_soil_states PASSED                           [  5%]
+
+tests/test_context.py::test_pick_moves_only_on_positive_evidence PASSED  [  6%]
+
+tests/test_context.py::test_pick_stays_when_model_pick_fits PASSED       [  7%]
+
+tests/test_context.py::test_pick_ignores_low_probability PASSED          [  8%]
+
+tests/test_context.py::test_soil_bad_blocks_support PASSED               [  8%]
+
+tests/test_context.py::test_soil_only_context PASSED                     [  9%]
+
+tests/test_context.py::test_no_context_no_pick PASSED                    [ 10%]
+
+tests/test_context.py::test_lookup_is_case_and_space_insensitive PASSED  [ 11%]
+
+tests/test_context.py::test_unknown_values_are_ignored PASSED            [ 12%]
+
+tests/test_context.py::test_empty_probabilities PASSED                   [ 13%]
+
+tests/test_context.py::test_context_options_from_committed_files PASSED  [ 13%]
+
+tests/test_context.py::test_verify_endpoint_returns_context_check PASSED [ 14%]
+
+tests/test_context.py::test_gemini_prompt_includes_context PASSED        [ 15%]
+
+tests/test_context.py::test_pick_uses_model_label_not_top_probability PASSED [ 16%]
+
+tests/test_context.py::test_no_pick_when_nothing_checkable PASSED        [ 17%]
+
+tests/test_context.py::test_gemini_prompt_asks_about_all_top3 PASSED     [ 17%]
+
+tests/test_context.py::test_gemini_answer_keeps_only_top3_in_also_ok PASSED [ 18%]
+
+tests/test_context.py::test_gemini_answer_bad_values_fall_back PASSED    [ 19%]
+
+tests/test_dashboard_advice.py::test_dose_uses_the_levels_of_the_soil_test PASSED [ 20%]
+
+tests/test_dashboard_advice.py::test_unreadable_soil_levels_get_a_400 PASSED [ 21%]
+
+tests/test_dashboard_advice.py::test_impossible_input_gets_a_400[module_03_crop_recommendation-features0] PASSED [ 21%]
+
+tests/test_dashboard_advice.py::test_impossible_input_gets_a_400[module_03_crop_recommendation-features1] PASSED [ 22%]
+
+tests/test_dashboard_advice.py::test_impossible_input_gets_a_400[module_04_fertilizer_recommendation-features2] PASSED [ 23%]
+
+tests/test_dashboard_advice.py::test_impossible_input_gets_a_400[module_04_fertilizer_recommendation-features3] PASSED [ 24%]
+
+tests/test_dashboard_advice.py::test_crop_name_of_module_3_goes_straight_into_module_4 PASSED [ 25%]
+
+tests/test_dashboard_advice.py::test_model_is_loaded_once PASSED         [ 26%]
+
+tests/test_dashboard_advice.py::test_a_retrained_model_is_picked_up PASSED [ 26%]
+
+tests/test_dashboard_advice.py::test_sandy_soil_suits_pearl_millet PASSED [ 27%]
+
+tests/test_dose.py::test_dap_pearl_millet_two_acres PASSED               [ 28%]
+
+tests/test_dose.py::test_urea_is_split_in_two_halves PASSED              [ 29%]
+
+tests/test_dose.py::test_bigha_is_smaller_than_acre PASSED               [ 30%]
+
+tests/test_dose.py::test_dose_scales_with_area PASSED                    [ 30%]
+
+tests/test_dose.py::test_every_label_and_crop_has_a_dose PASSED          [ 31%]
+
+tests/test_dose.py::test_bad_input_is_refused[args0] PASSED              [ 32%]
+
+tests/test_dose.py::test_bad_input_is_refused[args1] PASSED              [ 33%]
+
+tests/test_dose.py::test_bad_input_is_refused[args2] PASSED              [ 34%]
+
+tests/test_dose.py::test_bad_input_is_refused[args3] PASSED              [ 34%]
+
+tests/test_dose.py::test_bad_input_is_refused[args4] PASSED              [ 35%]
+
+tests/test_dose.py::test_kg_follow_the_soil_test[Low-37.5] PASSED        [ 36%]
+
+tests/test_dose.py::test_kg_follow_the_soil_test[Medium-30] PASSED       [ 37%]
+
+tests/test_dose.py::test_kg_follow_the_soil_test[High-22.5] PASSED       [ 38%]
+
+tests/test_dose.py::test_without_a_soil_test_the_dose_is_the_usual_one PASSED [ 39%]
+
+tests/test_dose.py::test_potash_is_given_only_where_the_soil_lacks_it PASSED [ 39%]
+
+tests/test_dose.py::test_kodo_dose_is_the_one_icar_gives PASSED          [ 40%]
+
+tests/test_dose.py::test_unreadable_soil_levels_are_refused[levels0] PASSED [ 41%]
+
+tests/test_dose.py::test_unreadable_soil_levels_are_refused[levels1] PASSED [ 42%]
+
+tests/test_dose.py::test_unreadable_soil_levels_are_refused[levels2] PASSED [ 43%]
+
+tests/test_dose.py::test_missing_nitrogen_comes_with_kg_of_urea PASSED   [ 43%]
+
+tests/test_dose.py::test_missing_potash_comes_with_kg_of_mop PASSED      [ 44%]
+
+tests/test_dose.py::test_nothing_is_added_when_the_product_covers_the_need PASSED [ 45%]
+
+tests/test_dose.py::test_urea_alone_says_that_phosphorus_is_missing PASSED [ 46%]
+
+tests/test_dose.py::test_product_and_top_ups_together_meet_every_need PASSED [ 47%]
+
+tests/test_dose.py::test_total_cost_adds_the_top_ups PASSED              [ 47%]
+
+tests/test_dose.py::test_kodo_top_dressing_is_at_35_to_40_days PASSED    [ 48%]
+
+tests/test_dose.py::test_module_3_crop_names_work[pearl_millet] PASSED   [ 49%]
+
+tests/test_dose.py::test_module_3_crop_names_work[Pearl Millet] PASSED   [ 50%]
+
+tests/test_dose.py::test_module_3_crop_names_work[ pearl millet ] PASSED [ 51%]
+
+tests/test_dose.py::test_prices_carry_their_source PASSED                [ 52%]
+
+tests/test_fertilizer_opinion.py::test_opinion_comes_in_both_languages_with_the_same_key PASSED [ 52%]
+
+tests/test_fertilizer_opinion.py::test_gemini_never_changes_the_prediction[Urea] PASSED [ 53%]
+
+tests/test_fertilizer_opinion.py::test_gemini_never_changes_the_prediction[28-28] PASSED [ 54%]
+
+tests/test_fertilizer_opinion.py::test_nothing_is_sent_until_the_button_is_pressed PASSED [ 55%]
+
+tests/test_fertilizer_opinion.py::test_prompt_explains_a_soil_reading PASSED [ 56%]
+
+tests/test_fertilizer_opinion.py::test_prompt_for_a_need_does_not_mention_soil_levels PASSED [ 56%]
+
+tests/test_fertilizer_opinion.py::test_only_products_of_the_module_are_shown[dap-DAP] PASSED [ 57%]
+
+tests/test_fertilizer_opinion.py::test_only_products_of_the_module_are_shown[28-28-0-28-28] PASSED [ 58%]
+
+tests/test_fertilizer_opinion.py::test_only_products_of_the_module_are_shown[UREA-Urea] PASSED [ 59%]
+
+tests/test_fertilizer_opinion.py::test_only_products_of_the_module_are_shown[20-20-0-13-20-20] PASSED [ 60%]
+
+tests/test_fertilizer_opinion.py::test_only_products_of_the_module_are_shown[28-28 (28-28-0)-28-28] PASSED [ 60%]
+
+tests/test_fertilizer_opinion.py::test_only_products_of_the_module_are_shown[DAP (18-46-0)-DAP] PASSED [ 61%]
+
+tests/test_fertilizer_opinion.py::test_only_products_of_the_module_are_shown[MOP-None] PASSED [ 62%]
+
+tests/test_fertilizer_opinion.py::test_only_products_of_the_module_are_shown[None-None] PASSED [ 63%]
+
+tests/test_fertilizer_opinion.py::test_gemini_may_only_name_products_of_the_module PASSED [ 64%]
+
+tests/test_fertilizer_opinion.py::test_a_broken_reply_is_asked_again_once[not json] PASSED [ 65%]
+
+tests/test_fertilizer_opinion.py::test_a_broken_reply_is_asked_again_once[[1, 2]] PASSED [ 65%]
+
+tests/test_fertilizer_opinion.py::test_the_limit_is_not_asked_again PASSED [ 66%]
+
+tests/test_fertilizer_opinion.py::test_odd_verdict_becomes_uncertain PASSED [ 67%]
+
+tests/test_fertilizer_opinion.py::test_errors_have_a_hindi_text_too[failure0] PASSED [ 68%]
+
+tests/test_fertilizer_opinion.py::test_errors_have_a_hindi_text_too[failure1] PASSED [ 69%]
+
+tests/test_fertilizer_opinion.py::test_errors_have_a_hindi_text_too[failure2] PASSED [ 69%]
+
+tests/test_fertilizer_opinion.py::test_errors_have_a_hindi_text_too[failure3] PASSED [ 70%]
+
+tests/test_fertilizer_opinion.py::test_errors_have_a_hindi_text_too[not json] PASSED [ 71%]
+
+tests/test_fertilizer_opinion.py::test_busy_message_is_fully_hindi PASSED [ 72%]
+
+tests/test_fertilizer_opinion.py::test_missing_product_is_a_bad_request PASSED [ 73%]
+
+tests/test_live_inputs.py::test_season_weather_is_the_june_to_september_normal PASSED [ 73%]
+
+tests/test_live_inputs.py::test_weather_answer_carries_now_and_season PASSED [ 74%]
+
+tests/test_live_inputs.py::test_current_weather_still_works_when_the_season_source_is_down PASSED [ 75%]
+
+tests/test_live_inputs.py::test_live_values_per_module PASSED            [ 76%]
+
+tests/test_live_inputs.py::test_crop_sample_is_a_dry_place_for_pearl_millet PASSED [ 77%]
+
+tests/test_live_inputs.py::test_sensor_reading_through_the_api_is_read_as_soil PASSED [ 78%]
+
+tests/test_live_inputs.py::test_soil_values_without_a_unit_get_a_clear_message PASSED [ 78%]
+
+tests/test_live_inputs.py::test_range_check_does_not_judge_soil_readings_as_a_dose PASSED [ 79%]
+
+tests/test_live_inputs.py::test_second_opinion_prompt_says_what_npk_is PASSED [ 80%]
+
+tests/test_module1_units.py::test_sensor_and_card_values_of_same_soil_agree PASSED [ 81%]
+
+tests/test_module1_units.py::test_ph_is_not_converted PASSED             [ 82%]
+
+tests/test_module1_units.py::test_kg_ha_is_the_default_and_is_not_converted PASSED [ 82%]
+
+tests/test_module1_units.py::test_missing_value_still_goes_to_the_imputer PASSED [ 83%]
+
+tests/test_module1_units.py::test_bad_input_is_rejected[bad0] PASSED     [ 84%]
+
+tests/test_module1_units.py::test_bad_input_is_rejected[bad1] PASSED     [ 85%]
+
+tests/test_module1_units.py::test_bad_input_is_rejected[bad2] PASSED     [ 86%]
+
+tests/test_module1_units.py::test_training_data_has_one_scale_and_no_zero_nitrogen PASSED [ 86%]
+
+tests/test_module1_units.py::test_dashboard_api_converts PASSED          [ 87%]
+
+tests/test_module1_units.py::test_nutrient_levels_follow_the_card PASSED [ 88%]
+
+tests/test_module1_units.py::test_nutrient_levels_match_statuses_printed_on_the_cards PASSED [ 89%]
+
+tests/test_module3_guide_values.py::test_field_values_show_the_two_likeliest PASSED [ 90%]
+
+tests/test_module3_guide_values.py::test_field_answer_is_the_same_as_when_the_source_is_not_given PASSED [ 91%]
+
+tests/test_module3_guide_values.py::test_every_case_gives_exactly_the_millets_that_fit PASSED [ 91%]
+
+tests/test_module3_guide_values.py::test_the_looked_up_millet_is_rarely_hidden PASSED [ 92%]
+
+tests/test_module3_guide_values.py::test_near_millet_names_the_one_input_that_is_outside PASSED [ 93%]
+
+tests/test_module3_guide_values.py::test_one_fit_gives_one_millet_and_several_fits_give_all PASSED [ 94%]
+
+tests/test_module3_guide_values.py::test_the_ends_of_every_range_still_fit PASSED [ 95%]
+
+tests/test_module3_guide_values.py::test_no_fit_says_so_and_names_what_is_outside PASSED [ 95%]
+
+tests/test_module3_guide_values.py::test_a_soil_reading_and_a_missing_value_are_not_judged PASSED [ 96%]
+
+tests/test_module3_guide_values.py::test_unknown_source_and_impossible_value_are_refused PASSED [ 97%]
+
+tests/test_module3_guide_values.py::test_dashboard_passes_the_source_on PASSED [ 98%]
+
+tests/test_module3_guide_values.py::test_gemini_judges_the_millets_that_are_shown PASSED [ 99%]
+
+tests/test_module3_guide_values.py::test_field_context_picks_only_a_millet_that_is_shown PASSED [100%]
+
+
+
+============================ 123 passed in 13.47s =============================
+

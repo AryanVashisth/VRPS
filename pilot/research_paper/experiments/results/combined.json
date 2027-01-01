@@ -1,0 +1,384 @@
+{
+ "models": {
+  "Proposed": {
+   "dataset": {
+    "accuracy": 0.9180952380952381,
+    "accuracy_sd": 0.00859784289774657,
+    "precision": 0.9198915735963924,
+    "recall": 0.9180952380952382,
+    "f1": 0.9181277705875661,
+    "top3": 0.9942857142857143,
+    "fit_seconds": 0.19276371999876574
+   },
+   "districts": {
+    "accuracy": 0.8021201413427562,
+    "ci95": [
+     0.7518,
+     0.8444
+    ],
+    "right": 227,
+    "n": 283,
+    "recall": {
+     "pearl": 0.8873239436619719,
+     "finger": 0.5,
+     "small": 0.8279569892473119
+    }
+   },
+   "states": {
+    "accuracy": 0.6996466431095406,
+    "ci95": [
+     0.6439,
+     0.7501
+    ],
+    "right": 198,
+    "n": 283,
+    "recall": {
+     "pearl": 0.852112676056338,
+     "finger": 0.14583333333333334,
+     "small": 0.7526881720430108
+    }
+   },
+   "places": {
+    "grown": 91,
+    "named": 80,
+    "first": 27,
+    "top3": 61
+   },
+   "fit_seconds_all": 0.21722150000277907,
+   "mean_confidence_places": 0.5227010092323154,
+   "top3_by_crop": {
+    "barnyard_millet": [
+     3,
+     14
+    ],
+    "finger_millet": [
+     14,
+     15
+    ],
+    "foxtail_millet": [
+     6,
+     14
+    ],
+    "kodo_millet": [
+     12,
+     14
+    ],
+    "little_millet": [
+     8,
+     14
+    ],
+    "pearl_millet": [
+     14,
+     15
+    ],
+    "proso_millet": [
+     4,
+     14
+    ]
+   }
+  },
+  "Random forest, same data": {
+   "dataset": {
+    "accuracy": 0.8195238095238094,
+    "accuracy_sd": 0.019656921371952667,
+    "precision": 0.8242239086583844,
+    "recall": 0.8195238095238094,
+    "f1": 0.820140007162021,
+    "top3": 0.9876190476190476,
+    "fit_seconds": 0.44659005999565127
+   },
+   "districts": {
+    "accuracy": 0.8162544169611308,
+    "ci95": [
+     0.767,
+     0.857
+    ],
+    "right": 231,
+    "n": 283,
+    "recall": {
+     "pearl": 0.8873239436619719,
+     "finger": 0.5833333333333334,
+     "small": 0.8279569892473119
+    }
+   },
+   "states": {
+    "accuracy": 0.6784452296819788,
+    "ci95": [
+     0.622,
+     0.7302
+    ],
+    "right": 192,
+    "n": 283,
+    "recall": {
+     "pearl": 0.823943661971831,
+     "finger": 0.16666666666666666,
+     "small": 0.7204301075268817
+    }
+   },
+   "places": {
+    "grown": 93,
+    "named": 85,
+    "first": 21,
+    "top3": 61
+   }
+  },
+  "Logistic regression, same data": {
+   "dataset": {
+    "accuracy": 0.6461904761904762,
+    "accuracy_sd": 0.022916589362887554,
+    "precision": 0.7140851465558615,
+    "recall": 0.6461904761904763,
+    "f1": 0.6353129315413504,
+    "top3": 0.9733333333333333,
+    "fit_seconds": 0.023423080006614326
+   },
+   "districts": {
+    "accuracy": 0.7173144876325088,
+    "ci95": [
+     0.6622,
+     0.7666
+    ],
+    "right": 203,
+    "n": 283,
+    "recall": {
+     "pearl": 0.8802816901408451,
+     "finger": 0.1875,
+     "small": 0.7419354838709677
+    }
+   },
+   "states": {
+    "accuracy": 0.6643109540636042,
+    "ci95": [
+     0.6074,
+     0.7168
+    ],
+    "right": 188,
+    "n": 283,
+    "recall": {
+     "pearl": 0.852112676056338,
+     "finger": 0.1875,
+     "small": 0.6236559139784946
+    }
+   },
+   "places": {
+    "grown": 85,
+    "named": 78,
+    "first": 26,
+    "top3": 50
+   }
+  },
+  "Map lookup": {
+   "districts": {
+    "accuracy": 0.8021201413427562,
+    "ci95": [
+     0.7518,
+     0.8444
+    ],
+    "right": 227,
+    "n": 283,
+    "recall": {
+     "pearl": 0.9295774647887324,
+     "finger": 0.7708333333333334,
+     "small": 0.6236559139784946
+    }
+   },
+   "states": {
+    "accuracy": 0.6183745583038869,
+    "ci95": [
+     0.5605,
+     0.673
+    ],
+    "right": 175,
+    "n": 283,
+    "recall": {
+     "pearl": 0.7605633802816901,
+     "finger": 0.3333333333333333,
+     "small": 0.5483870967741935
+    }
+   }
+  },
+  "Always pearl millet": {
+   "districts": {
+    "accuracy": 0.5017667844522968,
+    "ci95": [
+     0.4439,
+     0.5596
+    ],
+    "right": 142,
+    "n": 283,
+    "recall": {
+     "pearl": 1.0,
+     "finger": 0.0,
+     "small": 0.0
+    }
+   },
+   "states": {
+    "accuracy": 0.5017667844522968,
+    "ci95": [
+     0.4439,
+     0.5596
+    ],
+    "right": 142,
+    "n": 283,
+    "recall": {
+     "pearl": 1.0,
+     "finger": 0.0,
+     "small": 0.0
+    }
+   },
+   "places": {
+    "grown": 81,
+    "named": 81,
+    "first": 15
+   }
+  }
+ },
+ "tests": {
+  "district_vs_map": {
+   "only_first": 34,
+   "only_second": 34,
+   "p": 1.0
+  },
+  "state_vs_map": {
+   "only_first": 55,
+   "only_second": 32,
+   "p": 0.017827552929735955
+  },
+  "state_vs_pearl": {
+   "only_first": 77,
+   "only_second": 21,
+   "p": 1.0892545009628191e-08
+  },
+  "district_vs_pearl": {
+   "only_first": 101,
+   "only_second": 16,
+   "p": 2.8669598238307675e-16
+  },
+  "district_vs_qda": {
+   "only_first": 107,
+   "only_second": 16,
+   "p": 1.0428494776914374e-17
+  },
+  "state_vs_qda": {
+   "only_first": 85,
+   "only_second": 23,
+   "p": 1.5197882162299865e-09
+  },
+  "places_grown_vs_qda": {
+   "only_first": 35,
+   "only_second": 2,
+   "p": 1.0244548320770264e-08
+  },
+  "places_top3_vs_qda": {
+   "only_first": 29,
+   "only_second": 14,
+   "p": 0.03153949735315109
+  },
+  "places_grown_vs_pearl": {
+   "only_first": 14,
+   "only_second": 4,
+   "p": 0.0308837890625
+  }
+ },
+ "best_constant_top3": [
+  [
+   "pearl_millet",
+   "finger_millet",
+   "foxtail_millet"
+  ],
+  44
+ ],
+ "confusion": [
+  [
+   51,
+   0,
+   6,
+   0,
+   3,
+   0,
+   0
+  ],
+  [
+   0,
+   60,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   1,
+   50,
+   1,
+   0,
+   2,
+   6
+  ],
+  [
+   0,
+   0,
+   1,
+   57,
+   1,
+   1,
+   0
+  ],
+  [
+   2,
+   1,
+   0,
+   3,
+   54,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0,
+   59,
+   0
+  ],
+  [
+   0,
+   0,
+   3,
+   0,
+   2,
+   0,
+   55
+  ]
+ ],
+ "labels": [
+  "barnyard_millet",
+  "finger_millet",
+  "foxtail_millet",
+  "kodo_millet",
+  "little_millet",
+  "pearl_millet",
+  "proso_millet"
+ ],
+ "holdout_accuracy": 0.919047619047619,
+ "wilson_places": {
+  "grown": [
+   0.8377,
+   0.9519
+  ],
+  "named": [
+   0.7112,
+   0.8666
+  ],
+  "first": [
+   0.1927,
+   0.3643
+  ],
+  "top3": [
+   0.512,
+   0.6998
+  ]
+ }
+}

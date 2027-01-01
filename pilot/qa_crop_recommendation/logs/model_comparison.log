@@ -1,0 +1,113 @@
+{
+ "run_at": "2027-01-01 15:50:27",
+ "dataset_5_fold": {
+  "42": {
+   "shipped": {
+    "top1": 0.9181,
+    "top2": 0.9824,
+    "top3": 0.9943
+   },
+   "average": {
+    "top1": 0.9495,
+    "top2": 0.991,
+    "top3": 0.9986
+   },
+   "candidate": {
+    "top1": 0.93,
+    "top2": 0.9852,
+    "top3": 0.9976
+   }
+  },
+  "1": {
+   "shipped": {
+    "top1": 0.9167,
+    "top2": 0.9805,
+    "top3": 0.9952
+   },
+   "average": {
+    "top1": 0.9495,
+    "top2": 0.9914,
+    "top3": 0.999
+   },
+   "candidate": {
+    "top1": 0.931,
+    "top2": 0.9871,
+    "top3": 0.9967
+   }
+  },
+  "2": {
+   "shipped": {
+    "top1": 0.9176,
+    "top2": 0.9814,
+    "top3": 0.9948
+   },
+   "average": {
+    "top1": 0.9529,
+    "top2": 0.9919,
+    "top3": 0.9981
+   },
+   "candidate": {
+    "top1": 0.9314,
+    "top2": 0.9876,
+    "top3": 0.9967
+   }
+  }
+ },
+ "n_icar": 313,
+ "icar_centres": 77,
+ "models": {
+  "shipped": {
+   "grown_in_district": 91,
+   "places_top1": 27,
+   "places_top2": 46,
+   "places_top3": 61,
+   "icar_top1": 0.4473,
+   "icar_top2": 0.5942,
+   "icar_top3": 0.722,
+   "google_first": 24,
+   "google_fits": 33
+  },
+  "average": {
+   "grown_in_district": 56,
+   "places_top1": 19,
+   "places_top2": 33,
+   "places_top3": 40,
+   "icar_top1": 0.2396,
+   "icar_top2": 0.4696,
+   "icar_top3": 0.6262,
+   "google_first": 21,
+   "google_fits": 26,
+   "icar_change": {
+    "gained": 18,
+    "lost": 83,
+    "ci95": [
+     -0.326,
+     -0.114
+    ]
+   }
+  },
+  "candidate": {
+   "grown_in_district": 91,
+   "places_top1": 26,
+   "places_top2": 41,
+   "places_top3": 62,
+   "icar_top1": 0.393,
+   "icar_top2": 0.5879,
+   "icar_top3": 0.7284,
+   "google_first": 24,
+   "google_fits": 32,
+   "icar_change": {
+    "gained": 1,
+    "lost": 18,
+    "ci95": [
+     -0.094,
+     -0.021
+    ]
+   }
+  }
+ },
+ "size_mb": {
+  "shipped": 4.9,
+  "candidate": 19.0
+ }
+}

@@ -1,0 +1,512 @@
+{
+ "run_at": "2027-01-01 15:36:13",
+ "seconds": 116.6,
+ "commit": "29a6af72",
+ "uncommitted_module_files": [
+  "ashboard/README.md",
+  "dashboard/app.py",
+  "dashboard/static/app.js",
+  "dashboard/static/i18n.js",
+  "dashboard/static/index.html",
+  "dashboard/static/report.js",
+  "dashboard/static/styles.css",
+  "dashboard/verify.py",
+  "module_03_crop_recommendation/README.md",
+  "module_03_crop_recommendation/src/infer.py",
+  "tests/test_module3_guide_values.py"
+ ],
+ "application_files_checked": 322,
+ "application_files_changed": [],
+ "suite_exit_codes": {
+  "functional": 0,
+  "accuracy": 0,
+  "external": 0,
+  "api": 0,
+  "ui": 0,
+  "mutation": 0,
+  "performance": 0
+ },
+ "suites_without_result": [],
+ "suite_seconds": {
+  "functional": 19.2,
+  "accuracy": 13.9,
+  "external": 1.8,
+  "api": 29.9,
+  "ui": 23.5,
+  "mutation": 67.5,
+  "performance": 14.9
+ },
+ "python": "3.14.2",
+ "packages": {
+  "numpy": "2.4.6",
+  "pandas": "3.0.6",
+  "scikit-learn": "1.9.1",
+  "onnxruntime": "1.32.0",
+  "fastapi": "0.136.0",
+  "psutil": "7.2.2",
+  "websockets": "14.2"
+ },
+ "totals": {
+  "designed": 389,
+  "executed": 387,
+  "pass": 334,
+  "fail": 40,
+  "unverified": 13,
+  "not_executed": 2,
+  "error": 0
+ },
+ "harness_self_test": {
+  "designed": 12,
+  "executed": 12,
+  "pass": 12,
+  "fail": 0,
+  "unverified": 0,
+  "not_executed": 0,
+  "error": 0
+ },
+ "project_own_tests": {
+  "passed": 239,
+  "failed": 0,
+  "error": 0,
+  "skipped": 0
+ },
+ "by_category": {
+  "Artifact integrity": {
+   "designed": 10,
+   "executed": 10,
+   "pass": 9,
+   "fail": 0,
+   "unverified": 1,
+   "not_executed": 0,
+   "error": 0
+  },
+  "Functional correctness": {
+   "designed": 22,
+   "executed": 22,
+   "pass": 21,
+   "fail": 1,
+   "unverified": 0,
+   "not_executed": 0,
+   "error": 0
+  },
+  "Edge cases": {
+   "designed": 45,
+   "executed": 45,
+   "pass": 42,
+   "fail": 3,
+   "unverified": 0,
+   "not_executed": 0,
+   "error": 0
+  },
+  "Robustness": {
+   "designed": 14,
+   "executed": 14,
+   "pass": 12,
+   "fail": 2,
+   "unverified": 0,
+   "not_executed": 0,
+   "error": 0
+  },
+  "Prediction accuracy": {
+   "designed": 30,
+   "executed": 30,
+   "pass": 22,
+   "fail": 8,
+   "unverified": 0,
+   "not_executed": 0,
+   "error": 0
+  },
+  "Crop requirements against authorities": {
+   "designed": 61,
+   "executed": 61,
+   "pass": 52,
+   "fail": 3,
+   "unverified": 6,
+   "not_executed": 0,
+   "error": 0
+  },
+  "Fertilizer doses against ICAR": {
+   "designed": 14,
+   "executed": 14,
+   "pass": 10,
+   "fail": 4,
+   "unverified": 0,
+   "not_executed": 0,
+   "error": 0
+  },
+  "ICAR field trials": {
+   "designed": 86,
+   "executed": 86,
+   "pass": 75,
+   "fail": 11,
+   "unverified": 0,
+   "not_executed": 0,
+   "error": 0
+  },
+  "Districts named by authorities": {
+   "designed": 60,
+   "executed": 60,
+   "pass": 47,
+   "fail": 7,
+   "unverified": 6,
+   "not_executed": 0,
+   "error": 0
+  },
+  "Integration (API)": {
+   "designed": 21,
+   "executed": 20,
+   "pass": 19,
+   "fail": 1,
+   "unverified": 0,
+   "not_executed": 1,
+   "error": 0
+  },
+  "Mobile parity": {
+   "designed": 1,
+   "executed": 0,
+   "pass": 0,
+   "fail": 0,
+   "unverified": 0,
+   "not_executed": 1,
+   "error": 0
+  },
+  "User interface": {
+   "designed": 14,
+   "executed": 14,
+   "pass": 14,
+   "fail": 0,
+   "unverified": 0,
+   "not_executed": 0,
+   "error": 0
+  },
+  "Performance": {
+   "designed": 11,
+   "executed": 11,
+   "pass": 11,
+   "fail": 0,
+   "unverified": 0,
+   "not_executed": 0,
+   "error": 0
+  }
+ },
+ "metrics": {
+  "noise": {
+   "n": 2000,
+   "first_unchanged": 0.7435,
+   "first_still_in_top2": 0.916
+  },
+  "dataset_cv": {
+   "rows": 2100,
+   "top1": 0.9180952380952381,
+   "top2": 0.9823809523809524,
+   "top3": 0.9942857142857143,
+   "top1_ci": [
+    0.906,
+    0.929
+   ],
+   "top2_ci": [
+    0.976,
+    0.987
+   ],
+   "macro_f1": 0.9181114361779305,
+   "recall": {
+    "barnyard_millet": 0.8733333333333333,
+    "finger_millet": 0.9833333333333333,
+    "foxtail_millet": 0.8766666666666667,
+    "kodo_millet": 0.8933333333333333,
+    "little_millet": 0.8833333333333333,
+    "pearl_millet": 0.9666666666666667,
+    "proso_millet": 0.95
+   },
+   "precision": {
+    "barnyard_millet": 0.9290780141843972,
+    "finger_millet": 0.9640522875816994,
+    "foxtail_millet": 0.8375796178343949,
+    "kodo_millet": 0.9605734767025089,
+    "little_millet": 0.8833333333333333,
+    "pearl_millet": 0.9539473684210527,
+    "proso_millet": 0.9047619047619048
+   },
+   "confusion": [
+    [
+     262,
+     2,
+     16,
+     1,
+     19,
+     0,
+     0
+    ],
+    [
+     0,
+     295,
+     0,
+     2,
+     3,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     263,
+     2,
+     1,
+     5,
+     28
+    ],
+    [
+     3,
+     4,
+     7,
+     268,
+     10,
+     8,
+     0
+    ],
+    [
+     17,
+     4,
+     8,
+     5,
+     265,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     8,
+     1,
+     0,
+     290,
+     1
+    ],
+    [
+     0,
+     0,
+     12,
+     0,
+     2,
+     1,
+     285
+    ]
+   ],
+   "ece": 0.13738986860621638,
+   "mean_confidence": 0.7807053694890217
+  },
+  "real_places": {
+   "n": 100,
+   "first_grown": 91,
+   "always_pearl_grown": 81,
+   "recorded_top1": 27,
+   "recorded_top2": 46,
+   "recorded_top3": 61,
+   "ci_top1": [
+    0.193,
+    0.364
+   ],
+   "ci_top2": [
+    0.366,
+    0.557
+   ],
+   "ci_top3": [
+    0.512,
+    0.7
+   ],
+   "ci_grown": [
+    0.838,
+    0.952
+   ],
+   "top2_by_crop": {
+    "barnyard_millet": [
+     1,
+     14
+    ],
+    "finger_millet": [
+     10,
+     15
+    ],
+    "foxtail_millet": [
+     3,
+     14
+    ],
+    "kodo_millet": [
+     8,
+     14
+    ],
+    "little_millet": [
+     7,
+     14
+    ],
+    "pearl_millet": [
+     14,
+     15
+    ],
+    "proso_millet": [
+     3,
+     14
+    ]
+   }
+  },
+  "google_cases": {
+   "n": 34,
+   "first_field": 24,
+   "first_guide": 24,
+   "cards_field": 28,
+   "cards_guide": 29,
+   "on_page_guide": 33,
+   "cards_shown_guide": 1.6176470588235294,
+   "on_page_count": 2.8823529411764706
+  },
+  "icar_centres": {
+   "centres": 80,
+   "single_crop_centres": 55,
+   "top1": 53,
+   "top1_chance": 0.2571428571428571,
+   "top1_ci": [
+    0.554,
+    0.757
+   ],
+   "top2": 69,
+   "top2_chance": 0.4267857142857142,
+   "top2_ci": [
+    0.77,
+    0.921
+   ],
+   "top3": 72,
+   "top3_chance": 0.5642857142857144,
+   "top3_ci": [
+    0.815,
+    0.948
+   ],
+   "always_pearl_top1": 49,
+   "always_pearl_finger_top2": 76,
+   "over_50km_from_training": {
+    "centres": 17,
+    "top1": 9,
+    "top2": 14
+   }
+  },
+  "icar_rows": {
+   "without_npk": {
+    "n": 313,
+    "top1": 0.3706070287539936,
+    "top2": 0.5303514376996805,
+    "top3": 0.6613418530351438
+   },
+   "with_npk": {
+    "n": 313,
+    "top1": 0.4472843450479233,
+    "top2": 0.5942492012779552,
+    "top3": 0.7220447284345048
+   },
+   "by_crop_top2": {
+    "barnyard_millet": [
+     6,
+     34
+    ],
+    "finger_millet": [
+     37,
+     69
+    ],
+    "foxtail_millet": [
+     8,
+     26
+    ],
+    "kodo_millet": [
+     14,
+     27
+    ],
+    "little_millet": [
+     21,
+     41
+    ],
+    "pearl_millet": [
+     79,
+     94
+    ],
+    "proso_millet": [
+     1,
+     22
+    ]
+   },
+   "always_pearl": 0.3003194888178914
+  },
+  "side_by_side": {
+   "n": 59,
+   "centres": 24,
+   "best_first": 28,
+   "best_in_two": 50,
+   "chance": 0.3615819209039548,
+   "always_finger": 41,
+   "yield_of_first_vs_mean": 1.0492029418626307,
+   "yield_finger_vs_mean": 1.2443219219655337
+  },
+  "named_districts": {
+   "n": 50,
+   "top1": 29,
+   "top2": 39,
+   "top3": 44,
+   "top2_chance": 0.3095238095238095,
+   "top2_ci": [
+    0.648,
+    0.872
+   ]
+  },
+  "mutation": {
+   "planted": 10,
+   "caught": 10
+  },
+  "machine": {
+   "logical_cores": 12,
+   "ram_gb": 16.9,
+   "os": "Windows-11-10.0.26300-SP0",
+   "python": "3.14.2",
+   "cpu_busy_before_percent": 10.3
+  },
+  "model_mb": 4.93,
+  "load_ms": {
+   "p50": 269.41,
+   "p95": 278.01,
+   "p99": 280.45,
+   "max": 281.05,
+   "n": 15
+  },
+  "predict_ms": {
+   "p50": 0.16,
+   "p95": 0.23,
+   "p99": 0.26,
+   "max": 8.46,
+   "n": 2000
+  },
+  "guide_ms": {
+   "p50": 0.15,
+   "p95": 0.27,
+   "p99": 0.32,
+   "max": 1.03,
+   "n": 2000
+  },
+  "batch_per_s": 6767,
+  "threads8_per_s": 9582,
+  "memory_growth_mb": 5.49,
+  "server_start_s": 1.58,
+  "first_request_ms": 344,
+  "api_ms": {
+   "p50": 2.36,
+   "p95": 23.75,
+   "p99": 29.62,
+   "max": 35.14,
+   "n": 300
+  },
+  "load_20_users": {
+   "p50": 24.19,
+   "p95": 32.36,
+   "p99": 45.71,
+   "max": 62.12,
+   "n": 1000,
+   "per_s": 793,
+   "errors": 0
+  }
+ }
+}

@@ -1,0 +1,43 @@
+{
+  "version": "3.1.0",
+  "cleaning": {
+    "rows_in_file": 14000,
+    "rows_after_dedupe": 14000,
+    "distinct_npk_points": 3583
+  },
+  "recipes": {
+    "svc_C10_g0.2_v3.0": {
+      "cv5_accuracy": 1.0,
+      "cv5_macro_f1": 1.0,
+      "public_table_right": 97,
+      "public_table_rows": 99,
+      "soil_test_needs_right": 216,
+      "soil_test_needs": 216,
+      "random_needs_right": 0.9684
+    },
+    "grade_match": {
+      "cv5_accuracy": 1.0,
+      "cv5_macro_f1": 1.0,
+      "public_table_right": 97,
+      "public_table_rows": 99,
+      "soil_test_needs_right": 216,
+      "soil_test_needs": 216,
+      "random_needs_right": 0.9968
+    }
+  },
+  "shipped": "grade_match",
+  "holdout": {
+    "n_train": 2866,
+    "n_test": 717,
+    "accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0
+  },
+  "onnx_check": {
+    "rows": 16000,
+    "label_agreement": 1.0,
+    "max_abs_proba_diff": 4.5677559351586794e-07
+  },
+  "classification_report_oof": "              precision    recall  f1-score   support\n\n    10-26-26      1.000     1.000     1.000       268\n    14-35-14      1.000     1.000     1.000       358\n    17-17-17      1.000     1.000     1.000      1275\n       20-20      1.000     1.000     1.000       142\n       28-28      1.000     1.000     1.000       737\n         DAP      1.000     1.000     1.000        80\n        Urea      1.000     1.000     1.000       723\n\n    accuracy                          1.000      3583\n   macro avg      1.000     1.000     1.000      3583\nweighted avg      1.000     1.000     1.000      3583\n"
+}

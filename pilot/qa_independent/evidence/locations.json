@@ -1,0 +1,619 @@
+{
+ "retrieved": "2026-12-30",
+ "climate_source": "NASA POWER climatology 2001 onwards, June-September",
+ "ph_source": "ISRIC SoilGrids 2.0, 0-5 cm",
+ "places": [
+  {
+   "millet": "pearl_millet",
+   "district": "Barmer",
+   "state": "Rajasthan",
+   "lat": 25.75,
+   "lon": 71.39,
+   "evidence_level": "district",
+   "source": "S02",
+   "authority": "largest mean kharif bajra area in the DES records (898,196 ha)",
+   "Temperature": 32.5,
+   "Humidity": 52.6,
+   "Rainfall": 257,
+   "pH": 7.9,
+   "ph_point": [
+    25.83,
+    71.39
+   ]
+  },
+  {
+   "millet": "pearl_millet",
+   "district": "Jodhpur",
+   "state": "Rajasthan",
+   "lat": 26.28,
+   "lon": 73.02,
+   "evidence_level": "district",
+   "source": "S02",
+   "authority": "2nd largest mean kharif bajra area (545,573 ha)",
+   "Temperature": 31.8,
+   "Humidity": 56.1,
+   "Rainfall": 308,
+   "pH": 7.3,
+   "ph_point": [
+    26.36,
+    73.02
+   ]
+  },
+  {
+   "millet": "pearl_millet",
+   "district": "Nagaur",
+   "state": "Rajasthan",
+   "lat": 27.2,
+   "lon": 73.74,
+   "evidence_level": "district",
+   "source": "S02",
+   "authority": "3rd largest mean kharif bajra area (451,933 ha)",
+   "Temperature": 31.7,
+   "Humidity": 54.9,
+   "Rainfall": 314,
+   "pH": 7.7,
+   "ph_point": [
+    27.28,
+    73.74
+   ]
+  },
+  {
+   "millet": "pearl_millet",
+   "district": "Churu",
+   "state": "Rajasthan",
+   "lat": 28.3,
+   "lon": 74.97,
+   "evidence_level": "district",
+   "source": "S02",
+   "authority": "4th largest mean kharif bajra area (421,325 ha)",
+   "Temperature": 33.2,
+   "Humidity": 48.2,
+   "Rainfall": 337,
+   "pH": 7.8,
+   "ph_point": [
+    28.38,
+    74.97
+   ]
+  },
+  {
+   "millet": "pearl_millet",
+   "district": "Jaipur",
+   "state": "Rajasthan",
+   "lat": 26.91,
+   "lon": 75.79,
+   "evidence_level": "district",
+   "source": "S02",
+   "authority": "7th largest mean kharif bajra area (269,143 ha)",
+   "Temperature": 30.7,
+   "Humidity": 59.5,
+   "Rainfall": 455,
+   "pH": 7.5,
+   "ph_point": [
+    26.91,
+    75.87
+   ]
+  },
+  {
+   "millet": "finger_millet",
+   "district": "Tumakuru",
+   "state": "Karnataka",
+   "lat": 13.34,
+   "lon": 77.1,
+   "evidence_level": "district",
+   "source": "S02",
+   "authority": "largest mean kharif ragi area in the DES records (172,762 ha)",
+   "Temperature": 23.9,
+   "Humidity": 77.8,
+   "Rainfall": 432,
+   "pH": 6.5,
+   "ph_point": [
+    13.42,
+    77.1
+   ]
+  },
+  {
+   "millet": "finger_millet",
+   "district": "Kolar",
+   "state": "Karnataka",
+   "lat": 13.14,
+   "lon": 78.13,
+   "evidence_level": "district",
+   "source": "S02",
+   "authority": "3rd largest mean kharif ragi area (79,950 ha)",
+   "Temperature": 24.1,
+   "Humidity": 75.5,
+   "Rainfall": 435,
+   "pH": 6.8,
+   "ph_point": [
+    13.22,
+    78.13
+   ]
+  },
+  {
+   "millet": "finger_millet",
+   "district": "Hassan",
+   "state": "Karnataka",
+   "lat": 13.0,
+   "lon": 76.1,
+   "evidence_level": "district",
+   "source": "S02",
+   "authority": "4th largest mean kharif ragi area (79,499 ha)",
+   "Temperature": 22.3,
+   "Humidity": 85.3,
+   "Rainfall": 1014,
+   "pH": 7.0,
+   "ph_point": [
+    13.08,
+    76.1
+   ]
+  },
+  {
+   "millet": "finger_millet",
+   "district": "Ramanagara",
+   "state": "Karnataka",
+   "lat": 12.72,
+   "lon": 77.28,
+   "evidence_level": "district",
+   "source": "S02",
+   "authority": "5th largest mean kharif ragi area (71,669 ha)",
+   "Temperature": 24.3,
+   "Humidity": 76.6,
+   "Rainfall": 412,
+   "pH": 6.4,
+   "ph_point": [
+    12.8,
+    77.28
+   ]
+  },
+  {
+   "millet": "finger_millet",
+   "district": "Mandya",
+   "state": "Karnataka",
+   "lat": 12.52,
+   "lon": 76.9,
+   "evidence_level": "district",
+   "source": "S02",
+   "authority": "6th largest mean kharif ragi area (58,517 ha)",
+   "Temperature": 23.9,
+   "Humidity": 79.6,
+   "Rainfall": 471,
+   "pH": 6.7,
+   "ph_point": [
+    12.6,
+    76.9
+   ]
+  },
+  {
+   "millet": "foxtail_millet",
+   "district": "Kurnool",
+   "state": "Andhra Pradesh",
+   "lat": 15.83,
+   "lon": 78.04,
+   "evidence_level": "district",
+   "source": "S01",
+   "authority": "named as a major foxtail district, PDF p.88",
+   "Temperature": 27.3,
+   "Humidity": 72.7,
+   "Rainfall": 517,
+   "pH": 7.5,
+   "ph_point": [
+    15.91,
+    78.04
+   ]
+  },
+  {
+   "millet": "foxtail_millet",
+   "district": "Kadapa",
+   "state": "Andhra Pradesh",
+   "lat": 14.47,
+   "lon": 78.82,
+   "evidence_level": "district",
+   "source": "S01",
+   "authority": "named as a major foxtail district, PDF p.88",
+   "Temperature": 28.4,
+   "Humidity": 66.8,
+   "Rainfall": 379,
+   "pH": 6.8,
+   "ph_point": [
+    14.55,
+    78.82
+   ]
+  },
+  {
+   "millet": "foxtail_millet",
+   "district": "Anantapur",
+   "state": "Andhra Pradesh",
+   "lat": 14.68,
+   "lon": 77.6,
+   "evidence_level": "district",
+   "source": "S01",
+   "authority": "named as a major foxtail district, PDF p.88",
+   "Temperature": 26.7,
+   "Humidity": 70.5,
+   "Rainfall": 352,
+   "pH": 7.0,
+   "ph_point": [
+    14.76,
+    77.6
+   ]
+  },
+  {
+   "millet": "foxtail_millet",
+   "district": "Mahabubnagar",
+   "state": "Telangana",
+   "lat": 16.74,
+   "lon": 77.99,
+   "evidence_level": "district",
+   "source": "S01",
+   "authority": "named as a major foxtail district, PDF p.88",
+   "Temperature": 26.7,
+   "Humidity": 74.4,
+   "Rainfall": 537,
+   "pH": 6.6,
+   "ph_point": [
+    16.82,
+    77.99
+   ]
+  },
+  {
+   "millet": "foxtail_millet",
+   "district": "Ballari",
+   "state": "Karnataka",
+   "lat": 15.14,
+   "lon": 76.92,
+   "evidence_level": "district",
+   "source": "S01",
+   "authority": "named as a major foxtail district, PDF p.88",
+   "Temperature": 26.3,
+   "Humidity": 72.3,
+   "Rainfall": 345,
+   "pH": 7.0,
+   "ph_point": [
+    15.22,
+    76.92
+   ]
+  },
+  {
+   "millet": "foxtail_millet",
+   "district": "Koppal",
+   "state": "Karnataka",
+   "lat": 15.35,
+   "lon": 76.15,
+   "evidence_level": "district",
+   "source": "S01",
+   "authority": "named as a major foxtail district, PDF p.88",
+   "Temperature": 25.9,
+   "Humidity": 74.3,
+   "Rainfall": 368,
+   "pH": 7.1,
+   "ph_point": [
+    15.43,
+    76.15
+   ]
+  },
+  {
+   "millet": "foxtail_millet",
+   "district": "Chitradurga",
+   "state": "Karnataka",
+   "lat": 14.23,
+   "lon": 76.4,
+   "evidence_level": "district",
+   "source": "S01",
+   "authority": "named as a major foxtail district, PDF p.88",
+   "Temperature": 23.9,
+   "Humidity": 80.6,
+   "Rainfall": 544,
+   "pH": 6.9,
+   "ph_point": [
+    14.31,
+    76.4
+   ]
+  },
+  {
+   "millet": "foxtail_millet",
+   "district": "Gadag",
+   "state": "Karnataka",
+   "lat": 15.43,
+   "lon": 75.63,
+   "evidence_level": "district",
+   "source": "S01",
+   "authority": "named as a major foxtail district, PDF p.88",
+   "Temperature": 25.0,
+   "Humidity": 78.3,
+   "Rainfall": 440,
+   "pH": 7.6,
+   "ph_point": [
+    15.51,
+    75.63
+   ]
+  },
+  {
+   "millet": "foxtail_millet",
+   "district": "Davanagere",
+   "state": "Karnataka",
+   "lat": 14.47,
+   "lon": 75.92,
+   "evidence_level": "district",
+   "source": "S01",
+   "authority": "named as a major foxtail district, PDF p.88",
+   "Temperature": 24.0,
+   "Humidity": 85.4,
+   "Rainfall": 1049,
+   "pH": 6.8,
+   "ph_point": [
+    14.55,
+    75.92
+   ]
+  },
+  {
+   "millet": "foxtail_millet",
+   "district": "Dharwad",
+   "state": "Karnataka",
+   "lat": 15.46,
+   "lon": 75.01,
+   "evidence_level": "district",
+   "source": "S01",
+   "authority": "named as a major foxtail district, PDF p.88",
+   "Temperature": 24.0,
+   "Humidity": 84.9,
+   "Rainfall": 811,
+   "pH": 6.6,
+   "ph_point": [
+    15.46,
+    75.01
+   ]
+  },
+  {
+   "millet": "foxtail_millet",
+   "district": "East Siang",
+   "state": "Arunachal Pradesh",
+   "lat": 28.07,
+   "lon": 95.33,
+   "evidence_level": "district",
+   "source": "S01",
+   "authority": "named as a major foxtail district, PDF p.88",
+   "Temperature": 28.7,
+   "Humidity": 75.6,
+   "Rainfall": 1793,
+   "pH": 5.5,
+   "ph_point": [
+    28.07,
+    95.33
+   ]
+  },
+  {
+   "millet": "foxtail_millet",
+   "district": "West Garo Hills",
+   "state": "Meghalaya",
+   "lat": 25.51,
+   "lon": 90.22,
+   "evidence_level": "district",
+   "source": "S01",
+   "authority": "named as a major foxtail district, PDF p.88",
+   "Temperature": 28.1,
+   "Humidity": 86.4,
+   "Rainfall": 1463,
+   "pH": 5.3,
+   "ph_point": [
+    25.51,
+    90.22
+   ]
+  },
+  {
+   "millet": "kodo_millet",
+   "district": "Dindori",
+   "state": "Madhya Pradesh",
+   "lat": 22.94,
+   "lon": 81.08,
+   "evidence_level": "district",
+   "source": "S01",
+   "authority": "highest area and production of kodo millet, PDF p.110",
+   "Temperature": 26.1,
+   "Humidity": 79.4,
+   "Rainfall": 1044,
+   "pH": 7.3,
+   "ph_point": [
+    22.94,
+    81.08
+   ]
+  },
+  {
+   "millet": "kodo_millet",
+   "district": "Mandla",
+   "state": "Madhya Pradesh",
+   "lat": 22.6,
+   "lon": 80.37,
+   "evidence_level": "district",
+   "source": "S01",
+   "authority": "highest area and production of kodo millet, PDF p.110",
+   "Temperature": 26.5,
+   "Humidity": 80.0,
+   "Rainfall": 1161,
+   "pH": 6.3,
+   "ph_point": [
+    22.68,
+    80.37
+   ]
+  },
+  {
+   "millet": "little_millet",
+   "district": "Koraput",
+   "state": "Odisha",
+   "lat": 18.81,
+   "lon": 82.71,
+   "evidence_level": "district",
+   "source": "S10",
+   "authority": "little millet mostly cultivated in Koraput, Ganjam, Nuapada",
+   "Temperature": 24.8,
+   "Humidity": 85.3,
+   "Rainfall": 1271,
+   "pH": 6.1,
+   "ph_point": [
+    18.89,
+    82.71
+   ]
+  },
+  {
+   "millet": "little_millet",
+   "district": "Nuapada",
+   "state": "Odisha",
+   "lat": 20.8,
+   "lon": 82.53,
+   "evidence_level": "district",
+   "source": "S10",
+   "authority": "little millet mostly cultivated in Koraput, Ganjam, Nuapada",
+   "Temperature": 27.6,
+   "Humidity": 79.9,
+   "Rainfall": 1182,
+   "pH": 6.9,
+   "ph_point": [
+    20.8,
+    82.53
+   ]
+  },
+  {
+   "millet": "little_millet",
+   "district": "Dharmapuri",
+   "state": "Tamil Nadu",
+   "lat": 12.13,
+   "lon": 78.16,
+   "evidence_level": "district",
+   "source": "S02",
+   "authority": "largest mean kharif samai area in the DES records (34,400 ha)",
+   "Temperature": 26.5,
+   "Humidity": 70.7,
+   "Rainfall": 370,
+   "pH": 6.9,
+   "ph_point": [
+    12.21,
+    78.16
+   ]
+  },
+  {
+   "millet": "barnyard_millet",
+   "district": "Almora",
+   "state": "Uttarakhand",
+   "lat": 29.6,
+   "lon": 79.66,
+   "evidence_level": "state",
+   "source": "S01",
+   "authority": "Uttarakhand hills, PDF p.116-118 (state-level evidence)",
+   "Temperature": 25.0,
+   "Humidity": 74.0,
+   "Rainfall": 1077,
+   "pH": 6.2,
+   "ph_point": [
+    29.68,
+    79.66
+   ]
+  },
+  {
+   "millet": "barnyard_millet",
+   "district": "Pithoragarh",
+   "state": "Uttarakhand",
+   "lat": 29.58,
+   "lon": 80.22,
+   "evidence_level": "state",
+   "source": "S01",
+   "authority": "Uttarakhand hills, PDF p.116-118 (state-level evidence)",
+   "Temperature": 22.7,
+   "Humidity": 77.1,
+   "Rainfall": 975,
+   "pH": 6.1,
+   "ph_point": [
+    29.58,
+    80.22
+   ]
+  },
+  {
+   "millet": "barnyard_millet",
+   "district": "Chamoli",
+   "state": "Uttarakhand",
+   "lat": 30.41,
+   "lon": 79.32,
+   "evidence_level": "state",
+   "source": "S01",
+   "authority": "Uttarakhand hills, PDF p.116-118 (state-level evidence)",
+   "Temperature": 13.0,
+   "Humidity": 80.4,
+   "Rainfall": 735,
+   "pH": 5.6,
+   "ph_point": [
+    30.49,
+    79.32
+   ]
+  },
+  {
+   "millet": "proso_millet",
+   "district": "Samastipur",
+   "state": "Bihar",
+   "lat": 25.98,
+   "lon": 85.67,
+   "evidence_level": "state",
+   "source": "S01",
+   "authority": "Bihar, PDF p.102 (state-level evidence)",
+   "Temperature": 30.4,
+   "Humidity": 74.3,
+   "Rainfall": 890,
+   "pH": 6.9,
+   "ph_point": [
+    25.98,
+    85.67
+   ]
+  },
+  {
+   "millet": "proso_millet",
+   "district": "Ballia",
+   "state": "Uttar Pradesh",
+   "lat": 25.76,
+   "lon": 84.15,
+   "evidence_level": "state",
+   "source": "S01",
+   "authority": "eastern Uttar Pradesh, PDF p.102 (state-level evidence)",
+   "Temperature": 30.6,
+   "Humidity": 73.2,
+   "Rainfall": 858,
+   "pH": 7.3,
+   "ph_point": [
+    25.84,
+    84.15
+   ]
+  },
+  {
+   "millet": null,
+   "district": "Leh",
+   "state": "Ladakh",
+   "lat": 34.15,
+   "lon": 77.58,
+   "evidence_level": "unsuitable",
+   "source": "S01",
+   "authority": "cold desert: below the 15-20 C minimum growth temperatures in the manual",
+   "Temperature": 7.8,
+   "Humidity": 47.0,
+   "Rainfall": 106,
+   "pH": 8.2,
+   "ph_point": [
+    34.15,
+    77.58
+   ]
+  },
+  {
+   "millet": null,
+   "district": "Sohra (Cherrapunji)",
+   "state": "Meghalaya",
+   "lat": 25.27,
+   "lon": 91.73,
+   "evidence_level": "unsuitable",
+   "source": "S01",
+   "authority": "extreme rainfall: far above every rainfall figure in the manual",
+   "Temperature": 22.1,
+   "Humidity": 91.1,
+   "Rainfall": 1961,
+   "pH": 5.1,
+   "ph_point": [
+    25.35,
+    91.73
+   ]
+  }
+ ]
+}

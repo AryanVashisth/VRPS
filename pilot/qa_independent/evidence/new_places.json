@@ -1,0 +1,448 @@
+{
+ "frozen": "2026-12-30 07:49:26",
+ "rule": "Freeze the inputs of the NEW external places (sources the project never used to build the model).\n\nFixed before any prediction was run (30 December 2026):\n  inclusion  every district that sources S20-S23 name for a specific millet, unless the pair (district, millet) was\n             already in the earlier suite. Entries that only say \"millet products\" name no millet and are left out.\n  inputs     district headquarters; NASA POWER June-September normals; SoilGrids topsoil pH (0-5 cm); no N, P, K\n  pass rule  a millet the source names is among the three the application shows to the farmer\nWrites evidence/new_places.json. The harness only reads that frozen file.\n",
+ "places": [
+  {
+   "accepted": [
+    "finger_millet"
+   ],
+   "district": "Kullu",
+   "state": "Himachal Pradesh",
+   "lat": 31.96,
+   "lon": 77.11,
+   "source": "S20",
+   "authority": "ICAR, Millets in the Indian Himalaya (2019) p.27: ragi is mainly grown in Kullu, Mandi, Kangra and Sirmour",
+   "Temperature": 18.3,
+   "Humidity": 73.9,
+   "Rainfall": 811,
+   "pH": 5.7,
+   "ph_point": [
+    32.04,
+    77.11
+   ]
+  },
+  {
+   "accepted": [
+    "finger_millet"
+   ],
+   "district": "Mandi",
+   "state": "Himachal Pradesh",
+   "lat": 31.71,
+   "lon": 76.93,
+   "source": "S20",
+   "authority": "ICAR, Millets in the Indian Himalaya (2019) p.27: ragi is mainly grown in Kullu, Mandi, Kangra and Sirmour",
+   "Temperature": 24.6,
+   "Humidity": 68.1,
+   "Rainfall": 864,
+   "pH": 6.4,
+   "ph_point": [
+    31.71,
+    76.93
+   ]
+  },
+  {
+   "accepted": [
+    "finger_millet"
+   ],
+   "district": "Kangra",
+   "state": "Himachal Pradesh",
+   "lat": 32.1,
+   "lon": 76.27,
+   "source": "S20",
+   "authority": "ICAR, Millets in the Indian Himalaya (2019) p.27: ragi is mainly grown in Kullu, Mandi, Kangra and Sirmour",
+   "Temperature": 26.2,
+   "Humidity": 63.5,
+   "Rainfall": 791,
+   "pH": 6.2,
+   "ph_point": [
+    32.1,
+    76.27
+   ]
+  },
+  {
+   "accepted": [
+    "finger_millet"
+   ],
+   "district": "Sirmaur",
+   "state": "Himachal Pradesh",
+   "lat": 30.56,
+   "lon": 77.3,
+   "source": "S20",
+   "authority": "ICAR, Millets in the Indian Himalaya (2019) p.27: ragi is mainly grown in Kullu, Mandi, Kangra and Sirmour",
+   "Temperature": 27.0,
+   "Humidity": 69.3,
+   "Rainfall": 1116,
+   "pH": 6.0,
+   "ph_point": [
+    30.64,
+    77.3
+   ]
+  },
+  {
+   "accepted": [
+    "kodo_millet"
+   ],
+   "district": "Shimla",
+   "state": "Himachal Pradesh",
+   "lat": 31.1,
+   "lon": 77.17,
+   "source": "S20",
+   "authority": "ICAR, Millets in the Indian Himalaya (2019) p.28: kodo is only grown in Simla district",
+   "Temperature": 26.9,
+   "Humidity": 66.0,
+   "Rainfall": 860,
+   "pH": 6.0,
+   "ph_point": [
+    31.1,
+    77.17
+   ]
+  },
+  {
+   "accepted": [
+    "finger_millet"
+   ],
+   "district": "Darjeeling",
+   "state": "West Bengal",
+   "lat": 27.04,
+   "lon": 88.26,
+   "source": "S20",
+   "authority": "ICAR, Millets in the Indian Himalaya (2019) p.38: nearly 0.1 lakh ha under ragi",
+   "Temperature": 22.3,
+   "Humidity": 86.8,
+   "Rainfall": 1212,
+   "pH": 5.4,
+   "ph_point": [
+    27.04,
+    88.26
+   ]
+  },
+  {
+   "accepted": [
+    "foxtail_millet"
+   ],
+   "district": "Cooch Behar",
+   "state": "West Bengal",
+   "lat": 26.32,
+   "lon": 89.45,
+   "source": "S20",
+   "authority": "ICAR, Millets in the Indian Himalaya (2019) p.38: foxtail millet grown in limited areas",
+   "Temperature": 27.9,
+   "Humidity": 85.4,
+   "Rainfall": 1522,
+   "pH": 5.4,
+   "ph_point": [
+    26.4,
+    89.45
+   ]
+  },
+  {
+   "accepted": [
+    "foxtail_millet",
+    "proso_millet"
+   ],
+   "district": "Doda",
+   "state": "Jammu and Kashmir",
+   "lat": 33.15,
+   "lon": 75.55,
+   "source": "S20",
+   "authority": "ICAR, Millets in the Indian Himalaya (2019) p.24: foxtail and proso millet",
+   "Temperature": 20.2,
+   "Humidity": 67.5,
+   "Rainfall": 502,
+   "pH": 6.5,
+   "ph_point": [
+    33.15,
+    75.55
+   ]
+  },
+  {
+   "accepted": [
+    "foxtail_millet",
+    "proso_millet"
+   ],
+   "district": "Kishtwar",
+   "state": "Jammu and Kashmir",
+   "lat": 33.31,
+   "lon": 75.77,
+   "source": "S20",
+   "authority": "ICAR, Millets in the Indian Himalaya (2019) p.24: foxtail and proso millet",
+   "Temperature": 14.7,
+   "Humidity": 67.5,
+   "Rainfall": 308,
+   "pH": 6.6,
+   "ph_point": [
+    33.39,
+    75.77
+   ]
+  },
+  {
+   "accepted": [
+    "finger_millet"
+   ],
+   "district": "Dang",
+   "state": "Gujarat",
+   "lat": 20.76,
+   "lon": 73.69,
+   "source": "S21",
+   "authority": "ODOP list: Finger Millet (Ragi) based products",
+   "Temperature": 26.3,
+   "Humidity": 84.8,
+   "Rainfall": 1316,
+   "pH": 6.7,
+   "ph_point": [
+    20.84,
+    73.69
+   ]
+  },
+  {
+   "accepted": [
+    "kodo_millet",
+    "little_millet"
+   ],
+   "district": "Balaghat",
+   "state": "Madhya Pradesh",
+   "lat": 21.81,
+   "lon": 80.19,
+   "source": "S21",
+   "authority": "ODOP list: Kodo-Kutki",
+   "Temperature": 27.1,
+   "Humidity": 79.5,
+   "Rainfall": 1194,
+   "pH": 7.4,
+   "ph_point": [
+    21.89,
+    80.19
+   ]
+  },
+  {
+   "accepted": [
+    "kodo_millet",
+    "little_millet"
+   ],
+   "district": "Sukma",
+   "state": "Chhattisgarh",
+   "lat": 18.4,
+   "lon": 81.66,
+   "source": "S21",
+   "authority": "ODOP list: millet based products (Jowar, Kodo-kutki)",
+   "Temperature": 26.2,
+   "Humidity": 84.4,
+   "Rainfall": 1189,
+   "pH": 6.3,
+   "ph_point": [
+    18.4,
+    81.66
+   ]
+  },
+  {
+   "accepted": [
+    "finger_millet"
+   ],
+   "district": "Nandurbar",
+   "state": "Maharashtra",
+   "lat": 21.37,
+   "lon": 74.24,
+   "source": "S21",
+   "authority": "ODOP list: hill millet, finger millet",
+   "Temperature": 27.0,
+   "Humidity": 80.7,
+   "Rainfall": 837,
+   "pH": 7.4,
+   "ph_point": [
+    21.45,
+    74.24
+   ]
+  },
+  {
+   "accepted": [
+    "finger_millet"
+   ],
+   "district": "Thane",
+   "state": "Maharashtra",
+   "lat": 19.22,
+   "lon": 72.98,
+   "source": "S21",
+   "authority": "ODOP list: hill millet / ragi",
+   "Temperature": 26.9,
+   "Humidity": 87.0,
+   "Rainfall": 2351,
+   "pH": 6.5,
+   "ph_point": [
+    19.3,
+    72.98
+   ]
+  },
+  {
+   "accepted": [
+    "pearl_millet"
+   ],
+   "district": "Bhind",
+   "state": "Madhya Pradesh",
+   "lat": 26.56,
+   "lon": 78.78,
+   "source": "S21",
+   "authority": "ODOP list: Bajra",
+   "Temperature": 31.7,
+   "Humidity": 63.1,
+   "Rainfall": 585,
+   "pH": 8.3,
+   "ph_point": [
+    26.64,
+    78.78
+   ]
+  },
+  {
+   "accepted": [
+    "finger_millet"
+   ],
+   "district": "Almora",
+   "state": "Uttarakhand",
+   "lat": 29.6,
+   "lon": 79.66,
+   "source": "S22",
+   "authority": "NITI Aayog 2023, table 6: 852 quintals of finger millet procured, Hawalbagh block",
+   "Temperature": 25.0,
+   "Humidity": 74.0,
+   "Rainfall": 1077,
+   "pH": 6.2,
+   "ph_point": [
+    29.68,
+    79.66
+   ]
+  },
+  {
+   "accepted": [
+    "little_millet",
+    "barnyard_millet"
+   ],
+   "district": "Kurnool",
+   "state": "Andhra Pradesh",
+   "lat": 15.83,
+   "lon": 78.04,
+   "source": "S22",
+   "authority": "NITI Aayog 2023: little and barnyard millet from 150 acres under buyback",
+   "Temperature": 27.3,
+   "Humidity": 72.7,
+   "Rainfall": 517,
+   "pH": 7.5,
+   "ph_point": [
+    15.91,
+    78.04
+   ]
+  },
+  {
+   "accepted": [
+    "finger_millet"
+   ],
+   "district": "Gajapati",
+   "state": "Odisha",
+   "lat": 18.78,
+   "lon": 84.09,
+   "source": "S22",
+   "authority": "NITI Aayog 2023: record procurement of 1,400 quintals of ragi in 2019",
+   "Temperature": 27.4,
+   "Humidity": 84.5,
+   "Rainfall": 938,
+   "pH": 5.8,
+   "ph_point": [
+    18.86,
+    84.09
+   ]
+  },
+  {
+   "accepted": [
+    "finger_millet"
+   ],
+   "district": "Koraput",
+   "state": "Odisha",
+   "lat": 18.81,
+   "lon": 82.71,
+   "source": "S23",
+   "authority": "among the highest ragi procurement, kharif 2022-23",
+   "Temperature": 24.8,
+   "Humidity": 85.3,
+   "Rainfall": 1271,
+   "pH": 6.1,
+   "ph_point": [
+    18.89,
+    82.71
+   ]
+  },
+  {
+   "accepted": [
+    "finger_millet"
+   ],
+   "district": "Rayagada",
+   "state": "Odisha",
+   "lat": 19.17,
+   "lon": 83.42,
+   "source": "S23",
+   "authority": "among the highest ragi procurement, kharif 2022-23",
+   "Temperature": 24.9,
+   "Humidity": 84.6,
+   "Rainfall": 1087,
+   "pH": 6.1,
+   "ph_point": [
+    19.17,
+    83.5
+   ]
+  },
+  {
+   "accepted": [
+    "finger_millet"
+   ],
+   "district": "Malkangiri",
+   "state": "Odisha",
+   "lat": 18.35,
+   "lon": 81.89,
+   "source": "S23",
+   "authority": "among the highest ragi procurement, kharif 2022-23",
+   "Temperature": 26.2,
+   "Humidity": 84.4,
+   "Rainfall": 1189,
+   "pH": 6.5,
+   "ph_point": [
+    18.35,
+    81.89
+   ]
+  },
+  {
+   "accepted": [
+    "finger_millet"
+   ],
+   "district": "Kalahandi",
+   "state": "Odisha",
+   "lat": 19.91,
+   "lon": 83.16,
+   "source": "S23",
+   "authority": "among the highest ragi procurement, kharif 2022-23",
+   "Temperature": 27.1,
+   "Humidity": 81.1,
+   "Rainfall": 1095,
+   "pH": 6.5,
+   "ph_point": [
+    19.91,
+    83.16
+   ]
+  },
+  {
+   "accepted": [
+    "finger_millet"
+   ],
+   "district": "Sundargarh",
+   "state": "Odisha",
+   "lat": 22.12,
+   "lon": 84.04,
+   "source": "S23",
+   "authority": "among the highest ragi procurement, kharif 2022-23",
+   "Temperature": 28.2,
+   "Humidity": 79.7,
+   "Rainfall": 1177,
+   "pH": 6.6,
+   "ph_point": [
+    22.12,
+    84.04
+   ]
+  }
+ ]
+}

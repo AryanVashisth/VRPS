@@ -1,0 +1,10 @@
+{
+  "crop_recommendation_v1.onnx": "ac41b23c8744e15a59d67dad88cfdb10920ad7dcc5eb5ae3eb45420425b2745d",
+  "schema.json": "c1043c1fe837f9103e118927817eb0f248ad989283760ce568694d7a901603f1",
+  "labels.json": "dc0af02f0e59caa2eb5a93b0f42ea8217c3c12215641ceb9910a85fd12ccfabb",
+  "dataset": "data/processed/crop_recommendation_v1.csv",
+  "dataset_rows": 2100,
+  "real_places": "data/processed/real_places_v1.csv",
+  "real_place_rows": 1278,
+  "version": "3.1.0"
+}

@@ -1,0 +1,24 @@
+2026-12-30 08:20:07  application fingerprint: 217 files
+2026-12-30 08:20:12  m4_independent: exit 0, 4.3 s | m4_independent         22 cases    3.8 s  {'UNVERIFIED': 3, 'PASS': 11, 'FAIL': 8}
+2026-12-30 08:20:13  api_integration: exit 0, 5.2 s | api_integration        26 cases    3.0 s  {'PASS': 24, 'NOT EXECUTED': 2}
+2026-12-30 08:20:13  m3_functional: exit 0, 5.8 s | m3_functional          53 cases    4.3 s  {'PASS': 51, 'FAIL': 1, 'NOT EXECUTED': 1}
+2026-12-30 08:20:15  m4_functional: exit 0, 1.9 s | m4_functional          59 cases    1.2 s  {'PASS': 58, 'NOT EXECUTED': 1}
+2026-12-30 08:20:16  m3_independent: exit 0, 3.6 s | m3_independent         34 cases    2.1 s  {'PASS': 28, 'FAIL': 6}
+2026-12-30 08:20:17  m3_external: exit 0, 2.0 s | m3_external            45 cases    0.5 s  {'PASS': 32, 'FAIL': 7, 'UNVERIFIED': 6}
+2026-12-30 08:20:17  m4_external: exit 0, 0.9 s | m4_external            58 cases    0.2 s  {'PASS': 48, 'UNVERIFIED': 10}
+2026-12-30 08:20:20  m4_accuracy: exit 0, 7.8 s | m4_accuracy            10 cases    2.1 s  {'PASS': 7, 'FAIL': 1, 'UNVERIFIED': 2}
+2026-12-30 08:20:21  m3_accuracy: exit 0, 13.8 s | m3_accuracy            29 cases    8.3 s  {'PASS': 22, 'FAIL': 6, 'UNVERIFIED': 1}
+2026-12-30 08:20:27  m3_generalization: exit 0, 19.6 s | m3_generalization       6 cases   14.2 s  {'PASS': 3, 'FAIL': 3}
+2026-12-30 08:20:27  fault seeding and the project's own tests
+2026-12-30 08:20:36  project's own tests, part 1: exit 0, 9.1 s | {'passed': 110}
+2026-12-30 08:20:40  project's own tests, part 3: exit 0, 13.4 s | {'passed': 67}
+2026-12-30 08:20:55  mutation: exit 0, 28.4 s | mutation               14 cases   28.1 s  {'PASS': 14}
+2026-12-30 08:21:00  project's own tests, part 2: exit 0, 33.2 s | {'passed': 49}
+2026-12-30 08:21:00  performance starts alone
+2026-12-30 08:21:14  performance: exit 0, 13.9 s | performance            14 cases   12.2 s  {'PASS': 14}
+2026-12-30 08:21:14  live_server starts alone
+2026-12-30 08:22:25  live_server: exit 0, 71.2 s | live_server            21 cases   70.7 s  {'PASS': 19, 'FAIL': 2}
+2026-12-30 08:22:26  application files changed by the run: 0 []
+2026-12-30 08:22:26  application: {'designed': 377, 'executed': 373, 'pass': 317, 'fail': 34, 'unverified': 22, 'not_executed': 4, 'error': 0}
+2026-12-30 08:22:26  harness self-test: {'designed': 15, 'executed': 15, 'pass': 15, 'fail': 0, 'unverified': 0, 'not_executed': 0, 'error': 0}
+2026-12-30 08:22:26  finished in 138.4 s

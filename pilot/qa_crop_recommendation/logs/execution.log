@@ -1,0 +1,15 @@
+2027-01-01 15:34:18  application fingerprint: 322 files
+2027-01-01 15:34:21  external: exit 0, 3.4 s | external        221 cases    1.8 s  {'PASS': 184, 'FAIL': 25, 'UNVERIFIED': 12}
+2027-01-01 15:34:38  functional: exit 0, 20.6 s | functional       91 cases   19.2 s  {'PASS': 84, 'UNVERIFIED': 1, 'FAIL': 6}
+2027-01-01 15:34:42  ui: exit 0, 24.2 s | ui               14 cases   23.5 s  {'PASS': 14}
+2027-01-01 15:34:43  accuracy: exit 0, 25.1 s | accuracy         30 cases   13.9 s  {'PASS': 22, 'FAIL': 8}
+2027-01-01 15:34:50  api: exit 0, 32.6 s | api              22 cases   29.9 s  {'PASS': 19, 'FAIL': 1, 'NOT EXECUTED': 2}
+2027-01-01 15:35:06  project's own tests, part 3: exit 0, 15.5 s | {'passed': 123}
+2027-01-01 15:35:11  project's own tests, part 2: exit 0, 20.4 s | {'passed': 67}
+2027-01-01 15:35:45  project's own tests, part 1: exit 0, 54.9 s | {'passed': 49}
+2027-01-01 15:35:58  mutation: exit 0, 67.6 s | mutation         11 cases   67.5 s  {'PASS': 11}
+2027-01-01 15:36:13  performance: exit 0, 15.3 s | performance      11 cases   14.9 s  {'PASS': 11}
+2027-01-01 15:36:13  application files changed by the run: 0 []
+2027-01-01 15:36:14  application: {'designed': 389, 'executed': 387, 'pass': 334, 'fail': 40, 'unverified': 13, 'not_executed': 2, 'error': 0}
+2027-01-01 15:36:14  harness self-test: {'designed': 12, 'executed': 12, 'pass': 12, 'fail': 0, 'unverified': 0, 'not_executed': 0, 'error': 0}
+2027-01-01 15:36:14  finished in 116.6 s

@@ -1,0 +1,12 @@
+numpy
+pandas
+scikit-learn
+onnxruntime
+fastapi
+httpx
+uvicorn
+pytest>=8
+psutil
+websockets>=13
+pymupdf
+matplotlib

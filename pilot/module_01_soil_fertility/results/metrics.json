@@ -1,0 +1,12 @@
+{
+  "holdout": {
+    "accuracy": 0.9553,
+    "macro_precision": 0.8468,
+    "macro_recall": 0.8467,
+    "macro_f1": 0.8467,
+    "cv5_macro_f1_mean": 0.8457,
+    "cv5_macro_f1_std": 0.0272,
+    "onnx_sklearn_agreement": 1.0
+  },
+  "classification_report": "                precision    recall  f1-score   support\n\n  Less Fertile      0.962     0.981     0.971       311\n       Fertile      0.963     0.944     0.953       303\nHighly Fertile      0.615     0.615     0.615        13\n\n      accuracy                          0.955       627\n     macro avg      0.847     0.847     0.847       627\n  weighted avg      0.955     0.955     0.955       627\n"
+}

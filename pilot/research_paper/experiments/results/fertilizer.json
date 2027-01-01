@@ -1,0 +1,263 @@
+{
+ "models": {
+  "Logistic regression": {
+   "accuracy": 0.997488138431482,
+   "precision": 0.9958450677974887,
+   "recall": 0.9910032115236369,
+   "f1": 0.9933941945970138,
+   "public": 89,
+   "soil_needs": 0.9212962962962963,
+   "random_needs": 0.8225,
+   "fit_seconds": 0.023290100012673065
+  },
+  "Gaussian naive Bayes": {
+   "accuracy": 0.9112475579123639,
+   "precision": 0.8240452403185944,
+   "recall": 0.8381450114350587,
+   "f1": 0.7999698965514843,
+   "public": 80,
+   "soil_needs": 0.7314814814814815,
+   "random_needs": 0.5648,
+   "fit_seconds": 0.005387499986682087
+  },
+  "k-NN (k = 5)": {
+   "accuracy": 0.9972090427016467,
+   "precision": 0.9969505277727956,
+   "recall": 0.9936771068122547,
+   "f1": 0.995275910716041,
+   "public": 92,
+   "soil_needs": 0.875,
+   "random_needs": 0.61835,
+   "fit_seconds": 0.006665700027951971
+  },
+  "Decision tree": {
+   "accuracy": 0.9843706391292213,
+   "precision": 0.980710659517942,
+   "recall": 0.9815928305712532,
+   "f1": 0.9811220236799638,
+   "public": 85,
+   "soil_needs": 0.8379629629629629,
+   "random_needs": 0.5793,
+   "fit_seconds": 0.007715299987467006
+  },
+  "Random forest": {
+   "accuracy": 0.9969299469718114,
+   "precision": 0.9982558769364099,
+   "recall": 0.9974457926470219,
+   "f1": 0.9978489896328494,
+   "public": 95,
+   "soil_needs": 0.8796296296296297,
+   "random_needs": 0.5641,
+   "fit_seconds": 0.3711249000043608
+  },
+  "SVM (RBF)": {
+   "accuracy": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "public": 97,
+   "soil_needs": 1.0,
+   "random_needs": 0.9684,
+   "fit_seconds": 0.14479130000108853
+  },
+  "GradeMatch (proposed)": {
+   "accuracy": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "public": 97,
+   "soil_needs": 1.0,
+   "random_needs": 0.9968,
+   "fit_seconds": 0.01817930000834167
+  }
+ },
+ "rows": 14000,
+ "points": 3583,
+ "public_rows": 99,
+ "soil_needs": 216,
+ "random_needs": 20000,
+ "test_rows_with_a_point_seen_in_training": 0.8442857142857143,
+ "class_counts": {
+  "17-17-17": 1275,
+  "28-28": 737,
+  "Urea": 723,
+  "14-35-14": 358,
+  "10-26-26": 268,
+  "20-20": 142,
+  "DAP": 80
+ },
+ "reading_error": {
+  "india_shc_ahmedpur_latur_mh": {
+   "samples": 2242,
+   "changed_by_crop": {
+    "Pearl Millet": 0.991971454058876,
+    "Sorghum": 0.4384478144513827,
+    "Finger Millet": 0.9817127564674398,
+    "Foxtail Millet": 0.991971454058876,
+    "Kodo Millet": 0.4384478144513827,
+    "Little Millet": 0.991971454058876,
+    "Proso Millet": 0.9995539696699376,
+    "Barnyard Millet": 0.991971454058876
+   },
+   "changed": 0.8532560214094558,
+   "raw_products": {
+    "17-17-17": 0.5932,
+    "Urea": 0.3524,
+    "10-26-26": 0.0544
+   },
+   "converted_products": {
+    "Pearl Millet": {
+     "28-28": 0.8118,
+     "DAP": 0.1231,
+     "17-17-17": 0.0589,
+     "14-35-14": 0.0062
+    },
+    "Sorghum": {
+     "17-17-17": 0.8698,
+     "14-35-14": 0.0678,
+     "10-26-26": 0.0624
+    },
+    "Finger Millet": {
+     "14-35-14": 0.975,
+     "17-17-17": 0.0236,
+     "10-26-26": 0.0013
+    },
+    "Foxtail Millet": {
+     "28-28": 0.7904,
+     "DAP": 0.1231,
+     "17-17-17": 0.0575,
+     "20-20": 0.0214,
+     "10-26-26": 0.0076
+    },
+    "Kodo Millet": {
+     "17-17-17": 0.8698,
+     "14-35-14": 0.0678,
+     "10-26-26": 0.0624
+    },
+    "Little Millet": {
+     "28-28": 0.7904,
+     "DAP": 0.1231,
+     "17-17-17": 0.0589,
+     "20-20": 0.0214,
+     "10-26-26": 0.0062
+    },
+    "Proso Millet": {
+     "28-28": 0.8073,
+     "DAP": 0.1231,
+     "14-35-14": 0.0446,
+     "20-20": 0.0214,
+     "17-17-17": 0.0036
+    },
+    "Barnyard Millet": {
+     "28-28": 0.7904,
+     "DAP": 0.1231,
+     "17-17-17": 0.0589,
+     "20-20": 0.0214,
+     "10-26-26": 0.0062
+    }
+   },
+   "levels": {
+    "N": {
+     "Medium": 0.5941,
+     "Low": 0.2565,
+     "High": 0.1494
+    },
+    "P": {
+     "Low": 0.8461,
+     "Medium": 0.149,
+     "High": 0.0049
+    },
+    "K": {
+     "High": 0.4768,
+     "Medium": 0.4581,
+     "Low": 0.0651
+    }
+   }
+  },
+  "public_soil_fertility_labeled": {
+   "samples": 819,
+   "changed_by_crop": {
+    "Pearl Millet": 1.0,
+    "Sorghum": 0.2087912087912088,
+    "Finger Millet": 0.9523809523809523,
+    "Foxtail Millet": 1.0,
+    "Kodo Millet": 0.2087912087912088,
+    "Little Millet": 1.0,
+    "Proso Millet": 1.0,
+    "Barnyard Millet": 1.0
+   },
+   "changed": 0.7962454212454213,
+   "raw_products": {
+    "17-17-17": 0.7912,
+    "10-26-26": 0.2063,
+    "Urea": 0.0024
+   },
+   "converted_products": {
+    "Pearl Millet": {
+     "28-28": 0.9976,
+     "17-17-17": 0.0024
+    },
+    "Sorghum": {
+     "17-17-17": 1.0
+    },
+    "Finger Millet": {
+     "14-35-14": 0.9158,
+     "17-17-17": 0.0842
+    },
+    "Foxtail Millet": {
+     "28-28": 0.9792,
+     "20-20": 0.0183,
+     "17-17-17": 0.0024
+    },
+    "Kodo Millet": {
+     "17-17-17": 1.0
+    },
+    "Little Millet": {
+     "28-28": 0.9792,
+     "20-20": 0.0183,
+     "17-17-17": 0.0024
+    },
+    "Proso Millet": {
+     "28-28": 0.9805,
+     "20-20": 0.0183,
+     "14-35-14": 0.0012
+    },
+    "Barnyard Millet": {
+     "28-28": 0.9792,
+     "20-20": 0.0183,
+     "17-17-17": 0.0024
+    }
+   },
+   "levels": {
+    "N": {
+     "Low": 0.6435,
+     "Medium": 0.3565
+    },
+    "P": {
+     "Low": 0.7509,
+     "Medium": 0.1673,
+     "High": 0.0818
+    },
+    "K": {
+     "High": 0.9292,
+     "Medium": 0.0684,
+     "Low": 0.0024
+    }
+   }
+  }
+ },
+ "npk_ranges": {
+  "Nitrogen": {
+   "min": 0,
+   "max": 53
+  },
+  "Potassium": {
+   "min": 0,
+   "max": 24
+  },
+  "Phosphorous": {
+   "min": 0,
+   "max": 24
+  }
+ }
+}

@@ -1,0 +1,1214 @@
+state,district,season,millet,years_recorded,first_year,last_year,mean_area_ha
+Andhra Pradesh,Anantapur,kharif,finger_millet,18,1997,2014,3432.0
+Andhra Pradesh,Anantapur,kharif,foxtail_millet,6,1997,2003,2017.5
+Andhra Pradesh,Anantapur,kharif,little_millet,2,2000,2003,133.0
+Andhra Pradesh,Anantapur,kharif,pearl_millet,18,1997,2014,1660.8
+Andhra Pradesh,Anantapur,rabi,finger_millet,17,1997,2014,697.7
+Andhra Pradesh,Anantapur,rabi,foxtail_millet,2,1997,2000,98.0
+Andhra Pradesh,Anantapur,rabi,pearl_millet,15,1999,2014,82.0
+Andhra Pradesh,Chittoor,kharif,finger_millet,18,1997,2014,8618.9
+Andhra Pradesh,Chittoor,kharif,foxtail_millet,4,1998,2003,35.5
+Andhra Pradesh,Chittoor,kharif,little_millet,5,1997,2003,1836.4
+Andhra Pradesh,Chittoor,kharif,pearl_millet,18,1997,2014,2262.0
+Andhra Pradesh,Chittoor,rabi,finger_millet,18,1997,2014,1057.1
+Andhra Pradesh,Chittoor,rabi,pearl_millet,15,1999,2014,66.2
+Andhra Pradesh,East Godavari,kharif,finger_millet,17,1997,2014,459.2
+Andhra Pradesh,East Godavari,kharif,foxtail_millet,5,1997,2003,907.0
+Andhra Pradesh,East Godavari,kharif,little_millet,5,1997,2003,1586.0
+Andhra Pradesh,East Godavari,kharif,pearl_millet,18,1997,2014,1483.9
+Andhra Pradesh,East Godavari,rabi,finger_millet,14,1997,2014,55.4
+Andhra Pradesh,East Godavari,rabi,little_millet,1,2001,2001,17.0
+Andhra Pradesh,East Godavari,rabi,pearl_millet,4,2000,2011,10.2
+Andhra Pradesh,Guntur,kharif,finger_millet,1,2013,2013,6.0
+Andhra Pradesh,Guntur,kharif,pearl_millet,15,1997,2014,2082.1
+Andhra Pradesh,Guntur,rabi,finger_millet,10,1999,2014,109.3
+Andhra Pradesh,Guntur,rabi,kodo_millet,5,1997,2003,130.0
+Andhra Pradesh,Guntur,rabi,pearl_millet,10,1998,2014,73.1
+Andhra Pradesh,Kadapa,kharif,finger_millet,17,1997,2014,42.3
+Andhra Pradesh,Kadapa,kharif,foxtail_millet,5,1997,2003,350.2
+Andhra Pradesh,Kadapa,kharif,little_millet,2,2000,2001,1.5
+Andhra Pradesh,Kadapa,kharif,pearl_millet,18,1997,2014,2783.2
+Andhra Pradesh,Kadapa,rabi,finger_millet,17,1997,2014,436.9
+Andhra Pradesh,Kadapa,rabi,foxtail_millet,2,2000,2001,68.5
+Andhra Pradesh,Kadapa,rabi,little_millet,2,2000,2001,2.5
+Andhra Pradesh,Kadapa,rabi,pearl_millet,17,1998,2014,1570.0
+Andhra Pradesh,Krishna,kharif,pearl_millet,3,2000,2009,4.0
+Andhra Pradesh,Krishna,rabi,finger_millet,2,1999,2001,3.0
+Andhra Pradesh,Krishna,rabi,pearl_millet,1,2005,2005,2.0
+Andhra Pradesh,Kurnool,kharif,finger_millet,10,1997,2011,29.2
+Andhra Pradesh,Kurnool,kharif,foxtail_millet,6,1997,2003,20799.2
+Andhra Pradesh,Kurnool,kharif,little_millet,2,2000,2001,19.5
+Andhra Pradesh,Kurnool,kharif,pearl_millet,18,1997,2014,10735.4
+Andhra Pradesh,Kurnool,rabi,finger_millet,2,2005,2010,5.5
+Andhra Pradesh,Kurnool,rabi,foxtail_millet,3,1998,2001,52.3
+Andhra Pradesh,Kurnool,rabi,pearl_millet,16,1998,2014,491.1
+Andhra Pradesh,Prakasam,kharif,finger_millet,14,1999,2014,120.8
+Andhra Pradesh,Prakasam,kharif,foxtail_millet,5,1997,2003,1242.6
+Andhra Pradesh,Prakasam,kharif,kodo_millet,1,2000,2000,7.0
+Andhra Pradesh,Prakasam,kharif,little_millet,2,2000,2001,244.5
+Andhra Pradesh,Prakasam,kharif,pearl_millet,18,1997,2014,16091.3
+Andhra Pradesh,Prakasam,rabi,finger_millet,18,1997,2014,2683.7
+Andhra Pradesh,Prakasam,rabi,foxtail_millet,2,2000,2001,23.0
+Andhra Pradesh,Prakasam,rabi,kodo_millet,6,1997,2003,1441.8
+Andhra Pradesh,Prakasam,rabi,little_millet,2,2000,2001,32.0
+Andhra Pradesh,Prakasam,rabi,pearl_millet,16,1998,2014,549.5
+Andhra Pradesh,Spsr Nellore,kharif,finger_millet,17,1997,2014,122.3
+Andhra Pradesh,Spsr Nellore,kharif,pearl_millet,18,1997,2014,1258.9
+Andhra Pradesh,Spsr Nellore,rabi,finger_millet,17,1997,2014,250.1
+Andhra Pradesh,Spsr Nellore,rabi,pearl_millet,12,1999,2014,42.4
+Andhra Pradesh,Srikakulam,kharif,finger_millet,18,1997,2014,1821.1
+Andhra Pradesh,Srikakulam,kharif,foxtail_millet,5,1997,2003,99.6
+Andhra Pradesh,Srikakulam,kharif,little_millet,5,1997,2003,99.4
+Andhra Pradesh,Srikakulam,kharif,pearl_millet,18,1997,2014,2706.6
+Andhra Pradesh,Srikakulam,rabi,finger_millet,18,1997,2014,1121.3
+Andhra Pradesh,Visakhapatanam,kharif,finger_millet,18,1997,2014,28302.6
+Andhra Pradesh,Visakhapatanam,kharif,foxtail_millet,5,1997,2003,271.4
+Andhra Pradesh,Visakhapatanam,kharif,little_millet,5,1997,2003,21810.0
+Andhra Pradesh,Visakhapatanam,kharif,pearl_millet,18,1997,2014,10766.5
+Andhra Pradesh,Visakhapatanam,rabi,finger_millet,18,1997,2014,853.1
+Andhra Pradesh,Visakhapatanam,rabi,kodo_millet,1,2003,2003,1.0
+Andhra Pradesh,Visakhapatanam,rabi,pearl_millet,1,2002,2002,2.0
+Andhra Pradesh,Vizianagaram,kharif,finger_millet,18,1997,2014,5105.3
+Andhra Pradesh,Vizianagaram,kharif,foxtail_millet,6,1997,2003,774.3
+Andhra Pradesh,Vizianagaram,kharif,little_millet,5,1997,2003,2456.8
+Andhra Pradesh,Vizianagaram,kharif,pearl_millet,18,1997,2014,1857.6
+Andhra Pradesh,Vizianagaram,rabi,finger_millet,18,1997,2014,1339.8
+Andhra Pradesh,Vizianagaram,rabi,pearl_millet,2,2009,2013,4.0
+Andhra Pradesh,West Godavari,kharif,finger_millet,1,2013,2013,206.0
+Andhra Pradesh,West Godavari,kharif,little_millet,2,2000,2001,48.0
+Andhra Pradesh,West Godavari,kharif,pearl_millet,3,2003,2005,60.0
+Andhra Pradesh,West Godavari,rabi,finger_millet,1,2003,2003,10.0
+Bihar,Araria,all,finger_millet,1,1997,1997,1546.0
+Bihar,Araria,kharif,finger_millet,17,1998,2014,691.5
+Bihar,Araria,kharif,pearl_millet,2,1999,2000,164.0
+Bihar,Arwal,kharif,finger_millet,11,2003,2014,40.5
+Bihar,Aurangabad,all,finger_millet,1,1997,1997,21.0
+Bihar,Aurangabad,kharif,finger_millet,17,1998,2014,18.7
+Bihar,Aurangabad,kharif,pearl_millet,1,2005,2005,4.0
+Bihar,Banka,all,finger_millet,1,1997,1997,112.0
+Bihar,Banka,kharif,finger_millet,2,2002,2003,1.0
+Bihar,Banka,kharif,pearl_millet,5,1998,2004,16.2
+Bihar,Begusarai,all,finger_millet,1,1997,1997,1022.0
+Bihar,Begusarai,kharif,finger_millet,17,1998,2014,51.4
+Bihar,Bhagalpur,kharif,pearl_millet,14,1998,2014,15.9
+Bihar,Bhojpur,all,finger_millet,1,1997,1997,19.0
+Bihar,Bhojpur,kharif,finger_millet,13,1998,2014,18.7
+Bihar,Bhojpur,kharif,pearl_millet,18,1997,2014,706.7
+Bihar,Buxar,all,finger_millet,1,1997,1997,1.0
+Bihar,Buxar,kharif,finger_millet,2,1998,2006,6.5
+Bihar,Buxar,kharif,pearl_millet,18,1997,2014,1577.4
+Bihar,Darbhanga,all,finger_millet,1,1997,1997,2349.0
+Bihar,Darbhanga,kharif,finger_millet,17,1998,2014,1256.3
+Bihar,Darbhanga,kharif,pearl_millet,1,2002,2002,49.0
+Bihar,Gaya,all,finger_millet,1,1997,1997,451.0
+Bihar,Gaya,kharif,finger_millet,17,1998,2014,245.1
+Bihar,Gaya,kharif,pearl_millet,8,1997,2014,22.6
+Bihar,Gopalganj,all,finger_millet,1,1997,1997,541.0
+Bihar,Gopalganj,kharif,finger_millet,17,1998,2014,272.6
+Bihar,Gopalganj,kharif,pearl_millet,13,1997,2012,47.4
+Bihar,Jamui,all,finger_millet,1,1997,1997,227.0
+Bihar,Jamui,kharif,finger_millet,10,1998,2007,75.9
+Bihar,Jamui,kharif,pearl_millet,1,1998,1998,38.0
+Bihar,Jehanabad,all,finger_millet,1,1997,1997,1.0
+Bihar,Jehanabad,kharif,finger_millet,17,1998,2014,85.1
+Bihar,Jehanabad,kharif,pearl_millet,2,2002,2003,1.0
+Bihar,Kaimur (Bhabua),all,finger_millet,1,1997,1997,110.0
+Bihar,Kaimur (Bhabua),kharif,finger_millet,10,1998,2007,67.8
+Bihar,Kaimur (Bhabua),kharif,pearl_millet,6,1997,2005,167.5
+Bihar,Katihar,all,finger_millet,1,1997,1997,44.0
+Bihar,Katihar,kharif,finger_millet,8,1998,2007,330.1
+Bihar,Katihar,kharif,pearl_millet,3,1997,1999,32.7
+Bihar,Khagaria,all,finger_millet,1,1997,1997,31.0
+Bihar,Khagaria,kharif,finger_millet,17,1998,2014,39.1
+Bihar,Khagaria,kharif,pearl_millet,1,2006,2006,4.0
+Bihar,Kishanganj,all,finger_millet,1,1997,1997,429.0
+Bihar,Kishanganj,kharif,finger_millet,17,1998,2014,412.1
+Bihar,Lakhisarai,kharif,finger_millet,1,2003,2003,26.0
+Bihar,Madhepura,all,finger_millet,1,1997,1997,2207.0
+Bihar,Madhepura,kharif,finger_millet,17,1998,2014,855.9
+Bihar,Madhepura,kharif,pearl_millet,2,2002,2014,8.5
+Bihar,Madhubani,all,finger_millet,1,1997,1997,5300.0
+Bihar,Madhubani,kharif,finger_millet,17,1998,2014,3017.8
+Bihar,Madhubani,kharif,pearl_millet,4,1997,2001,78.0
+Bihar,Munger,all,finger_millet,1,1997,1997,8.0
+Bihar,Munger,kharif,finger_millet,5,1998,2012,14.2
+Bihar,Muzaffarpur,all,finger_millet,1,1997,1997,1463.0
+Bihar,Muzaffarpur,kharif,finger_millet,17,1998,2014,517.5
+Bihar,Muzaffarpur,kharif,pearl_millet,2,1997,1998,87.0
+Bihar,Nalanda,all,finger_millet,1,1997,1997,66.0
+Bihar,Nalanda,kharif,finger_millet,17,1998,2014,48.9
+Bihar,Nawada,all,finger_millet,1,1997,1997,448.0
+Bihar,Nawada,kharif,finger_millet,17,1998,2014,301.8
+Bihar,Nawada,kharif,pearl_millet,6,1998,2013,46.5
+Bihar,Pashchim Champaran,all,finger_millet,1,1997,1997,69.0
+Bihar,Pashchim Champaran,kharif,finger_millet,17,1998,2014,21.8
+Bihar,Pashchim Champaran,kharif,pearl_millet,15,1999,2014,57.0
+Bihar,Patna,all,finger_millet,1,1997,1997,69.0
+Bihar,Patna,kharif,finger_millet,10,1998,2014,100.6
+Bihar,Patna,kharif,pearl_millet,5,2002,2007,323.0
+Bihar,Purbi Champaran,all,finger_millet,1,1997,1997,417.0
+Bihar,Purbi Champaran,kharif,finger_millet,15,1998,2012,152.5
+Bihar,Purbi Champaran,kharif,pearl_millet,4,1997,2011,41.0
+Bihar,Purnia,all,finger_millet,1,1997,1997,112.0
+Bihar,Purnia,kharif,finger_millet,9,1998,2006,81.3
+Bihar,Purnia,kharif,pearl_millet,1,1997,1997,4.0
+Bihar,Rohtas,all,finger_millet,1,1997,1997,60.0
+Bihar,Rohtas,kharif,finger_millet,11,1998,2012,48.4
+Bihar,Rohtas,kharif,pearl_millet,11,1997,2010,23.5
+Bihar,Saharsa,all,finger_millet,1,1997,1997,2191.0
+Bihar,Saharsa,kharif,finger_millet,17,1998,2014,1163.5
+Bihar,Saharsa,kharif,pearl_millet,1,2007,2007,5.0
+Bihar,Samastipur,all,finger_millet,1,1997,1997,878.0
+Bihar,Samastipur,kharif,finger_millet,8,1998,2014,222.6
+Bihar,Samastipur,kharif,pearl_millet,1,2009,2009,4.0
+Bihar,Saran,all,finger_millet,1,1997,1997,611.0
+Bihar,Saran,kharif,finger_millet,17,1998,2014,487.8
+Bihar,Saran,kharif,pearl_millet,13,1997,2009,27.4
+Bihar,Sheikhpura,kharif,finger_millet,2,2005,2007,7.0
+Bihar,Sheohar,all,finger_millet,1,1997,1997,106.0
+Bihar,Sheohar,kharif,finger_millet,11,1998,2014,13.6
+Bihar,Sheohar,kharif,pearl_millet,2,2001,2004,8.0
+Bihar,Sitamarhi,all,finger_millet,1,1997,1997,2761.0
+Bihar,Sitamarhi,kharif,finger_millet,17,1998,2014,807.5
+Bihar,Sitamarhi,kharif,pearl_millet,6,1997,2010,131.3
+Bihar,Siwan,all,finger_millet,1,1997,1997,2750.0
+Bihar,Siwan,kharif,finger_millet,17,1998,2014,1037.5
+Bihar,Siwan,kharif,pearl_millet,18,1997,2014,56.2
+Bihar,Supaul,all,finger_millet,1,1997,1997,4817.0
+Bihar,Supaul,kharif,finger_millet,17,1998,2014,2290.7
+Bihar,Vaishali,all,finger_millet,1,1997,1997,427.0
+Bihar,Vaishali,kharif,finger_millet,17,1998,2014,256.6
+Bihar,Vaishali,kharif,pearl_millet,7,1997,2008,9.4
+Chhattisgarh,Balod,kharif,finger_millet,4,2011,2014,6.8
+Chhattisgarh,Baloda Bazar,kharif,pearl_millet,1,2014,2014,7.0
+Chhattisgarh,Balrampur,kharif,finger_millet,3,2011,2014,276.3
+Chhattisgarh,Bastar,kharif,finger_millet,14,2000,2014,4092.1
+Chhattisgarh,Bijapur,kharif,finger_millet,9,2006,2014,81.2
+Chhattisgarh,Bilaspur,all,pearl_millet,1,2013,2013,14.0
+Chhattisgarh,Bilaspur,kharif,pearl_millet,5,2009,2014,13.8
+Chhattisgarh,Dantewada,kharif,finger_millet,14,2000,2014,474.2
+Chhattisgarh,Dhamtari,kharif,finger_millet,14,2000,2014,199.9
+Chhattisgarh,Durg,kharif,finger_millet,9,2000,2009,17.9
+Chhattisgarh,Durg,kharif,pearl_millet,2,2000,2001,11.5
+Chhattisgarh,Gariyaband,kharif,finger_millet,4,2011,2014,209.8
+Chhattisgarh,Gariyaband,kharif,pearl_millet,2,2011,2012,6.0
+Chhattisgarh,Jashpur,all,pearl_millet,1,2013,2013,33.0
+Chhattisgarh,Jashpur,kharif,finger_millet,14,2000,2014,607.7
+Chhattisgarh,Jashpur,kharif,pearl_millet,14,2000,2014,20.8
+Chhattisgarh,Kabirdham,all,pearl_millet,1,2013,2013,107.0
+Chhattisgarh,Kabirdham,kharif,pearl_millet,9,2000,2014,13.2
+Chhattisgarh,Kanker,kharif,finger_millet,14,2000,2014,1502.2
+Chhattisgarh,Kondagaon,kharif,finger_millet,4,2011,2014,2360.0
+Chhattisgarh,Korba,all,pearl_millet,1,2013,2013,8.0
+Chhattisgarh,Korba,kharif,pearl_millet,14,2000,2014,11.6
+Chhattisgarh,Korea,kharif,finger_millet,10,2000,2014,5.0
+Chhattisgarh,Mahasamund,kharif,finger_millet,6,2000,2006,9.7
+Chhattisgarh,Mahasamund,kharif,pearl_millet,1,2002,2002,2.0
+Chhattisgarh,Narayanpur,kharif,finger_millet,9,2006,2014,339.4
+Chhattisgarh,Raigarh,all,pearl_millet,1,2013,2013,14.0
+Chhattisgarh,Raigarh,kharif,finger_millet,5,2000,2004,19.6
+Chhattisgarh,Raigarh,kharif,pearl_millet,14,2000,2014,46.1
+Chhattisgarh,Raipur,kharif,finger_millet,10,2000,2010,721.3
+Chhattisgarh,Raipur,kharif,pearl_millet,6,2004,2010,5.5
+Chhattisgarh,Rajnandgaon,kharif,finger_millet,14,2000,2014,181.1
+Chhattisgarh,Rajnandgaon,kharif,pearl_millet,7,2000,2006,2.6
+Chhattisgarh,Sukma,kharif,finger_millet,4,2011,2014,210.2
+Chhattisgarh,Surajpur,kharif,finger_millet,4,2011,2014,308.5
+Chhattisgarh,Surguja,kharif,finger_millet,14,2000,2014,453.7
+Chhattisgarh,Surguja,kharif,pearl_millet,3,2001,2007,2.0
+Dadra And Nagar Haveli,Dadra And Nagar Haveli,kharif,finger_millet,17,1998,2014,1390.5
+Goa,North Goa,all,finger_millet,1,1997,1997,1675.0
+Goa,North Goa,kharif,finger_millet,11,2004,2014,61.5
+Goa,South Goa,all,finger_millet,1,1997,1997,1125.0
+Goa,South Goa,kharif,finger_millet,11,2004,2014,117.7
+Gujarat,Ahmadabad,kharif,pearl_millet,16,1997,2012,24075.0
+Gujarat,Ahmadabad,zaid,pearl_millet,16,1997,2012,4450.0
+Gujarat,Amreli,kharif,pearl_millet,16,1997,2012,27493.8
+Gujarat,Amreli,zaid,pearl_millet,16,1997,2012,687.5
+Gujarat,Anand,kharif,pearl_millet,10,2003,2012,29100.0
+Gujarat,Anand,zaid,pearl_millet,10,2003,2012,28970.0
+Gujarat,Banas Kantha,kharif,finger_millet,1,2012,2012,3000.0
+Gujarat,Banas Kantha,kharif,pearl_millet,16,1997,2012,166112.5
+Gujarat,Banas Kantha,zaid,pearl_millet,16,1997,2012,83006.2
+Gujarat,Bharuch,kharif,finger_millet,1,2006,2006,200.0
+Gujarat,Bharuch,kharif,pearl_millet,15,1997,2012,2173.3
+Gujarat,Bharuch,zaid,pearl_millet,16,1997,2012,606.2
+Gujarat,Bhavnagar,kharif,pearl_millet,16,1997,2012,66693.8
+Gujarat,Bhavnagar,zaid,pearl_millet,11,1999,2012,2527.3
+Gujarat,Dang,all,finger_millet,1,1997,1997,10800.0
+Gujarat,Dang,kharif,finger_millet,15,1998,2012,10093.3
+Gujarat,Dohad,kharif,pearl_millet,1,2003,2003,200.0
+Gujarat,Dohad,zaid,pearl_millet,2,2004,2005,100.0
+Gujarat,Gandhinagar,kharif,pearl_millet,16,1997,2012,11125.0
+Gujarat,Gandhinagar,zaid,pearl_millet,16,1997,2012,7037.5
+Gujarat,Jamnagar,kharif,pearl_millet,16,1997,2012,24243.8
+Gujarat,Jamnagar,zaid,pearl_millet,16,1997,2012,800.0
+Gujarat,Junagadh,kharif,pearl_millet,16,1997,2012,17812.5
+Gujarat,Junagadh,zaid,pearl_millet,16,1997,2012,4225.0
+Gujarat,Kachchh,kharif,pearl_millet,16,1997,2012,68412.5
+Gujarat,Kachchh,zaid,pearl_millet,16,1997,2012,2031.2
+Gujarat,Kheda,kharif,pearl_millet,16,1997,2012,59350.0
+Gujarat,Kheda,zaid,pearl_millet,16,1997,2012,29750.0
+Gujarat,Mahesana,kharif,pearl_millet,16,1997,2012,58612.5
+Gujarat,Mahesana,zaid,pearl_millet,16,1997,2012,26393.8
+Gujarat,Narmada,kharif,pearl_millet,7,2003,2009,242.9
+Gujarat,Narmada,zaid,pearl_millet,10,2003,2012,830.0
+Gujarat,Navsari,kharif,finger_millet,10,2003,2012,320.0
+Gujarat,Panch Mahals,kharif,finger_millet,10,2001,2011,230.0
+Gujarat,Panch Mahals,kharif,pearl_millet,16,1997,2012,6693.8
+Gujarat,Panch Mahals,zaid,pearl_millet,16,1997,2012,3287.5
+Gujarat,Patan,kharif,pearl_millet,10,2003,2012,66980.0
+Gujarat,Patan,zaid,pearl_millet,10,2003,2012,6780.0
+Gujarat,Porbandar,kharif,pearl_millet,10,2003,2012,1080.0
+Gujarat,Porbandar,zaid,pearl_millet,9,2003,2012,288.9
+Gujarat,Rajkot,kharif,pearl_millet,16,1997,2012,30275.0
+Gujarat,Rajkot,zaid,pearl_millet,10,2001,2012,460.0
+Gujarat,Sabar Kantha,kharif,pearl_millet,16,1997,2012,9106.2
+Gujarat,Sabar Kantha,zaid,pearl_millet,16,1997,2012,9950.0
+Gujarat,Surat,all,finger_millet,1,1997,1997,100.0
+Gujarat,Surat,kharif,finger_millet,4,1998,2001,125.0
+Gujarat,Surat,kharif,pearl_millet,12,1997,2010,350.0
+Gujarat,Surat,zaid,pearl_millet,4,2002,2009,125.0
+Gujarat,Surendranagar,kharif,pearl_millet,16,1997,2012,56843.8
+Gujarat,Surendranagar,zaid,pearl_millet,16,1997,2012,843.8
+Gujarat,Tapi,kharif,pearl_millet,1,2010,2010,100.0
+Gujarat,Tapi,zaid,pearl_millet,2,2009,2012,100.0
+Gujarat,Vadodara,kharif,finger_millet,2,2011,2012,400.0
+Gujarat,Vadodara,kharif,pearl_millet,16,1997,2012,8112.5
+Gujarat,Vadodara,zaid,pearl_millet,16,1997,2012,5118.8
+Gujarat,Valsad,all,finger_millet,1,1997,1997,8000.0
+Gujarat,Valsad,kharif,finger_millet,15,1998,2012,9293.3
+Gujarat,Valsad,zaid,pearl_millet,1,2003,2003,100.0
+Haryana,Ambala,kharif,pearl_millet,16,1997,2012,383.9
+Haryana,Bhiwani,kharif,pearl_millet,16,1997,2012,181349.9
+Haryana,Faridabad,kharif,pearl_millet,16,1997,2012,9402.8
+Haryana,Fatehabad,kharif,pearl_millet,16,1997,2012,10452.2
+Haryana,Gurgaon,kharif,pearl_millet,16,1997,2012,43805.1
+Haryana,Hisar,kharif,pearl_millet,16,1997,2012,58360.6
+Haryana,Jhajjar,kharif,pearl_millet,16,1997,2012,30214.8
+Haryana,Jind,kharif,pearl_millet,16,1997,2012,41914.7
+Haryana,Kaithal,kharif,pearl_millet,16,1997,2012,8786.5
+Haryana,Karnal,kharif,pearl_millet,16,1997,2012,1395.9
+Haryana,Kurukshetra,kharif,pearl_millet,15,1998,2012,70.7
+Haryana,Mahendragarh,kharif,pearl_millet,16,1997,2012,97489.1
+Haryana,Mewat,kharif,pearl_millet,8,2005,2012,25112.0
+Haryana,Palwal,kharif,pearl_millet,5,2008,2012,7674.4
+Haryana,Panchkula,kharif,pearl_millet,16,1997,2012,676.4
+Haryana,Panipat,kharif,pearl_millet,16,1997,2012,569.7
+Haryana,Rewari,kharif,pearl_millet,16,1997,2012,56092.3
+Haryana,Rohtak,kharif,pearl_millet,16,1997,2012,17880.2
+Haryana,Sirsa,kharif,pearl_millet,16,1997,2012,4510.4
+Haryana,Sonipat,kharif,pearl_millet,16,1997,2012,8415.6
+Haryana,Yamunanagar,kharif,pearl_millet,16,1997,2012,982.7
+Himachal Pradesh,Bilaspur,kharif,finger_millet,1,2007,2007,17.0
+Himachal Pradesh,Bilaspur,kharif,pearl_millet,3,1998,2006,34.3
+Himachal Pradesh,Chamba,kharif,finger_millet,5,2005,2010,18.2
+Himachal Pradesh,Chamba,kharif,pearl_millet,2,2000,2001,2.5
+Himachal Pradesh,Hamirpur,kharif,finger_millet,2,2005,2006,5.5
+Himachal Pradesh,Hamirpur,kharif,pearl_millet,7,1998,2010,4.4
+Himachal Pradesh,Kangra,kharif,finger_millet,5,2005,2010,12.6
+Himachal Pradesh,Kangra,kharif,pearl_millet,10,1998,2010,174.7
+Himachal Pradesh,Kinnaur,kharif,finger_millet,5,2005,2010,47.0
+Himachal Pradesh,Kullu,kharif,finger_millet,5,2005,2010,385.2
+Himachal Pradesh,Mandi,kharif,finger_millet,4,2005,2010,1051.8
+Himachal Pradesh,Mandi,kharif,pearl_millet,8,1998,2010,34.4
+Himachal Pradesh,Shimla,kharif,finger_millet,5,2005,2010,936.0
+Himachal Pradesh,Shimla,kharif,pearl_millet,9,2000,2010,4.0
+Himachal Pradesh,Sirmaur,kharif,finger_millet,5,2005,2010,296.4
+Himachal Pradesh,Sirmaur,kharif,pearl_millet,10,1998,2010,19.3
+Himachal Pradesh,Solan,kharif,pearl_millet,4,1998,2003,18.8
+Jammu And Kashmir,Bandipora,kharif,pearl_millet,1,2014,2014,12.0
+Jammu And Kashmir,Doda,kharif,pearl_millet,4,2000,2005,83.0
+Jammu And Kashmir,Jammu,kharif,pearl_millet,9,1999,2014,11069.8
+Jammu And Kashmir,Kathua,kharif,pearl_millet,9,1999,2014,1438.6
+Jammu And Kashmir,Rajauri,kharif,pearl_millet,8,1999,2014,224.6
+Jammu And Kashmir,Reasi,kharif,pearl_millet,2,2007,2014,387.0
+Jammu And Kashmir,Samba,kharif,pearl_millet,2,2007,2014,5985.5
+Jammu And Kashmir,Udhampur,kharif,pearl_millet,9,1999,2014,507.7
+Jharkhand,Bokaro,kharif,finger_millet,2,2006,2007,317.0
+Jharkhand,Chatra,kharif,finger_millet,2,2006,2007,275.3
+Jharkhand,Deoghar,kharif,finger_millet,2,2006,2007,37.8
+Jharkhand,Dhanbad,kharif,finger_millet,2,2006,2007,27.0
+Jharkhand,Dumka,kharif,finger_millet,2,2006,2007,98.3
+Jharkhand,East Singhbum,kharif,finger_millet,1,2006,2006,5.8
+Jharkhand,Garhwa,kharif,finger_millet,2,2006,2007,530.0
+Jharkhand,Giridih,kharif,finger_millet,6,2002,2007,3200.1
+Jharkhand,Godda,kharif,finger_millet,2,2006,2007,196.5
+Jharkhand,Gumla,kharif,finger_millet,6,2002,2007,9931.9
+Jharkhand,Hazaribagh,kharif,finger_millet,6,2002,2007,1570.0
+Jharkhand,Jamtara,kharif,finger_millet,2,2006,2007,102.6
+Jharkhand,Koderma,kharif,finger_millet,6,2002,2007,745.4
+Jharkhand,Latehar,kharif,finger_millet,4,2004,2007,561.4
+Jharkhand,Lohardaga,kharif,finger_millet,6,2002,2007,1747.2
+Jharkhand,Pakur,kharif,finger_millet,1,2006,2006,8.7
+Jharkhand,Palamu,kharif,finger_millet,3,2002,2007,587.3
+Jharkhand,Ranchi,kharif,finger_millet,6,2002,2007,12148.8
+Jharkhand,Sahebganj,kharif,finger_millet,2,2006,2007,2.3
+Jharkhand,Saraikela Kharsawan,kharif,finger_millet,1,2006,2006,842.9
+Jharkhand,Simdega,kharif,finger_millet,5,2003,2007,7092.0
+Jharkhand,West Singhbhum,kharif,finger_millet,1,2006,2006,656.8
+Karnataka,Bagalkot,kharif,pearl_millet,17,1998,2014,33640.6
+Karnataka,Bangalore Rural,kharif,finger_millet,17,1998,2014,89615.6
+Karnataka,Bangalore Rural,kharif,pearl_millet,8,2005,2012,8.0
+Karnataka,Bangalore Rural,rabi,finger_millet,17,1998,2014,206.9
+Karnataka,Bangalore Rural,zaid,finger_millet,17,1998,2014,549.8
+Karnataka,Belgaum,kharif,finger_millet,18,1997,2014,2354.3
+Karnataka,Belgaum,kharif,pearl_millet,18,1997,2014,23357.6
+Karnataka,Belgaum,rabi,finger_millet,2,2013,2014,81.5
+Karnataka,Bellary,kharif,finger_millet,18,1997,2014,5744.4
+Karnataka,Bellary,kharif,pearl_millet,18,1997,2014,17728.0
+Karnataka,Bellary,rabi,finger_millet,12,1997,2014,51.1
+Karnataka,Bellary,rabi,pearl_millet,13,1998,2011,234.0
+Karnataka,Bellary,zaid,finger_millet,16,1998,2014,68.9
+Karnataka,Bellary,zaid,pearl_millet,14,1997,2011,892.1
+Karnataka,Bengaluru Urban,kharif,finger_millet,18,1997,2014,40733.4
+Karnataka,Bengaluru Urban,kharif,pearl_millet,2,2012,2013,4.5
+Karnataka,Bengaluru Urban,rabi,finger_millet,18,1997,2014,192.4
+Karnataka,Bengaluru Urban,zaid,finger_millet,18,1997,2014,258.1
+Karnataka,Bidar,kharif,pearl_millet,18,1997,2014,8354.7
+Karnataka,Bijapur,kharif,pearl_millet,18,1997,2014,72178.8
+Karnataka,Chamarajanagar,kharif,finger_millet,17,1998,2014,18288.9
+Karnataka,Chamarajanagar,kharif,pearl_millet,17,1998,2014,557.6
+Karnataka,Chamarajanagar,rabi,finger_millet,17,1998,2014,1027.5
+Karnataka,Chamarajanagar,zaid,finger_millet,17,1998,2014,651.2
+Karnataka,Chikballapur,kharif,finger_millet,8,2007,2014,43125.0
+Karnataka,Chikballapur,kharif,pearl_millet,3,2010,2013,297.0
+Karnataka,Chikballapur,rabi,finger_millet,8,2007,2014,80.9
+Karnataka,Chikballapur,zaid,finger_millet,8,2007,2014,125.9
+Karnataka,Chikmagalur,kharif,finger_millet,18,1997,2014,53452.2
+Karnataka,Chikmagalur,kharif,pearl_millet,2,2012,2013,3.0
+Karnataka,Chikmagalur,rabi,finger_millet,8,2001,2008,157.8
+Karnataka,Chitradurga,kharif,finger_millet,18,1997,2014,55205.7
+Karnataka,Chitradurga,kharif,pearl_millet,18,1997,2014,3353.7
+Karnataka,Chitradurga,rabi,finger_millet,18,1997,2014,570.8
+Karnataka,Chitradurga,rabi,pearl_millet,1,2006,2006,15.0
+Karnataka,Chitradurga,zaid,finger_millet,18,1997,2014,1373.7
+Karnataka,Chitradurga,zaid,pearl_millet,3,2003,2008,6.7
+Karnataka,Davangere,kharif,finger_millet,17,1998,2014,24174.6
+Karnataka,Davangere,kharif,pearl_millet,17,1998,2014,746.9
+Karnataka,Davangere,rabi,finger_millet,14,2000,2014,522.1
+Karnataka,Davangere,rabi,pearl_millet,1,2009,2009,8.0
+Karnataka,Davangere,zaid,finger_millet,17,1998,2014,202.1
+Karnataka,Davangere,zaid,pearl_millet,1,2007,2007,1.0
+Karnataka,Dharwad,kharif,finger_millet,18,1997,2014,410.2
+Karnataka,Dharwad,kharif,pearl_millet,5,1997,2014,330.0
+Karnataka,Dharwad,rabi,finger_millet,1,2012,2012,17.0
+Karnataka,Gadag,kharif,finger_millet,16,1998,2014,35.1
+Karnataka,Gadag,kharif,pearl_millet,17,1998,2014,2007.6
+Karnataka,Gulbarga,kharif,finger_millet,5,1997,2005,20.0
+Karnataka,Gulbarga,kharif,pearl_millet,18,1997,2014,52557.6
+Karnataka,Gulbarga,rabi,pearl_millet,2,2006,2007,4.0
+Karnataka,Gulbarga,zaid,pearl_millet,2,2008,2009,227.0
+Karnataka,Hassan,kharif,finger_millet,18,1997,2014,79498.9
+Karnataka,Hassan,kharif,pearl_millet,2,2012,2013,43.0
+Karnataka,Hassan,rabi,finger_millet,18,1997,2014,19067.8
+Karnataka,Hassan,zaid,finger_millet,18,1997,2014,272.2
+Karnataka,Haveri,kharif,finger_millet,17,1998,2014,1540.6
+Karnataka,Haveri,kharif,pearl_millet,14,1998,2012,227.9
+Karnataka,Haveri,zaid,finger_millet,2,2000,2005,1.0
+Karnataka,Haveri,zaid,pearl_millet,1,2000,2000,8.0
+Karnataka,Kodagu,kharif,finger_millet,16,1997,2012,343.1
+Karnataka,Kodagu,rabi,finger_millet,9,2000,2011,93.0
+Karnataka,Kodagu,zaid,finger_millet,9,1997,2009,70.7
+Karnataka,Kolar,kharif,finger_millet,18,1997,2014,79950.0
+Karnataka,Kolar,kharif,pearl_millet,10,1997,2007,128.1
+Karnataka,Kolar,rabi,finger_millet,18,1997,2014,329.3
+Karnataka,Kolar,zaid,finger_millet,18,1997,2014,384.6
+Karnataka,Koppal,kharif,pearl_millet,17,1998,2014,63174.6
+Karnataka,Koppal,rabi,pearl_millet,1,2001,2001,235.0
+Karnataka,Koppal,zaid,pearl_millet,2,2002,2003,33.5
+Karnataka,Mandya,kharif,finger_millet,18,1997,2014,58517.1
+Karnataka,Mandya,kharif,pearl_millet,2,1998,2014,20.0
+Karnataka,Mandya,rabi,finger_millet,18,1997,2014,4285.6
+Karnataka,Mandya,zaid,finger_millet,18,1997,2014,2354.8
+Karnataka,Mysore,kharif,finger_millet,18,1997,2014,53155.6
+Karnataka,Mysore,kharif,pearl_millet,5,1997,2013,89.6
+Karnataka,Mysore,rabi,finger_millet,18,1997,2014,13979.6
+Karnataka,Mysore,zaid,finger_millet,18,1997,2014,1111.4
+Karnataka,Raichur,kharif,pearl_millet,18,1997,2014,58807.7
+Karnataka,Raichur,zaid,pearl_millet,8,2003,2011,232.4
+Karnataka,Ramanagara,kharif,finger_millet,8,2007,2014,71668.6
+Karnataka,Ramanagara,kharif,pearl_millet,3,2012,2014,27.7
+Karnataka,Ramanagara,rabi,finger_millet,8,2007,2014,22.0
+Karnataka,Ramanagara,zaid,finger_millet,8,2007,2014,315.6
+Karnataka,Shimoga,kharif,finger_millet,18,1997,2014,4174.2
+Karnataka,Shimoga,kharif,pearl_millet,4,2001,2014,11.0
+Karnataka,Shimoga,rabi,finger_millet,5,1999,2012,2.2
+Karnataka,Shimoga,zaid,finger_millet,17,1997,2013,100.1
+Karnataka,Tumkur,kharif,finger_millet,18,1997,2014,172762.2
+Karnataka,Tumkur,kharif,pearl_millet,18,1997,2014,212.4
+Karnataka,Tumkur,rabi,finger_millet,18,1997,2014,1282.6
+Karnataka,Tumkur,zaid,finger_millet,18,1997,2014,1286.8
+Karnataka,Uttar Kannad,kharif,finger_millet,18,1997,2014,31.6
+Karnataka,Uttar Kannad,rabi,finger_millet,17,1997,2014,9.1
+Karnataka,Uttar Kannad,zaid,finger_millet,2,1998,1999,2.0
+Karnataka,Yadgir,kharif,pearl_millet,5,2010,2014,19548.0
+Karnataka,Yadgir,rabi,pearl_millet,2,2010,2011,452.0
+Karnataka,Yadgir,zaid,pearl_millet,2,2010,2011,619.0
+Kerala,Alappuzha,kharif,finger_millet,1,2007,2007,1.0
+Kerala,Ernakulam,kharif,finger_millet,2,2004,2006,2.5
+Kerala,Idukki,all,finger_millet,1,2014,2014,2.0
+Kerala,Idukki,kharif,finger_millet,10,1998,2008,27.0
+Kerala,Kasaragod,kharif,finger_millet,2,2008,2009,1.0
+Kerala,Kollam,kharif,finger_millet,1,2008,2008,1.0
+Kerala,Malappuram,all,finger_millet,1,2012,2012,1.0
+Kerala,Malappuram,kharif,finger_millet,5,2000,2007,3.0
+Kerala,Palakkad,all,finger_millet,3,2012,2014,90.3
+Kerala,Palakkad,kharif,finger_millet,12,1998,2009,993.9
+Kerala,Thiruvananthapuram,kharif,finger_millet,1,2007,2007,1.0
+Kerala,Wayanad,kharif,finger_millet,5,2003,2008,2.2
+Madhya Pradesh,Agar Malwa,kharif,pearl_millet,1,2013,2013,5.0
+Madhya Pradesh,Alirajpur,all,pearl_millet,1,2009,2009,16308.0
+Madhya Pradesh,Alirajpur,kharif,pearl_millet,5,2008,2013,15591.8
+Madhya Pradesh,Anuppur,kharif,pearl_millet,1,2003,2003,1.0
+Madhya Pradesh,Ashoknagar,kharif,pearl_millet,3,2005,2008,104.3
+Madhya Pradesh,Balaghat,all,finger_millet,1,2009,2009,379.0
+Madhya Pradesh,Balaghat,kharif,finger_millet,13,1999,2013,366.4
+Madhya Pradesh,Balaghat,kharif,pearl_millet,11,1998,2008,14.1
+Madhya Pradesh,Barwani,all,pearl_millet,1,2009,2009,8575.0
+Madhya Pradesh,Barwani,kharif,pearl_millet,15,1998,2013,9004.3
+Madhya Pradesh,Betul,kharif,finger_millet,5,1999,2003,26.8
+Madhya Pradesh,Betul,kharif,pearl_millet,9,1997,2013,113.1
+Madhya Pradesh,Bhind,all,pearl_millet,1,2009,2009,33206.0
+Madhya Pradesh,Bhind,kharif,pearl_millet,16,1997,2013,32254.7
+Madhya Pradesh,Burhanpur,all,pearl_millet,1,2009,2009,54.0
+Madhya Pradesh,Burhanpur,kharif,pearl_millet,10,2003,2013,144.0
+Madhya Pradesh,Chhatarpur,all,pearl_millet,1,2009,2009,16.0
+Madhya Pradesh,Chhatarpur,kharif,finger_millet,2,2001,2002,4.0
+Madhya Pradesh,Chhatarpur,kharif,pearl_millet,14,1998,2013,92.6
+Madhya Pradesh,Chhindwara,all,finger_millet,1,2009,2009,3.0
+Madhya Pradesh,Chhindwara,all,pearl_millet,1,2009,2009,57.0
+Madhya Pradesh,Chhindwara,kharif,finger_millet,6,1999,2012,14.3
+Madhya Pradesh,Chhindwara,kharif,pearl_millet,15,1997,2013,128.7
+Madhya Pradesh,Damoh,all,pearl_millet,1,2009,2009,6.0
+Madhya Pradesh,Damoh,kharif,pearl_millet,14,1999,2013,140.9
+Madhya Pradesh,Datia,all,pearl_millet,1,2009,2009,955.0
+Madhya Pradesh,Datia,kharif,pearl_millet,16,1997,2013,951.4
+Madhya Pradesh,Dewas,kharif,pearl_millet,12,1997,2008,58.0
+Madhya Pradesh,Dhar,all,pearl_millet,1,2009,2009,4241.0
+Madhya Pradesh,Dhar,kharif,finger_millet,3,2002,2008,9.3
+Madhya Pradesh,Dhar,kharif,pearl_millet,16,1997,2013,4878.1
+Madhya Pradesh,Dindori,kharif,finger_millet,4,2000,2003,2.0
+Madhya Pradesh,Dindori,kharif,pearl_millet,1,2008,2008,2.0
+Madhya Pradesh,Guna,all,pearl_millet,1,2009,2009,77.0
+Madhya Pradesh,Guna,kharif,pearl_millet,16,1997,2013,128.8
+Madhya Pradesh,Gwalior,all,pearl_millet,1,2009,2009,11234.0
+Madhya Pradesh,Gwalior,kharif,pearl_millet,16,1997,2013,6536.1
+Madhya Pradesh,Harda,all,pearl_millet,1,2009,2009,16.0
+Madhya Pradesh,Harda,kharif,pearl_millet,11,1999,2010,13.8
+Madhya Pradesh,Hoshangabad,all,pearl_millet,1,2009,2009,41.0
+Madhya Pradesh,Hoshangabad,kharif,finger_millet,5,2000,2012,7.4
+Madhya Pradesh,Hoshangabad,kharif,pearl_millet,15,1997,2013,45.7
+Madhya Pradesh,Indore,kharif,pearl_millet,4,1999,2003,4.5
+Madhya Pradesh,Jabalpur,all,pearl_millet,1,2009,2009,5.0
+Madhya Pradesh,Jabalpur,kharif,finger_millet,1,2004,2004,50.0
+Madhya Pradesh,Jabalpur,kharif,pearl_millet,8,1999,2013,15.4
+Madhya Pradesh,Jhabua,all,pearl_millet,1,2009,2009,4.0
+Madhya Pradesh,Jhabua,kharif,finger_millet,1,2008,2008,1.0
+Madhya Pradesh,Jhabua,kharif,pearl_millet,16,1997,2013,11258.8
+Madhya Pradesh,Katni,kharif,finger_millet,3,1999,2013,80.3
+Madhya Pradesh,Katni,kharif,pearl_millet,3,2005,2012,1.3
+Madhya Pradesh,Khandwa,all,pearl_millet,1,2009,2009,809.0
+Madhya Pradesh,Khandwa,kharif,finger_millet,2,2000,2002,7.5
+Madhya Pradesh,Khandwa,kharif,pearl_millet,16,1997,2013,570.7
+Madhya Pradesh,Khargone,all,pearl_millet,1,2009,2009,1123.0
+Madhya Pradesh,Khargone,kharif,pearl_millet,16,1997,2013,2438.9
+Madhya Pradesh,Mandla,kharif,finger_millet,4,1999,2005,4.5
+Madhya Pradesh,Mandsaur,all,pearl_millet,1,2009,2009,43.0
+Madhya Pradesh,Mandsaur,kharif,pearl_millet,16,1997,2013,61.5
+Madhya Pradesh,Morena,all,pearl_millet,1,2009,2009,91537.0
+Madhya Pradesh,Morena,kharif,pearl_millet,16,1997,2013,80865.6
+Madhya Pradesh,Narsinghpur,all,pearl_millet,1,2009,2009,8.0
+Madhya Pradesh,Narsinghpur,kharif,finger_millet,1,2007,2007,25.0
+Madhya Pradesh,Narsinghpur,kharif,pearl_millet,12,1999,2013,27.8
+Madhya Pradesh,Neemuch,all,pearl_millet,1,2009,2009,25.0
+Madhya Pradesh,Neemuch,kharif,pearl_millet,14,1999,2013,23.6
+Madhya Pradesh,Panna,all,pearl_millet,1,2009,2009,106.0
+Madhya Pradesh,Panna,kharif,finger_millet,2,1999,2002,21.5
+Madhya Pradesh,Panna,kharif,pearl_millet,16,1997,2013,45.6
+Madhya Pradesh,Raisen,kharif,pearl_millet,9,1999,2013,9.6
+Madhya Pradesh,Rajgarh,kharif,finger_millet,1,1999,1999,23.0
+Madhya Pradesh,Rajgarh,kharif,pearl_millet,4,1998,2013,32.0
+Madhya Pradesh,Ratlam,all,pearl_millet,1,2009,2009,10.0
+Madhya Pradesh,Ratlam,kharif,pearl_millet,13,1997,2011,139.6
+Madhya Pradesh,Rewa,all,pearl_millet,1,2009,2009,1248.0
+Madhya Pradesh,Rewa,kharif,pearl_millet,16,1997,2013,657.6
+Madhya Pradesh,Sagar,all,pearl_millet,1,2009,2009,36.0
+Madhya Pradesh,Sagar,kharif,finger_millet,8,2002,2013,12.5
+Madhya Pradesh,Sagar,kharif,pearl_millet,14,1999,2013,22.5
+Madhya Pradesh,Satna,all,pearl_millet,1,2009,2009,86.0
+Madhya Pradesh,Satna,kharif,finger_millet,3,1999,2010,3.7
+Madhya Pradesh,Satna,kharif,pearl_millet,14,1998,2013,60.6
+Madhya Pradesh,Sehore,kharif,pearl_millet,1,2001,2001,20.0
+Madhya Pradesh,Seoni,kharif,finger_millet,5,1999,2003,4.2
+Madhya Pradesh,Seoni,kharif,pearl_millet,4,1998,2012,28.8
+Madhya Pradesh,Shahdol,all,pearl_millet,1,2009,2009,1.0
+Madhya Pradesh,Shahdol,kharif,pearl_millet,5,1999,2013,13.6
+Madhya Pradesh,Shajapur,all,pearl_millet,1,2009,2009,9.0
+Madhya Pradesh,Shajapur,kharif,pearl_millet,13,1999,2012,13.9
+Madhya Pradesh,Sheopur,all,pearl_millet,1,2009,2009,17185.0
+Madhya Pradesh,Sheopur,kharif,pearl_millet,15,1998,2013,15566.5
+Madhya Pradesh,Shivpuri,all,pearl_millet,1,2009,2009,10885.0
+Madhya Pradesh,Shivpuri,kharif,finger_millet,1,2001,2001,12.0
+Madhya Pradesh,Shivpuri,kharif,pearl_millet,16,1997,2013,8151.9
+Madhya Pradesh,Sidhi,all,pearl_millet,1,2009,2009,1.0
+Madhya Pradesh,Sidhi,kharif,finger_millet,3,2002,2007,2.7
+Madhya Pradesh,Sidhi,kharif,pearl_millet,6,1999,2013,92.0
+Madhya Pradesh,Singrauli,kharif,finger_millet,1,2008,2008,2.0
+Madhya Pradesh,Singrauli,kharif,pearl_millet,1,2010,2010,8.0
+Madhya Pradesh,Tikamgarh,kharif,finger_millet,2,2000,2001,693.5
+Madhya Pradesh,Tikamgarh,kharif,pearl_millet,6,1999,2012,5.3
+Madhya Pradesh,Ujjain,all,pearl_millet,1,2009,2009,6.0
+Madhya Pradesh,Ujjain,kharif,pearl_millet,14,1997,2011,29.2
+Madhya Pradesh,Umaria,kharif,pearl_millet,1,2000,2000,5.0
+Madhya Pradesh,Vidisha,all,pearl_millet,1,2009,2009,1.0
+Madhya Pradesh,Vidisha,kharif,pearl_millet,2,2004,2008,89.5
+Maharashtra,Ahmednagar,kharif,finger_millet,18,1997,2014,3068.1
+Maharashtra,Ahmednagar,kharif,pearl_millet,18,1997,2014,209023.7
+Maharashtra,Akola,kharif,pearl_millet,18,1997,2014,1672.7
+Maharashtra,Amravati,kharif,pearl_millet,16,1997,2012,668.9
+Maharashtra,Aurangabad,kharif,pearl_millet,18,1997,2014,105361.7
+Maharashtra,Beed,kharif,pearl_millet,18,1997,2014,148528.9
+Maharashtra,Buldhana,kharif,pearl_millet,18,1997,2014,4507.2
+Maharashtra,Dhule,kharif,finger_millet,18,1997,2014,4240.6
+Maharashtra,Dhule,kharif,pearl_millet,18,1997,2014,121846.9
+Maharashtra,Gondia,kharif,pearl_millet,1,1999,1999,400.0
+Maharashtra,Hingoli,kharif,pearl_millet,12,2000,2011,400.2
+Maharashtra,Jalgaon,kharif,pearl_millet,18,1997,2014,45209.2
+Maharashtra,Jalna,kharif,pearl_millet,18,1997,2014,55234.3
+Maharashtra,Kolhapur,kharif,finger_millet,18,1997,2014,22057.3
+Maharashtra,Kolhapur,kharif,pearl_millet,3,1997,1999,100.0
+Maharashtra,Latur,kharif,pearl_millet,18,1997,2014,6164.2
+Maharashtra,Nagpur,kharif,pearl_millet,3,1997,1999,100.0
+Maharashtra,Nanded,kharif,pearl_millet,11,1997,2008,346.0
+Maharashtra,Nandurbar,kharif,finger_millet,10,2000,2010,320.0
+Maharashtra,Nandurbar,kharif,pearl_millet,15,2000,2014,12963.1
+Maharashtra,Nashik,kharif,finger_millet,18,1997,2014,36135.0
+Maharashtra,Nashik,kharif,pearl_millet,18,1997,2014,246758.8
+Maharashtra,Osmanabad,kharif,pearl_millet,18,1997,2014,17339.2
+Maharashtra,Palghar,kharif,finger_millet,1,2014,2014,10100.0
+Maharashtra,Parbhani,kharif,pearl_millet,18,1997,2014,6947.9
+Maharashtra,Pune,kharif,finger_millet,18,1997,2014,11006.9
+Maharashtra,Pune,kharif,pearl_millet,18,1997,2014,89407.1
+Maharashtra,Raigad,kharif,finger_millet,18,1997,2014,10355.8
+Maharashtra,Ratnagiri,kharif,finger_millet,18,1997,2014,16903.9
+Maharashtra,Sangli,kharif,finger_millet,15,1997,2011,426.7
+Maharashtra,Sangli,kharif,pearl_millet,18,1997,2014,59592.6
+Maharashtra,Satara,kharif,finger_millet,18,1997,2014,7982.1
+Maharashtra,Satara,kharif,pearl_millet,18,1997,2014,59568.9
+Maharashtra,Sindhudurg,kharif,finger_millet,18,1997,2014,2851.7
+Maharashtra,Solapur,kharif,pearl_millet,18,1997,2014,19350.8
+Maharashtra,Thane,kharif,finger_millet,18,1997,2014,14397.7
+Maharashtra,Wardha,kharif,pearl_millet,3,1997,1999,100.0
+Maharashtra,Washim,kharif,pearl_millet,16,1999,2014,1188.1
+Maharashtra,Yavatmal,kharif,pearl_millet,18,1997,2014,3683.7
+Nagaland,Dimapur,kharif,finger_millet,6,2009,2014,31.7
+Nagaland,Dimapur,kharif,pearl_millet,12,2000,2014,240.8
+Nagaland,Kiphire,kharif,finger_millet,6,2009,2014,30.0
+Nagaland,Kiphire,kharif,pearl_millet,6,2009,2014,56.7
+Nagaland,Kohima,kharif,pearl_millet,14,1997,2014,179.3
+Nagaland,Longleng,kharif,finger_millet,6,2009,2014,20.0
+Nagaland,Longleng,kharif,pearl_millet,6,2009,2014,56.7
+Nagaland,Mokokchung,kharif,finger_millet,6,2009,2014,71.7
+Nagaland,Mokokchung,kharif,pearl_millet,14,1997,2014,168.6
+Nagaland,Mon,kharif,finger_millet,6,2009,2014,45.0
+Nagaland,Mon,kharif,pearl_millet,14,1997,2014,174.3
+Nagaland,Peren,kharif,pearl_millet,6,2009,2014,33.3
+Nagaland,Phek,kharif,pearl_millet,14,1997,2014,151.4
+Nagaland,Tuensang,kharif,finger_millet,6,2009,2014,78.3
+Nagaland,Tuensang,kharif,pearl_millet,14,1997,2014,171.4
+Nagaland,Wokha,kharif,finger_millet,6,2009,2014,41.7
+Nagaland,Wokha,kharif,pearl_millet,14,1997,2014,190.7
+Nagaland,Zunheboto,kharif,pearl_millet,14,1997,2014,165.0
+Odisha,Anugul,kharif,finger_millet,18,1997,2015,68.2
+Odisha,Anugul,rabi,finger_millet,1,1998,1998,1.0
+Odisha,Anugul,zaid,finger_millet,1,1998,1998,1.0
+Odisha,Balangir,kharif,finger_millet,17,1997,2013,1315.9
+Odisha,Balangir,rabi,finger_millet,6,1997,2010,4.0
+Odisha,Balangir,zaid,finger_millet,1,1997,1997,5.0
+Odisha,Baleshwar,rabi,finger_millet,1,1998,1998,3.0
+Odisha,Bargarh,kharif,finger_millet,12,1997,2014,18.9
+Odisha,Bargarh,kharif,pearl_millet,1,2004,2004,119.0
+Odisha,Bargarh,rabi,finger_millet,6,1998,2009,6.2
+Odisha,Boudh,kharif,finger_millet,17,1997,2013,14.8
+Odisha,Boudh,rabi,finger_millet,3,1998,2008,7.0
+Odisha,Boudh,zaid,finger_millet,4,1997,2008,3.5
+Odisha,Cuttack,kharif,finger_millet,16,1997,2012,76.2
+Odisha,Cuttack,rabi,finger_millet,3,1997,1999,32.7
+Odisha,Cuttack,zaid,finger_millet,1,1997,1997,2.0
+Odisha,Deogarh,kharif,finger_millet,9,1997,2010,11.4
+Odisha,Deogarh,rabi,finger_millet,2,2004,2006,1.0
+Odisha,Dhenkanal,kharif,finger_millet,18,1997,2015,26.4
+Odisha,Gajapati,kharif,finger_millet,19,1997,2015,2692.1
+Odisha,Gajapati,kharif,pearl_millet,6,1999,2004,1111.8
+Odisha,Gajapati,rabi,finger_millet,15,1997,2015,109.3
+Odisha,Gajapati,zaid,finger_millet,14,1997,2015,25.7
+Odisha,Ganjam,kharif,finger_millet,19,1997,2015,6190.5
+Odisha,Ganjam,kharif,pearl_millet,6,1999,2004,395.2
+Odisha,Ganjam,rabi,finger_millet,13,1997,2015,386.6
+Odisha,Ganjam,zaid,finger_millet,14,1997,2015,141.2
+Odisha,Jagatsinghapur,kharif,finger_millet,4,1997,2003,89.0
+Odisha,Jagatsinghapur,rabi,finger_millet,1,2014,2014,1.0
+Odisha,Jagatsinghapur,zaid,finger_millet,4,1997,2008,2.2
+Odisha,Jajapur,kharif,finger_millet,2,1998,1999,20.5
+Odisha,Jharsuguda,kharif,finger_millet,14,1997,2012,2.5
+Odisha,Jharsuguda,rabi,finger_millet,1,2009,2009,1.0
+Odisha,Kalahandi,kharif,finger_millet,19,1997,2015,1604.9
+Odisha,Kalahandi,kharif,pearl_millet,6,1999,2004,76.3
+Odisha,Kalahandi,rabi,finger_millet,14,1997,2015,893.6
+Odisha,Kalahandi,zaid,finger_millet,1,2004,2004,14.0
+Odisha,Kandhamal,kharif,finger_millet,19,1997,2015,225.0
+Odisha,Kandhamal,kharif,pearl_millet,4,2001,2004,192.0
+Odisha,Kandhamal,rabi,finger_millet,13,1997,2015,27.0
+Odisha,Kandhamal,zaid,finger_millet,4,1998,2009,2.2
+Odisha,Kendrapara,kharif,finger_millet,4,1997,2002,4.0
+Odisha,Kendrapara,rabi,finger_millet,1,1999,1999,120.0
+Odisha,Kendrapara,zaid,finger_millet,2,1997,1998,1.5
+Odisha,Kendujhar,kharif,finger_millet,9,1997,2006,65.6
+Odisha,Kendujhar,kharif,pearl_millet,6,1999,2004,171.7
+Odisha,Kendujhar,rabi,finger_millet,1,1998,1998,9.0
+Odisha,Khordha,kharif,finger_millet,16,1997,2015,137.4
+Odisha,Khordha,rabi,finger_millet,13,1997,2015,20.8
+Odisha,Khordha,zaid,finger_millet,9,1997,2015,6.1
+Odisha,Koraput,kharif,finger_millet,19,1997,2015,17147.1
+Odisha,Koraput,kharif,pearl_millet,6,1999,2004,528.3
+Odisha,Koraput,rabi,finger_millet,15,1997,2015,22399.7
+Odisha,Koraput,zaid,finger_millet,14,1997,2015,25.1
+Odisha,Malkangiri,kharif,finger_millet,19,1997,2015,2105.5
+Odisha,Malkangiri,kharif,pearl_millet,6,1999,2004,426.7
+Odisha,Malkangiri,rabi,finger_millet,14,1997,2015,3755.6
+Odisha,Mayurbhanj,kharif,finger_millet,7,1998,2005,13.0
+Odisha,Mayurbhanj,kharif,pearl_millet,6,1999,2004,56.3
+Odisha,Mayurbhanj,rabi,finger_millet,3,1997,2006,9.3
+Odisha,Nabarangpur,kharif,finger_millet,19,1997,2015,5072.5
+Odisha,Nabarangpur,kharif,pearl_millet,6,1999,2004,133.7
+Odisha,Nabarangpur,rabi,finger_millet,13,1997,2015,1381.7
+Odisha,Nabarangpur,zaid,finger_millet,14,1997,2015,12.0
+Odisha,Nayagarh,kharif,finger_millet,19,1997,2015,199.6
+Odisha,Nayagarh,kharif,pearl_millet,2,2002,2004,99.0
+Odisha,Nayagarh,rabi,finger_millet,7,1997,2010,23.4
+Odisha,Nayagarh,zaid,finger_millet,2,1998,2010,1.0
+Odisha,Nuapada,kharif,finger_millet,19,1997,2015,763.3
+Odisha,Nuapada,kharif,pearl_millet,2,1999,2003,20.0
+Odisha,Nuapada,rabi,finger_millet,2,1998,2005,23.5
+Odisha,Puri,kharif,finger_millet,7,1997,2009,85.6
+Odisha,Puri,rabi,finger_millet,4,1997,2009,70.0
+Odisha,Puri,zaid,finger_millet,14,1997,2015,25.5
+Odisha,Rayagada,kharif,finger_millet,19,1997,2015,6949.6
+Odisha,Rayagada,kharif,pearl_millet,6,1999,2004,582.8
+Odisha,Rayagada,rabi,finger_millet,15,1997,2015,7407.8
+Odisha,Rayagada,zaid,finger_millet,14,1997,2015,90.4
+Odisha,Sambalpur,kharif,finger_millet,16,1997,2014,20.2
+Odisha,Sambalpur,rabi,finger_millet,11,1997,2012,6.2
+Odisha,Sonepur,kharif,finger_millet,5,1997,2002,16.8
+Odisha,Sonepur,rabi,finger_millet,4,1998,2009,7.0
+Odisha,Sundargarh,kharif,finger_millet,19,1997,2015,359.2
+Odisha,Sundargarh,kharif,pearl_millet,5,1999,2004,60.6
+Odisha,Sundargarh,rabi,finger_millet,12,1997,2015,27.1
+Odisha,Sundargarh,zaid,finger_millet,1,1997,1997,2.0
+Puducherry,Karaikal,kharif,finger_millet,7,2000,2014,18.7
+Puducherry,Karaikal,kharif,pearl_millet,1,1999,1999,170.0
+Puducherry,Pondicherry,kharif,finger_millet,15,1998,2014,59.2
+Puducherry,Pondicherry,kharif,pearl_millet,13,1998,2014,84.2
+Puducherry,Pondicherry,rabi,finger_millet,5,2007,2013,2.8
+Puducherry,Pondicherry,zaid,finger_millet,8,2007,2014,20.5
+Puducherry,Pondicherry,zaid,pearl_millet,5,2008,2012,17.8
+Puducherry,Yanam,kharif,finger_millet,3,1999,2003,1.3
+Punjab,Amritsar,kharif,pearl_millet,3,1997,2011,1000.0
+Punjab,Bathinda,kharif,pearl_millet,11,1997,2013,918.2
+Punjab,Faridkot,kharif,pearl_millet,1,2008,2008,1000.0
+Punjab,Fatehgarh Sahib,kharif,pearl_millet,2,2008,2009,1500.0
+Punjab,Fazilka,kharif,pearl_millet,1,2012,2012,1000.0
+Punjab,Firozepur,kharif,pearl_millet,1,2010,2010,1000.0
+Punjab,Gurdaspur,kharif,pearl_millet,1,2005,2005,1000.0
+Punjab,Hoshiarpur,kharif,pearl_millet,1,1997,1997,3000.0
+Punjab,Kapurthala,kharif,pearl_millet,1,2011,2011,1000.0
+Punjab,Ludhiana,kharif,pearl_millet,1,2013,2013,300.0
+Punjab,Mansa,kharif,pearl_millet,15,1997,2013,1280.0
+Punjab,Moga,kharif,pearl_millet,1,2000,2000,2000.0
+Punjab,Muktsar,kharif,pearl_millet,3,2002,2013,700.0
+Punjab,Rupnagar,kharif,pearl_millet,3,2002,2004,1000.0
+Punjab,S.A.S Nagar,kharif,pearl_millet,3,2006,2012,1000.0
+Punjab,Sangrur,kharif,pearl_millet,14,1997,2013,1650.0
+Punjab,Tarn Taran,kharif,pearl_millet,1,2006,2006,1000.0
+Rajasthan,Ajmer,kharif,pearl_millet,14,1997,2010,75850.9
+Rajasthan,Alwar,kharif,pearl_millet,14,1997,2010,212207.1
+Rajasthan,Banswara,kharif,pearl_millet,13,1998,2010,89.0
+Rajasthan,Baran,kharif,pearl_millet,14,1997,2010,2816.7
+Rajasthan,Barmer,kharif,pearl_millet,14,1997,2010,898196.1
+Rajasthan,Bharatpur,kharif,pearl_millet,14,1997,2010,104313.6
+Rajasthan,Bhilwara,kharif,pearl_millet,14,1997,2010,2269.6
+Rajasthan,Bikaner,kharif,pearl_millet,14,1997,2010,203592.8
+Rajasthan,Bundi,kharif,pearl_millet,14,1997,2010,2686.6
+Rajasthan,Chittorgarh,kharif,pearl_millet,13,1998,2010,29.5
+Rajasthan,Churu,kharif,pearl_millet,14,1997,2010,421324.6
+Rajasthan,Dausa,kharif,pearl_millet,14,1997,2010,106160.8
+Rajasthan,Dholpur,kharif,pearl_millet,14,1997,2010,66900.1
+Rajasthan,Dungarpur,kharif,pearl_millet,13,1998,2010,142.0
+Rajasthan,Ganganagar,kharif,pearl_millet,14,1997,2010,7717.8
+Rajasthan,Hanumangarh,kharif,pearl_millet,14,1997,2010,75532.5
+Rajasthan,Jaipur,kharif,pearl_millet,14,1997,2010,269142.9
+Rajasthan,Jaisalmer,kharif,pearl_millet,14,1997,2010,122670.0
+Rajasthan,Jalore,kharif,pearl_millet,14,1997,2010,336699.7
+Rajasthan,Jhalawar,kharif,pearl_millet,14,1997,2010,46.0
+Rajasthan,Jhunjhunu,kharif,pearl_millet,14,1997,2010,264607.3
+Rajasthan,Jodhpur,kharif,pearl_millet,14,1997,2010,545572.8
+Rajasthan,Karauli,kharif,pearl_millet,13,1998,2010,117693.5
+Rajasthan,Kota,kharif,pearl_millet,13,1998,2010,68.6
+Rajasthan,Nagaur,kharif,pearl_millet,14,1997,2010,451932.5
+Rajasthan,Pali,kharif,pearl_millet,14,1997,2010,94585.5
+Rajasthan,Pratapgarh,kharif,pearl_millet,3,2008,2010,14.7
+Rajasthan,Rajsamand,kharif,pearl_millet,14,1997,2010,454.9
+Rajasthan,Sawai Madhopur,kharif,pearl_millet,14,1997,2010,63982.4
+Rajasthan,Sikar,kharif,pearl_millet,14,1997,2010,284240.5
+Rajasthan,Sirohi,kharif,pearl_millet,14,1997,2010,20558.0
+Rajasthan,Tonk,kharif,pearl_millet,14,1997,2010,51197.5
+Rajasthan,Udaipur,kharif,pearl_millet,13,1998,2010,46.5
+Tamil Nadu,Ariyalur,all,finger_millet,2,2008,2009,30.0
+Tamil Nadu,Ariyalur,all,pearl_millet,2,2008,2009,604.5
+Tamil Nadu,Ariyalur,kharif,finger_millet,4,2010,2013,25.5
+Tamil Nadu,Ariyalur,kharif,pearl_millet,2,2011,2013,683.5
+Tamil Nadu,Ariyalur,rabi,finger_millet,2,2011,2013,7.0
+Tamil Nadu,Ariyalur,rabi,pearl_millet,2,2011,2013,50.5
+Tamil Nadu,Coimbatore,all,finger_millet,5,1997,2009,144.2
+Tamil Nadu,Coimbatore,all,pearl_millet,5,1997,2009,355.8
+Tamil Nadu,Coimbatore,kharif,finger_millet,12,1998,2013,181.2
+Tamil Nadu,Coimbatore,kharif,foxtail_millet,3,1999,2003,1.3
+Tamil Nadu,Coimbatore,kharif,kodo_millet,1,2002,2002,1.0
+Tamil Nadu,Coimbatore,kharif,little_millet,1,2002,2002,24.0
+Tamil Nadu,Coimbatore,kharif,pearl_millet,10,1998,2013,360.0
+Tamil Nadu,Coimbatore,rabi,finger_millet,1,2013,2013,2.0
+Tamil Nadu,Coimbatore,rabi,little_millet,1,1999,1999,134.0
+Tamil Nadu,Coimbatore,rabi,pearl_millet,2,2011,2013,10.5
+Tamil Nadu,Cuddalore,all,finger_millet,5,1997,2009,262.4
+Tamil Nadu,Cuddalore,all,pearl_millet,5,1997,2009,2614.6
+Tamil Nadu,Cuddalore,kharif,finger_millet,12,1998,2013,542.4
+Tamil Nadu,Cuddalore,kharif,foxtail_millet,2,2002,2003,49.0
+Tamil Nadu,Cuddalore,kharif,kodo_millet,3,1999,2003,2850.3
+Tamil Nadu,Cuddalore,kharif,pearl_millet,10,1998,2013,5600.7
+Tamil Nadu,Cuddalore,rabi,finger_millet,2,2011,2013,52.0
+Tamil Nadu,Cuddalore,rabi,pearl_millet,2,2011,2013,154.0
+Tamil Nadu,Dharmapuri,all,finger_millet,5,1997,2009,24148.0
+Tamil Nadu,Dharmapuri,all,pearl_millet,5,1997,2009,1176.0
+Tamil Nadu,Dharmapuri,kharif,finger_millet,12,1998,2013,47201.2
+Tamil Nadu,Dharmapuri,kharif,foxtail_millet,3,1999,2003,120.3
+Tamil Nadu,Dharmapuri,kharif,kodo_millet,2,1999,2002,184.0
+Tamil Nadu,Dharmapuri,kharif,little_millet,1,2002,2002,34400.0
+Tamil Nadu,Dharmapuri,kharif,pearl_millet,10,1998,2013,3567.2
+Tamil Nadu,Dharmapuri,rabi,finger_millet,2,2011,2013,5949.0
+Tamil Nadu,Dharmapuri,rabi,little_millet,1,1999,1999,40014.0
+Tamil Nadu,Dharmapuri,rabi,pearl_millet,2,2011,2013,170.5
+Tamil Nadu,Dindigul,all,finger_millet,5,1997,2009,125.0
+Tamil Nadu,Dindigul,all,pearl_millet,5,1997,2009,3839.6
+Tamil Nadu,Dindigul,kharif,finger_millet,12,1998,2013,250.2
+Tamil Nadu,Dindigul,kharif,foxtail_millet,3,1999,2003,66.3
+Tamil Nadu,Dindigul,kharif,kodo_millet,2,1999,2002,123.0
+Tamil Nadu,Dindigul,kharif,little_millet,1,2002,2002,342.0
+Tamil Nadu,Dindigul,kharif,pearl_millet,10,1998,2013,7427.2
+Tamil Nadu,Dindigul,rabi,finger_millet,2,2011,2013,6.0
+Tamil Nadu,Dindigul,rabi,little_millet,1,1999,1999,1509.0
+Tamil Nadu,Dindigul,rabi,pearl_millet,2,2011,2013,456.0
+Tamil Nadu,Erode,all,finger_millet,5,1997,2009,7841.0
+Tamil Nadu,Erode,all,pearl_millet,5,1997,2009,677.0
+Tamil Nadu,Erode,kharif,finger_millet,12,1998,2013,8092.2
+Tamil Nadu,Erode,kharif,foxtail_millet,2,1999,2002,2.0
+Tamil Nadu,Erode,kharif,little_millet,1,2002,2002,30.0
+Tamil Nadu,Erode,kharif,pearl_millet,10,1998,2013,919.2
+Tamil Nadu,Erode,rabi,little_millet,1,1999,1999,5.0
+Tamil Nadu,Erode,rabi,pearl_millet,1,2013,2013,8.0
+Tamil Nadu,Kanchipuram,all,finger_millet,5,1997,2009,299.4
+Tamil Nadu,Kanchipuram,all,pearl_millet,4,2006,2009,16.0
+Tamil Nadu,Kanchipuram,kharif,finger_millet,12,1998,2013,1742.2
+Tamil Nadu,Kanchipuram,kharif,pearl_millet,9,1999,2013,51.8
+Tamil Nadu,Kanchipuram,rabi,finger_millet,2,2011,2013,174.5
+Tamil Nadu,Kanchipuram,rabi,pearl_millet,2,2011,2013,16.0
+Tamil Nadu,Karur,all,finger_millet,5,1997,2009,9.0
+Tamil Nadu,Karur,all,pearl_millet,5,1997,2009,6011.0
+Tamil Nadu,Karur,kharif,finger_millet,10,1998,2013,23.5
+Tamil Nadu,Karur,kharif,kodo_millet,1,2002,2002,1.0
+Tamil Nadu,Karur,kharif,pearl_millet,10,1998,2013,7563.2
+Tamil Nadu,Karur,rabi,pearl_millet,2,2011,2013,224.0
+Tamil Nadu,Krishnagiri,all,finger_millet,4,2006,2009,46351.5
+Tamil Nadu,Krishnagiri,all,pearl_millet,4,2006,2009,492.0
+Tamil Nadu,Krishnagiri,kharif,finger_millet,6,2004,2013,46736.2
+Tamil Nadu,Krishnagiri,kharif,pearl_millet,4,2004,2013,387.5
+Tamil Nadu,Krishnagiri,rabi,finger_millet,2,2011,2013,4997.5
+Tamil Nadu,Krishnagiri,rabi,pearl_millet,2,2011,2013,28.0
+Tamil Nadu,Madurai,all,finger_millet,5,1997,2009,143.6
+Tamil Nadu,Madurai,all,pearl_millet,5,1997,2009,4426.2
+Tamil Nadu,Madurai,kharif,finger_millet,12,1998,2013,133.2
+Tamil Nadu,Madurai,kharif,foxtail_millet,3,1999,2003,54.7
+Tamil Nadu,Madurai,kharif,kodo_millet,2,1999,2002,332.5
+Tamil Nadu,Madurai,kharif,little_millet,1,2002,2002,84.0
+Tamil Nadu,Madurai,kharif,pearl_millet,10,1998,2013,3378.3
+Tamil Nadu,Madurai,rabi,finger_millet,2,2011,2013,8.5
+Tamil Nadu,Madurai,rabi,little_millet,1,1999,1999,576.0
+Tamil Nadu,Madurai,rabi,pearl_millet,2,2011,2013,865.5
+Tamil Nadu,Nagapattinam,all,finger_millet,1,1997,1997,3.0
+Tamil Nadu,Nagapattinam,kharif,finger_millet,1,2003,2003,2.0
+Tamil Nadu,Nagapattinam,kharif,pearl_millet,2,2001,2004,4.0
+Tamil Nadu,Nagapattinam,rabi,pearl_millet,1,2013,2013,5.0
+Tamil Nadu,Namakkal,all,finger_millet,5,1997,2009,499.4
+Tamil Nadu,Namakkal,all,pearl_millet,5,1997,2009,530.0
+Tamil Nadu,Namakkal,kharif,finger_millet,12,1998,2013,708.3
+Tamil Nadu,Namakkal,kharif,foxtail_millet,3,1999,2003,305.3
+Tamil Nadu,Namakkal,kharif,kodo_millet,2,1999,2002,201.5
+Tamil Nadu,Namakkal,kharif,little_millet,1,2002,2002,365.0
+Tamil Nadu,Namakkal,kharif,pearl_millet,10,1998,2013,489.4
+Tamil Nadu,Namakkal,rabi,finger_millet,2,2011,2013,51.0
+Tamil Nadu,Namakkal,rabi,little_millet,1,1999,1999,326.0
+Tamil Nadu,Namakkal,rabi,pearl_millet,2,2011,2013,85.5
+Tamil Nadu,Perambalur,all,finger_millet,5,1997,2009,65.8
+Tamil Nadu,Perambalur,all,pearl_millet,5,1997,2009,1170.0
+Tamil Nadu,Perambalur,kharif,finger_millet,12,1998,2013,178.8
+Tamil Nadu,Perambalur,kharif,kodo_millet,2,1999,2002,5252.0
+Tamil Nadu,Perambalur,kharif,pearl_millet,10,1998,2013,2909.6
+Tamil Nadu,Perambalur,rabi,finger_millet,1,2011,2011,8.0
+Tamil Nadu,Perambalur,rabi,pearl_millet,2,2011,2013,73.0
+Tamil Nadu,Pudukkottai,all,finger_millet,5,1997,2009,213.8
+Tamil Nadu,Pudukkottai,all,pearl_millet,3,1997,2007,29.0
+Tamil Nadu,Pudukkottai,kharif,finger_millet,12,1998,2013,380.4
+Tamil Nadu,Pudukkottai,kharif,kodo_millet,2,1999,2002,692.5
+Tamil Nadu,Pudukkottai,kharif,pearl_millet,10,1998,2013,90.4
+Tamil Nadu,Pudukkottai,rabi,finger_millet,2,2011,2013,3.0
+Tamil Nadu,Ramanathapuram,all,finger_millet,5,1997,2009,957.2
+Tamil Nadu,Ramanathapuram,all,pearl_millet,5,1997,2009,694.2
+Tamil Nadu,Ramanathapuram,kharif,finger_millet,11,1998,2012,937.7
+Tamil Nadu,Ramanathapuram,kharif,kodo_millet,2,1999,2002,2.0
+Tamil Nadu,Ramanathapuram,kharif,pearl_millet,8,1998,2005,771.5
+Tamil Nadu,Ramanathapuram,rabi,finger_millet,2,2011,2013,342.5
+Tamil Nadu,Ramanathapuram,rabi,pearl_millet,2,2011,2013,1050.0
+Tamil Nadu,Salem,all,finger_millet,5,1997,2009,10269.8
+Tamil Nadu,Salem,all,pearl_millet,5,1997,2009,2093.0
+Tamil Nadu,Salem,kharif,finger_millet,12,1998,2013,10895.2
+Tamil Nadu,Salem,kharif,foxtail_millet,3,1999,2003,504.0
+Tamil Nadu,Salem,kharif,kodo_millet,3,1999,2003,1425.7
+Tamil Nadu,Salem,kharif,little_millet,1,2002,2002,1903.0
+Tamil Nadu,Salem,kharif,pearl_millet,10,1998,2013,3147.1
+Tamil Nadu,Salem,rabi,finger_millet,2,2011,2013,2726.0
+Tamil Nadu,Salem,rabi,little_millet,1,1999,1999,5165.0
+Tamil Nadu,Salem,rabi,pearl_millet,2,2011,2013,108.0
+Tamil Nadu,Sivaganga,all,finger_millet,5,1997,2009,140.6
+Tamil Nadu,Sivaganga,all,pearl_millet,5,1997,2009,31.2
+Tamil Nadu,Sivaganga,kharif,finger_millet,12,1998,2013,394.8
+Tamil Nadu,Sivaganga,kharif,foxtail_millet,2,1999,2003,3.5
+Tamil Nadu,Sivaganga,kharif,kodo_millet,2,1999,2002,2.0
+Tamil Nadu,Sivaganga,kharif,pearl_millet,10,1998,2013,86.1
+Tamil Nadu,Sivaganga,rabi,finger_millet,2,2011,2013,63.5
+Tamil Nadu,Sivaganga,rabi,pearl_millet,1,2013,2013,4.0
+Tamil Nadu,Thanjavur,all,finger_millet,5,1997,2009,8.6
+Tamil Nadu,Thanjavur,all,pearl_millet,2,2007,2009,4.0
+Tamil Nadu,Thanjavur,kharif,finger_millet,12,1998,2013,15.1
+Tamil Nadu,Thanjavur,kharif,kodo_millet,1,2002,2002,3.0
+Tamil Nadu,Thanjavur,kharif,pearl_millet,9,1999,2013,12.9
+Tamil Nadu,Thanjavur,rabi,pearl_millet,1,2013,2013,1.0
+Tamil Nadu,The Nilgiris,all,finger_millet,5,1997,2009,7.6
+Tamil Nadu,The Nilgiris,kharif,finger_millet,6,1998,2012,25.2
+Tamil Nadu,The Nilgiris,kharif,foxtail_millet,3,1999,2003,20.0
+Tamil Nadu,The Nilgiris,kharif,little_millet,1,2002,2002,18.0
+Tamil Nadu,The Nilgiris,kharif,pearl_millet,4,1998,2003,3.0
+Tamil Nadu,Theni,all,finger_millet,5,1997,2009,92.8
+Tamil Nadu,Theni,all,pearl_millet,5,1997,2009,3004.2
+Tamil Nadu,Theni,kharif,finger_millet,12,1998,2013,149.2
+Tamil Nadu,Theni,kharif,foxtail_millet,3,1999,2003,51.0
+Tamil Nadu,Theni,kharif,kodo_millet,2,1999,2002,132.0
+Tamil Nadu,Theni,kharif,little_millet,1,2002,2002,199.0
+Tamil Nadu,Theni,kharif,pearl_millet,10,1998,2013,5047.6
+Tamil Nadu,Theni,rabi,finger_millet,2,2011,2013,41.0
+Tamil Nadu,Theni,rabi,little_millet,1,1999,1999,3112.0
+Tamil Nadu,Theni,rabi,pearl_millet,2,2011,2013,1298.0
+Tamil Nadu,Thiruvallur,all,finger_millet,5,1997,2009,383.2
+Tamil Nadu,Thiruvallur,all,pearl_millet,5,1997,2009,737.8
+Tamil Nadu,Thiruvallur,kharif,finger_millet,12,1998,2013,734.8
+Tamil Nadu,Thiruvallur,kharif,foxtail_millet,2,2002,2003,9.0
+Tamil Nadu,Thiruvallur,kharif,little_millet,1,2002,2002,3.0
+Tamil Nadu,Thiruvallur,kharif,pearl_millet,10,1998,2013,1198.0
+Tamil Nadu,Thiruvallur,rabi,finger_millet,2,2011,2013,479.5
+Tamil Nadu,Thiruvallur,rabi,pearl_millet,1,2013,2013,152.0
+Tamil Nadu,Thiruvarur,kharif,finger_millet,4,2001,2005,4.0
+Tamil Nadu,Tiruchirappalli,all,finger_millet,5,1997,2009,75.0
+Tamil Nadu,Tiruchirappalli,all,pearl_millet,5,1997,2009,2688.8
+Tamil Nadu,Tiruchirappalli,kharif,finger_millet,12,1998,2013,144.2
+Tamil Nadu,Tiruchirappalli,kharif,foxtail_millet,3,1999,2003,63.3
+Tamil Nadu,Tiruchirappalli,kharif,kodo_millet,2,1999,2002,2092.0
+Tamil Nadu,Tiruchirappalli,kharif,little_millet,1,2002,2002,275.0
+Tamil Nadu,Tiruchirappalli,kharif,pearl_millet,10,1998,2013,4298.6
+Tamil Nadu,Tiruchirappalli,rabi,finger_millet,1,2011,2011,1.0
+Tamil Nadu,Tiruchirappalli,rabi,little_millet,1,1999,1999,559.0
+Tamil Nadu,Tiruchirappalli,rabi,pearl_millet,2,2011,2013,96.0
+Tamil Nadu,Tirunelveli,all,finger_millet,5,1997,2009,335.4
+Tamil Nadu,Tirunelveli,all,pearl_millet,5,1997,2009,1089.8
+Tamil Nadu,Tirunelveli,kharif,finger_millet,12,1998,2013,354.1
+Tamil Nadu,Tirunelveli,kharif,foxtail_millet,3,1999,2003,20.7
+Tamil Nadu,Tirunelveli,kharif,kodo_millet,1,1999,1999,10.0
+Tamil Nadu,Tirunelveli,kharif,little_millet,1,2002,2002,3.0
+Tamil Nadu,Tirunelveli,kharif,pearl_millet,10,1998,2013,1427.6
+Tamil Nadu,Tirunelveli,rabi,finger_millet,2,2011,2013,41.5
+Tamil Nadu,Tirunelveli,rabi,little_millet,1,1999,1999,120.0
+Tamil Nadu,Tirunelveli,rabi,pearl_millet,2,2011,2013,65.5
+Tamil Nadu,Tiruppur,all,finger_millet,2,2008,2009,7.0
+Tamil Nadu,Tiruppur,all,pearl_millet,2,2008,2009,184.0
+Tamil Nadu,Tiruppur,kharif,pearl_millet,2,2011,2013,51.5
+Tamil Nadu,Tiruppur,rabi,pearl_millet,2,2011,2013,11.0
+Tamil Nadu,Tiruvannamalai,all,finger_millet,5,1997,2009,2789.0
+Tamil Nadu,Tiruvannamalai,all,pearl_millet,5,1997,2009,5383.0
+Tamil Nadu,Tiruvannamalai,kharif,finger_millet,12,1998,2013,4035.1
+Tamil Nadu,Tiruvannamalai,kharif,foxtail_millet,3,1999,2003,309.0
+Tamil Nadu,Tiruvannamalai,kharif,kodo_millet,3,1999,2003,469.7
+Tamil Nadu,Tiruvannamalai,kharif,little_millet,1,2002,2002,2361.0
+Tamil Nadu,Tiruvannamalai,kharif,pearl_millet,10,1998,2013,9616.0
+Tamil Nadu,Tiruvannamalai,rabi,finger_millet,2,2011,2013,1681.5
+Tamil Nadu,Tiruvannamalai,rabi,little_millet,1,1999,1999,3505.0
+Tamil Nadu,Tiruvannamalai,rabi,pearl_millet,2,2011,2013,814.5
+Tamil Nadu,Tuticorin,all,finger_millet,5,1997,2009,244.8
+Tamil Nadu,Tuticorin,all,pearl_millet,5,1997,2009,15043.8
+Tamil Nadu,Tuticorin,kharif,finger_millet,10,1998,2012,246.6
+Tamil Nadu,Tuticorin,kharif,foxtail_millet,3,1999,2003,18.7
+Tamil Nadu,Tuticorin,kharif,kodo_millet,2,1999,2002,2.5
+Tamil Nadu,Tuticorin,kharif,little_millet,1,2002,2002,1.0
+Tamil Nadu,Tuticorin,kharif,pearl_millet,9,1998,2011,18184.6
+Tamil Nadu,Tuticorin,rabi,finger_millet,2,2011,2013,97.5
+Tamil Nadu,Tuticorin,rabi,pearl_millet,2,2011,2013,10414.5
+Tamil Nadu,Vellore,all,finger_millet,5,1997,2009,6053.0
+Tamil Nadu,Vellore,all,pearl_millet,5,1997,2009,1936.4
+Tamil Nadu,Vellore,kharif,finger_millet,12,1998,2013,7261.2
+Tamil Nadu,Vellore,kharif,foxtail_millet,3,1999,2003,181.0
+Tamil Nadu,Vellore,kharif,kodo_millet,3,1999,2003,125.7
+Tamil Nadu,Vellore,kharif,little_millet,1,2002,2002,2369.0
+Tamil Nadu,Vellore,kharif,pearl_millet,10,1998,2013,3275.4
+Tamil Nadu,Vellore,rabi,finger_millet,2,2011,2013,3923.5
+Tamil Nadu,Vellore,rabi,little_millet,1,1999,1999,2788.0
+Tamil Nadu,Vellore,rabi,pearl_millet,2,2011,2013,100.5
+Tamil Nadu,Villupuram,all,finger_millet,5,1997,2009,1195.2
+Tamil Nadu,Villupuram,all,pearl_millet,5,1997,2009,21816.6
+Tamil Nadu,Villupuram,kharif,finger_millet,12,1998,2013,3986.1
+Tamil Nadu,Villupuram,kharif,foxtail_millet,3,1999,2003,734.0
+Tamil Nadu,Villupuram,kharif,kodo_millet,3,1999,2003,1755.7
+Tamil Nadu,Villupuram,kharif,little_millet,1,2002,2002,510.0
+Tamil Nadu,Villupuram,kharif,pearl_millet,10,1998,2013,35648.4
+Tamil Nadu,Villupuram,rabi,finger_millet,2,2011,2013,1549.0
+Tamil Nadu,Villupuram,rabi,little_millet,1,1999,1999,640.0
+Tamil Nadu,Villupuram,rabi,pearl_millet,2,2011,2013,1015.0
+Tamil Nadu,Virudhunagar,all,finger_millet,5,1997,2009,326.8
+Tamil Nadu,Virudhunagar,all,pearl_millet,5,1997,2009,4940.8
+Tamil Nadu,Virudhunagar,kharif,finger_millet,12,1998,2013,494.0
+Tamil Nadu,Virudhunagar,kharif,foxtail_millet,3,1999,2003,91.7
+Tamil Nadu,Virudhunagar,kharif,kodo_millet,2,1999,2002,251.5
+Tamil Nadu,Virudhunagar,kharif,little_millet,1,2002,2002,32.0
+Tamil Nadu,Virudhunagar,kharif,pearl_millet,10,1998,2013,6576.4
+Tamil Nadu,Virudhunagar,rabi,finger_millet,2,2011,2013,52.0
+Tamil Nadu,Virudhunagar,rabi,little_millet,1,1999,1999,18.0
+Tamil Nadu,Virudhunagar,rabi,pearl_millet,2,2011,2013,2767.0
+Telangana,Adilabad,kharif,finger_millet,1,2002,2002,158.0
+Telangana,Adilabad,kharif,kodo_millet,1,2000,2000,13.0
+Telangana,Adilabad,kharif,little_millet,3,2000,2003,5.3
+Telangana,Adilabad,rabi,finger_millet,2,2002,2014,10.5
+Telangana,Adilabad,rabi,pearl_millet,16,1998,2014,872.5
+Telangana,Karimnagar,rabi,pearl_millet,15,1998,2014,803.2
+Telangana,Khammam,kharif,finger_millet,10,1999,2009,11.8
+Telangana,Khammam,kharif,little_millet,2,2000,2003,19.5
+Telangana,Khammam,kharif,pearl_millet,15,1997,2013,225.3
+Telangana,Khammam,rabi,finger_millet,3,1999,2004,3.7
+Telangana,Khammam,rabi,pearl_millet,8,2000,2013,36.2
+Telangana,Mahbubnagar,kharif,finger_millet,17,1997,2014,5359.8
+Telangana,Mahbubnagar,kharif,foxtail_millet,6,1997,2003,2007.8
+Telangana,Mahbubnagar,kharif,little_millet,5,1997,2003,469.4
+Telangana,Mahbubnagar,kharif,pearl_millet,17,1997,2014,9176.0
+Telangana,Mahbubnagar,rabi,finger_millet,16,1997,2014,476.8
+Telangana,Mahbubnagar,rabi,little_millet,1,2000,2000,74.0
+Telangana,Mahbubnagar,rabi,pearl_millet,8,1999,2011,111.4
+Telangana,Medak,kharif,finger_millet,14,1997,2014,47.3
+Telangana,Medak,kharif,foxtail_millet,3,2000,2003,14.3
+Telangana,Medak,kharif,pearl_millet,17,1997,2014,752.4
+Telangana,Medak,rabi,finger_millet,1,1999,1999,1.0
+Telangana,Medak,rabi,pearl_millet,3,2003,2014,6.7
+Telangana,Nalgonda,kharif,foxtail_millet,1,2003,2003,3.0
+Telangana,Nalgonda,kharif,pearl_millet,17,1997,2014,8951.4
+Telangana,Nalgonda,rabi,finger_millet,2,2000,2001,4.5
+Telangana,Nalgonda,rabi,pearl_millet,7,2000,2013,19.0
+Telangana,Nizamabad,kharif,finger_millet,7,1999,2010,9.1
+Telangana,Nizamabad,kharif,foxtail_millet,2,2000,2003,1122.5
+Telangana,Nizamabad,kharif,pearl_millet,4,1999,2011,14.5
+Telangana,Nizamabad,rabi,finger_millet,4,2001,2014,5.0
+Telangana,Nizamabad,rabi,kodo_millet,1,2003,2003,13.0
+Telangana,Nizamabad,rabi,pearl_millet,16,1998,2014,6511.0
+Telangana,Rangareddi,kharif,finger_millet,17,1997,2014,3232.6
+Telangana,Rangareddi,kharif,foxtail_millet,5,1997,2003,128.4
+Telangana,Rangareddi,kharif,little_millet,5,1997,2003,294.6
+Telangana,Rangareddi,kharif,pearl_millet,16,1997,2014,621.9
+Telangana,Rangareddi,rabi,finger_millet,16,1997,2014,154.5
+Telangana,Rangareddi,rabi,pearl_millet,7,2000,2014,12.6
+Telangana,Warangal,kharif,pearl_millet,12,1997,2014,102.9
+Telangana,Warangal,rabi,pearl_millet,6,1999,2014,401.0
+Uttar Pradesh,Agra,kharif,pearl_millet,18,1997,2014,106700.8
+Uttar Pradesh,Aligarh,kharif,pearl_millet,18,1997,2014,82298.2
+Uttar Pradesh,Allahabad,kharif,finger_millet,1,1998,1998,4.0
+Uttar Pradesh,Allahabad,kharif,pearl_millet,18,1997,2014,29354.1
+Uttar Pradesh,Ambedkar Nagar,kharif,pearl_millet,18,1997,2014,75.7
+Uttar Pradesh,Amethi,kharif,pearl_millet,5,2010,2014,595.6
+Uttar Pradesh,Amroha,kharif,pearl_millet,18,1997,2014,4740.2
+Uttar Pradesh,Auraiya,kharif,pearl_millet,18,1997,2014,27648.2
+Uttar Pradesh,Azamgarh,kharif,finger_millet,1,1998,1998,18.0
+Uttar Pradesh,Azamgarh,kharif,pearl_millet,18,1997,2014,198.6
+Uttar Pradesh,Azamgarh,rabi,finger_millet,3,1999,2003,30.3
+Uttar Pradesh,Baghpat,kharif,pearl_millet,18,1997,2014,717.0
+Uttar Pradesh,Baghpat,rabi,finger_millet,1,2002,2002,1.0
+Uttar Pradesh,Bahraich,kharif,finger_millet,1,1998,1998,8.0
+Uttar Pradesh,Bahraich,kharif,pearl_millet,17,1997,2014,115.5
+Uttar Pradesh,Bahraich,rabi,finger_millet,1,2002,2002,58.0
+Uttar Pradesh,Ballia,kharif,finger_millet,1,1998,1998,1.0
+Uttar Pradesh,Ballia,kharif,pearl_millet,18,1997,2014,1769.7
+Uttar Pradesh,Ballia,rabi,finger_millet,3,1999,2003,59.0
+Uttar Pradesh,Balrampur,kharif,pearl_millet,7,2000,2010,101.1
+Uttar Pradesh,Banda,kharif,pearl_millet,18,1997,2014,2789.9
+Uttar Pradesh,Banda,rabi,finger_millet,1,2003,2003,1.0
+Uttar Pradesh,Barabanki,kharif,finger_millet,1,1998,1998,5.0
+Uttar Pradesh,Barabanki,kharif,pearl_millet,18,1997,2014,815.4
+Uttar Pradesh,Barabanki,rabi,finger_millet,2,1999,2003,9.5
+Uttar Pradesh,Bareilly,kharif,pearl_millet,18,1997,2014,8946.7
+Uttar Pradesh,Bareilly,rabi,finger_millet,2,1999,2003,6.5
+Uttar Pradesh,Basti,kharif,pearl_millet,12,1997,2011,45.2
+Uttar Pradesh,Basti,rabi,finger_millet,2,2002,2003,5.5
+Uttar Pradesh,Bijnor,kharif,pearl_millet,7,1997,2011,28.6
+Uttar Pradesh,Budaun,kharif,finger_millet,1,1998,1998,16.0
+Uttar Pradesh,Budaun,kharif,pearl_millet,18,1997,2014,128576.4
+Uttar Pradesh,Bulandshahr,kharif,pearl_millet,18,1997,2014,9412.4
+Uttar Pradesh,Chandauli,kharif,pearl_millet,18,1997,2014,4666.9
+Uttar Pradesh,Chandauli,rabi,finger_millet,2,1999,2003,4.0
+Uttar Pradesh,Chitrakoot,kharif,pearl_millet,18,1997,2014,8935.5
+Uttar Pradesh,Chitrakoot,rabi,finger_millet,2,1999,2002,1.0
+Uttar Pradesh,Deoria,kharif,finger_millet,1,1998,1998,22.0
+Uttar Pradesh,Deoria,kharif,pearl_millet,18,1997,2014,350.9
+Uttar Pradesh,Deoria,rabi,finger_millet,3,1999,2003,12.3
+Uttar Pradesh,Etah,kharif,pearl_millet,18,1997,2014,63227.3
+Uttar Pradesh,Etawah,kharif,pearl_millet,18,1997,2014,36216.6
+Uttar Pradesh,Faizabad,kharif,pearl_millet,15,1997,2014,16.1
+Uttar Pradesh,Faizabad,rabi,finger_millet,1,2002,2002,4.0
+Uttar Pradesh,Farrukhabad,kharif,pearl_millet,18,1997,2014,4420.4
+Uttar Pradesh,Fatehpur,kharif,finger_millet,1,1998,1998,9.0
+Uttar Pradesh,Fatehpur,kharif,pearl_millet,18,1997,2014,6557.1
+Uttar Pradesh,Fatehpur,rabi,finger_millet,3,1999,2003,4.0
+Uttar Pradesh,Firozabad,kharif,pearl_millet,18,1997,2014,62216.4
+Uttar Pradesh,Firozabad,rabi,finger_millet,1,2003,2003,6.0
+Uttar Pradesh,Gautam Buddha Nagar,kharif,pearl_millet,18,1997,2014,6677.2
+Uttar Pradesh,Ghaziabad,kharif,pearl_millet,17,1997,2013,596.4
+Uttar Pradesh,Ghaziabad,rabi,finger_millet,1,2002,2002,1.0
+Uttar Pradesh,Ghazipur,kharif,pearl_millet,18,1997,2014,12177.6
+Uttar Pradesh,Ghazipur,rabi,finger_millet,2,2002,2003,11.0
+Uttar Pradesh,Gonda,kharif,pearl_millet,13,1997,2009,65.4
+Uttar Pradesh,Gonda,rabi,finger_millet,2,2002,2003,8.0
+Uttar Pradesh,Gorakhpur,kharif,finger_millet,1,1998,1998,7.0
+Uttar Pradesh,Gorakhpur,kharif,pearl_millet,18,1997,2014,154.4
+Uttar Pradesh,Gorakhpur,rabi,finger_millet,2,2002,2003,36.0
+Uttar Pradesh,Hamirpur,kharif,pearl_millet,17,1997,2014,468.4
+Uttar Pradesh,Hapur,kharif,pearl_millet,2,2012,2013,7.0
+Uttar Pradesh,Hardoi,kharif,finger_millet,1,1998,1998,2.0
+Uttar Pradesh,Hardoi,kharif,pearl_millet,18,1997,2014,5668.9
+Uttar Pradesh,Hathras,kharif,pearl_millet,18,1997,2014,42615.7
+Uttar Pradesh,Jalaun,kharif,pearl_millet,18,1997,2014,13287.7
+Uttar Pradesh,Jalaun,rabi,finger_millet,1,2003,2003,4.0
+Uttar Pradesh,Jaunpur,kharif,finger_millet,1,1998,1998,1.0
+Uttar Pradesh,Jaunpur,kharif,pearl_millet,18,1997,2014,6165.1
+Uttar Pradesh,Jaunpur,rabi,finger_millet,1,2003,2003,7.0
+Uttar Pradesh,Jhansi,kharif,pearl_millet,18,1997,2014,335.8
+Uttar Pradesh,Jhansi,rabi,finger_millet,1,2003,2003,4.0
+Uttar Pradesh,Kannauj,kharif,pearl_millet,18,1997,2014,3077.9
+Uttar Pradesh,Kanpur Dehat,kharif,pearl_millet,14,1997,2014,15291.7
+Uttar Pradesh,Kanpur Nagar,kharif,pearl_millet,18,1997,2014,3581.6
+Uttar Pradesh,Kasganj,kharif,pearl_millet,6,2009,2014,37942.2
+Uttar Pradesh,Kaushambi,kharif,pearl_millet,18,1997,2014,11235.3
+Uttar Pradesh,Kheri,kharif,pearl_millet,18,1997,2014,374.9
+Uttar Pradesh,Kushi Nagar,kharif,finger_millet,1,1998,1998,32.0
+Uttar Pradesh,Kushi Nagar,kharif,pearl_millet,18,1997,2014,128.4
+Uttar Pradesh,Kushi Nagar,rabi,finger_millet,3,1999,2003,19.3
+Uttar Pradesh,Lalitpur,kharif,pearl_millet,6,1997,2003,44.3
+Uttar Pradesh,Lucknow,kharif,finger_millet,1,1998,1998,17.0
+Uttar Pradesh,Lucknow,kharif,pearl_millet,18,1997,2014,1265.2
+Uttar Pradesh,Lucknow,rabi,finger_millet,1,1999,1999,2.0
+Uttar Pradesh,Maharajganj,kharif,finger_millet,1,1998,1998,1.0
+Uttar Pradesh,Maharajganj,kharif,pearl_millet,13,1997,2011,36.7
+Uttar Pradesh,Maharajganj,rabi,finger_millet,2,2002,2003,1.0
+Uttar Pradesh,Mahoba,kharif,pearl_millet,15,1997,2014,9.5
+Uttar Pradesh,Mainpuri,kharif,pearl_millet,18,1997,2014,14671.4
+Uttar Pradesh,Mathura,kharif,pearl_millet,18,1997,2014,43947.4
+Uttar Pradesh,Mau,kharif,finger_millet,1,1998,1998,29.0
+Uttar Pradesh,Mau,kharif,pearl_millet,18,1997,2014,171.8
+Uttar Pradesh,Mau,rabi,finger_millet,2,2002,2003,6.5
+Uttar Pradesh,Meerut,kharif,pearl_millet,18,1997,2014,67.5
+Uttar Pradesh,Mirzapur,kharif,pearl_millet,18,1997,2014,10669.8
+Uttar Pradesh,Mirzapur,rabi,finger_millet,3,1999,2003,9.3
+Uttar Pradesh,Moradabad,kharif,pearl_millet,18,1997,2014,31240.7
+Uttar Pradesh,Moradabad,rabi,finger_millet,1,2003,2003,2.0
+Uttar Pradesh,Muzaffarnagar,kharif,finger_millet,1,1998,1998,2.0
+Uttar Pradesh,Muzaffarnagar,kharif,pearl_millet,5,1998,2002,10.4
+Uttar Pradesh,Pilibhit,kharif,pearl_millet,13,1997,2011,22.2
+Uttar Pradesh,Pilibhit,rabi,finger_millet,1,2002,2002,2.0
+Uttar Pradesh,Pratapgarh,kharif,finger_millet,1,1998,1998,26.0
+Uttar Pradesh,Pratapgarh,kharif,pearl_millet,18,1997,2014,12863.3
+Uttar Pradesh,Pratapgarh,rabi,finger_millet,3,1999,2003,8.0
+Uttar Pradesh,Rae Bareli,kharif,finger_millet,1,1998,1998,38.0
+Uttar Pradesh,Rae Bareli,kharif,pearl_millet,18,1997,2014,1701.2
+Uttar Pradesh,Rae Bareli,rabi,finger_millet,3,1999,2003,20.7
+Uttar Pradesh,Rampur,kharif,pearl_millet,18,1997,2014,3209.7
+Uttar Pradesh,Saharanpur,kharif,pearl_millet,14,1997,2014,44.6
+Uttar Pradesh,Sambhal,kharif,pearl_millet,3,2012,2014,72586.3
+Uttar Pradesh,Sant Kabeer Nagar,kharif,pearl_millet,16,1997,2014,93.4
+Uttar Pradesh,Sant Kabeer Nagar,rabi,finger_millet,2,2002,2003,7.5
+Uttar Pradesh,Sant Ravidas Nagar,kharif,pearl_millet,18,1997,2014,8563.7
+Uttar Pradesh,Sant Ravidas Nagar,rabi,finger_millet,2,2002,2003,2.0
+Uttar Pradesh,Shahjahanpur,kharif,pearl_millet,18,1997,2014,4441.1
+Uttar Pradesh,Shravasti,kharif,pearl_millet,11,1997,2014,22.4
+Uttar Pradesh,Shravasti,rabi,finger_millet,1,2002,2002,1.0
+Uttar Pradesh,Siddharth Nagar,kharif,finger_millet,1,1998,1998,15.0
+Uttar Pradesh,Siddharth Nagar,kharif,pearl_millet,10,1997,2006,44.1
+Uttar Pradesh,Siddharth Nagar,rabi,finger_millet,3,1999,2003,15.3
+Uttar Pradesh,Sitapur,kharif,finger_millet,1,1998,1998,3.0
+Uttar Pradesh,Sitapur,kharif,pearl_millet,18,1997,2014,3425.4
+Uttar Pradesh,Sitapur,rabi,finger_millet,2,1999,2003,1.0
+Uttar Pradesh,Sonbhadra,kharif,finger_millet,1,1998,1998,95.0
+Uttar Pradesh,Sonbhadra,kharif,pearl_millet,18,1997,2014,385.2
+Uttar Pradesh,Sonbhadra,rabi,finger_millet,3,1999,2003,99.7
+Uttar Pradesh,Sultanpur,kharif,pearl_millet,18,1997,2014,330.5
+Uttar Pradesh,Sultanpur,rabi,finger_millet,3,1999,2003,34.3
+Uttar Pradesh,Unnao,kharif,finger_millet,1,1998,1998,2.0
+Uttar Pradesh,Unnao,kharif,pearl_millet,18,1997,2014,1231.0
+Uttar Pradesh,Unnao,rabi,finger_millet,2,1999,2002,5.5
+Uttar Pradesh,Varanasi,kharif,pearl_millet,18,1997,2014,4647.2
+Uttar Pradesh,Varanasi,rabi,finger_millet,1,2003,2003,3.0
+Uttarakhand,Almora,kharif,finger_millet,15,2000,2014,33919.5
+Uttarakhand,Bageshwar,kharif,finger_millet,15,2000,2014,6154.6
+Uttarakhand,Bageshwar,kharif,pearl_millet,1,2014,2014,2.0
+Uttarakhand,Chamoli,kharif,finger_millet,15,2000,2014,9749.9
+Uttarakhand,Champawat,kharif,finger_millet,15,2000,2014,5994.7
+Uttarakhand,Dehradun,kharif,finger_millet,15,2000,2014,2152.7
+Uttarakhand,Dehradun,kharif,pearl_millet,1,2008,2008,20.0
+Uttarakhand,Haridwar,kharif,pearl_millet,7,2000,2013,7.7
+Uttarakhand,Nainital,kharif,finger_millet,15,2000,2014,3327.9
+Uttarakhand,Nainital,kharif,pearl_millet,1,2009,2009,1.0
+Uttarakhand,Pauri Garhwal,kharif,finger_millet,15,2000,2014,25406.6
+Uttarakhand,Pauri Garhwal,kharif,pearl_millet,1,2007,2007,42.0
+Uttarakhand,Pithoragarh,kharif,finger_millet,15,2000,2014,8301.0
+Uttarakhand,Rudra Prayag,kharif,finger_millet,15,2000,2014,6519.1
+Uttarakhand,Tehri Garhwal,kharif,finger_millet,15,2000,2014,13799.7
+Uttarakhand,Udam Singh Nagar,kharif,finger_millet,2,2003,2005,26.0
+Uttarakhand,Udam Singh Nagar,kharif,pearl_millet,4,2001,2006,5.2
+Uttarakhand,Uttar Kashi,kharif,finger_millet,15,2000,2014,5817.7
+West Bengal,Bankura,kharif,finger_millet,2,2003,2004,19.5
+West Bengal,Bankura,kharif,pearl_millet,12,1997,2012,85.2
+West Bengal,Bardhaman,kharif,pearl_millet,4,2000,2003,95.0
+West Bengal,Birbhum,kharif,pearl_millet,2,1997,1998,30.0
+West Bengal,Coochbehar,kharif,finger_millet,16,1997,2014,35.2
+West Bengal,Coochbehar,kharif,pearl_millet,2,2013,2014,112.5
+West Bengal,Coochbehar,rabi,finger_millet,1,2013,2013,76.0
+West Bengal,Darjeeling,kharif,finger_millet,17,1997,2014,10966.6
+West Bengal,Darjeeling,rabi,finger_millet,1,2013,2013,9529.0
+West Bengal,Dinajpur Uttar,kharif,finger_millet,17,1997,2014,602.4
+West Bengal,Dinajpur Uttar,rabi,finger_millet,2,2008,2013,581.0
+West Bengal,Hooghly,kharif,pearl_millet,3,1999,2001,28.3
+West Bengal,Jalpaiguri,kharif,finger_millet,17,1997,2014,357.1
+West Bengal,Jalpaiguri,rabi,finger_millet,1,2013,2013,228.0
+West Bengal,Medinipur West,kharif,pearl_millet,1,2006,2006,79.0
+West Bengal,Murshidabad,kharif,pearl_millet,3,1997,1999,15.0
+West Bengal,Purulia,kharif,finger_millet,17,1997,2014,117.4
+West Bengal,Purulia,kharif,pearl_millet,14,2000,2014,64.6
+West Bengal,Purulia,rabi,finger_millet,1,2013,2013,84.0

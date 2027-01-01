@@ -1,0 +1,67 @@
+{
+  "version": "1.1.0",
+  "about": "Dose calculator for Module 4. The model names the fertilizer; this table turns it into kg for the farmer's field, when to apply it, and a rough cost. Rules: the crop's dose is raised or lowered by the farmer's soil test; Urea is dosed to meet the N need; every other product is dosed to meet the P2O5 need (they are basal fertilizers); nitrogen and potash that the product does not cover are added as Urea and MOP. dose kg/ha = need kg/ha / (nutrient % / 100); kg/acre = kg/ha x 0.4047. Read by src/dose.py (dashboard) and DoseCalculator.kt (Android).",
+  "hectare_per_acre": 0.4047,
+  "area_units": {
+    "acre": {"acres": 1.0, "label_en": "acre", "label_hi": "एकड़"},
+    "bigha": {
+      "acres": 0.625,
+      "label_en": "bigha",
+      "label_hi": "बीघा",
+      "note_en": "1 bigha is taken as 0.625 acre (pucca bigha, UP / Rajasthan). Bigha size differs by area: check yours.",
+      "note_hi": "1 बीघा = 0.625 एकड़ माना है (पक्का बीघा, UP / राजस्थान). बीघा का नाप हर इलाके में अलग होता है: अपना नाप जाँच लें."
+    }
+  },
+  "crop_need_source": "Recommended N-P2O5-K2O (kg/ha) for rainfed millets: ICAR-IIMR (Hyderabad) and AICRP package of practices. Typical values; state recommendations differ, and irrigated fields need more.",
+  "crop_need_kg_per_ha": {
+    "Pearl Millet":    {"N": 60, "P2O5": 30, "K2O": 0},
+    "Sorghum":         {"N": 80, "P2O5": 40, "K2O": 40},
+    "Finger Millet":   {"N": 50, "P2O5": 40, "K2O": 25},
+    "Foxtail Millet":  {"N": 40, "P2O5": 20, "K2O": 0},
+    "Kodo Millet":     {"N": 40, "P2O5": 20, "K2O": 20},
+    "Little Millet":   {"N": 40, "P2O5": 20, "K2O": 0},
+    "Proso Millet":    {"N": 40, "P2O5": 20, "K2O": 0},
+    "Barnyard Millet": {"N": 40, "P2O5": 20, "K2O": 0}
+  },
+  "k2o_when_soil_is_low": {"Pearl Millet": 20, "Foxtail Millet": 30, "Little Millet": 20, "Proso Millet": 10, "Barnyard Millet": 20},
+  "k2o_when_soil_is_low_source": "Crops with no potash in the usual dose get this much K2O (kg/ha) only where the soil test is low in potassium. ICAR-IIMR/FAO millet manual (cc8131en): pearl p.31 (smallest potash figure in the state doses), foxtail p.90 (response to 30 kg on low-potassium soil at Tirupati; ICAR has no formal recommendation), little p.98, proso p.104 (rainfed), barnyard p.118. To be confirmed by an agronomist for each state.",
+  "price_source": "Reference price per bag. Urea: fixed by the government. DAP: capped price, Rabi 2026-27. 10-26-26 and MOP: average retail price of 2025-26 (government figures quoted in the press). 14-35-14, 17-17-17, 20-20 and 28-28: typical maker price, not confirmed by an official source. NPK grades became dearer during 2026.",
+  "soil_test": {
+    "about": "Turns a soil reading into the crop's need at sowing, so that the model gets a need and not the soil's content. Read by src/need.py (dashboard) and SoilNeed in TabularModels.kt (Android).",
+    "to_kg_per_ha": {"kg/ha": 1.0, "mg/kg": 2.24},
+    "limits_kg_per_ha": {"N": [280, 560], "P": [10, 25], "K": [140, 336]},
+    "limits_source": "Low below the first number, High from the second. Limits printed on Maharashtra Soil Health Cards, same as Module 1.",
+    "dose_factor": {"Low": 1.25, "Medium": 1.0, "High": 0.75},
+    "dose_factor_source": "Dose raised or lowered by 25% when the soil test is low or high: Rajendiran, Dotaniya and Coumar, Indian Farming 70(3), March 2020 (ICAR).",
+    "n_share_at_sowing": 0.5,
+    "largest_soil_kg_per_ha": 5000,
+    "largest_need_kg_per_ha": {"N": 150, "P2O5": 100, "K2O": 100}
+  },
+  "fertilizers": {
+    "Urea":     {"grade": "46-0-0",     "N": 46, "P2O5": 0,  "K2O": 0,  "dose_by": "N",    "bag_kg": 45, "price_per_bag": 267,  "split": true},
+    "DAP":      {"grade": "18-46-0",    "N": 18, "P2O5": 46, "K2O": 0,  "dose_by": "P2O5", "bag_kg": 50, "price_per_bag": 1350, "split": false},
+    "10-26-26": {"grade": "10-26-26",   "N": 10, "P2O5": 26, "K2O": 26, "dose_by": "P2O5", "bag_kg": 50, "price_per_bag": 1815, "split": false},
+    "14-35-14": {"grade": "14-35-14",   "N": 14, "P2O5": 35, "K2O": 14, "dose_by": "P2O5", "bag_kg": 50, "price_per_bag": 1500, "split": false},
+    "17-17-17": {"grade": "17-17-17",   "N": 17, "P2O5": 17, "K2O": 17, "dose_by": "P2O5", "bag_kg": 50, "price_per_bag": 1450, "split": false},
+    "20-20":    {"grade": "20-20-0-13", "N": 20, "P2O5": 20, "K2O": 0,  "dose_by": "P2O5", "bag_kg": 50, "price_per_bag": 1300, "split": false},
+    "28-28":    {"grade": "28-28-0",    "N": 28, "P2O5": 28, "K2O": 0,  "dose_by": "P2O5", "bag_kg": 50, "price_per_bag": 1700, "split": false}
+  },
+  "top_up_fertilizers": {
+    "MOP": {"grade": "0-0-60", "K2O": 60, "bag_kg": 50, "price_per_bag": 1711, "name_en": "MOP (muriate of potash)", "name_hi": "MOP (म्यूरेट ऑफ़ पोटाश)"}
+  },
+  "top_dressing_days": {"default": "25-30", "Kodo Millet": "35-40"},
+  "crop_notes": {
+    "Kodo Millet": {
+      "en": "Kodo millet on rain alone: ICAR advises giving all the fertilizer at sowing. Give the second half at 35-40 days only with irrigation or in high-rainfall areas.",
+      "hi": "सिर्फ़ बारिश पर कोदो: ICAR की सलाह है कि सारी खाद बुवाई के समय दें. दूसरा हिस्सा 35-40 दिन पर तभी दें जब सिंचाई हो या इलाक़े में ज़्यादा बारिश होती हो."
+    }
+  },
+  "timing": {
+    "split_en": "Half at sowing (basal), half {days} days after sowing (top dressing).",
+    "split_hi": "आधा बुवाई के समय (बेसल), आधा बुवाई के {days} दिन बाद (टॉप ड्रेसिंग).",
+    "basal_en": "Apply all of it at sowing (basal), placed below the seed.",
+    "basal_hi": "पूरी मात्रा बुवाई के समय (बेसल) डालें, बीज के नीचे."
+  },
+  "price_note_en": "Approximate cost at a reference price. NPK prices rose in 2026: ask your dealer for today's price.",
+  "price_note_hi": "अनुमानित लागत, reference दाम पर. 2026 में NPK खाद के दाम बढ़े हैं: आज का दाम डीलर से पूछें."
+}

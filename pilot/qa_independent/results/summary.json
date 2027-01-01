@@ -1,0 +1,1585 @@
+{
+ "run_at": "2026-12-30 08:22:26",
+ "seconds": 138.4,
+ "commit": "d4d0f21b",
+ "uncommitted_application_files": 53,
+ "application_files_checked": 217,
+ "application_files_changed": [],
+ "suite_exit_codes": {
+  "m3_generalization": 0,
+  "m3_accuracy": 0,
+  "m3_functional": 0,
+  "m4_independent": 0,
+  "api_integration": 0,
+  "m4_accuracy": 0,
+  "m3_independent": 0,
+  "m4_functional": 0,
+  "m3_external": 0,
+  "m4_external": 0,
+  "mutation": 0,
+  "performance": 0,
+  "live_server": 0
+ },
+ "suites_without_result": [],
+ "suite_seconds": {
+  "m3_generalization": 14.2,
+  "m3_accuracy": 8.3,
+  "m3_functional": 4.3,
+  "m4_independent": 3.8,
+  "api_integration": 3.0,
+  "m4_accuracy": 2.1,
+  "m3_independent": 2.1,
+  "m4_functional": 1.2,
+  "m3_external": 0.5,
+  "m4_external": 0.2,
+  "mutation": 28.1,
+  "performance": 12.2,
+  "live_server": 70.7
+ },
+ "python": "3.14.2",
+ "packages": {
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "scikit-learn": "1.9.1",
+  "onnxruntime": "1.32.0",
+  "fastapi": "0.165.0",
+  "httpx": "0.29.0",
+  "psutil": "7.2.2",
+  "websockets": "17.4",
+  "pymupdf": "2.3"
+ },
+ "totals": {
+  "designed": 377,
+  "executed": 373,
+  "pass": 317,
+  "fail": 34,
+  "unverified": 22,
+  "not_executed": 4,
+  "error": 0
+ },
+ "harness_self_test": {
+  "designed": 15,
+  "executed": 15,
+  "pass": 15,
+  "fail": 0,
+  "unverified": 0,
+  "not_executed": 0,
+  "error": 0
+ },
+ "project_own_tests": {
+  "passed": 226,
+  "failed": 0,
+  "error": 0,
+  "skipped": 0
+ },
+ "by_module": {
+  "M3 Crop": {
+   "designed": 174,
+   "executed": 173,
+   "pass": 143,
+   "fail": 23,
+   "unverified": 7,
+   "not_executed": 1,
+   "error": 0
+  },
+  "M4 Fertilizer": {
+   "designed": 156,
+   "executed": 155,
+   "pass": 131,
+   "fail": 9,
+   "unverified": 15,
+   "not_executed": 1,
+   "error": 0
+  },
+  "Integration": {
+   "designed": 44,
+   "executed": 42,
+   "pass": 41,
+   "fail": 1,
+   "unverified": 0,
+   "not_executed": 2,
+   "error": 0
+  },
+  "Performance": {
+   "designed": 3,
+   "executed": 3,
+   "pass": 2,
+   "fail": 1,
+   "unverified": 0,
+   "not_executed": 0,
+   "error": 0
+  }
+ },
+ "by_category": {
+  "Generalization and baselines": {
+   "designed": 6,
+   "executed": 6,
+   "pass": 3,
+   "fail": 3,
+   "unverified": 0,
+   "not_executed": 0,
+   "error": 0
+  },
+  "Prediction accuracy": {
+   "designed": 29,
+   "executed": 29,
+   "pass": 23,
+   "fail": 6,
+   "unverified": 0,
+   "not_executed": 0,
+   "error": 0
+  },
+  "Data leakage": {
+   "designed": 3,
+   "executed": 3,
+   "pass": 3,
+   "fail": 0,
+   "unverified": 0,
+   "not_executed": 0,
+   "error": 0
+  },
+  "Dataset quality": {
+   "designed": 7,
+   "executed": 7,
+   "pass": 3,
+   "fail": 1,
+   "unverified": 3,
+   "not_executed": 0,
+   "error": 0
+  },
+  "Artifact integrity": {
+   "designed": 11,
+   "executed": 11,
+   "pass": 11,
+   "fail": 0,
+   "unverified": 0,
+   "not_executed": 0,
+   "error": 0
+  },
+  "Functional correctness": {
+   "designed": 39,
+   "executed": 39,
+   "pass": 39,
+   "fail": 0,
+   "unverified": 0,
+   "not_executed": 0,
+   "error": 0
+  },
+  "Edge cases": {
+   "designed": 45,
+   "executed": 45,
+   "pass": 45,
+   "fail": 0,
+   "unverified": 0,
+   "not_executed": 0,
+   "error": 0
+  },
+  "Robustness": {
+   "designed": 20,
+   "executed": 20,
+   "pass": 16,
+   "fail": 4,
+   "unverified": 0,
+   "not_executed": 0,
+   "error": 0
+  },
+  "Mobile parity": {
+   "designed": 2,
+   "executed": 0,
+   "pass": 0,
+   "fail": 0,
+   "unverified": 0,
+   "not_executed": 2,
+   "error": 0
+  },
+  "Independent agronomic validation": {
+   "designed": 48,
+   "executed": 48,
+   "pass": 36,
+   "fail": 9,
+   "unverified": 3,
+   "not_executed": 0,
+   "error": 0
+  },
+  "End-to-end agronomic result": {
+   "designed": 16,
+   "executed": 16,
+   "pass": 14,
+   "fail": 2,
+   "unverified": 0,
+   "not_executed": 0,
+   "error": 0
+  },
+  "API": {
+   "designed": 20,
+   "executed": 19,
+   "pass": 19,
+   "fail": 0,
+   "unverified": 0,
+   "not_executed": 1,
+   "error": 0
+  },
+  "Integration": {
+   "designed": 6,
+   "executed": 5,
+   "pass": 5,
+   "fail": 0,
+   "unverified": 0,
+   "not_executed": 1,
+   "error": 0
+  },
+  "External agronomic validation": {
+   "designed": 90,
+   "executed": 90,
+   "pass": 67,
+   "fail": 7,
+   "unverified": 16,
+   "not_executed": 0,
+   "error": 0
+  },
+  "Performance": {
+   "designed": 17,
+   "executed": 17,
+   "pass": 16,
+   "fail": 1,
+   "unverified": 0,
+   "not_executed": 0,
+   "error": 0
+  },
+  "Live server": {
+   "designed": 6,
+   "executed": 6,
+   "pass": 6,
+   "fail": 0,
+   "unverified": 0,
+   "not_executed": 0,
+   "error": 0
+  },
+  "User interface": {
+   "designed": 12,
+   "executed": 12,
+   "pass": 11,
+   "fail": 1,
+   "unverified": 0,
+   "not_executed": 0,
+   "error": 0
+  }
+ },
+ "metrics": {
+  "m3_unseen_states": {
+   "districts": 283,
+   "states": 25,
+   "accuracy": 0.6996,
+   "ci95": [
+    0.644,
+    0.75
+   ],
+   "always_pearl": 0.5018,
+   "map_lookup": 0.6184,
+   "recall": {
+    "pearl": 0.852,
+    "finger": 0.146,
+    "small": 0.753
+   },
+   "unseen_districts": 0.8021,
+   "unseen_districts_ci95": [
+    0.752,
+    0.844
+   ],
+   "unseen_districts_map_lookup": 0.8021,
+   "claimed_unseen_districts": 0.8198
+  },
+  "m3_seed_stability": [
+   0.94,
+   0.9,
+   0.92
+  ],
+  "m3_published_cases": {
+   "cases": 34,
+   "shipped": 33,
+   "without_range_rule": 30,
+   "without_range_and_dose_rules": 28
+  },
+  "m3_holdout": {
+   "rows": 420,
+   "accuracy": 0.919,
+   "macro_f1": 0.9187,
+   "claimed": 0.919,
+   "labels": [
+    "barnyard_millet",
+    "finger_millet",
+    "foxtail_millet",
+    "kodo_millet",
+    "little_millet",
+    "pearl_millet",
+    "proso_millet"
+   ],
+   "confusion": [
+    [
+     51,
+     0,
+     6,
+     0,
+     3,
+     0,
+     0
+    ],
+    [
+     0,
+     60,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     50,
+     1,
+     0,
+     2,
+     6
+    ],
+    [
+     0,
+     0,
+     1,
+     57,
+     1,
+     1,
+     0
+    ],
+    [
+     2,
+     1,
+     0,
+     3,
+     54,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     0,
+     59,
+     0
+    ],
+    [
+     0,
+     0,
+     3,
+     0,
+     2,
+     0,
+     55
+    ]
+   ],
+   "recall": {
+    "barnyard_millet": 0.85,
+    "finger_millet": 1.0,
+    "foxtail_millet": 0.833,
+    "kodo_millet": 0.95,
+    "little_millet": 0.9,
+    "pearl_millet": 0.983,
+    "proso_millet": 0.917
+   }
+  },
+  "m3_cv5": {
+   "mean": 0.9181,
+   "std": 0.0086,
+   "claimed": 0.9181
+  },
+  "m3_other_seeds": [
+   0.9119,
+   0.9048,
+   0.9143,
+   0.9119,
+   0.9262
+  ],
+  "m3_places": {
+   "grown_in_district": 91,
+   "named_evidence_only": 80,
+   "always_pearl_grown": 81,
+   "always_pearl_named": 81,
+   "recorded_first": 27,
+   "recorded_top3": 61
+  },
+  "m3_places_top3_by_crop": {
+   "barnyard_millet": [
+    3,
+    14
+   ],
+   "finger_millet": [
+    14,
+    15
+   ],
+   "foxtail_millet": [
+    6,
+    14
+   ],
+   "kodo_millet": [
+    12,
+    14
+   ],
+   "little_millet": [
+    8,
+    14
+   ],
+   "pearl_millet": [
+    14,
+    15
+   ],
+   "proso_millet": [
+    4,
+    14
+   ]
+  },
+  "m3_unseen_districts": {
+   "n": 283,
+   "accuracy": 0.8198,
+   "claimed": 0.8198,
+   "always_pearl": 0.5018,
+   "recall": {
+    "pearl_millet": 0.894,
+    "finger_millet": 0.625,
+    "small": 0.806
+   }
+  },
+  "m3_calibration": {
+   "ece_dataset": 0.132,
+   "ece_real_places_first_choice": 0.253,
+   "mean_confidence_real_places": 0.523,
+   "first_choice_right_real_places": 0.27
+  },
+  "m3_shared_weather": {
+   "places": 0,
+   "with_government_rows": 0,
+   "grown_shared": 0,
+   "grown_not_shared": 91,
+   "n_not_shared": 100
+  },
+  "m3_dataset_forensics": {
+   "rows_per_crop": [
+    300
+   ],
+   "mean_abs_within_crop_correlation": 0.1742
+  },
+  "m3_noise": {
+   "top1_unchanged": 0.8145,
+   "top1_still_in_top3": 0.981
+  },
+  "m4_k_scale": {
+   "range_mg_per_kg": [
+    20,
+    200
+   ],
+   "readings_with_another_level": 34,
+   "readings": 181,
+   "bands_mg_per_kg": [
+    [
+     53,
+     62
+    ],
+    [
+     126,
+     149
+    ]
+   ]
+  },
+  "m4_recalculated": {
+   "fields": 5000,
+   "different": 0
+  },
+  "m4_noise": {
+   "soils": 2000,
+   "same_product": 1957
+  },
+  "m4_poor_soil_as_need": {
+   "soils": 1000,
+   "other_product": 369
+  },
+  "m4_cost_against_straights": {
+   "cases": 216,
+   "median": 0.481,
+   "largest": 0.869,
+   "largest_case": [
+    "Proso Millet",
+    [
+     700,
+     15,
+     500
+    ],
+    "20-20"
+   ],
+   "share_over_25_percent": 0.801
+  },
+  "m4_cv5": {
+   "rows": 3583,
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "claimed": 1.0,
+   "labels": [
+    "10-26-26",
+    "14-35-14",
+    "17-17-17",
+    "20-20",
+    "28-28",
+    "DAP",
+    "Urea"
+   ],
+   "confusion": [
+    [
+     268,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     358,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1275,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     142,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     737,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     80,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     723
+    ]
+   ]
+  },
+  "m4_holdout": 1.0,
+  "m4_public_table": [
+   97,
+   99
+  ],
+  "m4_random_needs": 0.9968,
+  "m4_random_misses_near_tie": 1.0,
+  "m4_icar_doses": [
+   51,
+   51
+  ],
+  "m3_new_places": {
+   "n": 23,
+   "top3": 21,
+   "top3_ci95": [
+    0.732,
+    0.976
+   ],
+   "top1": 16,
+   "unseen_n": 11,
+   "unseen_top3": 10,
+   "unseen_ci95": [
+    0.623,
+    0.984
+   ],
+   "chance": 11.3,
+   "p_against_chance": 1e-05,
+   "best_constant_top3": [
+    21,
+    [
+     "finger",
+     "foxtail",
+     "kodo"
+    ]
+   ],
+   "rows": [
+    {
+     "district": "Kullu",
+     "state": "Himachal Pradesh",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 1,
+     "in_training": true,
+     "top3": [
+      "finger_millet",
+      "barnyard_millet",
+      "foxtail_millet"
+     ]
+    },
+    {
+     "district": "Mandi",
+     "state": "Himachal Pradesh",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 1,
+     "in_training": true,
+     "top3": [
+      "finger_millet",
+      "kodo_millet",
+      "barnyard_millet"
+     ]
+    },
+    {
+     "district": "Kangra",
+     "state": "Himachal Pradesh",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 1,
+     "in_training": false,
+     "top3": [
+      "finger_millet",
+      "kodo_millet",
+      "little_millet"
+     ]
+    },
+    {
+     "district": "Sirmaur",
+     "state": "Himachal Pradesh",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 1,
+     "in_training": true,
+     "top3": [
+      "finger_millet",
+      "kodo_millet",
+      "little_millet"
+     ]
+    },
+    {
+     "district": "Shimla",
+     "state": "Himachal Pradesh",
+     "accepted": [
+      "kodo_millet"
+     ],
+     "rank": 2,
+     "in_training": false,
+     "top3": [
+      "finger_millet",
+      "kodo_millet",
+      "little_millet"
+     ]
+    },
+    {
+     "district": "Darjeeling",
+     "state": "West Bengal",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 3,
+     "in_training": false,
+     "top3": [
+      "foxtail_millet",
+      "barnyard_millet",
+      "finger_millet"
+     ]
+    },
+    {
+     "district": "Cooch Behar",
+     "state": "West Bengal",
+     "accepted": [
+      "foxtail_millet"
+     ],
+     "rank": 1,
+     "in_training": false,
+     "top3": [
+      "foxtail_millet",
+      "finger_millet",
+      "kodo_millet"
+     ]
+    },
+    {
+     "district": "Doda",
+     "state": "Jammu and Kashmir",
+     "accepted": [
+      "foxtail_millet",
+      "proso_millet"
+     ],
+     "rank": 1,
+     "in_training": true,
+     "top3": [
+      "foxtail_millet",
+      "barnyard_millet",
+      "finger_millet"
+     ]
+    },
+    {
+     "district": "Kishtwar",
+     "state": "Jammu and Kashmir",
+     "accepted": [
+      "foxtail_millet",
+      "proso_millet"
+     ],
+     "rank": 1,
+     "in_training": false,
+     "top3": [
+      "foxtail_millet",
+      "proso_millet",
+      "finger_millet"
+     ]
+    },
+    {
+     "district": "Dang",
+     "state": "Gujarat",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 1,
+     "in_training": false,
+     "top3": [
+      "finger_millet",
+      "kodo_millet",
+      "little_millet"
+     ]
+    },
+    {
+     "district": "Balaghat",
+     "state": "Madhya Pradesh",
+     "accepted": [
+      "kodo_millet",
+      "little_millet"
+     ],
+     "rank": 1,
+     "in_training": true,
+     "top3": [
+      "kodo_millet",
+      "little_millet",
+      "foxtail_millet"
+     ]
+    },
+    {
+     "district": "Sukma",
+     "state": "Chhattisgarh",
+     "accepted": [
+      "kodo_millet",
+      "little_millet"
+     ],
+     "rank": 2,
+     "in_training": true,
+     "top3": [
+      "finger_millet",
+      "little_millet",
+      "kodo_millet"
+     ]
+    },
+    {
+     "district": "Nandurbar",
+     "state": "Maharashtra",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 4,
+     "in_training": true,
+     "top3": [
+      "pearl_millet",
+      "foxtail_millet",
+      "little_millet"
+     ]
+    },
+    {
+     "district": "Thane",
+     "state": "Maharashtra",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 1,
+     "in_training": true,
+     "top3": [
+      "finger_millet",
+      "little_millet",
+      "kodo_millet"
+     ]
+    },
+    {
+     "district": "Bhind",
+     "state": "Madhya Pradesh",
+     "accepted": [
+      "pearl_millet"
+     ],
+     "rank": 1,
+     "in_training": true,
+     "top3": [
+      "pearl_millet",
+      "foxtail_millet",
+      "kodo_millet"
+     ]
+    },
+    {
+     "district": "Almora",
+     "state": "Uttarakhand",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 1,
+     "in_training": false,
+     "top3": [
+      "finger_millet",
+      "kodo_millet",
+      "little_millet"
+     ]
+    },
+    {
+     "district": "Kurnool",
+     "state": "Andhra Pradesh",
+     "accepted": [
+      "little_millet",
+      "barnyard_millet"
+     ],
+     "rank": 5,
+     "in_training": false,
+     "top3": [
+      "pearl_millet",
+      "kodo_millet",
+      "foxtail_millet"
+     ]
+    },
+    {
+     "district": "Gajapati",
+     "state": "Odisha",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 2,
+     "in_training": false,
+     "top3": [
+      "little_millet",
+      "finger_millet",
+      "foxtail_millet"
+     ]
+    },
+    {
+     "district": "Koraput",
+     "state": "Odisha",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 1,
+     "in_training": true,
+     "top3": [
+      "finger_millet",
+      "little_millet",
+      "foxtail_millet"
+     ]
+    },
+    {
+     "district": "Rayagada",
+     "state": "Odisha",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 2,
+     "in_training": false,
+     "top3": [
+      "little_millet",
+      "finger_millet",
+      "barnyard_millet"
+     ]
+    },
+    {
+     "district": "Malkangiri",
+     "state": "Odisha",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 1,
+     "in_training": false,
+     "top3": [
+      "finger_millet",
+      "little_millet",
+      "kodo_millet"
+     ]
+    },
+    {
+     "district": "Kalahandi",
+     "state": "Odisha",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 1,
+     "in_training": true,
+     "top3": [
+      "finger_millet",
+      "little_millet",
+      "kodo_millet"
+     ]
+    },
+    {
+     "district": "Sundargarh",
+     "state": "Odisha",
+     "accepted": [
+      "finger_millet"
+     ],
+     "rank": 1,
+     "in_training": true,
+     "top3": [
+      "finger_millet",
+      "little_millet",
+      "kodo_millet"
+     ]
+    }
+   ]
+  },
+  "m3_fao_limits_places": {
+   "places": 155,
+   "outside": 7,
+   "why": {
+    "little: pH": 2,
+    "little: Rainfall": 1,
+    "foxtail: pH": 5
+   }
+  },
+  "m3_fao_limits_grid": {
+   "inputs": 5000,
+   "outside": 1769,
+   "why": {
+    "little: pH": 563,
+    "little: Rainfall": 498,
+    "foxtail: pH": 433,
+    "little: Temperature": 316,
+    "kodo: pH": 217,
+    "finger: pH": 175,
+    "proso: Rainfall": 133,
+    "kodo: Temperature": 81
+   }
+  },
+  "m3_tnau_districts": {
+   "places": 16,
+   "shown": 48,
+   "listed_by_tnau": 46,
+   "chance": 36.0,
+   "p": 0.0
+  },
+  "m3_external_places": {
+   "n": 32,
+   "top3": 25,
+   "top1": 14,
+   "unseen_n": 13,
+   "unseen_top3": 8,
+   "unseen_top1": 6,
+   "constant_top3_pearl_finger_foxtail": 22,
+   "by_crop": {
+    "barnyard_millet": [
+     2,
+     1,
+     3
+    ],
+    "finger_millet": [
+     5,
+     4,
+     5
+    ],
+    "foxtail_millet": [
+     9,
+     2,
+     12
+    ],
+    "kodo_millet": [
+     2,
+     1,
+     2
+    ],
+    "little_millet": [
+     2,
+     1,
+     3
+    ],
+    "pearl_millet": [
+     5,
+     5,
+     5
+    ],
+    "proso_millet": [
+     0,
+     0,
+     2
+    ]
+   },
+   "rows": [
+    {
+     "millet": "pearl_millet",
+     "district": "Barmer",
+     "state": "Rajasthan",
+     "evidence_level": "district",
+     "rank": 1,
+     "district_in_training": false,
+     "top3": [
+      "pearl_millet",
+      "proso_millet",
+      "foxtail_millet"
+     ]
+    },
+    {
+     "millet": "pearl_millet",
+     "district": "Jodhpur",
+     "state": "Rajasthan",
+     "evidence_level": "district",
+     "rank": 1,
+     "district_in_training": true,
+     "top3": [
+      "pearl_millet",
+      "proso_millet",
+      "foxtail_millet"
+     ]
+    },
+    {
+     "millet": "pearl_millet",
+     "district": "Nagaur",
+     "state": "Rajasthan",
+     "evidence_level": "district",
+     "rank": 1,
+     "district_in_training": false,
+     "top3": [
+      "pearl_millet",
+      "foxtail_millet",
+      "proso_millet"
+     ]
+    },
+    {
+     "millet": "pearl_millet",
+     "district": "Churu",
+     "state": "Rajasthan",
+     "evidence_level": "district",
+     "rank": 1,
+     "district_in_training": true,
+     "top3": [
+      "pearl_millet",
+      "foxtail_millet",
+      "finger_millet"
+     ]
+    },
+    {
+     "millet": "pearl_millet",
+     "district": "Jaipur",
+     "state": "Rajasthan",
+     "evidence_level": "district",
+     "rank": 1,
+     "district_in_training": false,
+     "top3": [
+      "pearl_millet",
+      "foxtail_millet",
+      "kodo_millet"
+     ]
+    },
+    {
+     "millet": "finger_millet",
+     "district": "Tumakuru",
+     "state": "Karnataka",
+     "evidence_level": "district",
+     "rank": 1,
+     "district_in_training": true,
+     "top3": [
+      "finger_millet",
+      "barnyard_millet",
+      "little_millet"
+     ]
+    },
+    {
+     "millet": "finger_millet",
+     "district": "Kolar",
+     "state": "Karnataka",
+     "evidence_level": "district",
+     "rank": 1,
+     "district_in_training": true,
+     "top3": [
+      "finger_millet",
+      "barnyard_millet",
+      "pearl_millet"
+     ]
+    },
+    {
+     "millet": "finger_millet",
+     "district": "Hassan",
+     "state": "Karnataka",
+     "evidence_level": "district",
+     "rank": 3,
+     "district_in_training": true,
+     "top3": [
+      "barnyard_millet",
+      "foxtail_millet",
+      "finger_millet"
+     ]
+    },
+    {
+     "millet": "finger_millet",
+     "district": "Ramanagara",
+     "state": "Karnataka",
+     "evidence_level": "district",
+     "rank": 1,
+     "district_in_training": false,
+     "top3": [
+      "finger_millet",
+      "little_millet",
+      "barnyard_millet"
+     ]
+    },
+    {
+     "millet": "finger_millet",
+     "district": "Mandya",
+     "state": "Karnataka",
+     "evidence_level": "district",
+     "rank": 1,
+     "district_in_training": true,
+     "top3": [
+      "finger_millet",
+      "barnyard_millet",
+      "pearl_millet"
+     ]
+    },
+    {
+     "millet": "foxtail_millet",
+     "district": "Kurnool",
+     "state": "Andhra Pradesh",
+     "evidence_level": "district",
+     "rank": 3,
+     "district_in_training": false,
+     "top3": [
+      "pearl_millet",
+      "kodo_millet",
+      "foxtail_millet"
+     ]
+    },
+    {
+     "millet": "foxtail_millet",
+     "district": "Kadapa",
+     "state": "Andhra Pradesh",
+     "evidence_level": "district",
+     "rank": 6,
+     "district_in_training": false,
+     "top3": [
+      "finger_millet",
+      "pearl_millet",
+      "proso_millet"
+     ]
+    },
+    {
+     "millet": "foxtail_millet",
+     "district": "Anantapur",
+     "state": "Andhra Pradesh",
+     "evidence_level": "district",
+     "rank": 4,
+     "district_in_training": false,
+     "top3": [
+      "pearl_millet",
+      "finger_millet",
+      "proso_millet"
+     ]
+    },
+    {
+     "millet": "foxtail_millet",
+     "district": "Mahabubnagar",
+     "state": "Telangana",
+     "evidence_level": "district",
+     "rank": 4,
+     "district_in_training": false,
+     "top3": [
+      "finger_millet",
+      "little_millet",
+      "pearl_millet"
+     ]
+    },
+    {
+     "millet": "foxtail_millet",
+     "district": "Ballari",
+     "state": "Karnataka",
+     "evidence_level": "district",
+     "rank": 2,
+     "district_in_training": false,
+     "top3": [
+      "pearl_millet",
+      "foxtail_millet",
+      "finger_millet"
+     ]
+    },
+    {
+     "millet": "foxtail_millet",
+     "district": "Koppal",
+     "state": "Karnataka",
+     "evidence_level": "district",
+     "rank": 2,
+     "district_in_training": true,
+     "top3": [
+      "pearl_millet",
+      "foxtail_millet",
+      "finger_millet"
+     ]
+    },
+    {
+     "millet": "foxtail_millet",
+     "district": "Chitradurga",
+     "state": "Karnataka",
+     "evidence_level": "district",
+     "rank": 2,
+     "district_in_training": true,
+     "top3": [
+      "finger_millet",
+      "foxtail_millet",
+      "barnyard_millet"
+     ]
+    },
+    {
+     "millet": "foxtail_millet",
+     "district": "Gadag",
+     "state": "Karnataka",
+     "evidence_level": "district",
+     "rank": 2,
+     "district_in_training": true,
+     "top3": [
+      "pearl_millet",
+      "foxtail_millet",
+      "finger_millet"
+     ]
+    },
+    {
+     "millet": "foxtail_millet",
+     "district": "Davanagere",
+     "state": "Karnataka",
+     "evidence_level": "district",
+     "rank": 1,
+     "district_in_training": false,
+     "top3": [
+      "foxtail_millet",
+      "finger_millet",
+      "barnyard_millet"
+     ]
+    },
+    {
+     "millet": "foxtail_millet",
+     "district": "Dharwad",
+     "state": "Karnataka",
+     "evidence_level": "district",
+     "rank": 3,
+     "district_in_training": true,
+     "top3": [
+      "finger_millet",
+      "barnyard_millet",
+      "foxtail_millet"
+     ]
+    },
+    {
+     "millet": "foxtail_millet",
+     "district": "East Siang",
+     "state": "Arunachal Pradesh",
+     "evidence_level": "district",
+     "rank": 2,
+     "district_in_training": true,
+     "top3": [
+      "finger_millet",
+      "foxtail_millet",
+      "little_millet"
+     ]
+    },
+    {
+     "millet": "foxtail_millet",
+     "district": "West Garo Hills",
+     "state": "Meghalaya",
+     "evidence_level": "district",
+     "rank": 1,
+     "district_in_training": true,
+     "top3": [
+      "foxtail_millet",
+      "finger_millet",
+      "kodo_millet"
+     ]
+    },
+    {
+     "millet": "kodo_millet",
+     "district": "Dindori",
+     "state": "Madhya Pradesh",
+     "evidence_level": "district",
+     "rank": 1,
+     "district_in_training": true,
+     "top3": [
+      "kodo_millet",
+      "little_millet",
+      "pearl_millet"
+     ]
+    },
+    {
+     "millet": "kodo_millet",
+     "district": "Mandla",
+     "state": "Madhya Pradesh",
+     "evidence_level": "district",
+     "rank": 3,
+     "district_in_training": true,
+     "top3": [
+      "finger_millet",
+      "little_millet",
+      "kodo_millet"
+     ]
+    },
+    {
+     "millet": "little_millet",
+     "district": "Koraput",
+     "state": "Odisha",
+     "evidence_level": "district",
+     "rank": 2,
+     "district_in_training": true,
+     "top3": [
+      "finger_millet",
+      "little_millet",
+      "foxtail_millet"
+     ]
+    },
+    {
+     "millet": "little_millet",
+     "district": "Nuapada",
+     "state": "Odisha",
+     "evidence_level": "district",
+     "rank": 1,
+     "district_in_training": true,
+     "top3": [
+      "little_millet",
+      "kodo_millet",
+      "barnyard_millet"
+     ]
+    },
+    {
+     "millet": "little_millet",
+     "district": "Dharmapuri",
+     "state": "Tamil Nadu",
+     "evidence_level": "district",
+     "rank": 5,
+     "district_in_training": false,
+     "top3": [
+      "pearl_millet",
+      "finger_millet",
+      "proso_millet"
+     ]
+    },
+    {
+     "millet": "barnyard_millet",
+     "district": "Almora",
+     "state": "Uttarakhand",
+     "evidence_level": "state",
+     "rank": 4,
+     "district_in_training": false,
+     "top3": [
+      "finger_millet",
+      "kodo_millet",
+      "little_millet"
+     ]
+    },
+    {
+     "millet": "barnyard_millet",
+     "district": "Pithoragarh",
+     "state": "Uttarakhand",
+     "evidence_level": "state",
+     "rank": 1,
+     "district_in_training": false,
+     "top3": [
+      "barnyard_millet",
+      "finger_millet",
+      "little_millet"
+     ]
+    },
+    {
+     "millet": "barnyard_millet",
+     "district": "Chamoli",
+     "state": "Uttarakhand",
+     "evidence_level": "state",
+     "rank": 3,
+     "district_in_training": true,
+     "top3": [
+      "foxtail_millet",
+      "finger_millet",
+      "barnyard_millet"
+     ]
+    },
+    {
+     "millet": "proso_millet",
+     "district": "Samastipur",
+     "state": "Bihar",
+     "evidence_level": "state",
+     "rank": 6,
+     "district_in_training": true,
+     "top3": [
+      "finger_millet",
+      "barnyard_millet",
+      "little_millet"
+     ]
+    },
+    {
+     "millet": "proso_millet",
+     "district": "Ballia",
+     "state": "Uttar Pradesh",
+     "evidence_level": "state",
+     "rank": 7,
+     "district_in_training": true,
+     "top3": [
+      "pearl_millet",
+      "kodo_millet",
+      "barnyard_millet"
+     ]
+    }
+   ]
+  },
+  "m4_soil_adjustment": {
+   "combinations": 216,
+   "dose_differs_from_soil_adjusted_need": 0,
+   "largest_gap": [
+    "",
+    0
+   ]
+  },
+  "m4_potash_gap": [
+   0,
+   54
+  ],
+  "m4_full_programme": {
+   "cases": 216,
+   "short": 0,
+   "over_by_more_than_20_percent": 22,
+   "largest_excess": [
+    20.0,
+    "K2O",
+    "Sorghum",
+    [
+     400,
+     5,
+     500
+    ]
+   ]
+  },
+  "mutation": {
+   "planted": 13,
+   "caught": 13
+  },
+  "background_cpu_percent_before": 6.4,
+  "machine": {
+   "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+   "logical_cores": 12,
+   "ram_gb": 16.9,
+   "os": "Windows-11-10.0.26300-SP0",
+   "python": "3.14.2"
+  },
+  "M3": {
+   "size_mb": 4.935,
+   "load_ms": {
+    "p50": 318.934,
+    "p95": 335.092,
+    "p99": 335.462,
+    "max": 335.554,
+    "n": 15
+   },
+   "predict_ms": {
+    "p50": 0.195,
+    "p95": 0.301,
+    "p99": 0.4,
+    "max": 2.135,
+    "n": 2000
+   },
+   "calls_per_s_8_threads": 9998,
+   "memory_growth_mb": 2.87,
+   "api_ms": {
+    "p50": 5.178,
+    "p95": 6.135,
+    "p99": 6.491,
+    "max": 6.596,
+    "n": 40
+   }
+  },
+  "M4": {
+   "size_mb": 0.002,
+   "load_ms": {
+    "p50": 4.406,
+    "p95": 5.011,
+    "p99": 5.029,
+    "max": 5.034,
+    "n": 15
+   },
+   "predict_ms": {
+    "p50": 0.088,
+    "p95": 0.15,
+    "p99": 0.344,
+    "max": 1.214,
+    "n": 2000
+   },
+   "calls_per_s_8_threads": 8745,
+   "memory_growth_mb": 1.95,
+   "api_ms": {
+    "p50": 5.328,
+    "p95": 6.812,
+    "p99": 7.888,
+    "max": 7.889,
+    "n": 40
+   }
+  },
+  "server_start_s": [
+   2.12,
+   1.58,
+   1.63
+  ],
+  "pdf_report_s": 0.78,
+  "http_load": {
+   "requests": 1200,
+   "clients": 16,
+   "errors": 0,
+   "per_s": 452,
+   "p50_ms": 29.7,
+   "p95_ms": 63.7,
+   "p99_ms": 132.2
+  },
+  "server_memory_reused_connections": {
+   "after_warm_up_mb": 187,
+   "after_each_2000_requests_mb": [
+    187,
+    187,
+    187
+   ]
+  },
+  "server_memory_new_connections": {
+   "after_warm_up_mb": 321,
+   "after_each_2000_requests_mb": [
+    467,
+    625,
+    690,
+    844,
+    722
+   ]
+  }
+ }
+}

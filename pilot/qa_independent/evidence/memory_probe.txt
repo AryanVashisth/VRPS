@@ -1,0 +1,7 @@
+Server memory in MB, measured on 2026-12-30 while LIV-08 and LIV-09 were being designed (Python 3.14, uvicorn, 8 clients)
+
+Dashboard, reused connections, after each 2,000 requests:      109 at start, then 167 twelve times (24,000 requests)
+Dashboard, new connection per request, after each 1,500:       109 at start, then 280 399 508 627 739 737 854 757 787 892 709 808 838 715 811 782 739 833 (27,000 requests)
+Empty FastAPI app, new connection per request, after each 1,500: 57 at start, then 122 94 96 125 96 123 (9,000 requests)
+
+Reading: closed connections are freed late by Python's garbage collector. Memory levels off; it does not grow without end.

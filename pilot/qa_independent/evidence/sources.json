@@ -1,0 +1,233 @@
+{
+ "S01": {
+  "title": "Gangaiah & Tara Satyavathi (2025), Good Agricultural Practices (GAP) Manual for Sustainable Millets Production in India, ICAR-Indian Institute of Millets Research, Hyderabad",
+  "type": "ICAR",
+  "url": "https://millets.res.in/pub/2026/GAP-English.pdf",
+  "access": "PDF downloaded and read (text extracted) on 2026-12-30",
+  "used_for": "Fertilizer doses, climate and soil requirements, cultivation districts, split and timing"
+ },
+ "S02": {
+  "title": "District-wise, season-wise crop production statistics 1997-2015, Directorate of Economics and Statistics, Ministry of Agriculture & Farmers Welfare (data.gov.in)",
+  "type": "Government",
+  "url": "https://www.data.gov.in/catalog/district-wise-season-wise-crop-production-statistics-0",
+  "access": "Read from the project's own processed copy (data/reference/millet_district_season.csv); the portal itself was not re-downloaded",
+  "used_for": "Largest pearl, finger and little millet districts. The project also trains on this source, so these cases are flagged when the district was in training"
+ },
+ "S03": {
+  "title": "Fertiliser (Control) Order 1985, Schedule I",
+  "type": "Government",
+  "url": "https://py.gov.in/sites/default/files/fertorder1985.pdf",
+  "access": "PDF downloaded and read on 2026-12-30",
+  "used_for": "Statutory N-P2O5-K2O grades"
+ },
+ "S04": {
+  "title": "TNAU Agritech Portal, Soil Rating Chart",
+  "type": "Agricultural university",
+  "url": "https://agritech.tnau.ac.in/agriculture/agri_soil_soilratingchart.html",
+  "access": "Page downloaded and read on 2026-12-30",
+  "used_for": "Soil test limits N 240-480, P 11-22, K 110-280 kg/ha"
+ },
+ "S05": {
+  "title": "TNAU Agritech Portal, Nutrient Management: Ragi",
+  "type": "Agricultural university",
+  "url": "https://agritech.tnau.ac.in/agriculture/agri_nutrientmgt_ragi.html",
+  "access": "Page downloaded and read on 2026-12-30",
+  "used_for": "Finger millet 60:30:30 irrigated, 40:20:20 rainfed; half N basal"
+ },
+ "S06": {
+  "title": "Vikaspedia (Government of India, MeitY/C-DAC), Bajra package of practices",
+  "type": "Government",
+  "url": "https://vikaspedia.in/agriculture/crop-production/package-of-practices/cereals-and-millets/bajra-1",
+  "access": "Page downloaded and read on 2026-12-30",
+  "used_for": "Pearl millet 40-20 arid, 60-30 semi-arid; second half of N side-dressed at 25 days"
+ },
+ "S07": {
+  "title": "Standards followed in soil testing (generally followed limits in most states), Indiaagronet",
+  "type": "Reference portal",
+  "url": "https://indiaagronet.com/indiaagronet/soil_management/CONTENTS/standard_followed_in_soil_testing.htm",
+  "access": "Page downloaded and read on 2026-12-30",
+  "used_for": "N 280-560, P 10-24.6, K 108-280 kg/ha"
+ },
+ "S08": {
+  "title": "Rajendiran, Dotaniya & Coumar (2020), Indian Farming 70(3), ICAR",
+  "type": "ICAR",
+  "url": "https://epubs.icar.org.in/index.php/IndFarm/article/download/105423/41277/273019",
+  "access": "SEARCH EXTRACT ONLY: ICAR e-Pubs was down for scheduled maintenance on 2026-12-30, full text not opened",
+  "used_for": "Dose +/-25% for low / high soil test; K limits 120-280 kg/ha"
+ },
+ "S09": {
+  "title": "UAS Bangalore, Mysore Journal of Agricultural Sciences 2022(3), soil rating table",
+  "type": "Agricultural university",
+  "url": "https://mail.uasbangalore.edu.in/images/2022-3rd-Issue/20.pdf",
+  "access": "PDF read on 2026-12-30",
+  "used_for": "Available P2O5 22.9-56 and K2O <144, 144-336, >336 kg/ha: the 140-336 of the application is the K2O scale"
+ },
+ "S10": {
+  "title": "Indian Farming (ICAR), article 172139: little millet in Odisha",
+  "type": "ICAR",
+  "url": "https://epubs.icar.org.in/index.php/IndFarm/article/download/172139/66226/527943",
+  "access": "SEARCH EXTRACT ONLY (e-Pubs maintenance)",
+  "used_for": "Little millet mostly cultivated in Koraput, Ganjam, Nuapada"
+ },
+ "S11": {
+  "title": "Press Information Bureau releases PRID 2244743 and 2290436, Ministry of Chemicals & Fertilizers",
+  "type": "Government",
+  "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2290436",
+  "access": "Pages downloaded and read on 2026-12-30",
+  "used_for": "Urea MRP Rs 242 per 45 kg bag before neem-coating charge and tax"
+ },
+ "S12": {
+  "title": "PMO / PIB, Cabinet approves NBS rates for Rabi 2026-27",
+  "type": "Government",
+  "url": "https://www.pmindia.gov.in/en/news_updates/cabinet-approves-nutrient-based-subsidy-nbs-rates-for-rabi-2026-27-from-01-10-2026-to-31-03-2027-on-phosphatic-and-potassic-pk-fertilizers/",
+  "access": "SEARCH EXTRACT ONLY",
+  "used_for": "DAP fixed at Rs 1,350 per 50 kg bag for Rabi 2026-27"
+ },
+ "S13": {
+  "title": "Rural Voice, Madhya Pradesh revises fertilizer prices (Kharif 2026)",
+  "type": "News (secondary)",
+  "url": "https://eng.ruralvoice.in/latest-news/madhya-pradesh-revises-fertilizer-prices-npk-rate-jumps-to-rs-2450-per-bag-from-rs-1720-last-year.html",
+  "access": "Page downloaded and read on 2026-12-30",
+  "used_for": "NPK 10-26-26 cooperative rate Rs 2,450 (Kharif 2026), Rs 1,720 the year before"
+ },
+ "S14": {
+  "title": "The Statesman, report of a Rajya Sabha reply on average retail prices 2025-26",
+  "type": "News (secondary)",
+  "url": "https://www.thestatesman.com/business/mrp-of-dap-capped-at-rs-1350-per-50-kg-bag-despite-global-volatility-1503568575.html",
+  "access": "SEARCH EXTRACT ONLY (site refused the download)",
+  "used_for": "NPK 10-26-26 average retail price Rs 1,814.82 per bag in 2025-26"
+ },
+ "S15": {
+  "title": "Business Standard, neem-coated urea price statement by the Fertiliser Minister (January 2024)",
+  "type": "News (secondary)",
+  "url": "https://business-standard.com/amp/india-news/don-t-mislead-farmers-over-neem-coated-urea-price-mandaviya-to-akhilesh-124011100392_1.html",
+  "access": "SEARCH EXTRACT ONLY",
+  "used_for": "Neem-coated urea Rs 266.5 per 45 kg bag"
+ },
+ "S16": {
+  "title": "Alberta Agriculture, nutrient unit conversion (ppm x 2 x depth/15 = lb/ac; kg/ha x 0.8924 = lb/ac)",
+  "type": "Government (Canada)",
+  "url": "https://www1.agric.gov.ab.ca/$department/deptdocs.nsf/all/epw11920/$FILE/3-4.pdf",
+  "access": "SEARCH EXTRACT ONLY",
+  "used_for": "mg/kg to kg/ha factor: 2 / 0.8924 = 2.24 for 15 cm depth"
+ },
+ "S17": {
+  "title": "NASA POWER climatology API (2001 onwards)",
+  "type": "Research data",
+  "url": "https://power.larc.nasa.gov/api/temporal/climatology/point",
+  "access": "API queried on 2026-12-30, values frozen in evidence/locations.json",
+  "used_for": "June-September temperature, humidity and rainfall of the external places"
+ },
+ "S18": {
+  "title": "ISRIC SoilGrids 2.0",
+  "type": "Research data",
+  "url": "https://rest.isric.org/soilgrids/v2.0/properties/query",
+  "access": "API queried on 2026-12-30, values frozen in evidence/locations.json",
+  "used_for": "Topsoil pH of the external places"
+ },
+ "S19": {
+  "title": "Vikaspedia, Kodo millet package of practices",
+  "type": "Government",
+  "url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/package-of-practices/cereals-and-millets/millets/kodo-millet/kodo-millet?lgn=en",
+  "access": "SEARCH EXTRACT ONLY",
+  "used_for": "Kodo millet rainfall 500-900 mm (differs from S01)"
+ },
+ "S20": {
+  "title": "ICAR (2019), Millets in the Indian Himalaya",
+  "type": "ICAR",
+  "url": "https://indianembassyberlin.gov.in/pdf/Millets_Indian_Himalaya.pdf",
+  "access": "PDF read on 2026-12-30",
+  "used_for": "Districts named for finger, kodo, foxtail and proso millet in the hill states"
+ },
+ "S21": {
+  "title": "Ministry of Food Processing Industries, One District One Product list, reproduced by Global Agriculture",
+  "type": "Government (secondary copy)",
+  "url": "https://www.global-agriculture.com/india-region/identification-of-districts-under-pmfmes-scheme/",
+  "access": "Page read on 2026-12-30; the parliament originals could not be reached",
+  "used_for": "Districts whose official product is a millet"
+ },
+ "S22": {
+  "title": "NITI Aayog (2023), Promoting Millets in Diets: Best Practices across States/UTs of India",
+  "type": "Government",
+  "url": "https://niti.gov.in/sites/default/files/2023-06/Report-on-Promoting-Best-practices-on-Millet-26_4_23.pdf",
+  "access": "PDF read on 2026-12-30",
+  "used_for": "Millets of Almora, Kurnool and Gajapati"
+ },
+ "S23": {
+  "title": "Down To Earth, Odisha Millets Mission: ragi procurement by district",
+  "type": "News (secondary)",
+  "url": "https://www.downtoearth.org.in/agriculture/mission-millet-odisha-employed-a-holistic-agri-strategy-to-procure-600-000-quintals-of-ragi-89341",
+  "access": "SEARCH EXTRACT ONLY (site refused the download)",
+  "used_for": "Ragi districts of Odisha"
+ },
+ "S24": {
+  "title": "TNAU Agritech Portal, Season and varieties: samai, tenai, varagu, panivaragu, kudiraivali, ragi, cumbu",
+  "type": "Agricultural university",
+  "url": "https://agritech.tnau.ac.in/agriculture/agri_seasonandvarieties_samai.html",
+  "access": "Seven pages read on 2026-12-30",
+  "used_for": "Districts of Tamil Nadu for each millet"
+ },
+ "S25": {
+  "title": "FAO EcoCrop database, copy kept by the OpenCLIM project",
+  "type": "FAO / research data",
+  "url": "https://raw.githubusercontent.com/OpenCLIM/ecocrop/main/EcoCrop_DB.csv",
+  "access": "File read on 2026-12-30, values frozen in evidence/fao_ecocrop.json",
+  "used_for": "Optimal and absolute temperature, yearly rain and pH of the seven millets"
+ },
+ "S26": {
+  "title": "TNAU Agritech Portal, Nutrient management: samai, tenai, varagu, panivaragu, cumbu, ragi, sorghum, kudiraivali",
+  "type": "Agricultural university",
+  "url": "https://agritech.tnau.ac.in/agriculture/agri_nutrientmgt_samai.html",
+  "access": "Eight pages read on 2026-12-30",
+  "used_for": "N-P2O5-K2O doses of the eight crops"
+ },
+ "S27": {
+  "title": "Tamil Nadu agricultural course SSAC 122, lecture 16: soil test ratings and fertilizer recommendation",
+  "type": "Agricultural university (course)",
+  "url": "https://eagriorg.github.io/eagri50/SSAC122/lec16.pdf",
+  "access": "PDF read on 2026-12-30",
+  "used_for": "Limits N 280-450, P 11-22, K 118-280 kg/ha; 25% more for low, 25% less for high"
+ },
+ "S28": {
+  "title": "International Journal of Chemical Studies 2019, 7(4): 627-931, soil fertility survey",
+  "type": "Research paper",
+  "url": "https://www.chemijournal.com/archives/2019/vol7issue4/PartQ/7-3-627-931.pdf",
+  "access": "PDF read on 2026-12-30",
+  "used_for": "P2O5 22.9-56.33 and K2O 129.6-336 kg/ha"
+ },
+ "S29": {
+  "title": "International Journal of Advanced Research 2015, with the soil laboratory chart of the J&K Department of Agriculture",
+  "type": "Research paper",
+  "url": "https://www.journalijar.com/uploads/2015/03/484_IJAR-4892.pdf",
+  "access": "PDF read on 2026-12-30",
+  "used_for": "P2O5 22.5-56 and K2O 136-337 kg/ha"
+ },
+ "S30": {
+  "title": "Press Information Bureau, PRID 2335577, nutrient based subsidy for Rabi 2026-27",
+  "type": "Government",
+  "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2335577&reg=48&lang=2",
+  "access": "Page read on 2026-12-30",
+  "used_for": "DAP Rs 1,350 per 50 kg"
+ },
+ "S31": {
+  "title": "Angel One news, report of a government reply on average fertilizer prices 2025-26",
+  "type": "News (secondary)",
+  "url": "https://www.angelone.in/news/stocks/government-maintains-fertilizer-price-stability-dap-rs-1350-npk-mop-stocks-adequate",
+  "access": "Page read on 2026-12-30",
+  "used_for": "10-26-26 Rs 1,814.82 and MOP Rs 1,710.54 per 50 kg"
+ },
+ "P01": {
+  "title": "Project documentation (module READMEs, MODULE_NOTES.md, schema.json, dose_table.json)",
+  "type": "Project",
+  "url": "pilot/module_03_crop_recommendation, pilot/module_04_fertilizer_recommendation",
+  "access": "Read in the repository",
+  "used_for": "Documented behaviour and published accuracy claims"
+ },
+ "QA": {
+  "title": "QA acceptance criterion set by the tester before the run",
+  "type": "Tester",
+  "url": "",
+  "access": "",
+  "used_for": "Input validation, robustness and performance limits that the project does not specify"
+ }
+}

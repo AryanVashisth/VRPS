@@ -1,0 +1,149 @@
+{
+  "module": "module_06_pearl_millet_disease",
+  "version": "5.0.0",
+  "task": "multiclass_classification",
+  "framework": "onnxruntime",
+  "android": {
+    "runtime": "onnxruntime-android",
+    "note": "ONNX takes the image. Open as RGB, resize to 224x224 (bilinear, no crop), /255, CHW. Normalisation is inside the graph.",
+    "input_tensor": "float32[1,3,224,224] (name 'image', values 0-1)",
+    "output_tensor": "float32[1,8] (name 'probabilities', label order below)",
+    "model_file": "disease_v5.onnx",
+    "model_size_mb": 57.3
+  },
+  "input_type": "image",
+  "labels": [
+    {
+      "id": 0,
+      "name": "Blast",
+      "class_dir": "blast",
+      "scientific": "Magnaporthe grisea (Pyricularia)"
+    },
+    {
+      "id": 1,
+      "name": "Downy mildew",
+      "class_dir": "downy_mildew",
+      "scientific": "Sclerospora graminicola"
+    },
+    {
+      "id": 2,
+      "name": "Healthy",
+      "class_dir": "healthy",
+      "scientific": "none"
+    },
+    {
+      "id": 3,
+      "name": "Mottle streak",
+      "class_dir": "mottle_streak",
+      "scientific": "virus (finger millet mottle streak)"
+    },
+    {
+      "id": 4,
+      "name": "Rust",
+      "class_dir": "rust",
+      "scientific": "Puccinia substriata (pearl millet) / Uromyces eragrostidis (finger millet)"
+    },
+    {
+      "id": 5,
+      "name": "Seedling blight",
+      "class_dir": "seedling_blight",
+      "scientific": "not given by the source"
+    },
+    {
+      "id": 6,
+      "name": "Smut",
+      "class_dir": "smut",
+      "scientific": "Moesziomyces penicillariae (pearl millet)"
+    },
+    {
+      "id": 7,
+      "name": "Wilt",
+      "class_dir": "wilt",
+      "scientific": "not given by the source"
+    }
+  ],
+  "preprocessing": {
+    "image": "EXIF-rotate, RGB, resize 224x224 bilinear, /255, HWC->CHW",
+    "bundled_in_onnx": [
+      "mean [0.485, 0.456, 0.406] / std [0.229, 0.224, 0.225] normalisation",
+      "convnextv2_nano.fcmae_ft_in22k_in1k (fine-tuned, all layers)",
+      "8-class linear head",
+      "softmax"
+    ]
+  },
+  "train": {
+    "seed": 42,
+    "algorithm": "ConvNeXt-V2 fine-tuned end to end (timm convnextv2_nano.fcmae_ft_in22k_in1k)",
+    "parameters": 14987928,
+    "dataset": "millet_disease_dataset_v2",
+    "split": "dataset's own train/val/test split",
+    "epochs_max": 30,
+    "epochs_run": 12,
+    "best_epoch": 4,
+    "batch": 32,
+    "optimizer": "AdamW, backbone lr 0.0001, head lr 0.001, wd 0.05",
+    "schedule": "2 warm-up epochs, then cosine; early stop patience 8",
+    "regularisation": "drop path 0.1, label smoothing 0.1, grad clip 1.0",
+    "loss": "cross-entropy, balanced class weights",
+    "augmentation": "train only: random resized crop (50-100%), h/v flip, rotate 90/180/270, colour jitter",
+    "mixed_precision": true,
+    "class_counts": {
+      "Blast": {
+        "train": 1843,
+        "val": 440,
+        "test": 420
+      },
+      "Downy mildew": {
+        "train": 197,
+        "val": 43,
+        "test": 44
+      },
+      "Healthy": {
+        "train": 964,
+        "val": 208,
+        "test": 207
+      },
+      "Mottle streak": {
+        "train": 154,
+        "val": 42,
+        "test": 39
+      },
+      "Rust": {
+        "train": 1413,
+        "val": 308,
+        "test": 332
+      },
+      "Seedling blight": {
+        "train": 173,
+        "val": 38,
+        "test": 40
+      },
+      "Smut": {
+        "train": 230,
+        "val": 50,
+        "test": 56
+      },
+      "Wilt": {
+        "train": 171,
+        "val": 36,
+        "test": 36
+      }
+    },
+    "model_selection": "best epoch by val macro F1; test scored once with the exported ONNX"
+  },
+  "metrics_val": {
+    "accuracy": 0.9605,
+    "macro_precision": 0.8763,
+    "macro_recall": 0.8899,
+    "macro_f1": 0.8778
+  },
+  "metrics_test": {
+    "accuracy": 0.9404,
+    "macro_precision": 0.9104,
+    "macro_recall": 0.9029,
+    "macro_f1": 0.903,
+    "onnx_torch_agreement": 1.0,
+    "onnx_torch_max_prob_diff": 1.97e-06
+  },
+  "created_utc": "2026-12-13T07:51:07Z"
+}

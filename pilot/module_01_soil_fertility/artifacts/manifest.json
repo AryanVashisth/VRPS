@@ -1,0 +1,7 @@
+{
+  "soil_fertility_v1.onnx": "d97b37aada7b26d8eea1488aa8eca9c008ea8cbc3173ebd98c6f4021572b2552",
+  "schema.json": "5f0704c4d69294936dbf02413d9bfafee20554764b42e5434eef833dffa018c7",
+  "labels.json": "e4791018eb08b535c848257e62874fe1178c597b77949df9c71cfe9d3863f528",
+  "dataset": "data/processed/soil_fertility_india_v1.csv",
+  "dataset_rows": 3133
+}

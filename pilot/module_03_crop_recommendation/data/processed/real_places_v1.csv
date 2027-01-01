@@ -1,0 +1,1279 @@
+source,record,crop,weight,main_group,district_id,state,district,latitude,longitude,pH,Temperature,Humidity,Rainfall
+gbif,1304894253,barnyard_millet,1.0,,557,Uttar Pradesh,Sitapur,27.143,80.858,7.14,31.02,68.11,788.9
+gbif,1304894277,barnyard_millet,1.0,,92,Bihar,Samastipur,25.88,85.804,6.96,30.39,74.29,889.7
+gbif,1304894330,barnyard_millet,1.0,,412,Punjab,Jalandhar,31.061,75.403,7.83,32.58,52.91,509.4
+gbif,2250371487,barnyard_millet,1.0,,130,Gujarat,Gandhinagar,23.236,72.677,7.47,29.85,72.49,741.1
+gbif,2250698663,barnyard_millet,1.0,,302,Madhya Pradesh,Umaria,23.586,81.173,6.78,27.77,76.74,1000.8
+gbif,2465009151,barnyard_millet,1.0,,480,Tamil Nadu,Thiruvarur,10.5,79.5,6.31,29.87,65.83,276.8
+gbif,2883337436,barnyard_millet,1.0,,266,Madhya Pradesh,Chhindwara,22.0,79.0,7.19,26.08,79.76,1092.3
+gbif,3058784972,barnyard_millet,1.0,,475,Tamil Nadu,Salem,11.687,78.181,6.79,27.74,67.55,307.8
+gbif,4029451731,barnyard_millet,1.0,,142,Gujarat,Sabar Kantha,23.937,73.11,7.36,28.62,73.34,705.5
+gbif,43132157,finger_millet,1.0,,305,Maharashtra,Ahmednagar,19.02,74.35,7.12,24.99,80.33,679.2
+gbif,43132263,finger_millet,1.0,,454,Sikkim,East,27.33,88.61,5.4,12.99,87.76,824.3
+gbif,43135692,finger_millet,1.0,,5,Andhra Pradesh,Cuddapah,14.06,79.13,6.94,28.33,66.84,377.8
+gbif,43135703,finger_millet,1.0,,251,Kerala,Palakkad,10.77,76.65,5.68,23.97,84.62,582.5
+gbif,43135712,finger_millet,1.0,,574,Uttaranchal,Uttarkashi,30.73,78.43,5.99,23.26,73.73,1064.4
+gbif,43135718,finger_millet,1.0,,572,Uttaranchal,Tehri Garhwal,30.38,78.48,6.12,18.82,77.89,1059.7
+gbif,43139979,finger_millet,1.0,,318,Maharashtra,Jalgaon,21.02,75.57,7.32,27.56,76.65,722.4
+gbif,43139995,finger_millet,1.0,,325,Maharashtra,Nashik,20.0,73.73,6.86,24.5,87.06,1520.2
+gbif,43139997,finger_millet,1.0,,305,Maharashtra,Ahmednagar,19.08,74.73,7.22,25.96,75.65,531.2
+gbif,43143345,finger_millet,1.0,,390,Orissa,Koraput,18.81,82.71,6.13,24.83,85.34,1270.9
+gbif,43143520,finger_millet,1.0,,492,Uttar Pradesh,Agra,27.19,78.01,7.56,31.92,60.94,532.0
+gbif,43143526,finger_millet,1.0,,427,Rajasthan,Bharatpur,27.21,77.49,7.78,31.94,59.45,504.0
+gbif,43143572,finger_millet,1.0,,447,Rajasthan,Pali,26.17,73.99,7.76,30.54,61.95,388.4
+gbif,43143578,finger_millet,1.0,,443,Rajasthan,Jodhpur,26.2,73.73,7.63,30.54,61.95,388.4
+gbif,43152166,finger_millet,1.0,,388,Orissa,Keonjhar,21.68,85.26,6.16,27.43,83.65,1175.0
+gbif,43153305,finger_millet,1.0,,483,Tamil Nadu,Tirunelveli Kattabo,8.72,77.69,6.76,25.53,84.02,468.9
+gbif,43153564,finger_millet,1.0,,113,Chhattisgarh,Raigarh,21.9,83.4,7.24,28.28,79.02,1157.1
+gbif,43156399,finger_millet,1.0,,224,Karnataka,Chitradurga,14.23,76.4,6.96,23.95,80.59,544.5
+gbif,1300513490,finger_millet,1.0,,457,Sikkim,West Sikkim,27.367,88.217,5.4,11.03,89.69,845.6
+gbif,1300920639,finger_millet,1.0,,485,Tamil Nadu,Vellore,12.933,79.133,7.07,28.46,68.06,444.8
+gbif,1300920937,finger_millet,1.0,,23,Andhra Pradesh,Warangal,17.83,80.19,6.42,27.83,77.12,789.1
+gbif,1300922079,finger_millet,1.0,,5,Andhra Pradesh,Cuddapah,14.06,78.75,7.14,27.0,68.73,387.0
+gbif,1300922085,finger_millet,1.0,,333,Maharashtra,Sindhudurg,16.57,73.69,6.19,25.33,89.59,2027.1
+gbif,1300922097,finger_millet,1.0,,19,Andhra Pradesh,Rangareddi,17.23,77.99,6.79,25.95,75.86,574.0
+gbif,1300922122,finger_millet,1.0,,6,Andhra Pradesh,East Godavari,17.28,81.98,6.3,26.08,84.84,846.4
+gbif,1300922194,finger_millet,1.0,,307,Maharashtra,Amravati,20.58,77.69,7.29,27.41,76.79,814.2
+gbif,1300922197,finger_millet,1.0,,318,Maharashtra,Jalgaon,21.13,75.11,7.39,27.73,76.14,672.7
+gbif,1300922198,finger_millet,1.0,,516,Uttar Pradesh,Fatehpur,25.93,80.81,7.39,31.18,67.72,700.8
+gbif,1300922206,finger_millet,1.0,,318,Maharashtra,Jalgaon,20.91,75.33,7.49,27.56,76.65,722.4
+gbif,1300922209,finger_millet,1.0,,573,Uttaranchal,Udham Singh Nagar,29.07,80.11,6.39,28.77,71.31,1113.8
+gbif,1300922210,finger_millet,1.0,,272,Madhya Pradesh,East Nimar,21.63,76.33,7.4,27.41,77.62,863.3
+gbif,1300922213,finger_millet,1.0,,509,Uttar Pradesh,Chandauli,24.73,83.21,7.28,29.64,72.63,782.7
+gbif,1300922227,finger_millet,1.0,,494,Uttar Pradesh,Allahabad,25.1,82.28,7.27,30.43,70.97,737.8
+gbif,1300922228,finger_millet,1.0,,564,Uttaranchal,Chamoli,30.4,79.35,5.96,12.98,80.4,734.9
+gbif,1300922240,finger_millet,1.0,,564,Uttaranchal,Chamoli,30.27,79.25,6.04,12.98,80.4,734.9
+gbif,1300922241,finger_millet,1.0,,566,Uttaranchal,Dehra Dun,30.4,78.09,5.98,23.26,73.73,1064.4
+gbif,1300922251,finger_millet,1.0,,324,Maharashtra,Nandurbar,21.36,74.25,7.13,27.0,80.69,836.6
+gbif,1300922252,finger_millet,1.0,,168,Himachal Pradesh,Chamba,32.4,75.97,6.01,18.04,71.73,682.4
+gbif,1300923034,finger_millet,1.0,,375,Orissa,Bolangir,20.5,82.79,6.68,26.93,80.92,1181.2
+gbif,1300923046,finger_millet,1.0,,475,Tamil Nadu,Salem,11.65,78.17,6.77,27.74,67.55,307.8
+gbif,1300923047,finger_millet,1.0,,201,Jharkhand,Gumla,23.04,84.55,6.48,26.16,81.45,1146.1
+gbif,1300923055,finger_millet,1.0,,476,Tamil Nadu,Sivaganga,10.06,78.77,7.36,29.51,64.57,262.7
+gbif,1300923067,finger_millet,1.0,,108,Chhattisgarh,Kanker,20.26,81.49,6.21,26.91,81.03,1224.6
+gbif,1300923083,finger_millet,1.0,,211,Jharkhand,Ranchi,23.4,85.86,6.47,27.44,81.22,1099.1
+gbif,1300923084,finger_millet,1.0,,197,Jharkhand,Dumka,24.27,87.25,5.78,28.77,82.53,914.2
+gbif,1300923085,finger_millet,1.0,,116,Chhattisgarh,Surguja,23.12,83.19,7.14,26.51,80.09,1104.5
+gbif,1300923099,finger_millet,1.0,,65,Bihar,Banka,24.88,86.91,6.69,29.38,79.65,874.8
+gbif,1300924140,finger_millet,1.0,,465,Tamil Nadu,Kancheepuram,12.73,80.22,6.79,29.41,71.31,427.5
+gbif,1302299043,finger_millet,1.0,,6,Andhra Pradesh,East Godavari,17.26,82.37,6.53,26.93,83.43,842.0
+gbif,1304891641,finger_millet,1.0,,557,Uttar Pradesh,Sitapur,27.143,80.858,7.14,31.02,68.11,788.9
+gbif,1304891644,finger_millet,1.0,,577,West Bengal,Birbhum,24.38,87.852,6.23,29.22,82.86,900.1
+gbif,1304891647,finger_millet,1.0,,7,Andhra Pradesh,Guntur,16.264,80.759,6.63,28.79,75.55,655.5
+gbif,1304891672,finger_millet,1.0,,184,Jammu and Kashmir,Kargil,33.888,76.664,7.69,7.34,52.92,119.6
+gbif,1304891698,finger_millet,1.0,,455,Sikkim,North Sikkim,27.606,88.466,5.66,12.99,87.76,824.3
+gbif,1304891706,finger_millet,1.0,,325,Maharashtra,Nashik,19.983,73.8,6.93,24.5,87.06,1520.2
+gbif,1304891711,finger_millet,1.0,,92,Bihar,Samastipur,25.88,85.804,6.96,30.39,74.29,889.7
+gbif,1304891727,finger_millet,1.0,,471,Tamil Nadu,Nilgiris,11.311,76.762,5.84,23.06,81.81,466.6
+gbif,1304891745,finger_millet,1.0,,222,Karnataka,Chamrajnagar,12.112,76.838,7.09,23.23,80.72,450.4
+gbif,1304891813,finger_millet,1.0,,19,Andhra Pradesh,Rangareddi,17.304,78.246,6.69,26.04,75.69,625.4
+gbif,1304891816,finger_millet,1.0,,532,Uttar Pradesh,Kanpur,26.467,80.317,7.29,31.16,67.51,727.8
+gbif,1304891818,finger_millet,1.0,,144,Gujarat,Surendranagar,22.413,71.333,7.19,28.99,74.42,712.2
+gbif,1304891822,finger_millet,1.0,,344,Manipur,Tamenglong,24.871,93.222,5.23,26.38,85.31,1069.1
+gbif,1304891840,finger_millet,1.0,,325,Maharashtra,Nashik,19.754,73.637,6.5,24.5,87.06,1520.2
+gbif,1304891855,finger_millet,1.0,,245,Kerala,Kannur,12.05,75.35,5.67,24.04,90.8,2172.5
+gbif,1304891874,finger_millet,1.0,,412,Punjab,Jalandhar,31.061,75.403,7.83,32.58,52.91,509.4
+gbif,2250644068,finger_millet,1.0,,302,Madhya Pradesh,Umaria,23.586,81.173,6.78,27.77,76.74,1000.8
+gbif,2465004633,finger_millet,1.0,,480,Tamil Nadu,Thiruvarur,10.5,79.5,6.31,29.87,65.83,276.8
+gbif,2573821380,finger_millet,1.0,,333,Maharashtra,Sindhudurg,16.494,73.388,6.26,27.73,84.47,1892.1
+gbif,2644176797,finger_millet,1.0,,83,Bihar,Muzaffarpur,25.995,85.599,7.0,30.39,74.29,889.7
+gbif,2806565610,finger_millet,1.0,,223,Karnataka,Chikmagalur,13.2,75.6,5.59,22.65,91.42,2340.0
+gbif,2846075387,finger_millet,1.0,,225,Karnataka,Dakshin Kannad,12.916,74.856,5.93,25.82,88.67,3017.9
+gbif,3042973899,finger_millet,1.0,,336,Maharashtra,Wardha,20.59,78.96,7.18,28.02,77.18,921.6
+gbif,3951361769,finger_millet,1.0,,494,Uttar Pradesh,Allahabad,25.409,81.854,7.21,30.99,69.83,748.5
+gbif,3954037304,finger_millet,1.0,,174,Himachal Pradesh,Mandi,31.982,76.724,5.94,18.28,73.93,811.4
+gbif,3969184561,finger_millet,1.0,,281,Madhya Pradesh,Mandla,22.59,80.37,7.36,26.49,80.03,1161.3
+gbif,4147262554,finger_millet,1.0,,589,West Bengal,North 24 Parganas,22.585,88.416,6.33,28.62,86.46,1130.4
+gbif,4152709799,finger_millet,1.0,,290,Madhya Pradesh,Rewa,24.53,81.3,7.36,29.2,73.3,856.8
+gbif,4152758364,finger_millet,1.0,,8,Andhra Pradesh,Hyderabad,17.38,78.48,6.74,26.51,74.97,617.6
+gbif,4510089410,finger_millet,1.0,,456,Sikkim,South Sikkim,27.357,88.47,5.33,12.99,87.76,824.3
+gbif,4516767650,finger_millet,1.0,,236,Karnataka,Mysore,12.326,76.398,6.93,22.32,86.77,1149.8
+gbif,5110390764,finger_millet,1.0,,176,Himachal Pradesh,Sirmaur,30.624,77.706,5.99,26.96,69.33,1115.6
+gbif,6171254423,finger_millet,1.0,,475,Tamil Nadu,Salem,11.73,77.98,6.84,27.74,67.55,307.8
+gbif,6190603794,finger_millet,1.0,,393,Orissa,Nabarangpur,19.3,82.7,6.26,25.92,82.84,1232.1
+gbif,6190638165,finger_millet,1.0,,390,Orissa,Koraput,19.15,82.5,6.39,24.83,85.34,1270.9
+gbif,6190687989,finger_millet,1.0,,390,Orissa,Koraput,19.1,82.7,6.11,24.83,85.34,1270.9
+gbif,6190732936,finger_millet,1.0,,390,Orissa,Koraput,19.15,82.75,6.13,24.83,85.34,1270.9
+gbif,6480624390,finger_millet,1.0,,174,Himachal Pradesh,Mandi,31.811,77.056,5.73,18.28,73.93,811.4
+gbif,6934806894,finger_millet,1.0,,236,Karnataka,Mysore,12.302,76.638,6.68,23.86,79.65,471.1
+gbif,6953613347,finger_millet,1.0,,4,Andhra Pradesh,Chittoor,12.795,78.315,6.86,24.12,75.55,435.5
+gbif,48458547,foxtail_millet,1.0,,307,Maharashtra,Amravati,20.93,77.75,7.08,27.4,77.33,830.3
+gbif,48458548,foxtail_millet,1.0,,325,Maharashtra,Nashik,20.0,73.73,6.86,24.5,87.06,1520.2
+gbif,48458552,foxtail_millet,1.0,,310,Maharashtra,Bid,18.99,75.76,7.22,26.35,74.38,567.4
+gbif,48458953,foxtail_millet,1.0,,483,Tamil Nadu,Tirunelveli Kattabo,8.72,77.69,6.76,25.53,84.02,468.9
+gbif,48458963,foxtail_millet,1.0,,251,Kerala,Palakkad,10.77,76.65,5.68,23.97,84.62,582.5
+gbif,48459002,foxtail_millet,1.0,,113,Chhattisgarh,Raigarh,21.9,83.4,7.24,28.28,79.02,1157.1
+gbif,48459008,foxtail_millet,1.0,,390,Orissa,Koraput,18.81,82.71,6.13,24.83,85.34,1270.9
+gbif,48459037,foxtail_millet,1.0,,2,Andhra Pradesh,Adilabad,19.68,78.54,7.14,27.44,77.57,825.6
+gbif,48459049,foxtail_millet,1.0,,224,Karnataka,Chitradurga,14.23,76.4,6.96,23.95,80.59,544.5
+gbif,48459054,foxtail_millet,1.0,,221,Karnataka,Bijapur,16.82,75.72,6.96,26.43,72.39,396.2
+gbif,48461190,foxtail_millet,1.0,,475,Tamil Nadu,Salem,11.5,78.67,7.04,28.02,66.9,329.6
+gbif,48461192,foxtail_millet,1.0,,475,Tamil Nadu,Salem,11.65,78.17,6.77,27.74,67.55,307.8
+gbif,615402233,foxtail_millet,1.0,,187,Jammu and Kashmir,Ladakh (Leh),34.56,76.6,7.62,6.55,52.47,99.0
+gbif,615402234,foxtail_millet,1.0,,187,Jammu and Kashmir,Ladakh (Leh),34.6,76.52,7.6,8.74,55.41,117.0
+gbif,1300975755,foxtail_millet,1.0,,331,Maharashtra,Sangli,17.33,74.42,7.03,24.17,83.01,806.8
+gbif,1300975781,foxtail_millet,1.0,,331,Maharashtra,Sangli,17.3,74.35,7.04,24.17,83.01,806.8
+gbif,1300975782,foxtail_millet,1.0,,318,Maharashtra,Jalgaon,21.01,75.56,7.32,27.56,76.65,722.4
+gbif,1300975796,foxtail_millet,1.0,,323,Maharashtra,Nanded,18.54,77.57,7.3,26.97,74.81,697.5
+gbif,1300975797,foxtail_millet,1.0,,331,Maharashtra,Sangli,17.28,74.71,6.97,25.87,74.65,420.0
+gbif,1300975801,foxtail_millet,1.0,,331,Maharashtra,Sangli,17.32,74.47,7.06,24.17,83.01,806.8
+gbif,1300975803,foxtail_millet,1.0,,227,Karnataka,Dharwad,15.45,75.0,6.64,24.02,84.89,811.0
+gbif,1300975815,foxtail_millet,1.0,,321,Maharashtra,Latur,18.25,76.5,7.18,26.29,73.8,552.3
+gbif,1300975816,foxtail_millet,1.0,,132,Gujarat,Junagadh,20.9,70.47,6.82,27.75,81.66,835.0
+gbif,1300975832,foxtail_millet,1.0,,23,Andhra Pradesh,Warangal,17.83,80.19,6.42,27.83,77.12,789.1
+gbif,1300975834,foxtail_millet,1.0,,279,Madhya Pradesh,Jhabua,22.45,74.43,7.39,27.45,79.67,868.2
+gbif,1300975835,foxtail_millet,1.0,,310,Maharashtra,Bid,18.67,76.4,7.2,26.08,74.57,578.7
+gbif,1300975842,foxtail_millet,1.0,,305,Maharashtra,Ahmednagar,18.92,74.47,7.1,24.99,80.33,679.2
+gbif,1300975846,foxtail_millet,1.0,,310,Maharashtra,Bid,18.95,76.16,7.12,26.68,74.25,622.4
+gbif,1300975851,foxtail_millet,1.0,,318,Maharashtra,Jalgaon,20.66,75.35,7.42,26.66,77.05,702.2
+gbif,1300975853,foxtail_millet,1.0,,272,Madhya Pradesh,East Nimar,21.82,76.35,7.48,27.97,76.6,930.3
+gbif,1300975860,foxtail_millet,1.0,,308,Maharashtra,Aurangabad,19.48,75.38,7.22,26.67,74.79,627.5
+gbif,1300975862,foxtail_millet,1.0,,272,Madhya Pradesh,East Nimar,21.63,76.33,7.4,27.41,77.62,863.3
+gbif,1300975868,foxtail_millet,1.0,,313,Maharashtra,Dhule,20.9,74.77,7.26,27.73,76.14,672.7
+gbif,1300975876,foxtail_millet,1.0,,305,Maharashtra,Ahmednagar,19.36,75.21,7.58,26.18,76.16,585.4
+gbif,1300975886,foxtail_millet,1.0,,333,Maharashtra,Sindhudurg,16.46,73.86,5.92,25.33,89.59,2027.1
+gbif,1300975891,foxtail_millet,1.0,,305,Maharashtra,Ahmednagar,19.09,74.74,7.22,25.96,75.65,531.2
+gbif,1300975893,foxtail_millet,1.0,,476,Tamil Nadu,Sivaganga,10.06,78.77,7.36,29.51,64.57,262.7
+gbif,1300975905,foxtail_millet,1.0,,490,Tripura,South Tripura,23.51,91.65,5.48,27.2,89.5,1566.5
+gbif,1300975907,foxtail_millet,1.0,,310,Maharashtra,Bid,18.67,76.13,7.22,26.08,74.57,578.7
+gbif,1300975909,foxtail_millet,1.0,,15,Andhra Pradesh,Nalgonda,17.08,79.08,7.03,28.41,71.91,556.8
+gbif,1300975937,foxtail_millet,1.0,,-1,,,23.31,91.31,5.49,27.82,89.93,1565.0
+gbif,1300975949,foxtail_millet,1.0,,325,Maharashtra,Nashik,20.33,74.25,6.97,25.64,80.17,757.9
+gbif,1300975960,foxtail_millet,1.0,,307,Maharashtra,Amravati,21.05,77.18,7.44,27.63,76.89,816.5
+gbif,1304872823,foxtail_millet,1.0,,577,West Bengal,Birbhum,24.38,87.852,6.23,29.22,82.86,900.1
+gbif,1304872840,foxtail_millet,1.0,,412,Punjab,Jalandhar,31.061,75.403,7.83,32.58,52.91,509.4
+gbif,1304872863,foxtail_millet,1.0,,92,Bihar,Samastipur,25.88,85.804,6.96,30.39,74.29,889.7
+gbif,1304872866,foxtail_millet,1.0,,557,Uttar Pradesh,Sitapur,27.143,80.858,7.14,31.02,68.11,788.9
+gbif,1304872867,foxtail_millet,1.0,,184,Jammu and Kashmir,Kargil,33.888,76.664,7.69,7.34,52.92,119.6
+gbif,1304872882,foxtail_millet,1.0,,7,Andhra Pradesh,Guntur,16.264,80.759,6.63,28.79,75.55,655.5
+gbif,1304872920,foxtail_millet,1.0,,168,Himachal Pradesh,Chamba,32.421,76.052,5.81,18.04,71.73,682.4
+gbif,1304872977,foxtail_millet,1.0,,491,Tripura,West Tripura,23.739,91.746,5.32,27.2,89.5,1566.5
+gbif,1304872986,foxtail_millet,1.0,,144,Gujarat,Surendranagar,22.413,71.333,7.19,28.99,74.42,712.2
+gbif,1304873183,foxtail_millet,1.0,,347,Manipur,West Imphal,24.77,93.862,5.63,23.87,85.68,804.2
+gbif,1304955473,foxtail_millet,1.0,,168,Himachal Pradesh,Chamba,32.534,75.98,5.69,18.04,71.73,682.4
+gbif,2250374629,foxtail_millet,1.0,,130,Gujarat,Gandhinagar,23.236,72.677,7.47,29.85,72.49,741.1
+gbif,2250698128,foxtail_millet,1.0,,302,Madhya Pradesh,Umaria,23.586,81.173,6.78,27.77,76.74,1000.8
+gbif,2598670693,foxtail_millet,1.0,,450,Rajasthan,Sikar,27.604,75.501,7.44,30.58,57.9,424.6
+gbif,2598678402,foxtail_millet,1.0,,346,Manipur,Ukhrul,25.144,94.283,5.36,23.74,81.05,700.9
+gbif,3005752264,foxtail_millet,1.0,,62,Assam,Tinsukia,27.366,95.964,5.06,25.59,81.76,1176.0
+gbif,3968946431,foxtail_millet,1.0,,8,Andhra Pradesh,Hyderabad,17.38,78.48,6.74,26.51,74.97,617.6
+gbif,3969213053,foxtail_millet,1.0,,290,Madhya Pradesh,Rewa,24.53,81.3,7.36,29.2,73.3,856.8
+gbif,4029453055,foxtail_millet,1.0,,142,Gujarat,Sabar Kantha,23.877,73.333,7.28,28.62,73.34,705.5
+gbif,4147262652,foxtail_millet,1.0,,589,West Bengal,North 24 Parganas,22.585,88.416,6.33,28.62,86.46,1130.4
+gbif,6870963764,foxtail_millet,1.0,,224,Karnataka,Chitradurga,13.775,76.474,7.14,23.95,80.59,544.5
+gbif,6925404768,foxtail_millet,1.0,,354,Meghalaya,West Khasi Hills,25.54,91.472,5.29,23.07,91.44,1968.7
+gbif,6925820424,foxtail_millet,1.0,,266,Madhya Pradesh,Chhindwara,22.351,78.668,6.61,26.08,80.18,1207.3
+gbif,6926218563,foxtail_millet,1.0,,364,Nagaland,Kohima,25.595,93.868,5.22,24.28,84.29,794.2
+gbif,47311375,kodo_millet,1.0,,138,Gujarat,Panch Mahals,22.55,73.45,7.26,28.28,79.27,960.0
+gbif,2250371174,kodo_millet,1.0,,130,Gujarat,Gandhinagar,23.236,72.677,7.47,29.85,72.49,741.1
+gbif,2250698474,kodo_millet,1.0,,302,Madhya Pradesh,Umaria,23.586,81.173,6.78,27.77,76.74,1000.8
+gbif,2465001435,kodo_millet,1.0,,480,Tamil Nadu,Thiruvarur,10.5,79.5,6.31,29.87,65.83,276.8
+gbif,2465025715,kodo_millet,1.0,,218,Karnataka,Belgaum,15.7,74.5,6.31,24.25,90.32,1613.5
+gbif,3969210732,kodo_millet,1.0,,281,Madhya Pradesh,Mandla,22.59,80.37,7.36,26.49,80.03,1161.3
+gbif,3969213050,kodo_millet,1.0,,290,Madhya Pradesh,Rewa,24.53,81.3,7.36,29.2,73.3,856.8
+gbif,4029451179,kodo_millet,1.0,,126,Gujarat,Banas Kantha,24.266,72.976,7.38,28.09,72.47,652.1
+gbif,4029451183,kodo_millet,1.0,,137,Gujarat,Navsari,20.947,72.952,7.08,27.69,84.24,1625.9
+gbif,4029451186,kodo_millet,1.0,,451,Rajasthan,Sirohi,24.593,72.716,6.98,29.32,69.5,612.2
+gbif,4035432914,kodo_millet,1.0,,243,Kerala,Ernakulam,9.958,76.258,5.39,26.28,88.34,1575.8
+gbif,4147262550,kodo_millet,1.0,,589,West Bengal,North 24 Parganas,22.585,88.416,6.33,28.62,86.46,1130.4
+gbif,4849381511,kodo_millet,1.0,,-1,,,13.083,92.733,5.8,28.14,84.26,1441.8
+gbif,6550848336,kodo_millet,1.0,,494,Uttar Pradesh,Allahabad,25.412,81.849,7.22,30.99,69.83,748.5
+gbif,6924953641,kodo_millet,1.0,,575,West Bengal,Bankura,22.996,87.686,6.54,28.78,84.06,1060.7
+gbif,6925080594,kodo_millet,1.0,,354,Meghalaya,West Khasi Hills,25.54,91.472,5.29,23.07,91.44,1968.7
+gbif,6925089222,kodo_millet,1.0,,551,Uttar Pradesh,Saharanpur,29.986,77.504,6.96,30.06,67.08,1044.7
+gbif,6925775894,kodo_millet,1.0,,266,Madhya Pradesh,Chhindwara,22.351,78.668,6.61,26.08,80.18,1207.3
+gbif,48248903,little_millet,1.0,,113,Chhattisgarh,Raigarh,21.9,83.4,7.24,28.28,79.02,1157.1
+gbif,48248924,little_millet,1.0,,326,Maharashtra,Osmanabad,18.17,76.03,7.34,26.29,73.8,552.3
+gbif,48248925,little_millet,1.0,,390,Orissa,Koraput,18.81,82.71,6.13,24.83,85.34,1270.9
+gbif,48248961,little_millet,1.0,,22,Andhra Pradesh,Vizianagaram,18.11,83.41,6.39,27.1,82.19,874.7
+gbif,48251296,little_millet,1.0,,388,Orissa,Keonjhar,21.68,85.26,6.16,27.43,83.65,1175.0
+gbif,1301318014,little_millet,1.0,,475,Tamil Nadu,Salem,11.65,78.17,6.77,27.74,67.55,307.8
+gbif,1301318135,little_millet,1.0,,23,Andhra Pradesh,Warangal,17.83,80.19,6.42,27.83,77.12,789.1
+gbif,1301318186,little_millet,1.0,,200,Jharkhand,Godda,24.83,87.21,6.4,29.11,81.4,886.4
+gbif,1301318199,little_millet,1.0,,318,Maharashtra,Jalgaon,21.01,75.56,7.32,27.56,76.65,722.4
+gbif,1301318349,little_millet,1.0,,333,Maharashtra,Sindhudurg,16.56,73.73,6.2,25.33,89.59,2027.1
+gbif,1301318435,little_millet,1.0,,326,Maharashtra,Osmanabad,18.16,76.05,7.36,26.29,73.8,552.3
+gbif,1302333597,little_millet,1.0,,6,Andhra Pradesh,East Godavari,17.26,82.37,6.53,26.93,83.43,842.0
+gbif,1302333653,little_millet,1.0,,6,Andhra Pradesh,East Godavari,17.72,81.58,5.82,26.08,84.84,846.4
+gbif,1304571011,little_millet,1.0,,92,Bihar,Samastipur,25.88,85.804,6.96,30.39,74.29,889.7
+gbif,1304571016,little_millet,1.0,,577,West Bengal,Birbhum,24.38,87.852,6.23,29.22,82.86,900.1
+gbif,1304571049,little_millet,1.0,,7,Andhra Pradesh,Guntur,16.264,80.759,6.63,28.79,75.55,655.5
+gbif,1304571108,little_millet,1.0,,557,Uttar Pradesh,Sitapur,27.143,80.858,7.14,31.02,68.11,788.9
+gbif,1304571235,little_millet,1.0,,412,Punjab,Jalandhar,31.061,75.403,7.83,32.58,52.91,509.4
+gbif,2250373070,little_millet,1.0,,123,Gujarat,Ahmadabad,22.956,72.323,7.37,29.85,72.49,741.1
+gbif,2250699081,little_millet,1.0,,302,Madhya Pradesh,Umaria,23.586,81.173,6.78,27.77,76.74,1000.8
+gbif,2294448161,little_millet,1.0,,575,West Bengal,Bankura,22.989,87.007,6.02,28.55,83.05,1100.3
+gbif,2465008566,little_millet,1.0,,480,Tamil Nadu,Thiruvarur,10.5,79.5,6.31,29.87,65.83,276.8
+gbif,2858980582,little_millet,1.0,,390,Orissa,Koraput,18.408,82.772,5.98,23.76,87.28,1190.7
+gbif,2859264565,little_millet,1.0,,22,Andhra Pradesh,Vizianagaram,19.074,83.552,5.97,27.14,82.43,929.9
+gbif,3969181956,little_millet,1.0,,290,Madhya Pradesh,Rewa,24.53,81.3,7.36,29.2,73.3,856.8
+gbif,3969210733,little_millet,1.0,,8,Andhra Pradesh,Hyderabad,17.38,78.48,6.74,26.51,74.97,617.6
+gbif,3969223315,little_millet,1.0,,281,Madhya Pradesh,Mandla,22.59,80.37,7.36,26.49,80.03,1161.3
+gbif,4029451665,little_millet,1.0,,451,Rajasthan,Sirohi,24.593,72.716,6.98,29.32,69.5,612.2
+gbif,4029451700,little_millet,1.0,,129,Gujarat,Dahod,22.541,74.13,6.87,27.45,79.67,868.2
+gbif,4029451702,little_millet,1.0,,129,Gujarat,Dahod,22.575,74.11,6.91,27.45,79.67,868.2
+gbif,4029452076,little_millet,1.0,,143,Gujarat,Surat,21.436,73.231,6.96,28.14,82.4,1331.2
+gbif,4035433058,little_millet,1.0,,222,Karnataka,Chamrajnagar,11.805,77.157,6.13,23.23,80.72,450.4
+gbif,4035433059,little_millet,1.0,,222,Karnataka,Chamrajnagar,11.987,77.212,6.19,25.0,73.45,354.1
+gbif,4035433061,little_millet,1.0,,244,Kerala,Idukki,9.574,77.168,5.43,23.85,89.95,1162.5
+gbif,5839838542,little_millet,1.0,,430,Rajasthan,Bundi,25.302,75.412,7.21,30.24,65.92,627.9
+gbif,6924938308,little_millet,1.0,,582,West Bengal,Hugli,22.889,87.706,6.68,28.78,84.06,1060.7
+gbif,6925091559,little_millet,1.0,,551,Uttar Pradesh,Saharanpur,29.964,77.543,6.98,30.06,67.08,1044.7
+gbif,47314197,pearl_millet,1.0,,414,Punjab,Ludhiana,30.9,75.85,7.79,32.58,52.91,509.4
+gbif,47314201,pearl_millet,1.0,,414,Punjab,Ludhiana,30.78,75.47,7.97,32.58,52.91,509.4
+gbif,47314205,pearl_millet,1.0,,416,Punjab,Moga,30.82,75.33,7.99,32.58,52.91,509.4
+gbif,47314207,pearl_millet,1.0,,409,Punjab,Firozpur,30.83,74.9,8.0,33.27,49.7,430.3
+gbif,47314210,pearl_millet,1.0,,407,Punjab,Faridkot,30.67,74.75,7.76,33.35,49.57,373.0
+gbif,47314217,pearl_millet,1.0,,409,Punjab,Firozpur,30.92,74.6,7.79,33.95,46.37,365.7
+gbif,47314224,pearl_millet,1.0,,409,Punjab,Firozpur,30.62,74.25,7.82,34.08,46.18,313.6
+gbif,47314225,pearl_millet,1.0,,409,Punjab,Firozpur,30.37,74.05,7.82,34.87,42.44,238.2
+gbif,47314226,pearl_millet,1.0,,409,Punjab,Firozpur,30.15,74.2,7.87,34.11,46.1,284.3
+gbif,47314229,pearl_millet,1.0,,409,Punjab,Firozpur,30.03,74.17,7.81,34.11,46.1,284.3
+gbif,47314241,pearl_millet,1.0,,417,Punjab,Muktsar,30.47,74.52,7.81,34.08,46.18,313.6
+gbif,47314246,pearl_millet,1.0,,417,Punjab,Muktsar,30.32,74.72,7.87,33.35,49.57,373.0
+gbif,47314247,pearl_millet,1.0,,406,Punjab,Bathinda,30.25,74.8,7.89,33.4,49.67,339.2
+gbif,47314249,pearl_millet,1.0,,406,Punjab,Bathinda,30.2,74.93,7.84,33.4,49.67,339.2
+gbif,47314250,pearl_millet,1.0,,406,Punjab,Bathinda,30.25,75.0,7.76,33.4,49.67,339.2
+gbif,47314253,pearl_millet,1.0,,406,Punjab,Bathinda,29.98,75.08,7.94,33.4,49.67,339.2
+gbif,47314256,pearl_millet,1.0,,406,Punjab,Bathinda,29.95,74.98,7.78,33.4,49.67,339.2
+gbif,47314259,pearl_millet,1.0,,164,Haryana,Sirsa,29.95,74.88,7.83,33.4,49.67,339.2
+gbif,47314262,pearl_millet,1.0,,164,Haryana,Sirsa,29.93,74.82,7.87,33.4,49.67,339.2
+gbif,47314263,pearl_millet,1.0,,406,Punjab,Bathinda,29.98,75.25,7.97,33.4,49.67,339.2
+gbif,47314272,pearl_millet,1.0,,406,Punjab,Bathinda,30.07,75.25,7.99,33.4,49.67,339.2
+gbif,47314281,pearl_millet,1.0,,406,Punjab,Bathinda,30.15,74.98,7.92,33.4,49.67,339.2
+gbif,47314290,pearl_millet,1.0,,406,Punjab,Bathinda,30.22,75.12,7.84,33.4,49.67,339.2
+gbif,47314293,pearl_millet,1.0,,406,Punjab,Bathinda,30.23,75.22,7.9,33.4,49.67,339.2
+gbif,47314296,pearl_millet,1.0,,406,Punjab,Bathinda,30.27,75.25,7.89,33.35,49.57,373.0
+gbif,47314299,pearl_millet,1.0,,421,Punjab,Sangrur,30.37,75.53,8.02,32.75,51.98,435.2
+gbif,47314302,pearl_millet,1.0,,421,Punjab,Sangrur,30.42,75.57,7.99,32.75,51.98,435.2
+gbif,47314303,pearl_millet,1.0,,421,Punjab,Sangrur,30.48,75.55,7.92,32.75,51.98,435.2
+gbif,47314304,pearl_millet,1.0,,421,Punjab,Sangrur,30.52,75.58,7.92,32.75,51.98,435.2
+gbif,47314305,pearl_millet,1.0,,414,Punjab,Ludhiana,30.63,75.6,7.98,32.75,51.98,435.2
+gbif,47314307,pearl_millet,1.0,,414,Punjab,Ludhiana,30.83,75.67,7.8,32.58,52.91,509.4
+gbif,47314312,pearl_millet,1.0,,421,Punjab,Sangrur,30.58,75.87,7.9,32.75,51.98,435.2
+gbif,47314313,pearl_millet,1.0,,421,Punjab,Sangrur,30.37,75.88,7.99,32.75,51.98,435.2
+gbif,47314314,pearl_millet,1.0,,421,Punjab,Sangrur,30.47,75.88,7.98,32.75,51.98,435.2
+gbif,47314316,pearl_millet,1.0,,421,Punjab,Sangrur,30.23,75.83,8.01,32.89,51.59,388.5
+gbif,47314322,pearl_millet,1.0,,421,Punjab,Sangrur,30.33,75.57,7.97,32.75,51.98,435.2
+gbif,47314328,pearl_millet,1.0,,415,Punjab,Mansa,30.07,75.52,7.89,32.89,51.59,388.5
+gbif,47314329,pearl_millet,1.0,,415,Punjab,Mansa,29.9,75.55,8.08,32.89,51.59,388.5
+gbif,47314333,pearl_millet,1.0,,415,Punjab,Mansa,29.97,75.55,7.94,32.89,51.59,388.5
+gbif,47314335,pearl_millet,1.0,,421,Punjab,Sangrur,30.13,75.82,8.01,32.89,51.59,388.5
+gbif,47314338,pearl_millet,1.0,,419,Punjab,Patiala,29.98,76.03,8.09,32.19,55.27,497.7
+gbif,47314340,pearl_millet,1.0,,419,Punjab,Patiala,30.32,76.4,7.78,31.91,56.52,572.3
+gbif,47314344,pearl_millet,1.0,,414,Punjab,Ludhiana,30.7,76.22,7.66,31.91,56.52,572.3
+gbif,47314346,pearl_millet,1.0,,414,Punjab,Ludhiana,30.8,76.03,7.69,31.53,57.35,660.2
+gbif,47314347,pearl_millet,1.0,,412,Punjab,Jalandhar,31.03,75.78,7.73,32.58,52.91,509.4
+gbif,47314349,pearl_millet,1.0,,412,Punjab,Jalandhar,31.15,75.77,7.8,32.58,52.91,509.4
+gbif,47314350,pearl_millet,1.0,,413,Punjab,Kapurthala,31.22,75.78,7.77,32.58,52.91,509.4
+gbif,47314351,pearl_millet,1.0,,412,Punjab,Jalandhar,31.33,75.58,7.59,32.11,54.75,617.6
+gbif,47314355,pearl_millet,1.0,,412,Punjab,Jalandhar,31.42,75.5,7.63,32.11,54.75,617.6
+gbif,47314358,pearl_millet,1.0,,405,Punjab,Amritsar,31.58,75.12,7.86,32.93,51.42,518.4
+gbif,47314359,pearl_millet,1.0,,418,Punjab,Nawan Shehar,31.0,76.43,7.19,31.53,57.35,660.2
+gbif,47314360,pearl_millet,1.0,,414,Punjab,Ludhiana,31.0,75.97,7.78,31.53,57.35,660.2
+gbif,47314361,pearl_millet,1.0,,418,Punjab,Nawan Shehar,31.07,76.13,7.64,31.53,57.35,660.2
+gbif,47314363,pearl_millet,1.0,,418,Punjab,Nawan Shehar,31.08,76.18,7.59,31.53,57.35,660.2
+gbif,47314366,pearl_millet,1.0,,418,Punjab,Nawan Shehar,31.08,76.32,7.1,31.53,57.35,660.2
+gbif,47314377,pearl_millet,1.0,,420,Punjab,Rupnagar,30.95,76.52,7.16,31.53,57.35,660.2
+gbif,47314379,pearl_millet,1.0,,164,Haryana,Sirsa,29.95,74.73,7.81,33.4,49.67,339.2
+gbif,47314381,pearl_millet,1.0,,164,Haryana,Sirsa,29.53,75.03,7.9,33.46,49.22,321.1
+gbif,47314388,pearl_millet,1.0,,158,Haryana,Kurukshetra,29.97,76.55,8.02,32.19,55.27,497.7
+gbif,47314393,pearl_millet,1.0,,437,Rajasthan,Hanumangarh,29.55,74.33,7.92,34.2,45.04,270.8
+gbif,47314399,pearl_millet,1.0,,436,Rajasthan,Ganganagar,29.92,73.85,7.8,34.97,41.69,210.7
+gbif,47316138,pearl_millet,1.0,,6,Andhra Pradesh,East Godavari,17.02,82.05,6.56,28.01,81.82,754.5
+gbif,47316162,pearl_millet,1.0,,17,Andhra Pradesh,Nizamabad,18.67,78.01,7.28,26.93,76.16,695.2
+gbif,47316228,pearl_millet,1.0,,6,Andhra Pradesh,East Godavari,17.38,82.03,6.23,26.08,84.84,846.4
+gbif,47316247,pearl_millet,1.0,,6,Andhra Pradesh,East Godavari,17.35,82.54,6.37,26.93,83.43,842.0
+gbif,47316257,pearl_millet,1.0,,5,Andhra Pradesh,Cuddapah,14.32,78.23,6.88,27.7,68.04,379.6
+gbif,47318165,pearl_millet,1.0,,305,Maharashtra,Ahmednagar,19.38,74.65,7.13,25.12,80.61,724.5
+gbif,47319461,pearl_millet,1.0,,5,Andhra Pradesh,Cuddapah,14.09,79.24,7.1,28.33,66.84,377.8
+gbif,47319468,pearl_millet,1.0,,5,Andhra Pradesh,Cuddapah,14.06,78.75,7.14,27.0,68.73,387.0
+gbif,47319469,pearl_millet,1.0,,5,Andhra Pradesh,Cuddapah,14.1,78.87,7.1,27.0,68.73,387.0
+gbif,47319470,pearl_millet,1.0,,5,Andhra Pradesh,Cuddapah,14.07,79.13,6.94,28.33,66.84,377.8
+gbif,47319487,pearl_millet,1.0,,144,Gujarat,Surendranagar,22.55,71.46,7.2,28.99,74.42,712.2
+gbif,47319491,pearl_millet,1.0,,140,Gujarat,Porbandar,21.64,69.61,7.16,28.33,82.14,720.5
+gbif,47319492,pearl_millet,1.0,,-1,,,21.62,69.67,7.09,28.33,82.14,720.5
+gbif,47319493,pearl_millet,1.0,,131,Gujarat,Jamnagar,22.23,69.05,7.47,28.36,82.66,616.5
+gbif,47319494,pearl_millet,1.0,,131,Gujarat,Jamnagar,21.9,69.33,6.92,28.61,78.5,645.6
+gbif,47319495,pearl_millet,1.0,,132,Gujarat,Junagadh,21.52,70.46,6.97,27.93,79.81,813.0
+gbif,47319496,pearl_millet,1.0,,132,Gujarat,Junagadh,21.08,70.53,6.91,27.75,81.66,835.0
+gbif,47319498,pearl_millet,1.0,,132,Gujarat,Junagadh,20.9,70.47,6.82,27.75,81.66,835.0
+gbif,47319499,pearl_millet,1.0,,119,Daman and Diu,Junagadh,20.71,70.98,6.56,28.26,83.38,809.6
+gbif,47319512,pearl_millet,1.0,,142,Gujarat,Sabar Kantha,23.77,73.25,7.36,28.62,73.34,705.5
+gbif,47319538,pearl_millet,1.0,,260,Madhya Pradesh,Barwani,22.03,74.75,7.23,27.42,78.17,764.9
+gbif,47319539,pearl_millet,1.0,,260,Madhya Pradesh,Barwani,21.68,75.09,7.42,27.58,77.97,710.5
+gbif,47319540,pearl_millet,1.0,,260,Madhya Pradesh,Barwani,21.67,75.17,7.42,27.58,77.97,710.5
+gbif,47319543,pearl_millet,1.0,,306,Maharashtra,Akola,20.83,77.36,7.43,27.4,77.33,830.3
+gbif,47319545,pearl_millet,1.0,,313,Maharashtra,Dhule,20.95,74.11,7.16,26.46,80.09,791.8
+gbif,47319546,pearl_millet,1.0,,325,Maharashtra,Nashik,20.33,74.24,6.97,25.64,80.17,757.9
+gbif,47319547,pearl_millet,1.0,,323,Maharashtra,Nanded,18.59,77.29,7.16,26.97,74.81,697.5
+gbif,47319549,pearl_millet,1.0,,331,Maharashtra,Sangli,17.05,75.21,6.98,25.38,76.83,412.4
+gbif,47319550,pearl_millet,1.0,,310,Maharashtra,Bid,18.67,76.13,7.22,26.08,74.57,578.7
+gbif,47319556,pearl_millet,1.0,,305,Maharashtra,Ahmednagar,19.56,74.2,7.08,25.12,80.61,724.5
+gbif,47319557,pearl_millet,1.0,,325,Maharashtra,Nashik,20.0,73.73,6.86,24.5,87.06,1520.2
+gbif,47319558,pearl_millet,1.0,,305,Maharashtra,Ahmednagar,19.87,74.46,7.13,25.46,80.32,745.4
+gbif,47319581,pearl_millet,1.0,,447,Rajasthan,Pali,25.3,73.16,7.52,30.59,63.39,425.1
+gbif,47319582,pearl_millet,1.0,,447,Rajasthan,Pali,25.6,73.31,7.38,30.59,63.39,425.1
+gbif,47319583,pearl_millet,1.0,,429,Rajasthan,Bikaner,28.08,73.37,8.09,33.94,44.47,218.5
+gbif,47319584,pearl_millet,1.0,,429,Rajasthan,Bikaner,28.05,73.32,8.01,33.94,44.47,218.5
+gbif,47319585,pearl_millet,1.0,,436,Rajasthan,Ganganagar,29.32,73.89,8.04,34.95,41.14,200.0
+gbif,47319586,pearl_millet,1.0,,436,Rajasthan,Ganganagar,30.15,73.91,7.92,34.97,41.69,210.7
+gbif,47319589,pearl_millet,1.0,,432,Rajasthan,Churu,28.3,74.96,7.86,33.15,48.24,336.6
+gbif,47319590,pearl_millet,1.0,,449,Rajasthan,Sawai Madhopur,26.17,76.08,7.44,30.64,65.11,606.4
+gbif,47319591,pearl_millet,1.0,,451,Rajasthan,Sirohi,24.89,72.84,7.5,28.94,68.51,539.2
+gbif,47319607,pearl_millet,1.0,,473,Tamil Nadu,Pudukkottai,10.37,78.83,7.33,29.4,63.76,270.1
+gbif,47319611,pearl_millet,1.0,,475,Tamil Nadu,Salem,11.65,78.17,6.77,27.74,67.55,307.8
+gbif,47319618,pearl_millet,1.0,,531,Uttar Pradesh,Kanpur Dehat,26.21,79.81,7.48,31.4,66.13,635.7
+gbif,47319621,pearl_millet,1.0,,530,Uttar Pradesh,Kannauj,26.83,79.83,7.59,31.29,66.01,681.4
+gbif,47319623,pearl_millet,1.0,,541,Uttar Pradesh,Mathura,27.44,77.74,8.03,32.14,58.6,498.4
+gbif,47319625,pearl_millet,1.0,,541,Uttar Pradesh,Mathura,27.57,77.72,8.03,32.14,58.6,498.4
+gbif,47319627,pearl_millet,1.0,,493,Uttar Pradesh,Aligarh,27.83,78.07,8.58,31.48,62.46,615.4
+gbif,47319628,pearl_millet,1.0,,493,Uttar Pradesh,Aligarh,27.92,78.1,8.02,31.48,62.46,615.4
+gbif,47319633,pearl_millet,1.0,,516,Uttar Pradesh,Fatehpur,25.93,80.81,7.39,31.18,67.72,700.8
+gbif,47319634,pearl_millet,1.0,,498,Uttar Pradesh,Badaun,28.04,79.12,7.58,30.95,66.97,802.3
+gbif,47319637,pearl_millet,1.0,,512,Uttar Pradesh,Etah,27.49,79.17,8.16,31.34,64.97,659.3
+gbif,47319638,pearl_millet,1.0,,512,Uttar Pradesh,Etah,27.55,78.95,8.47,31.73,61.83,537.9
+gbif,47319640,pearl_millet,1.0,,512,Uttar Pradesh,Etah,27.56,78.65,8.83,31.73,61.83,537.9
+gbif,47319644,pearl_millet,1.0,,549,Uttar Pradesh,Rae Bareli,26.23,81.23,7.32,31.0,69.08,749.6
+gbif,47319647,pearl_millet,1.0,,553,Uttar Pradesh,Sant Ravi Das Nagar,25.28,82.47,7.28,30.98,70.31,718.7
+gbif,47319651,pearl_millet,1.0,,501,Uttar Pradesh,Ballia,25.78,84.08,7.28,30.55,73.22,858.4
+gbif,47319652,pearl_millet,1.0,,544,Uttar Pradesh,Mirzapur,25.17,82.93,7.32,30.17,71.83,711.6
+gbif,47319654,pearl_millet,1.0,,544,Uttar Pradesh,Mirzapur,25.02,82.37,7.37,30.43,70.97,737.8
+gbif,47323377,pearl_millet,1.0,,390,Orissa,Koraput,18.81,82.71,6.13,24.83,85.34,1270.9
+gbif,47323513,pearl_millet,1.0,,239,Karnataka,Tumkur,13.78,76.78,7.1,24.86,75.42,366.9
+gbif,47323515,pearl_millet,1.0,,224,Karnataka,Chitradurga,14.22,76.39,6.82,23.95,80.59,544.5
+gbif,47323518,pearl_millet,1.0,,224,Karnataka,Chitradurga,14.28,76.58,7.1,25.63,74.09,330.0
+gbif,47323520,pearl_millet,1.0,,224,Karnataka,Chitradurga,14.28,76.75,7.19,25.63,74.09,330.0
+gbif,47323522,pearl_millet,1.0,,224,Karnataka,Chitradurga,14.38,76.85,7.06,25.63,74.09,330.0
+gbif,47323529,pearl_millet,1.0,,224,Karnataka,Chitradurga,14.47,76.68,7.03,25.63,74.09,330.0
+gbif,47323532,pearl_millet,1.0,,224,Karnataka,Chitradurga,14.62,76.73,7.06,25.63,74.09,330.0
+gbif,47323533,pearl_millet,1.0,,224,Karnataka,Chitradurga,14.72,76.73,6.96,25.63,74.09,330.0
+gbif,47323536,pearl_millet,1.0,,224,Karnataka,Chitradurga,14.62,76.62,7.03,25.63,74.09,330.0
+gbif,47323648,pearl_millet,1.0,,237,Karnataka,Raichur,15.73,76.5,7.32,25.89,74.32,368.2
+gbif,47323649,pearl_millet,1.0,,234,Karnataka,Koppal,15.76,76.39,7.13,26.29,72.85,374.2
+gbif,47323650,pearl_millet,1.0,,234,Karnataka,Koppal,15.75,76.22,7.02,25.89,74.32,368.2
+gbif,47323652,pearl_millet,1.0,,228,Karnataka,Gadag,15.73,75.96,6.91,25.89,74.32,368.2
+gbif,47323654,pearl_millet,1.0,,228,Karnataka,Gadag,15.58,75.76,7.42,25.02,78.27,440.3
+gbif,47323655,pearl_millet,1.0,,228,Karnataka,Gadag,15.66,75.86,7.37,25.02,78.27,440.3
+gbif,47323656,pearl_millet,1.0,,234,Karnataka,Koppal,15.63,76.01,7.14,25.89,74.32,368.2
+gbif,47323657,pearl_millet,1.0,,234,Karnataka,Koppal,15.34,76.15,6.93,25.89,74.32,368.2
+gbif,47323666,pearl_millet,1.0,,237,Karnataka,Raichur,16.36,77.37,7.19,27.0,73.2,522.0
+gbif,47323667,pearl_millet,1.0,,237,Karnataka,Raichur,16.27,77.2,7.43,27.0,73.2,522.0
+gbif,47323671,pearl_millet,1.0,,237,Karnataka,Raichur,16.37,77.01,7.19,27.22,71.34,469.5
+gbif,47323672,pearl_millet,1.0,,237,Karnataka,Raichur,16.41,76.93,7.01,27.22,71.34,469.5
+gbif,47323673,pearl_millet,1.0,,237,Karnataka,Raichur,16.37,76.83,7.01,27.22,71.34,469.5
+gbif,47323675,pearl_millet,1.0,,237,Karnataka,Raichur,16.33,76.65,6.84,27.22,71.34,469.5
+gbif,47323676,pearl_millet,1.0,,237,Karnataka,Raichur,16.28,76.61,6.93,27.22,71.34,469.5
+gbif,47323677,pearl_millet,1.0,,237,Karnataka,Raichur,16.18,76.53,7.23,26.29,72.85,374.2
+gbif,47323678,pearl_millet,1.0,,237,Karnataka,Raichur,16.08,76.53,7.29,26.29,72.85,374.2
+gbif,47323679,pearl_millet,1.0,,237,Karnataka,Raichur,15.95,76.65,7.17,27.11,71.04,413.2
+gbif,47323692,pearl_millet,1.0,,221,Karnataka,Bijapur,16.47,76.3,7.43,26.56,71.9,404.4
+gbif,47323693,pearl_millet,1.0,,221,Karnataka,Bijapur,16.37,76.25,7.3,26.56,71.9,404.4
+gbif,47323694,pearl_millet,1.0,,221,Karnataka,Bijapur,16.35,76.12,7.24,26.56,71.9,404.4
+gbif,47323695,pearl_millet,1.0,,221,Karnataka,Bijapur,16.82,75.72,6.96,26.43,72.39,396.2
+gbif,47323697,pearl_millet,1.0,,221,Karnataka,Bijapur,16.35,75.92,7.24,25.92,74.17,371.1
+gbif,47323698,pearl_millet,1.0,,215,Karnataka,Bagalkot,16.12,76.08,7.52,26.29,72.85,374.2
+gbif,47323702,pearl_millet,1.0,,215,Karnataka,Bagalkot,16.05,75.8,7.02,25.64,75.47,389.0
+gbif,47323703,pearl_millet,1.0,,215,Karnataka,Bagalkot,15.95,75.67,7.07,25.64,75.47,389.0
+gbif,47323705,pearl_millet,1.0,,215,Karnataka,Bagalkot,16.01,75.54,7.22,25.64,75.47,389.0
+gbif,47323706,pearl_millet,1.0,,215,Karnataka,Bagalkot,16.08,75.53,7.24,25.64,75.47,389.0
+gbif,47323708,pearl_millet,1.0,,215,Karnataka,Bagalkot,16.33,75.27,7.22,25.22,78.42,451.4
+gbif,47323711,pearl_millet,1.0,,215,Karnataka,Bagalkot,16.48,75.13,7.16,25.22,78.42,451.4
+gbif,47323714,pearl_millet,1.0,,218,Karnataka,Belgaum,16.62,75.01,7.29,25.22,78.42,451.4
+gbif,47323716,pearl_millet,1.0,,218,Karnataka,Belgaum,16.72,75.06,7.44,25.22,78.42,451.4
+gbif,47323718,pearl_millet,1.0,,221,Karnataka,Bijapur,16.8,75.4,7.18,26.43,72.39,396.2
+gbif,47323719,pearl_millet,1.0,,221,Karnataka,Bijapur,16.84,75.51,7.13,26.43,72.39,396.2
+gbif,47323722,pearl_millet,1.0,,221,Karnataka,Bijapur,17.25,75.82,7.53,26.43,72.39,396.2
+gbif,47323723,pearl_millet,1.0,,221,Karnataka,Bijapur,17.2,75.88,7.5,26.43,72.39,396.2
+gbif,47323724,pearl_millet,1.0,,221,Karnataka,Bijapur,17.1,76.15,7.47,27.02,71.1,460.4
+gbif,47323726,pearl_millet,1.0,,221,Karnataka,Bijapur,16.91,76.23,7.39,27.02,71.1,460.4
+gbif,47323728,pearl_millet,1.0,,221,Karnataka,Bijapur,16.8,76.03,7.26,27.02,71.1,460.4
+gbif,47323735,pearl_millet,1.0,,221,Karnataka,Bijapur,16.43,75.68,7.37,25.92,74.17,371.1
+gbif,47323737,pearl_millet,1.0,,221,Karnataka,Bijapur,16.57,75.9,7.18,25.92,74.17,371.1
+gbif,47323738,pearl_millet,1.0,,221,Karnataka,Bijapur,16.82,76.08,7.27,27.02,71.1,460.4
+gbif,47323739,pearl_millet,1.0,,221,Karnataka,Bijapur,16.67,76.05,7.16,26.56,71.9,404.4
+gbif,47323742,pearl_millet,1.0,,221,Karnataka,Bijapur,16.87,76.35,7.41,27.02,71.1,460.4
+gbif,47323743,pearl_millet,1.0,,221,Karnataka,Bijapur,16.79,76.35,7.38,27.02,71.1,460.4
+gbif,47323764,pearl_millet,1.0,,220,Karnataka,Bidar,18.08,77.33,7.36,26.27,75.48,680.1
+gbif,47323767,pearl_millet,1.0,,220,Karnataka,Bidar,17.91,77.53,7.1,26.27,75.48,680.1
+gbif,47323769,pearl_millet,1.0,,220,Karnataka,Bidar,18.04,77.52,7.29,26.27,75.48,680.1
+gbif,47323875,pearl_millet,1.0,,476,Tamil Nadu,Sivaganga,10.11,78.61,7.23,29.51,64.57,262.7
+gbif,47323882,pearl_millet,1.0,,473,Tamil Nadu,Pudukkottai,10.52,78.63,7.32,29.4,63.76,270.1
+gbif,47323885,pearl_millet,1.0,,473,Tamil Nadu,Pudukkottai,10.6,78.55,7.23,29.4,63.76,270.1
+gbif,47324658,pearl_millet,1.0,,15,Andhra Pradesh,Nalgonda,17.14,79.62,6.8,28.41,71.91,556.8
+gbif,47324688,pearl_millet,1.0,,22,Andhra Pradesh,Vizianagaram,17.89,83.19,6.3,27.1,82.19,874.7
+gbif,47324697,pearl_millet,1.0,,6,Andhra Pradesh,East Godavari,17.28,81.98,6.3,26.08,84.84,846.4
+gbif,47324889,pearl_millet,1.0,,15,Andhra Pradesh,Nalgonda,17.48,79.43,7.01,27.87,73.54,619.4
+gbif,47324895,pearl_millet,1.0,,15,Andhra Pradesh,Nalgonda,17.17,79.33,6.99,28.41,71.91,556.8
+gbif,47325257,pearl_millet,1.0,,475,Tamil Nadu,Salem,11.5,78.67,7.04,28.02,66.9,329.6
+gbif,47325329,pearl_millet,1.0,,476,Tamil Nadu,Sivaganga,9.94,78.82,7.41,29.51,64.57,262.7
+gbif,47325330,pearl_millet,1.0,,476,Tamil Nadu,Sivaganga,10.06,78.77,7.36,29.51,64.57,262.7
+gbif,47325341,pearl_millet,1.0,,2,Andhra Pradesh,Adilabad,19.68,78.54,7.14,27.44,77.57,825.6
+gbif,47330416,pearl_millet,1.0,,326,Maharashtra,Osmanabad,18.17,76.03,7.34,26.29,73.8,552.3
+gbif,47330424,pearl_millet,1.0,,305,Maharashtra,Ahmednagar,19.35,74.9,7.33,26.18,76.16,585.4
+gbif,47330429,pearl_millet,1.0,,310,Maharashtra,Bid,19.13,75.45,7.36,26.35,74.38,567.4
+gbif,47330478,pearl_millet,1.0,,326,Maharashtra,Osmanabad,18.37,76.04,7.39,26.08,74.57,578.7
+gbif,47330482,pearl_millet,1.0,,321,Maharashtra,Latur,18.39,76.58,7.21,26.43,74.61,629.2
+gbif,47330483,pearl_millet,1.0,,321,Maharashtra,Latur,18.24,76.49,7.26,26.29,73.8,552.3
+gbif,47330793,pearl_millet,1.0,,19,Andhra Pradesh,Rangareddi,17.19,78.65,6.93,26.87,73.69,557.9
+gbif,47330845,pearl_millet,1.0,,15,Andhra Pradesh,Nalgonda,17.5,79.26,6.96,27.87,73.54,619.4
+gbif,47330846,pearl_millet,1.0,,15,Andhra Pradesh,Nalgonda,16.58,78.88,7.08,26.97,73.49,526.9
+gbif,47330869,pearl_millet,1.0,,15,Andhra Pradesh,Nalgonda,17.08,79.08,7.03,28.41,71.91,556.8
+gbif,47330877,pearl_millet,1.0,,15,Andhra Pradesh,Nalgonda,17.23,79.13,6.96,28.41,71.91,556.8
+gbif,47330881,pearl_millet,1.0,,23,Andhra Pradesh,Warangal,18.0,79.58,6.96,27.66,74.92,685.2
+gbif,47331039,pearl_millet,1.0,,15,Andhra Pradesh,Nalgonda,17.36,79.05,6.94,26.51,74.97,617.6
+gbif,47331081,pearl_millet,1.0,,567,Uttaranchal,Haridwar,29.86,77.89,7.03,28.5,69.14,1080.9
+gbif,47331082,pearl_millet,1.0,,443,Rajasthan,Jodhpur,26.28,73.02,7.47,31.76,56.14,308.1
+gbif,47334114,pearl_millet,1.0,,443,Rajasthan,Jodhpur,26.28,73.34,7.6,31.76,56.14,308.1
+gbif,47334125,pearl_millet,1.0,,429,Rajasthan,Bikaner,27.55,73.47,7.76,32.73,49.45,285.9
+gbif,47334127,pearl_millet,1.0,,432,Rajasthan,Churu,27.75,74.25,7.88,32.12,52.09,353.5
+gbif,47334129,pearl_millet,1.0,,450,Rajasthan,Sikar,27.75,74.75,7.79,31.34,54.53,396.0
+gbif,47334131,pearl_millet,1.0,,432,Rajasthan,Churu,27.69,74.47,7.87,32.12,52.09,353.5
+gbif,47334132,pearl_millet,1.0,,432,Rajasthan,Churu,28.08,74.62,7.92,32.84,48.78,323.8
+gbif,47334134,pearl_millet,1.0,,432,Rajasthan,Churu,28.03,74.46,7.94,32.84,48.78,323.8
+gbif,47334136,pearl_millet,1.0,,432,Rajasthan,Churu,28.06,74.15,7.89,32.84,48.78,323.8
+gbif,47334137,pearl_millet,1.0,,432,Rajasthan,Churu,28.1,74.35,7.8,32.84,48.78,323.8
+gbif,47334138,pearl_millet,1.0,,429,Rajasthan,Bikaner,27.83,72.95,8.08,33.94,44.47,218.5
+gbif,47334142,pearl_millet,1.0,,443,Rajasthan,Jodhpur,27.13,72.36,7.92,32.93,49.08,252.9
+gbif,47334241,pearl_millet,1.0,,422,Rajasthan,Ajmer,26.13,75.01,7.4,30.14,63.57,501.0
+gbif,47334283,pearl_millet,1.0,,443,Rajasthan,Jodhpur,27.45,72.11,8.0,34.25,44.39,202.6
+gbif,47334285,pearl_millet,1.0,,443,Rajasthan,Jodhpur,26.33,72.29,8.04,32.4,52.61,283.9
+gbif,47334289,pearl_millet,1.0,,443,Rajasthan,Jodhpur,26.0,73.03,7.73,31.34,60.08,354.0
+gbif,47334290,pearl_millet,1.0,,492,Uttar Pradesh,Agra,26.94,77.94,8.01,31.92,60.94,532.0
+gbif,47334291,pearl_millet,1.0,,434,Rajasthan,Dhaulpur,26.69,77.88,7.64,31.57,62.76,581.2
+gbif,47338938,pearl_millet,1.0,,386,Orissa,Kandhamal,19.75,84.0,5.77,26.18,83.48,1024.4
+gbif,47338990,pearl_millet,1.0,,383,Orissa,Jajpur,20.75,86.31,6.43,28.35,86.32,1185.5
+gbif,47338995,pearl_millet,1.0,,385,Orissa,Kalahandi,19.75,83.25,6.08,25.57,83.43,1087.5
+gbif,47339011,pearl_millet,1.0,,492,Uttar Pradesh,Agra,27.18,78.01,7.56,31.92,60.94,532.0
+gbif,47339014,pearl_millet,1.0,,427,Rajasthan,Bharatpur,27.21,77.49,7.78,31.94,59.45,504.0
+gbif,47339035,pearl_millet,1.0,,450,Rajasthan,Sikar,27.7,75.63,7.33,30.58,57.9,424.6
+gbif,47339054,pearl_millet,1.0,,422,Rajasthan,Ajmer,26.13,74.33,7.56,29.66,63.7,445.7
+gbif,47339055,pearl_millet,1.0,,447,Rajasthan,Pali,26.08,74.09,7.59,29.66,63.7,445.7
+gbif,47339058,pearl_millet,1.0,,447,Rajasthan,Pali,26.17,73.99,7.76,30.54,61.95,388.4
+gbif,47339060,pearl_millet,1.0,,447,Rajasthan,Pali,26.2,73.93,7.72,30.54,61.95,388.4
+gbif,47339062,pearl_millet,1.0,,443,Rajasthan,Jodhpur,26.18,73.7,7.64,30.54,61.95,388.4
+gbif,47339067,pearl_millet,1.0,,443,Rajasthan,Jodhpur,26.28,72.63,7.8,32.4,52.61,283.9
+gbif,47339068,pearl_millet,1.0,,443,Rajasthan,Jodhpur,26.38,72.49,7.54,32.4,52.61,283.9
+gbif,47339076,pearl_millet,1.0,,443,Rajasthan,Jodhpur,27.17,72.37,7.96,32.93,49.08,252.9
+gbif,47339077,pearl_millet,1.0,,443,Rajasthan,Jodhpur,27.13,72.33,7.89,32.93,49.08,252.9
+gbif,47339276,pearl_millet,1.0,,440,Rajasthan,Jalor,25.34,72.61,7.57,31.34,60.93,391.3
+gbif,47339282,pearl_millet,1.0,,447,Rajasthan,Pali,25.3,73.13,7.52,30.59,63.39,425.1
+gbif,47339286,pearl_millet,1.0,,447,Rajasthan,Pali,25.7,73.33,7.44,30.59,63.39,425.1
+gbif,47339287,pearl_millet,1.0,,447,Rajasthan,Pali,25.78,73.33,7.41,31.34,60.08,354.0
+gbif,47339294,pearl_millet,1.0,,443,Rajasthan,Jodhpur,26.67,73.23,7.58,31.76,56.14,308.1
+gbif,47339296,pearl_millet,1.0,,443,Rajasthan,Jodhpur,26.82,73.33,7.54,32.39,51.2,273.7
+gbif,47339317,pearl_millet,1.0,,432,Rajasthan,Churu,27.83,74.3,7.93,32.84,48.78,323.8
+gbif,47339329,pearl_millet,1.0,,429,Rajasthan,Bikaner,28.02,73.31,7.96,33.94,44.47,218.5
+gbif,47339331,pearl_millet,1.0,,429,Rajasthan,Bikaner,27.97,73.55,7.89,33.48,46.25,257.8
+gbif,47339338,pearl_millet,1.0,,436,Rajasthan,Ganganagar,29.58,73.8,7.97,34.95,41.14,200.0
+gbif,47339342,pearl_millet,1.0,,436,Rajasthan,Ganganagar,29.5,73.8,7.92,34.95,41.14,200.0
+gbif,47339347,pearl_millet,1.0,,436,Rajasthan,Ganganagar,29.83,73.53,7.72,34.97,41.69,210.7
+gbif,47339351,pearl_millet,1.0,,437,Rajasthan,Hanumangarh,29.269,74.395,7.97,34.2,45.04,270.8
+gbif,47339353,pearl_millet,1.0,,437,Rajasthan,Hanumangarh,29.08,74.33,8.11,34.11,44.62,272.5
+gbif,47339356,pearl_millet,1.0,,437,Rajasthan,Hanumangarh,29.1,75.17,7.84,33.55,47.68,319.1
+gbif,47339362,pearl_millet,1.0,,437,Rajasthan,Hanumangarh,29.08,74.38,8.09,34.11,44.62,272.5
+gbif,47339364,pearl_millet,1.0,,432,Rajasthan,Churu,28.77,74.33,8.04,34.11,44.62,272.5
+gbif,47339365,pearl_millet,1.0,,432,Rajasthan,Churu,28.83,74.4,8.1,34.11,44.62,272.5
+gbif,47339369,pearl_millet,1.0,,432,Rajasthan,Churu,28.66,75.02,7.91,33.15,48.24,336.6
+gbif,47339372,pearl_millet,1.0,,432,Rajasthan,Churu,28.44,74.48,7.96,33.62,46.06,292.7
+gbif,47339379,pearl_millet,1.0,,429,Rajasthan,Bikaner,28.35,73.05,8.09,34.68,42.13,192.0
+gbif,47339390,pearl_millet,1.0,,450,Rajasthan,Sikar,28.08,74.92,7.79,32.24,51.13,367.7
+gbif,47339391,pearl_millet,1.0,,442,Rajasthan,Jhunjhunun,28.12,75.39,7.56,31.64,53.99,396.3
+gbif,47339394,pearl_millet,1.0,,442,Rajasthan,Jhunjhunun,28.17,75.38,7.6,31.64,53.99,396.3
+gbif,47339395,pearl_millet,1.0,,442,Rajasthan,Jhunjhunun,28.23,75.64,7.5,31.64,53.99,396.3
+gbif,47339396,pearl_millet,1.0,,442,Rajasthan,Jhunjhunun,28.33,75.47,7.61,32.76,50.68,371.6
+gbif,47339398,pearl_millet,1.0,,442,Rajasthan,Jhunjhunun,28.36,75.59,7.63,32.76,50.68,371.6
+gbif,47339406,pearl_millet,1.0,,442,Rajasthan,Jhunjhunun,28.13,75.33,7.58,31.64,53.99,396.3
+gbif,47339412,pearl_millet,1.0,,442,Rajasthan,Jhunjhunun,27.9,75.21,7.48,32.24,51.13,367.7
+gbif,47339413,pearl_millet,1.0,,442,Rajasthan,Jhunjhunun,27.92,75.3,7.5,32.24,51.13,367.7
+gbif,47339414,pearl_millet,1.0,,450,Rajasthan,Sikar,27.61,75.13,7.58,31.34,54.53,396.0
+gbif,47339415,pearl_millet,1.0,,450,Rajasthan,Sikar,27.58,75.17,7.57,31.34,54.53,396.0
+gbif,47339419,pearl_millet,1.0,,450,Rajasthan,Sikar,27.5,75.25,7.54,31.34,54.53,396.0
+gbif,47339432,pearl_millet,1.0,,450,Rajasthan,Sikar,27.5,75.37,7.6,30.58,57.9,424.6
+gbif,47339436,pearl_millet,1.0,,450,Rajasthan,Sikar,27.48,75.55,7.56,30.58,57.9,424.6
+gbif,47339437,pearl_millet,1.0,,442,Rajasthan,Jhunjhunun,27.95,75.58,7.61,31.64,53.99,396.3
+gbif,47339440,pearl_millet,1.0,,450,Rajasthan,Sikar,27.46,75.59,7.42,30.58,57.9,424.6
+gbif,47339442,pearl_millet,1.0,,422,Rajasthan,Ajmer,26.45,74.38,7.52,30.44,60.71,403.2
+gbif,47339446,pearl_millet,1.0,,452,Rajasthan,Tonk,26.42,75.97,7.4,30.85,62.99,548.3
+gbif,47339450,pearl_millet,1.0,,449,Rajasthan,Sawai Madhopur,26.08,76.13,7.38,30.64,65.11,606.4
+gbif,47339451,pearl_millet,1.0,,433,Rajasthan,Dausa,26.56,76.32,7.36,30.85,62.99,548.3
+gbif,47339454,pearl_millet,1.0,,449,Rajasthan,Sawai Madhopur,26.02,76.34,7.37,30.64,65.11,606.4
+gbif,47339457,pearl_millet,1.0,,449,Rajasthan,Sawai Madhopur,26.47,76.71,7.33,30.94,63.01,539.4
+gbif,47339458,pearl_millet,1.0,,444,Rajasthan,Karauli,26.49,77.02,7.32,30.94,63.01,539.4
+gbif,47339459,pearl_millet,1.0,,444,Rajasthan,Karauli,26.75,76.87,7.51,30.94,63.01,539.4
+gbif,47339460,pearl_millet,1.0,,444,Rajasthan,Karauli,26.73,76.97,7.4,30.94,63.01,539.4
+gbif,47339464,pearl_millet,1.0,,444,Rajasthan,Karauli,26.38,77.01,7.22,30.94,63.01,539.4
+gbif,47339467,pearl_millet,1.0,,444,Rajasthan,Karauli,26.37,77.1,7.21,30.94,63.01,539.4
+gbif,47339473,pearl_millet,1.0,,444,Rajasthan,Karauli,26.5,77.08,7.26,30.94,63.01,539.4
+gbif,47339474,pearl_millet,1.0,,444,Rajasthan,Karauli,26.53,76.92,7.39,30.94,63.01,539.4
+gbif,47339480,pearl_millet,1.0,,444,Rajasthan,Karauli,26.55,76.75,7.49,30.94,63.01,539.4
+gbif,47339482,pearl_millet,1.0,,449,Rajasthan,Sawai Madhopur,26.58,76.58,7.46,30.94,63.01,539.4
+gbif,47339483,pearl_millet,1.0,,433,Rajasthan,Dausa,26.5,76.25,7.56,30.85,62.99,548.3
+gbif,47339485,pearl_millet,1.0,,452,Rajasthan,Tonk,26.37,75.91,7.38,30.76,61.71,496.2
+gbif,47339487,pearl_millet,1.0,,452,Rajasthan,Tonk,26.17,75.67,7.41,30.54,63.97,550.5
+gbif,47339488,pearl_millet,1.0,,452,Rajasthan,Tonk,26.08,75.5,7.4,30.54,63.97,550.5
+gbif,47339490,pearl_millet,1.0,,452,Rajasthan,Tonk,26.28,75.36,7.49,30.76,61.71,496.2
+gbif,47339492,pearl_millet,1.0,,452,Rajasthan,Tonk,26.03,75.58,7.43,30.54,63.97,550.5
+gbif,47339493,pearl_millet,1.0,,452,Rajasthan,Tonk,26.02,75.47,7.39,30.54,63.97,550.5
+gbif,47339495,pearl_millet,1.0,,452,Rajasthan,Tonk,26.13,75.7,7.41,30.54,63.97,550.5
+gbif,47339496,pearl_millet,1.0,,422,Rajasthan,Ajmer,26.5,74.55,7.61,30.44,60.71,403.2
+gbif,47339504,pearl_millet,1.0,,452,Rajasthan,Tonk,26.3,75.97,7.48,30.85,62.99,548.3
+gbif,47339512,pearl_millet,1.0,,449,Rajasthan,Sawai Madhopur,26.42,76.33,7.5,30.85,62.99,548.3
+gbif,47339513,pearl_millet,1.0,,443,Rajasthan,Jodhpur,26.79,73.57,7.57,31.72,54.88,313.9
+gbif,47339515,pearl_millet,1.0,,449,Rajasthan,Sawai Madhopur,26.52,76.47,7.39,30.85,62.99,548.3
+gbif,47339526,pearl_millet,1.0,,449,Rajasthan,Sawai Madhopur,26.52,76.58,7.48,30.94,63.01,539.4
+gbif,47339527,pearl_millet,1.0,,444,Rajasthan,Karauli,26.55,76.67,7.5,30.94,63.01,539.4
+gbif,47339531,pearl_millet,1.0,,444,Rajasthan,Karauli,26.63,76.87,7.47,30.94,63.01,539.4
+gbif,47339532,pearl_millet,1.0,,444,Rajasthan,Karauli,26.67,76.92,7.5,30.94,63.01,539.4
+gbif,47339542,pearl_millet,1.0,,126,Gujarat,Banas Kantha,24.17,72.43,7.4,29.57,70.51,663.1
+gbif,47339545,pearl_millet,1.0,,451,Rajasthan,Sirohi,24.6,72.69,7.11,29.32,69.5,612.2
+gbif,47339553,pearl_millet,1.0,,451,Rajasthan,Sirohi,24.62,72.52,7.42,29.32,69.5,612.2
+gbif,47339594,pearl_millet,1.0,,478,Tamil Nadu,Theni,10.14,77.64,6.77,23.79,77.23,462.6
+gbif,47339681,pearl_millet,1.0,,476,Tamil Nadu,Sivaganga,9.85,78.48,7.18,29.51,64.57,262.7
+gbif,47339682,pearl_millet,1.0,,473,Tamil Nadu,Pudukkottai,10.23,78.75,7.38,29.51,64.57,262.7
+gbif,47339685,pearl_millet,1.0,,473,Tamil Nadu,Pudukkottai,10.36,78.98,7.28,29.4,63.76,270.1
+gbif,47339686,pearl_millet,1.0,,473,Tamil Nadu,Pudukkottai,10.33,79.0,7.22,29.4,63.76,270.1
+gbif,47339692,pearl_millet,1.0,,477,Tamil Nadu,Thanjavur,10.75,79.25,7.06,29.87,65.83,276.8
+gbif,47339693,pearl_millet,1.0,,480,Tamil Nadu,Thiruvarur,10.75,79.5,6.66,29.87,65.83,276.8
+gbif,47339717,pearl_millet,1.0,,475,Tamil Nadu,Salem,11.33,78.58,6.48,28.02,66.9,329.6
+gbif,47339723,pearl_millet,1.0,,475,Tamil Nadu,Salem,11.42,78.67,6.69,28.02,66.9,329.6
+gbif,47339740,pearl_millet,1.0,,475,Tamil Nadu,Salem,11.59,78.59,7.08,28.02,66.9,329.6
+gbif,47339807,pearl_millet,1.0,,144,Gujarat,Surendranagar,22.56,71.79,7.34,29.78,72.24,720.8
+gbif,47339823,pearl_millet,1.0,,131,Gujarat,Jamnagar,22.57,70.41,7.23,29.0,75.35,684.4
+gbif,47339824,pearl_millet,1.0,,131,Gujarat,Jamnagar,22.46,70.06,7.09,28.98,77.49,614.3
+gbif,47339827,pearl_millet,1.0,,131,Gujarat,Jamnagar,22.5,70.03,6.99,28.98,77.49,614.3
+gbif,47339840,pearl_millet,1.0,,131,Gujarat,Jamnagar,22.08,69.26,7.03,28.61,78.5,645.6
+gbif,47339854,pearl_millet,1.0,,131,Gujarat,Jamnagar,22.0,69.25,7.03,28.61,78.5,645.6
+gbif,47339861,pearl_millet,1.0,,140,Gujarat,Porbandar,21.73,69.49,7.01,28.33,82.14,720.5
+gbif,47339865,pearl_millet,1.0,,140,Gujarat,Porbandar,21.55,69.83,6.92,28.27,80.1,806.6
+gbif,47339866,pearl_millet,1.0,,132,Gujarat,Junagadh,21.5,70.13,6.99,28.27,80.1,806.6
+gbif,47339878,pearl_millet,1.0,,-1,,,20.91,70.34,6.76,27.75,81.66,835.0
+gbif,47339887,pearl_millet,1.0,,132,Gujarat,Junagadh,20.84,70.5,6.89,27.75,81.66,835.0
+gbif,47339911,pearl_millet,1.0,,132,Gujarat,Junagadh,20.77,70.97,6.73,27.94,80.73,814.8
+gbif,47339942,pearl_millet,1.0,,128,Gujarat,Bhavnagar,21.76,72.14,6.99,29.29,74.33,773.4
+gbif,47339946,pearl_millet,1.0,,128,Gujarat,Bhavnagar,21.68,72.27,6.98,28.64,81.84,1069.5
+gbif,47339950,pearl_millet,1.0,,128,Gujarat,Bhavnagar,21.5,72.05,7.17,28.62,78.49,829.4
+gbif,47339953,pearl_millet,1.0,,128,Gujarat,Bhavnagar,21.43,72.12,7.0,28.62,78.49,829.4
+gbif,47339956,pearl_millet,1.0,,128,Gujarat,Bhavnagar,21.36,72.03,7.13,28.62,78.49,829.4
+gbif,47339961,pearl_millet,1.0,,128,Gujarat,Bhavnagar,21.53,71.81,7.08,28.62,78.49,829.4
+gbif,47339962,pearl_millet,1.0,,128,Gujarat,Bhavnagar,21.53,71.58,7.19,28.62,78.49,829.4
+gbif,47339980,pearl_millet,1.0,,131,Gujarat,Jamnagar,22.75,70.58,7.12,29.0,75.35,684.4
+gbif,47340104,pearl_millet,1.0,,139,Gujarat,Patan,23.84,71.59,7.37,30.49,67.95,569.5
+gbif,47340116,pearl_millet,1.0,,139,Gujarat,Patan,23.75,71.16,7.3,30.53,68.74,581.9
+gbif,47340124,pearl_millet,1.0,,139,Gujarat,Patan,23.79,71.44,7.33,30.9,66.77,515.5
+gbif,47340128,pearl_millet,1.0,,139,Gujarat,Patan,23.83,71.45,7.36,30.9,66.77,515.5
+gbif,47340138,pearl_millet,1.0,,135,Gujarat,Mahesana,23.63,72.45,7.37,29.84,71.24,690.5
+gbif,47340143,pearl_millet,1.0,,126,Gujarat,Banas Kantha,24.17,72.45,7.37,29.57,70.51,663.1
+gbif,47340146,pearl_millet,1.0,,126,Gujarat,Banas Kantha,24.26,72.17,7.47,30.85,65.11,498.9
+gbif,47340152,pearl_millet,1.0,,139,Gujarat,Patan,23.92,72.05,7.42,30.49,67.95,569.5
+gbif,47340154,pearl_millet,1.0,,135,Gujarat,Mahesana,23.6,72.39,7.4,29.84,71.24,690.5
+gbif,47340159,pearl_millet,1.0,,130,Gujarat,Gandhinagar,23.25,72.49,7.42,29.85,72.49,741.1
+gbif,47340161,pearl_millet,1.0,,123,Gujarat,Ahmadabad,23.03,72.62,7.3,29.85,72.49,741.1
+gbif,47340163,pearl_millet,1.0,,142,Gujarat,Sabar Kantha,23.6,72.96,7.39,29.26,73.32,737.3
+gbif,47340166,pearl_millet,1.0,,142,Gujarat,Sabar Kantha,23.83,72.96,7.28,28.62,73.34,705.5
+gbif,47340178,pearl_millet,1.0,,142,Gujarat,Sabar Kantha,23.46,73.29,7.36,29.26,73.32,737.3
+gbif,47340194,pearl_millet,1.0,,142,Gujarat,Sabar Kantha,23.22,73.22,7.4,29.38,74.62,811.9
+gbif,47341382,pearl_millet,1.0,,138,Gujarat,Panch Mahals,22.6,73.44,7.3,28.28,79.27,960.0
+gbif,47341387,pearl_millet,1.0,,138,Gujarat,Panch Mahals,22.68,73.56,7.29,28.28,79.27,960.0
+gbif,47341389,pearl_millet,1.0,,138,Gujarat,Panch Mahals,22.77,73.6,7.27,28.62,76.97,833.3
+gbif,47341399,pearl_millet,1.0,,138,Gujarat,Panch Mahals,23.0,73.62,7.21,28.62,76.97,833.3
+gbif,47341401,pearl_millet,1.0,,138,Gujarat,Panch Mahals,23.13,73.61,7.28,28.62,76.97,833.3
+gbif,47341404,pearl_millet,1.0,,138,Gujarat,Panch Mahals,23.13,73.68,7.26,28.62,76.97,833.3
+gbif,47341405,pearl_millet,1.0,,138,Gujarat,Panch Mahals,23.0,73.67,7.2,28.62,76.97,833.3
+gbif,47341406,pearl_millet,1.0,,138,Gujarat,Panch Mahals,22.92,73.75,7.3,28.62,76.97,833.3
+gbif,47341409,pearl_millet,1.0,,129,Gujarat,Dahod,23.19,73.86,7.21,28.62,76.97,833.3
+gbif,47341410,pearl_millet,1.0,,129,Gujarat,Dahod,22.58,73.83,7.24,28.28,79.27,960.0
+gbif,47341412,pearl_millet,1.0,,138,Gujarat,Panch Mahals,22.82,73.38,7.18,29.38,74.62,811.9
+gbif,47341413,pearl_millet,1.0,,129,Gujarat,Dahod,22.82,73.89,7.28,28.62,76.97,833.3
+gbif,47341414,pearl_millet,1.0,,129,Gujarat,Dahod,22.7,73.91,7.28,28.28,79.27,960.0
+gbif,47341461,pearl_millet,1.0,,325,Maharashtra,Nashik,19.78,74.08,7.07,25.46,80.32,745.4
+gbif,47341464,pearl_millet,1.0,,305,Maharashtra,Ahmednagar,19.5,74.0,6.82,24.46,87.44,1579.6
+gbif,47341478,pearl_millet,1.0,,325,Maharashtra,Nashik,19.84,73.99,6.83,24.5,87.06,1520.2
+gbif,47341492,pearl_millet,1.0,,325,Maharashtra,Nashik,20.0,73.77,6.89,24.5,87.06,1520.2
+gbif,47341493,pearl_millet,1.0,,325,Maharashtra,Nashik,19.87,73.92,6.86,24.5,87.06,1520.2
+gbif,47341494,pearl_millet,1.0,,325,Maharashtra,Nashik,20.08,74.11,7.18,25.46,80.32,745.4
+gbif,47341499,pearl_millet,1.0,,325,Maharashtra,Nashik,20.05,74.48,7.23,25.46,80.32,745.4
+gbif,47341500,pearl_millet,1.0,,325,Maharashtra,Nashik,19.8,74.33,7.11,25.46,80.32,745.4
+gbif,47341503,pearl_millet,1.0,,305,Maharashtra,Ahmednagar,19.76,74.48,7.21,25.46,80.32,745.4
+gbif,47341510,pearl_millet,1.0,,318,Maharashtra,Jalgaon,21.02,75.57,7.32,27.56,76.65,722.4
+gbif,47341515,pearl_millet,1.0,,313,Maharashtra,Dhule,20.75,74.92,7.27,26.78,76.56,651.8
+gbif,47341520,pearl_millet,1.0,,308,Maharashtra,Aurangabad,20.53,75.75,7.07,26.66,77.05,702.2
+gbif,47341522,pearl_millet,1.0,,308,Maharashtra,Aurangabad,20.58,75.72,7.22,26.66,77.05,702.2
+gbif,47341526,pearl_millet,1.0,,308,Maharashtra,Aurangabad,20.08,75.53,7.14,26.19,76.8,676.1
+gbif,47341527,pearl_millet,1.0,,318,Maharashtra,Jalgaon,20.8,75.25,7.46,27.73,76.14,672.7
+gbif,47341529,pearl_millet,1.0,,313,Maharashtra,Dhule,21.42,75.0,7.37,27.58,77.97,710.5
+gbif,47341532,pearl_millet,1.0,,313,Maharashtra,Dhule,21.08,74.75,7.24,27.73,76.14,672.7
+gbif,47341535,pearl_millet,1.0,,325,Maharashtra,Nashik,20.5,74.35,7.3,25.64,80.17,757.9
+gbif,47341536,pearl_millet,1.0,,318,Maharashtra,Jalgaon,20.46,74.99,7.31,26.78,76.56,651.8
+gbif,47341543,pearl_millet,1.0,,318,Maharashtra,Jalgaon,20.75,75.26,7.41,26.78,76.56,651.8
+gbif,47341546,pearl_millet,1.0,,325,Maharashtra,Nashik,20.55,74.53,7.4,25.64,80.17,757.9
+gbif,47341550,pearl_millet,1.0,,325,Maharashtra,Nashik,20.42,74.5,7.28,25.64,80.17,757.9
+gbif,47341557,pearl_millet,1.0,,325,Maharashtra,Nashik,20.25,74.43,7.21,25.46,80.32,745.4
+gbif,47341558,pearl_millet,1.0,,325,Maharashtra,Nashik,20.43,74.56,7.3,25.64,80.17,757.9
+gbif,47341561,pearl_millet,1.0,,325,Maharashtra,Nashik,20.3,74.65,7.21,25.64,80.17,757.9
+gbif,47341566,pearl_millet,1.0,,318,Maharashtra,Jalgaon,20.73,75.09,7.22,26.78,76.56,651.8
+gbif,47341568,pearl_millet,1.0,,308,Maharashtra,Aurangabad,19.99,75.21,7.06,26.19,77.05,628.0
+gbif,47341569,pearl_millet,1.0,,308,Maharashtra,Aurangabad,20.03,75.03,7.49,26.19,77.05,628.0
+gbif,47341571,pearl_millet,1.0,,308,Maharashtra,Aurangabad,19.88,75.32,7.06,26.19,76.8,676.1
+gbif,47341575,pearl_millet,1.0,,318,Maharashtra,Jalgaon,21.02,75.88,7.37,27.56,76.65,722.4
+gbif,47341576,pearl_millet,1.0,,318,Maharashtra,Jalgaon,20.92,75.88,7.26,27.56,76.65,722.4
+gbif,47341578,pearl_millet,1.0,,319,Maharashtra,Jalna,20.33,75.88,7.29,26.66,77.05,702.2
+gbif,47341579,pearl_millet,1.0,,319,Maharashtra,Jalna,19.84,75.88,7.29,26.19,76.8,676.1
+gbif,47341584,pearl_millet,1.0,,319,Maharashtra,Jalna,19.62,75.88,7.39,26.67,74.79,627.5
+gbif,47341588,pearl_millet,1.0,,318,Maharashtra,Jalgaon,20.66,75.35,7.42,26.66,77.05,702.2
+gbif,47341589,pearl_millet,1.0,,308,Maharashtra,Aurangabad,19.47,75.38,7.21,26.67,74.79,627.5
+gbif,47341599,pearl_millet,1.0,,305,Maharashtra,Ahmednagar,19.36,75.21,7.58,26.18,76.16,585.4
+gbif,47341606,pearl_millet,1.0,,305,Maharashtra,Ahmednagar,19.09,74.74,7.22,25.96,75.65,531.2
+gbif,47341608,pearl_millet,1.0,,305,Maharashtra,Ahmednagar,19.18,75.06,7.33,25.96,75.65,531.2
+gbif,47341610,pearl_millet,1.0,,305,Maharashtra,Ahmednagar,19.09,74.91,7.19,25.96,75.65,531.2
+gbif,47341615,pearl_millet,1.0,,305,Maharashtra,Ahmednagar,18.92,74.47,7.1,24.99,80.33,679.2
+gbif,47341617,pearl_millet,1.0,,305,Maharashtra,Ahmednagar,18.88,74.58,7.2,24.99,80.33,679.2
+gbif,47341631,pearl_millet,1.0,,331,Maharashtra,Sangli,17.3,74.35,7.04,24.17,83.01,806.8
+gbif,47341636,pearl_millet,1.0,,331,Maharashtra,Sangli,17.27,74.54,7.09,24.17,83.01,806.8
+gbif,47341643,pearl_millet,1.0,,331,Maharashtra,Sangli,17.28,74.71,6.97,25.87,74.65,420.0
+gbif,47341648,pearl_millet,1.0,,331,Maharashtra,Sangli,17.35,74.61,7.24,24.17,83.01,806.8
+gbif,47341649,pearl_millet,1.0,,331,Maharashtra,Sangli,17.33,74.42,7.03,24.17,83.01,806.8
+gbif,47341666,pearl_millet,1.0,,308,Maharashtra,Aurangabad,19.78,74.66,7.27,25.46,80.32,745.4
+gbif,47341667,pearl_millet,1.0,,305,Maharashtra,Ahmednagar,19.55,74.46,7.14,25.12,80.61,724.5
+gbif,47341734,pearl_millet,1.0,,321,Maharashtra,Latur,18.41,76.23,7.16,26.08,74.57,578.7
+gbif,47341740,pearl_millet,1.0,,321,Maharashtra,Latur,18.5,76.5,7.28,26.08,74.57,578.7
+gbif,47341751,pearl_millet,1.0,,310,Maharashtra,Bid,18.7,76.69,7.11,26.43,74.61,629.2
+gbif,47341756,pearl_millet,1.0,,310,Maharashtra,Bid,18.67,76.4,7.2,26.08,74.57,578.7
+gbif,47341759,pearl_millet,1.0,,321,Maharashtra,Latur,18.51,76.59,7.31,26.43,74.61,629.2
+gbif,47341761,pearl_millet,1.0,,310,Maharashtra,Bid,18.72,76.18,7.17,26.08,74.57,578.7
+gbif,47341764,pearl_millet,1.0,,310,Maharashtra,Bid,18.72,76.33,7.11,26.08,74.57,578.7
+gbif,47341766,pearl_millet,1.0,,313,Maharashtra,Dhule,21.23,75.05,7.3,27.73,76.14,672.7
+gbif,47341768,pearl_millet,1.0,,310,Maharashtra,Bid,18.71,76.05,7.2,26.08,74.57,578.7
+gbif,47341772,pearl_millet,1.0,,310,Maharashtra,Bid,18.75,75.97,7.22,26.08,74.57,578.7
+gbif,47341776,pearl_millet,1.0,,310,Maharashtra,Bid,18.92,75.75,7.03,26.35,74.38,567.4
+gbif,47341778,pearl_millet,1.0,,310,Maharashtra,Bid,18.99,75.76,7.22,26.35,74.38,567.4
+gbif,47341789,pearl_millet,1.0,,310,Maharashtra,Bid,19.0,75.92,7.14,26.35,74.38,567.4
+gbif,47341790,pearl_millet,1.0,,310,Maharashtra,Bid,18.98,75.97,7.09,26.68,74.25,622.4
+gbif,47341796,pearl_millet,1.0,,310,Maharashtra,Bid,18.98,76.08,7.21,26.68,74.25,622.4
+gbif,47341799,pearl_millet,1.0,,310,Maharashtra,Bid,18.98,76.17,7.23,26.68,74.25,622.4
+gbif,47341800,pearl_millet,1.0,,310,Maharashtra,Bid,18.95,76.16,7.03,26.68,74.25,622.4
+gbif,47341801,pearl_millet,1.0,,310,Maharashtra,Bid,18.98,76.3,7.29,26.68,74.25,622.4
+gbif,47341803,pearl_millet,1.0,,310,Maharashtra,Bid,18.97,76.38,7.31,26.68,74.25,622.4
+gbif,47341807,pearl_millet,1.0,,310,Maharashtra,Bid,18.84,76.53,7.11,26.68,74.25,622.4
+gbif,47341831,pearl_millet,1.0,,323,Maharashtra,Nanded,19.15,77.33,7.19,27.22,75.36,717.1
+gbif,47341842,pearl_millet,1.0,,323,Maharashtra,Nanded,18.54,77.57,7.3,26.97,74.81,697.5
+gbif,47341844,pearl_millet,1.0,,323,Maharashtra,Nanded,18.85,77.58,7.2,27.22,75.36,717.1
+gbif,47341997,pearl_millet,1.0,,279,Madhya Pradesh,Jhabua,22.29,74.35,7.37,27.45,79.67,868.2
+gbif,47342000,pearl_millet,1.0,,270,Madhya Pradesh,Dhar,22.25,74.7,7.33,27.42,78.17,764.9
+gbif,47342005,pearl_millet,1.0,,270,Madhya Pradesh,Dhar,22.2,74.75,7.44,27.42,78.17,764.9
+gbif,47342009,pearl_millet,1.0,,261,Madhya Pradesh,Betul,21.47,78.06,7.07,26.78,78.52,961.6
+gbif,47342014,pearl_millet,1.0,,270,Madhya Pradesh,Dhar,22.35,74.87,7.31,27.39,78.3,816.2
+gbif,47342018,pearl_millet,1.0,,260,Madhya Pradesh,Barwani,21.89,74.78,7.34,27.42,78.17,764.9
+gbif,47342024,pearl_millet,1.0,,261,Madhya Pradesh,Betul,21.73,77.23,7.13,26.19,79.78,915.0
+gbif,47347029,pearl_millet,1.0,,304,Madhya Pradesh,West Nimar,22.09,75.55,7.42,27.79,76.78,807.7
+gbif,47347031,pearl_millet,1.0,,528,Uttar Pradesh,Jhansi,25.44,78.56,7.4,30.63,67.46,681.5
+gbif,47347033,pearl_millet,1.0,,528,Uttar Pradesh,Jhansi,25.73,78.94,7.9,30.63,67.46,681.5
+gbif,47347038,pearl_millet,1.0,,526,Uttar Pradesh,Jalaun,26.12,79.74,7.58,31.4,66.13,635.7
+gbif,47347041,pearl_millet,1.0,,513,Uttar Pradesh,Etawah,26.78,79.02,8.47,31.84,61.83,529.6
+gbif,47347061,pearl_millet,1.0,,525,Uttar Pradesh,Hathras,27.62,78.28,8.76,31.83,60.94,535.3
+gbif,47347077,pearl_millet,1.0,,541,Uttar Pradesh,Mathura,27.49,77.68,7.98,32.14,58.6,498.4
+gbif,47347107,pearl_millet,1.0,,508,Uttar Pradesh,Bulandshahr,28.21,78.26,7.72,31.48,62.46,615.4
+gbif,47347119,pearl_millet,1.0,,508,Uttar Pradesh,Bulandshahr,28.4,77.85,7.94,31.21,63.61,701.5
+gbif,47347126,pearl_millet,1.0,,524,Uttar Pradesh,Hardoi,27.02,80.06,7.6,31.29,66.01,681.4
+gbif,47347132,pearl_millet,1.0,,543,Uttar Pradesh,Meerut,28.91,77.63,7.61,31.17,62.65,687.3
+gbif,47347146,pearl_millet,1.0,,519,Uttar Pradesh,Ghaziabad,28.79,77.9,7.33,30.88,65.0,797.2
+gbif,47347168,pearl_millet,1.0,,545,Uttar Pradesh,Moradabad,28.45,78.78,7.39,31.06,64.89,716.9
+gbif,47347192,pearl_millet,1.0,,505,Uttar Pradesh,Bareilly,28.2,79.28,7.48,30.95,66.97,802.3
+gbif,47347193,pearl_millet,1.0,,508,Uttar Pradesh,Bulandshahr,28.62,77.91,7.8,31.21,63.61,701.5
+gbif,47347199,pearl_millet,1.0,,505,Uttar Pradesh,Bareilly,28.22,79.53,7.2,30.95,66.97,802.3
+gbif,47347202,pearl_millet,1.0,,529,Uttar Pradesh,Jyotiba Phule Nagar,29.06,78.62,6.92,30.71,65.82,805.0
+gbif,47347211,pearl_millet,1.0,,515,Uttar Pradesh,Farrukhabad,27.36,79.63,7.66,31.34,64.97,659.3
+gbif,47347217,pearl_millet,1.0,,515,Uttar Pradesh,Farrukhabad,27.58,79.29,7.68,31.34,64.97,659.3
+gbif,47347257,pearl_millet,1.0,,540,Uttar Pradesh,Mainpuri,27.4,78.96,8.58,31.73,61.83,537.9
+gbif,47347272,pearl_millet,1.0,,517,Uttar Pradesh,Firozabad,27.11,78.71,8.6,31.84,61.83,529.6
+gbif,47347273,pearl_millet,1.0,,532,Uttar Pradesh,Kanpur,26.32,80.23,7.36,31.41,65.63,634.5
+gbif,47347297,pearl_millet,1.0,,549,Uttar Pradesh,Rae Bareli,26.29,81.01,7.23,30.91,69.35,806.8
+gbif,47347328,pearl_millet,1.0,,494,Uttar Pradesh,Allahabad,25.58,81.75,7.39,30.99,69.83,748.5
+gbif,47347335,pearl_millet,1.0,,520,Uttar Pradesh,Ghazipur,25.58,83.59,7.32,30.86,71.12,762.0
+gbif,47347357,pearl_millet,1.0,,514,Uttar Pradesh,Faizabad,26.67,81.78,7.24,30.83,70.16,811.7
+gbif,47347367,pearl_millet,1.0,,524,Uttar Pradesh,Hardoi,27.55,80.28,7.36,30.99,67.61,784.4
+gbif,47347382,pearl_millet,1.0,,527,Uttar Pradesh,Jaunpur,25.48,82.58,7.34,30.98,70.31,718.7
+gbif,47347393,pearl_millet,1.0,,527,Uttar Pradesh,Jaunpur,25.78,82.81,7.49,30.88,70.36,752.4
+gbif,47347402,pearl_millet,1.0,,527,Uttar Pradesh,Jaunpur,25.55,82.31,7.3,30.98,70.31,718.7
+gbif,47347413,pearl_millet,1.0,,531,Uttar Pradesh,Kanpur Dehat,26.15,80.16,7.46,31.4,66.13,635.7
+gbif,47347452,pearl_millet,1.0,,493,Uttar Pradesh,Aligarh,27.94,77.84,8.41,31.48,62.46,615.4
+gbif,47347456,pearl_millet,1.0,,554,Uttar Pradesh,Shahjahanpur,28.29,80.05,6.84,30.27,70.57,1078.9
+gbif,47347465,pearl_millet,1.0,,549,Uttar Pradesh,Rae Bareli,26.38,81.27,7.32,30.91,69.35,806.8
+gbif,47347466,pearl_millet,1.0,,528,Uttar Pradesh,Jhansi,25.51,78.75,7.58,30.63,67.46,681.5
+gbif,47347468,pearl_millet,1.0,,70,Bihar,Buxar,25.58,83.99,7.29,30.86,71.12,762.0
+gbif,47347470,pearl_millet,1.0,,520,Uttar Pradesh,Ghazipur,25.62,83.75,7.33,30.86,71.12,762.0
+gbif,47347472,pearl_millet,1.0,,543,Uttar Pradesh,Meerut,29.05,77.55,7.62,31.17,62.65,687.3
+gbif,47347474,pearl_millet,1.0,,501,Uttar Pradesh,Ballia,25.78,84.02,7.31,30.6,72.6,816.4
+gbif,47347526,pearl_millet,1.0,,561,Uttar Pradesh,Varanasi,25.27,83.02,7.21,30.99,70.26,704.2
+gbif,47347527,pearl_millet,1.0,,544,Uttar Pradesh,Mirzapur,25.11,82.88,7.29,30.17,71.83,711.6
+gbif,47347536,pearl_millet,1.0,,495,Uttar Pradesh,Ambedkar Nagar,26.38,83.06,7.48,30.65,71.72,887.7
+gbif,47347556,pearl_millet,1.0,,338,Maharashtra,Yavatmal,20.02,78.55,7.04,27.89,77.4,890.9
+gbif,47349278,pearl_millet,1.0,,324,Maharashtra,Nandurbar,21.28,74.49,7.32,27.0,80.69,836.6
+gbif,47350914,pearl_millet,1.0,,447,Rajasthan,Pali,25.93,73.66,7.7,30.54,61.95,388.4
+gbif,47350971,pearl_millet,1.0,,272,Madhya Pradesh,East Nimar,21.63,76.33,7.4,27.41,77.62,863.3
+gbif,47350973,pearl_millet,1.0,,318,Maharashtra,Jalgaon,21.18,75.61,7.14,27.56,76.65,722.4
+gbif,47350974,pearl_millet,1.0,,318,Maharashtra,Jalgaon,21.22,75.45,7.16,27.56,76.65,722.4
+gbif,47350976,pearl_millet,1.0,,318,Maharashtra,Jalgaon,21.24,75.29,7.41,27.73,76.14,672.7
+gbif,47350980,pearl_millet,1.0,,324,Maharashtra,Nandurbar,21.28,74.21,7.08,27.0,80.69,836.6
+gbif,47350981,pearl_millet,1.0,,313,Maharashtra,Dhule,21.12,74.33,7.17,26.46,80.09,791.8
+gbif,47351180,pearl_millet,1.0,,5,Andhra Pradesh,Cuddapah,14.0,79.27,7.2,28.33,66.84,377.8
+gbif,47351220,pearl_millet,1.0,,5,Andhra Pradesh,Cuddapah,14.35,78.26,6.94,27.7,68.04,379.6
+gbif,47351231,pearl_millet,1.0,,5,Andhra Pradesh,Cuddapah,14.02,78.48,7.12,27.0,68.73,387.0
+gbif,47351246,pearl_millet,1.0,,5,Andhra Pradesh,Cuddapah,14.19,79.16,7.07,28.33,66.84,377.8
+gbif,47351929,pearl_millet,1.0,,337,Maharashtra,Washim,19.97,77.15,7.26,26.77,76.54,754.8
+gbif,47351931,pearl_millet,1.0,,315,Maharashtra,Gondiya,20.73,80.13,6.96,27.7,80.37,1229.0
+gbif,47351935,pearl_millet,1.0,,313,Maharashtra,Dhule,21.45,74.85,7.36,27.58,77.97,710.5
+gbif,47351936,pearl_millet,1.0,,338,Maharashtra,Yavatmal,20.25,78.17,7.27,27.66,76.79,859.3
+gbif,47351937,pearl_millet,1.0,,306,Maharashtra,Akola,20.73,77.35,7.41,27.41,76.79,814.2
+gbif,47351940,pearl_millet,1.0,,307,Maharashtra,Amravati,20.93,77.33,7.44,27.4,77.33,830.3
+gbif,47351943,pearl_millet,1.0,,306,Maharashtra,Akola,21.09,77.05,7.36,27.63,76.89,816.5
+gbif,47351944,pearl_millet,1.0,,307,Maharashtra,Amravati,21.25,77.5,7.24,27.4,77.33,830.3
+gbif,47351946,pearl_millet,1.0,,323,Maharashtra,Nanded,18.8,77.58,7.2,27.22,75.36,717.1
+gbif,47351948,pearl_millet,1.0,,307,Maharashtra,Amravati,21.32,77.47,7.13,26.19,79.78,915.0
+gbif,47351950,pearl_millet,1.0,,337,Maharashtra,Washim,20.21,77.27,7.11,27.1,76.76,803.3
+gbif,47351953,pearl_millet,1.0,,337,Maharashtra,Washim,20.27,77.47,7.21,27.41,76.79,814.2
+gbif,47351954,pearl_millet,1.0,,307,Maharashtra,Amravati,20.71,77.99,7.37,27.75,76.94,887.9
+gbif,47351955,pearl_millet,1.0,,323,Maharashtra,Nanded,18.85,77.26,7.19,27.22,75.36,717.1
+gbif,47351957,pearl_millet,1.0,,338,Maharashtra,Yavatmal,20.4,77.75,7.24,27.41,76.79,814.2
+gbif,47351958,pearl_millet,1.0,,338,Maharashtra,Yavatmal,20.39,78.14,6.97,27.75,76.94,887.9
+gbif,47351959,pearl_millet,1.0,,312,Maharashtra,Chandrapur,20.42,79.37,7.11,28.03,78.58,1102.5
+gbif,47351964,pearl_millet,1.0,,337,Maharashtra,Washim,20.5,77.66,7.3,27.41,76.79,814.2
+gbif,47351965,pearl_millet,1.0,,318,Maharashtra,Jalgaon,20.58,75.15,7.39,26.78,76.56,651.8
+gbif,47351967,pearl_millet,1.0,,338,Maharashtra,Yavatmal,20.43,77.9,7.19,27.75,76.94,887.9
+gbif,47351969,pearl_millet,1.0,,318,Maharashtra,Jalgaon,20.7,75.68,7.4,26.66,77.05,702.2
+gbif,47351970,pearl_millet,1.0,,305,Maharashtra,Ahmednagar,19.13,74.98,7.1,25.96,75.65,531.2
+gbif,47351974,pearl_millet,1.0,,324,Maharashtra,Nandurbar,21.37,74.43,7.32,27.0,80.69,836.6
+gbif,47351975,pearl_millet,1.0,,324,Maharashtra,Nandurbar,21.37,74.3,7.14,27.0,80.69,836.6
+gbif,47351977,pearl_millet,1.0,,324,Maharashtra,Nandurbar,21.36,74.24,7.14,27.0,80.69,836.6
+gbif,47351981,pearl_millet,1.0,,325,Maharashtra,Nashik,20.78,74.13,7.12,26.46,80.09,791.8
+gbif,47351982,pearl_millet,1.0,,325,Maharashtra,Nashik,20.59,74.19,7.22,25.64,80.17,757.9
+gbif,47351983,pearl_millet,1.0,,325,Maharashtra,Nashik,20.38,74.13,6.94,25.64,80.17,757.9
+gbif,47351986,pearl_millet,1.0,,325,Maharashtra,Nashik,20.09,73.92,7.0,24.5,87.06,1520.2
+gbif,47351987,pearl_millet,1.0,,305,Maharashtra,Ahmednagar,19.53,73.86,6.69,24.46,87.44,1579.6
+gbif,47351990,pearl_millet,1.0,,323,Maharashtra,Nanded,18.39,77.46,7.16,26.97,74.81,697.5
+gbif,47351992,pearl_millet,1.0,,305,Maharashtra,Ahmednagar,19.25,74.58,7.18,24.99,80.33,679.2
+gbif,47351993,pearl_millet,1.0,,305,Maharashtra,Ahmednagar,19.03,74.65,7.2,24.99,80.33,679.2
+gbif,47352000,pearl_millet,1.0,,333,Maharashtra,Sindhudurg,16.47,73.86,5.92,25.33,89.59,2027.1
+gbif,47352012,pearl_millet,1.0,,218,Karnataka,Belgaum,16.23,74.59,6.73,23.5,88.9,1316.2
+gbif,47352036,pearl_millet,1.0,,310,Maharashtra,Bid,18.8,75.17,7.36,25.96,75.65,531.2
+gbif,47352038,pearl_millet,1.0,,321,Maharashtra,Latur,18.63,76.83,7.2,26.43,74.61,629.2
+gbif,47352041,pearl_millet,1.0,,322,Maharashtra,Nagpur,21.4,78.73,7.36,27.2,78.02,966.1
+gbif,47352044,pearl_millet,1.0,,331,Maharashtra,Sangli,17.1,75.09,7.18,25.38,76.83,412.4
+gbif,47352049,pearl_millet,1.0,,321,Maharashtra,Latur,18.25,76.44,7.26,26.29,73.8,552.3
+gbif,208131992,pearl_millet,1.0,,331,Maharashtra,Sangli,17.05,75.21,6.98,25.38,76.83,412.4
+gbif,208133308,pearl_millet,1.0,,6,Andhra Pradesh,East Godavari,17.02,82.05,6.6,28.01,81.82,754.5
+gbif,208134313,pearl_millet,1.0,,437,Rajasthan,Hanumangarh,29.55,74.28,7.96,34.2,45.04,270.8
+gbif,208134364,pearl_millet,1.0,,512,Uttar Pradesh,Etah,27.55,78.95,8.69,31.73,61.83,537.9
+gbif,208136659,pearl_millet,1.0,,144,Gujarat,Surendranagar,22.55,71.46,7.2,28.99,74.42,712.2
+gbif,208138455,pearl_millet,1.0,,554,Uttar Pradesh,Shahjahanpur,28.29,80.05,6.86,30.27,70.57,1078.9
+gbif,208141946,pearl_millet,1.0,,443,Rajasthan,Jodhpur,27.45,72.11,8.01,34.25,44.39,202.6
+gbif,208149324,pearl_millet,1.0,,429,Rajasthan,Bikaner,27.83,72.95,8.08,33.94,44.47,218.5
+gbif,208160465,pearl_millet,1.0,,140,Gujarat,Porbandar,21.55,69.83,6.92,28.27,80.1,806.6
+gbif,685751801,pearl_millet,1.0,,566,Uttaranchal,Dehra Dun,30.471,78.047,5.91,23.26,73.73,1064.4
+gbif,685751802,pearl_millet,1.0,,566,Uttaranchal,Dehra Dun,30.027,78.159,6.0,28.5,69.14,1080.9
+gbif,685751803,pearl_millet,1.0,,567,Uttaranchal,Haridwar,30.08,77.916,6.32,28.5,69.14,1080.9
+gbif,685751807,pearl_millet,1.0,,566,Uttaranchal,Dehra Dun,30.454,78.126,5.87,23.26,73.73,1064.4
+gbif,685751808,pearl_millet,1.0,,259,Madhya Pradesh,Balaghat,22.173,80.334,6.9,26.6,80.68,1150.2
+gbif,1301322248,pearl_millet,1.0,,483,Tamil Nadu,Tirunelveli Kattabo,8.72,77.69,6.76,25.53,84.02,468.9
+gbif,1301322967,pearl_millet,1.0,,476,Tamil Nadu,Sivaganga,10.18,78.63,7.19,29.51,64.57,262.7
+gbif,1301323567,pearl_millet,1.0,,473,Tamil Nadu,Pudukkottai,10.6,78.55,7.23,29.4,63.76,270.1
+gbif,1301323756,pearl_millet,1.0,,251,Kerala,Palakkad,10.77,76.65,5.68,23.97,84.62,582.5
+gbif,1301325531,pearl_millet,1.0,,4,Andhra Pradesh,Chittoor,13.65,79.15,6.88,28.05,67.9,418.6
+gbif,1301325704,pearl_millet,1.0,,4,Andhra Pradesh,Chittoor,13.6,79.35,6.99,28.05,67.9,418.6
+gbif,1301325714,pearl_millet,1.0,,4,Andhra Pradesh,Chittoor,13.61,78.55,7.07,25.66,71.53,417.6
+gbif,1301326510,pearl_millet,1.0,,215,Karnataka,Bagalkot,16.05,76.08,7.49,26.29,72.85,374.2
+gbif,1301326517,pearl_millet,1.0,,215,Karnataka,Bagalkot,16.05,75.8,7.04,25.64,75.47,389.0
+gbif,1301326573,pearl_millet,1.0,,221,Karnataka,Bijapur,16.67,76.05,7.17,26.56,71.9,404.4
+gbif,1301326598,pearl_millet,1.0,,331,Maharashtra,Sangli,16.95,74.71,7.21,25.38,76.83,412.4
+gbif,1301326678,pearl_millet,1.0,,15,Andhra Pradesh,Nalgonda,17.36,79.05,6.97,26.51,74.97,617.6
+gbif,1301326683,pearl_millet,1.0,,23,Andhra Pradesh,Warangal,17.37,79.77,6.78,28.03,75.9,694.4
+gbif,1301326757,pearl_millet,1.0,,6,Andhra Pradesh,East Godavari,17.29,82.42,6.51,26.93,83.43,842.0
+gbif,1301326801,pearl_millet,1.0,,19,Andhra Pradesh,Rangareddi,17.23,78.28,6.82,25.95,75.86,574.0
+gbif,1301326922,pearl_millet,1.0,,326,Maharashtra,Osmanabad,17.83,76.61,7.12,26.15,74.76,614.3
+gbif,1301326927,pearl_millet,1.0,,326,Maharashtra,Osmanabad,17.85,76.57,7.16,26.15,74.76,614.3
+gbif,1301326935,pearl_millet,1.0,,321,Maharashtra,Latur,18.1,76.58,7.14,26.15,74.76,614.3
+gbif,1301326939,pearl_millet,1.0,,22,Andhra Pradesh,Vizianagaram,18.11,83.41,6.39,27.1,82.19,874.7
+gbif,1301326968,pearl_millet,1.0,,220,Karnataka,Bidar,17.9,77.55,7.1,26.27,75.48,680.1
+gbif,1301326999,pearl_millet,1.0,,310,Maharashtra,Bid,18.7,76.6,7.19,26.43,74.61,629.2
+gbif,1301327064,pearl_millet,1.0,,220,Karnataka,Bidar,18.03,77.21,7.3,26.27,75.48,680.1
+gbif,1301327092,pearl_millet,1.0,,326,Maharashtra,Osmanabad,18.05,76.08,7.24,26.29,73.8,552.3
+gbif,1301327269,pearl_millet,1.0,,310,Maharashtra,Bid,18.81,75.38,7.22,26.35,74.38,567.4
+gbif,1301327295,pearl_millet,1.0,,321,Maharashtra,Latur,18.7,76.93,7.24,26.43,74.61,629.2
+gbif,1301327398,pearl_millet,1.0,,310,Maharashtra,Bid,19.13,75.45,7.31,26.35,74.38,567.4
+gbif,1301327419,pearl_millet,1.0,,305,Maharashtra,Ahmednagar,19.3,74.65,7.21,25.12,80.61,724.5
+gbif,1301327449,pearl_millet,1.0,,338,Maharashtra,Yavatmal,20.02,78.55,7.02,27.89,77.4,890.9
+gbif,1301327478,pearl_millet,1.0,,325,Maharashtra,Nashik,20.05,74.48,7.26,25.46,80.32,745.4
+gbif,1301327484,pearl_millet,1.0,,317,Maharashtra,Hingoli,19.56,77.21,6.92,27.06,76.48,760.9
+gbif,1301327508,pearl_millet,1.0,,325,Maharashtra,Nashik,20.55,74.53,7.4,25.64,80.17,757.9
+gbif,1301327518,pearl_millet,1.0,,337,Maharashtra,Washim,20.23,77.56,7.21,27.1,76.76,803.3
+gbif,1301327532,pearl_millet,1.0,,307,Maharashtra,Amravati,20.58,77.69,7.29,27.41,76.79,814.2
+gbif,1301327534,pearl_millet,1.0,,337,Maharashtra,Washim,20.31,77.35,7.27,27.41,76.79,814.2
+gbif,1301327538,pearl_millet,1.0,,338,Maharashtra,Yavatmal,20.31,77.76,7.21,27.41,76.79,814.2
+gbif,1301327556,pearl_millet,1.0,,311,Maharashtra,Buldana,20.93,76.2,7.39,27.61,76.69,780.6
+gbif,1301327557,pearl_millet,1.0,,311,Maharashtra,Buldana,20.68,76.56,7.17,26.76,77.0,738.4
+gbif,1301327562,pearl_millet,1.0,,313,Maharashtra,Dhule,20.95,74.11,7.18,26.46,80.09,791.8
+gbif,1301327577,pearl_millet,1.0,,307,Maharashtra,Amravati,20.7,77.75,7.4,27.41,76.79,814.2
+gbif,1301327578,pearl_millet,1.0,,307,Maharashtra,Amravati,20.98,77.33,7.47,27.4,77.33,830.3
+gbif,1301327587,pearl_millet,1.0,,313,Maharashtra,Dhule,20.98,74.31,7.2,26.46,80.09,791.8
+gbif,1301327594,pearl_millet,1.0,,313,Maharashtra,Dhule,20.99,74.77,7.26,27.73,76.14,672.7
+gbif,1301327609,pearl_millet,1.0,,307,Maharashtra,Amravati,20.77,77.98,7.32,27.62,77.31,899.3
+gbif,1301327649,pearl_millet,1.0,,318,Maharashtra,Jalgaon,20.81,75.78,7.31,27.56,76.65,722.4
+gbif,1301327684,pearl_millet,1.0,,132,Gujarat,Junagadh,21.03,70.53,6.89,27.75,81.66,835.0
+gbif,1301327693,pearl_millet,1.0,,306,Maharashtra,Akola,20.73,77.0,7.3,27.27,76.39,765.0
+gbif,1301327715,pearl_millet,1.0,,132,Gujarat,Junagadh,20.88,70.42,6.72,27.75,81.66,835.0
+gbif,1301327716,pearl_millet,1.0,,313,Maharashtra,Dhule,21.45,74.85,7.32,27.58,77.97,710.5
+gbif,1301327722,pearl_millet,1.0,,132,Gujarat,Junagadh,21.48,70.33,7.06,27.93,79.81,813.0
+gbif,1301327724,pearl_millet,1.0,,318,Maharashtra,Jalgaon,20.88,75.11,7.39,27.73,76.14,672.7
+gbif,1301327733,pearl_millet,1.0,,128,Gujarat,Bhavnagar,21.5,72.05,7.13,28.62,78.49,829.4
+gbif,1301327771,pearl_millet,1.0,,307,Maharashtra,Amravati,21.05,77.18,7.44,27.63,76.89,816.5
+gbif,1301327787,pearl_millet,1.0,,307,Maharashtra,Amravati,21.08,78.05,7.46,27.62,77.31,899.3
+gbif,1301327807,pearl_millet,1.0,,313,Maharashtra,Dhule,20.9,74.78,7.26,27.73,76.14,672.7
+gbif,1301327817,pearl_millet,1.0,,306,Maharashtra,Akola,21.09,77.05,7.36,27.63,76.89,816.5
+gbif,1301327823,pearl_millet,1.0,,318,Maharashtra,Jalgaon,20.91,75.33,7.49,27.56,76.65,722.4
+gbif,1301327841,pearl_millet,1.0,,318,Maharashtra,Jalgaon,21.22,75.45,7.18,27.56,76.65,722.4
+gbif,1301327848,pearl_millet,1.0,,313,Maharashtra,Dhule,21.23,75.05,7.27,27.73,76.14,672.7
+gbif,1301327862,pearl_millet,1.0,,304,Madhya Pradesh,West Nimar,22.09,75.55,7.42,27.79,76.78,807.7
+gbif,1301327892,pearl_millet,1.0,,131,Gujarat,Jamnagar,22.23,69.05,7.5,28.36,82.66,616.5
+gbif,1301327896,pearl_millet,1.0,,131,Gujarat,Jamnagar,22.23,69.96,7.12,28.55,77.07,725.7
+gbif,1301327923,pearl_millet,1.0,,129,Gujarat,Dahod,22.82,73.98,7.26,28.62,76.97,833.3
+gbif,1301328076,pearl_millet,1.0,,142,Gujarat,Sabar Kantha,23.6,72.95,7.38,29.26,73.32,737.3
+gbif,1301328122,pearl_millet,1.0,,527,Uttar Pradesh,Jaunpur,25.55,82.31,7.3,30.98,70.31,718.7
+gbif,1301328170,pearl_millet,1.0,,139,Gujarat,Patan,23.83,72.11,7.44,30.49,67.95,569.5
+gbif,1301328259,pearl_millet,1.0,,510,Uttar Pradesh,Chitrakoot,25.38,81.14,7.23,31.06,68.97,742.6
+gbif,1301328274,pearl_millet,1.0,,533,Uttar Pradesh,Kaushambi,25.45,81.84,7.2,30.99,69.83,748.5
+gbif,1301328311,pearl_millet,1.0,,544,Uttar Pradesh,Mirzapur,24.87,82.15,7.14,30.27,71.49,794.8
+gbif,1301328385,pearl_millet,1.0,,501,Uttar Pradesh,Ballia,25.9,84.33,7.3,30.55,73.22,858.4
+gbif,1301328408,pearl_millet,1.0,,422,Rajasthan,Ajmer,26.45,74.38,7.54,30.44,60.71,403.2
+gbif,1301328426,pearl_millet,1.0,,526,Uttar Pradesh,Jalaun,25.98,79.45,7.58,31.38,65.65,631.0
+gbif,1301328469,pearl_millet,1.0,,422,Rajasthan,Ajmer,26.5,74.55,7.58,30.44,60.71,403.2
+gbif,1301328500,pearl_millet,1.0,,549,Uttar Pradesh,Rae Bareli,26.07,81.09,7.22,31.0,69.08,749.6
+gbif,1301328516,pearl_millet,1.0,,540,Uttar Pradesh,Mainpuri,27.23,79.03,8.52,31.84,61.83,529.6
+gbif,1301328623,pearl_millet,1.0,,496,Uttar Pradesh,Auraiya,26.55,79.59,7.73,31.59,64.23,598.5
+gbif,1301328637,pearl_millet,1.0,,444,Rajasthan,Karauli,26.55,76.75,7.49,30.94,63.01,539.4
+gbif,1301328688,pearl_millet,1.0,,524,Uttar Pradesh,Hardoi,27.55,80.28,7.36,30.99,67.61,784.4
+gbif,1301328945,pearl_millet,1.0,,442,Rajasthan,Jhunjhunun,27.95,75.58,7.62,31.64,53.99,396.3
+gbif,1301328949,pearl_millet,1.0,,429,Rajasthan,Bikaner,27.97,73.55,7.88,33.48,46.25,257.8
+gbif,1301328964,pearl_millet,1.0,,432,Rajasthan,Churu,27.99,74.45,7.92,32.84,48.78,323.8
+gbif,1301328965,pearl_millet,1.0,,432,Rajasthan,Churu,28.1,73.87,8.02,33.48,46.25,257.8
+gbif,1301329019,pearl_millet,1.0,,429,Rajasthan,Bikaner,28.35,73.05,8.1,34.68,42.13,192.0
+gbif,1301329048,pearl_millet,1.0,,545,Uttar Pradesh,Moradabad,28.45,78.78,7.39,31.06,64.89,716.9
+gbif,1301329071,pearl_millet,1.0,,415,Punjab,Mansa,29.98,75.38,7.97,32.89,51.59,388.5
+gbif,1301329278,pearl_millet,1.0,,568,Uttaranchal,Naini Tal,29.25,79.51,6.01,29.74,69.21,1031.6
+gbif,1301329309,pearl_millet,1.0,,543,Uttar Pradesh,Meerut,29.05,77.55,7.62,31.17,62.65,687.3
+gbif,1301329312,pearl_millet,1.0,,420,Punjab,Rupnagar,30.95,76.52,7.1,31.53,57.35,660.2
+gbif,1301329422,pearl_millet,1.0,,406,Punjab,Bathinda,29.95,74.98,7.82,33.4,49.67,339.2
+gbif,1301329426,pearl_millet,1.0,,436,Rajasthan,Ganganagar,29.58,73.89,7.99,34.95,41.14,200.0
+gbif,1301329435,pearl_millet,1.0,,164,Haryana,Sirsa,29.95,74.73,7.8,33.4,49.67,339.2
+gbif,1301329485,pearl_millet,1.0,,415,Punjab,Mansa,29.97,75.55,7.91,32.89,51.59,388.5
+gbif,1301329499,pearl_millet,1.0,,158,Haryana,Kurukshetra,29.97,76.55,8.1,32.19,55.27,497.7
+gbif,1301329511,pearl_millet,1.0,,409,Punjab,Firozpur,30.37,74.05,7.82,34.87,42.44,238.2
+gbif,1301329536,pearl_millet,1.0,,156,Haryana,Kaithal,29.8,76.38,8.43,32.19,55.27,497.7
+gbif,1301329640,pearl_millet,1.0,,415,Punjab,Mansa,29.9,75.55,8.08,32.89,51.59,388.5
+gbif,1301333217,pearl_millet,1.0,,7,Andhra Pradesh,Guntur,16.26,80.76,6.63,28.79,75.55,655.5
+gbif,1301333325,pearl_millet,1.0,,259,Madhya Pradesh,Balaghat,22.23,80.78,7.07,26.6,80.68,1150.2
+gbif,1301333329,pearl_millet,1.0,,283,Madhya Pradesh,Morena,26.34,77.82,7.59,31.57,62.76,581.2
+gbif,1301333334,pearl_millet,1.0,,261,Madhya Pradesh,Betul,22.25,77.5,6.78,26.49,80.04,1073.8
+gbif,1301333336,pearl_millet,1.0,,532,Uttar Pradesh,Kanpur,26.34,80.33,7.3,31.16,67.51,727.8
+gbif,1301333342,pearl_millet,1.0,,113,Chhattisgarh,Raigarh,22.38,83.12,7.18,27.43,79.62,1146.1
+gbif,1301333344,pearl_millet,1.0,,262,Madhya Pradesh,Bhind,26.355,78.669,7.82,31.69,63.1,585.2
+gbif,1301333350,pearl_millet,1.0,,144,Gujarat,Surendranagar,22.41,71.33,7.19,28.99,74.42,712.2
+gbif,1301333353,pearl_millet,1.0,,532,Uttar Pradesh,Kanpur,26.47,80.35,7.27,31.16,67.51,727.8
+gbif,1301333372,pearl_millet,1.0,,270,Madhya Pradesh,Dhar,22.95,75.06,7.58,27.03,78.23,832.4
+gbif,1301333379,pearl_millet,1.0,,287,Madhya Pradesh,Raisen,23.403,78.486,7.02,27.68,76.78,1151.4
+gbif,1301333400,pearl_millet,1.0,,287,Madhya Pradesh,Raisen,23.483,78.552,7.27,27.68,76.78,1151.4
+gbif,1301333407,pearl_millet,1.0,,287,Madhya Pradesh,Raisen,23.483,78.486,7.2,27.68,76.78,1151.4
+gbif,1301333427,pearl_millet,1.0,,273,Madhya Pradesh,Guna,24.1,77.18,7.47,28.25,74.15,903.6
+gbif,1301333431,pearl_millet,1.0,,285,Madhya Pradesh,Neemuch,24.46,75.43,7.34,28.74,71.58,744.0
+gbif,1301333446,pearl_millet,1.0,,292,Madhya Pradesh,Satna,24.52,81.05,7.41,29.2,73.3,856.8
+gbif,1301333455,pearl_millet,1.0,,262,Madhya Pradesh,Bhind,26.19,78.93,7.99,31.25,65.02,632.9
+gbif,1301333699,pearl_millet,1.0,,262,Madhya Pradesh,Bhind,26.48,78.61,8.01,31.69,63.1,585.2
+gbif,1301333707,pearl_millet,1.0,,283,Madhya Pradesh,Morena,26.48,77.82,7.79,31.57,62.76,581.2
+gbif,1301333715,pearl_millet,1.0,,283,Madhya Pradesh,Morena,26.68,78.38,8.14,31.57,62.76,581.2
+gbif,1301333814,pearl_millet,1.0,,283,Madhya Pradesh,Morena,26.7,78.22,8.08,31.57,62.76,581.2
+gbif,1301333843,pearl_millet,1.0,,262,Madhya Pradesh,Bhind,26.75,78.65,8.29,31.69,63.1,585.2
+gbif,1301333859,pearl_millet,1.0,,557,Uttar Pradesh,Sitapur,27.143,80.858,7.14,31.02,68.11,788.9
+gbif,1301333867,pearl_millet,1.0,,450,Rajasthan,Sikar,27.43,74.88,7.53,31.34,54.53,396.0
+gbif,1301333889,pearl_millet,1.0,,151,Haryana,Fatehabad,29.5,75.45,7.82,32.89,52.27,364.9
+gbif,1302642561,pearl_millet,1.0,,317,Maharashtra,Hingoli,20.0,77.0,7.36,26.77,76.54,754.8
+gbif,1304894888,pearl_millet,1.0,,236,Karnataka,Mysore,12.278,76.638,6.63,23.86,79.65,471.1
+gbif,1304894906,pearl_millet,1.0,,128,Gujarat,Bhavnagar,21.83,71.758,7.19,29.29,74.33,773.4
+gbif,1304894908,pearl_millet,1.0,,143,Gujarat,Surat,21.467,73.3,6.97,28.14,82.4,1331.2
+gbif,1304894922,pearl_millet,1.0,,442,Rajasthan,Jhunjhunun,28.278,75.4,7.71,32.76,50.68,371.6
+gbif,2251766040,pearl_millet,1.0,,312,Maharashtra,Chandrapur,20.116,79.889,7.07,27.68,80.72,1191.6
+gbif,2465003456,pearl_millet,1.0,,480,Tamil Nadu,Thiruvarur,10.5,79.5,6.31,29.87,65.83,276.8
+gbif,4029451234,pearl_millet,1.0,,143,Gujarat,Surat,21.178,72.659,6.96,28.39,83.69,1284.0
+gbif,4029451246,pearl_millet,1.0,,143,Gujarat,Surat,21.107,72.712,6.91,28.39,83.69,1284.0
+gbif,4029451249,pearl_millet,1.0,,131,Gujarat,Jamnagar,21.886,69.764,6.89,28.55,77.07,725.7
+gbif,4029452990,pearl_millet,1.0,,142,Gujarat,Sabar Kantha,24.029,73.043,7.41,28.62,73.34,705.5
+gbif,4029452993,pearl_millet,1.0,,411,Punjab,Hoshiarpur,31.736,75.874,6.74,32.11,54.75,617.6
+gbif,4029452996,pearl_millet,1.0,,522,Uttar Pradesh,Gorakhpur,26.761,83.373,7.33,30.45,72.57,1028.3
+gbif,4029453097,pearl_millet,1.0,,123,Gujarat,Ahmadabad,23.017,72.272,7.33,29.85,72.49,741.1
+gbif,4029468255,pearl_millet,1.0,,140,Gujarat,Porbandar,21.781,69.786,6.81,28.55,77.07,725.7
+gbif,4029468264,pearl_millet,1.0,,138,Gujarat,Panch Mahals,22.364,73.735,7.2,28.28,79.27,960.0
+gbif,4029468266,pearl_millet,1.0,,135,Gujarat,Mahesana,23.535,72.714,7.42,29.84,71.24,690.5
+gbif,4029470462,pearl_millet,1.0,,143,Gujarat,Surat,21.169,72.822,6.98,27.69,84.24,1625.9
+gbif,4517080401,pearl_millet,1.0,,130,Gujarat,Gandhinagar,23.141,72.641,7.46,29.85,72.49,741.1
+gbif,4517081270,pearl_millet,1.0,,130,Gujarat,Gandhinagar,23.226,72.665,7.43,29.85,72.49,741.1
+gbif,4517081584,pearl_millet,1.0,,130,Gujarat,Gandhinagar,23.237,72.636,7.43,29.85,72.49,741.1
+gbif,4980711667,pearl_millet,1.0,,114,Chhattisgarh,Raipur,21.387,81.731,7.23,28.24,78.41,1123.2
+gbif,5827722905,pearl_millet,1.0,,264,Madhya Pradesh,Burhanpur,21.295,76.505,7.28,27.41,77.62,863.3
+gbif,5889753762,pearl_millet,1.0,,494,Uttar Pradesh,Allahabad,25.409,81.833,7.22,30.99,69.83,748.5
+gbif,5897775068,pearl_millet,1.0,,430,Rajasthan,Bundi,25.342,76.02,7.36,30.5,66.83,671.2
+gbif,6195289277,pearl_millet,1.0,,449,Rajasthan,Sawai Madhopur,26.022,76.456,7.19,30.64,65.11,606.4
+gbif,6195460819,pearl_millet,1.0,,449,Rajasthan,Sawai Madhopur,26.028,76.391,7.3,30.64,65.11,606.4
+gbif,6518418977,pearl_millet,1.0,,100,Chandigarh,Chandigarh,30.702,76.793,6.79,29.94,63.39,848.9
+gbif,6567138987,pearl_millet,1.0,,453,Rajasthan,Udaipur,24.57,73.686,7.3,27.57,72.39,611.0
+gbif,6925555991,pearl_millet,1.0,,8,Andhra Pradesh,Hyderabad,17.423,78.475,6.63,26.51,74.97,617.6
+gbif,6925983346,pearl_millet,1.0,,414,Punjab,Ludhiana,30.929,75.5,7.9,32.58,52.91,509.4
+gbif,6951957602,pearl_millet,1.0,,4,Andhra Pradesh,Chittoor,12.795,78.315,6.86,24.12,75.55,435.5
+gbif,1304880218,proso_millet,1.0,,7,Andhra Pradesh,Guntur,16.264,80.759,6.63,28.79,75.55,655.5
+gbif,1304880222,proso_millet,1.0,,92,Bihar,Samastipur,25.88,85.804,6.96,30.39,74.29,889.7
+gbif,1304905147,proso_millet,1.0,,135,Gujarat,Mahesana,23.6,72.4,7.43,29.84,71.24,690.5
+gbif,2250698254,proso_millet,1.0,,302,Madhya Pradesh,Umaria,23.586,81.173,6.78,27.77,76.74,1000.8
+gbif,3968946429,proso_millet,1.0,,290,Madhya Pradesh,Rewa,24.53,81.3,7.36,29.2,73.3,856.8
+gbif,3969180503,proso_millet,1.0,,8,Andhra Pradesh,Hyderabad,17.38,78.48,6.74,26.51,74.97,617.6
+government,Andhra Pradesh/Adilabad,pearl_millet,0.972,pearl,2,Andhra Pradesh,Adilabad,19.254,78.967,7.0,27.58,77.41,839.3
+government,Andhra Pradesh/Chittoor,pearl_millet,0.172,finger,4,Andhra Pradesh,Chittoor,13.457,79.004,6.88,27.74,69.45,423.7
+government,Andhra Pradesh/Chittoor,finger_millet,0.717,finger,4,Andhra Pradesh,Chittoor,13.457,79.004,6.88,27.74,69.45,423.7
+government,Andhra Pradesh/Chittoor,little_millet,0.111,finger,4,Andhra Pradesh,Chittoor,13.457,79.004,6.88,27.74,69.45,423.7
+government,Andhra Pradesh/Cuddapah,pearl_millet,0.848,pearl,5,Andhra Pradesh,Cuddapah,14.451,78.774,6.92,27.93,67.88,388.8
+government,Andhra Pradesh/East Godavari,pearl_millet,0.43,small,6,Andhra Pradesh,East Godavari,17.187,81.999,6.36,27.4,82.86,796.9
+government,Andhra Pradesh/East Godavari,finger_millet,0.138,small,6,Andhra Pradesh,East Godavari,17.187,81.999,6.36,27.4,82.86,796.9
+government,Andhra Pradesh/East Godavari,little_millet,0.431,small,6,Andhra Pradesh,East Godavari,17.187,81.999,6.36,27.4,82.86,796.9
+government,Andhra Pradesh/Guntur,pearl_millet,0.838,pearl,7,Andhra Pradesh,Guntur,16.292,80.081,6.71,28.91,72.52,561.6
+government,Andhra Pradesh/Guntur,proso_millet,0.133,pearl,7,Andhra Pradesh,Guntur,16.292,80.081,6.71,28.91,72.52,561.6
+government,Andhra Pradesh/Karimnagar,pearl_millet,1.0,pearl,9,Andhra Pradesh,Karimnagar,18.546,79.235,6.98,27.58,76.96,782.4
+government,Andhra Pradesh/Nizamabad,pearl_millet,0.958,pearl,17,Andhra Pradesh,Nizamabad,18.524,78.139,7.22,26.93,76.16,695.2
+government,Andhra Pradesh/Prakasam,pearl_millet,0.774,pearl,18,Andhra Pradesh,Prakasam,15.611,79.51,6.9,29.14,69.52,448.8
+government,Andhra Pradesh/Prakasam,finger_millet,0.13,pearl,18,Andhra Pradesh,Prakasam,15.611,79.51,6.9,29.14,69.52,448.8
+government,Andhra Pradesh/Rangareddi,pearl_millet,0.138,finger,19,Andhra Pradesh,Rangareddi,17.286,78.179,6.8,26.87,73.69,557.9
+government,Andhra Pradesh/Rangareddi,finger_millet,0.792,finger,19,Andhra Pradesh,Rangareddi,17.286,78.179,6.8,26.87,73.69,557.9
+government,Arunachal Pradesh/East Kameng,foxtail_millet,1.0,small,26,Arunachal Pradesh,East Kameng,27.294,93.032,5.21,23.03,86.04,1371.3
+government,Arunachal Pradesh/East Siang,foxtail_millet,1.0,small,27,Arunachal Pradesh,East Siang,28.118,95.163,5.18,23.61,82.37,1713.8
+government,Arunachal Pradesh/Kurung Kumey,foxtail_millet,1.0,small,28,Arunachal Pradesh,Kurung Kumey,28.038,93.318,5.67,16.99,87.75,1268.2
+government,Arunachal Pradesh/Lower Dibang Valley,foxtail_millet,1.0,small,30,Arunachal Pradesh,Lower Dibang Valley,28.364,95.818,5.49,20.48,81.46,1445.2
+government,Arunachal Pradesh/Lower Subansiri,foxtail_millet,1.0,small,31,Arunachal Pradesh,Lower Subansiri,27.671,93.872,5.22,22.74,86.3,1679.6
+government,Arunachal Pradesh/Papum Pare,foxtail_millet,1.0,small,32,Arunachal Pradesh,Papum Pare,27.275,93.588,5.15,22.74,86.3,1679.6
+government,Arunachal Pradesh/Tawang,foxtail_millet,1.0,small,33,Arunachal Pradesh,Tawang,27.656,91.914,6.0,13.09,85.92,710.7
+government,Arunachal Pradesh/Tirap,foxtail_millet,1.0,small,34,Arunachal Pradesh,Tirap,26.955,95.451,5.15,25.37,82.1,1161.4
+government,Arunachal Pradesh/Upper Dibang Valley,foxtail_millet,1.0,small,35,Arunachal Pradesh,Upper Dibang Valley,28.955,95.943,5.86,13.15,86.11,799.8
+government,Arunachal Pradesh/Upper Siang,foxtail_millet,1.0,small,36,Arunachal Pradesh,Upper Siang,28.828,94.908,5.62,14.61,85.9,881.3
+government,Arunachal Pradesh/Upper Subansiri,foxtail_millet,1.0,small,37,Arunachal Pradesh,Upper Subansiri,28.292,93.932,5.59,18.38,86.87,1364.8
+government,Arunachal Pradesh/West Kameng,foxtail_millet,1.0,small,38,Arunachal Pradesh,West Kameng,27.433,92.514,5.53,19.48,87.1,973.3
+government,Arunachal Pradesh/West Siang,foxtail_millet,1.0,small,39,Arunachal Pradesh,West Siang,28.314,94.508,5.4,17.82,87.05,1346.7
+government,Assam/Barpeta,foxtail_millet,1.0,small,40,Assam,Barpeta,26.439,91.026,5.58,28.81,84.05,1201.8
+government,Assam/Bongaigaon,foxtail_millet,1.0,small,41,Assam,Bongaigaon,26.49,90.646,5.38,28.58,84.4,1350.3
+government,Assam/Dhuburi,foxtail_millet,1.0,small,45,Assam,Dhuburi,26.104,90.03,5.63,28.75,84.61,1460.5
+government,Bihar/Araria,finger_millet,0.872,finger,63,Bihar,Araria,26.201,87.346,6.52,29.3,81.35,1056.8
+government,Bihar/Araria,barnyard_millet,0.107,finger,63,Bihar,Araria,26.201,87.346,6.52,29.3,81.35,1056.8
+government,Bihar/Bhojpur,pearl_millet,0.869,pearl,69,Bihar,Bhojpur,25.47,84.536,7.11,30.62,72.71,822.6
+government,Bihar/Bhojpur,barnyard_millet,0.114,pearl,69,Bihar,Bhojpur,25.47,84.536,7.11,30.62,72.71,822.6
+government,Bihar/Buxar,pearl_millet,0.983,pearl,70,Bihar,Buxar,25.493,84.094,7.29,30.62,72.71,822.6
+government,Bihar/Darbhanga,finger_millet,0.993,finger,71,Bihar,Darbhanga,26.115,86.017,6.89,30.09,76.21,876.4
+government,Bihar/Gopalganj,finger_millet,0.384,small,73,Bihar,Gopalganj,26.445,84.368,6.97,30.35,73.79,936.4
+government,Bihar/Gopalganj,barnyard_millet,0.57,small,73,Bihar,Gopalganj,26.445,84.368,6.97,30.35,73.79,936.4
+government,Bihar/Katihar,finger_millet,0.228,small,76,Bihar,Katihar,25.545,87.639,6.67,29.45,80.91,941.4
+government,Bihar/Katihar,little_millet,0.764,small,76,Bihar,Katihar,25.545,87.639,6.67,29.45,80.91,941.4
+government,Bihar/Khagaria,barnyard_millet,0.954,small,77,Bihar,Khagaria,25.512,86.596,7.01,29.81,78.76,888.3
+government,Bihar/Madhepura,finger_millet,0.93,finger,80,Bihar,Madhepura,25.826,86.889,6.87,29.73,78.88,907.3
+government,Bihar/Madhubani,finger_millet,0.987,finger,81,Bihar,Madhubani,26.406,86.212,6.71,29.64,75.9,889.0
+government,Bihar/Muzaffarpur,finger_millet,0.932,finger,83,Bihar,Muzaffarpur,26.153,85.322,6.93,30.39,74.29,889.7
+government,Bihar/Saharsa,finger_millet,0.942,finger,91,Bihar,Saharsa,25.817,86.583,6.96,29.64,79.01,926.2
+government,Bihar/Saran,finger_millet,0.469,small,93,Bihar,Saran,25.906,84.817,7.07,30.54,73.37,880.6
+government,Bihar/Saran,barnyard_millet,0.512,small,93,Bihar,Saran,25.906,84.817,7.07,30.54,73.37,880.6
+government,Bihar/Sitamarhi,finger_millet,0.691,finger,96,Bihar,Sitamarhi,26.597,85.557,6.79,30.1,74.93,947.0
+government,Bihar/Sitamarhi,barnyard_millet,0.276,finger,96,Bihar,Sitamarhi,26.597,85.557,6.79,30.1,74.93,947.0
+government,Bihar/Siwan,finger_millet,0.625,finger,97,Bihar,Siwan,26.163,84.381,7.14,30.55,73.22,858.4
+government,Bihar/Siwan,barnyard_millet,0.345,finger,97,Bihar,Siwan,26.163,84.381,7.14,30.55,73.22,858.4
+government,Bihar/Supaul,finger_millet,0.962,finger,98,Bihar,Supaul,26.247,86.792,6.7,29.64,79.01,926.2
+government,Bihar/Vaishali,finger_millet,0.368,small,99,Bihar,Vaishali,25.763,85.362,7.03,30.39,74.29,889.7
+government,Bihar/Vaishali,barnyard_millet,0.627,small,99,Bihar,Vaishali,25.763,85.362,7.03,30.39,74.29,889.7
+government,Chhattisgarh/Bilaspur,kodo_millet,0.985,small,102,Chhattisgarh,Bilaspur,22.35,81.954,7.12,27.86,78.27,1080.6
+government,Chhattisgarh/Dantewada,little_millet,0.99,small,103,Chhattisgarh,Dantewada,18.655,81.052,6.14,26.58,83.45,1152.6
+government,Chhattisgarh/Durg,kodo_millet,0.998,small,105,Chhattisgarh,Durg,21.189,81.347,7.05,27.49,79.79,1174.8
+government,Chhattisgarh/Jashpur,little_millet,0.905,small,107,Chhattisgarh,Jashpur,22.799,83.859,6.52,26.58,80.54,1144.7
+government,Chhattisgarh/Kanker,little_millet,0.928,small,108,Chhattisgarh,Kanker,20.134,81.121,6.26,26.28,82.99,1240.1
+government,Chhattisgarh/Korba,little_millet,0.999,small,110,Chhattisgarh,Korba,22.532,82.604,6.91,27.91,78.47,1081.5
+government,Chhattisgarh/Mahasamund,little_millet,0.998,small,112,Chhattisgarh,Mahasamund,21.203,82.604,7.06,27.56,79.85,1181.6
+government,Chhattisgarh/Raigarh,little_millet,0.923,small,113,Chhattisgarh,Raigarh,22.083,83.299,6.93,27.97,79.33,1152.8
+government,Chhattisgarh/Raipur,little_millet,0.9,small,114,Chhattisgarh,Raipur,21.069,82.167,6.87,27.7,79.43,1154.7
+government,Chhattisgarh/Raj Nandgaon,kodo_millet,0.993,small,115,Chhattisgarh,Raj Nandgaon,21.038,80.812,6.75,27.24,81.11,1210.5
+government,Chhattisgarh/Surguja,little_millet,0.985,small,116,Chhattisgarh,Surguja,23.358,83.212,6.91,26.79,79.0,1060.4
+government,Dadra and Nagar Haveli/Dadra and Nagar Haveli,finger_millet,0.871,finger,117,Dadra and Nagar Haveli,Dadra and Nagar Haveli,20.195,73.081,6.64,26.54,87.4,2207.3
+government,Dadra and Nagar Haveli/Dadra and Nagar Haveli,kodo_millet,0.129,finger,117,Dadra and Nagar Haveli,Dadra and Nagar Haveli,20.195,73.081,6.64,26.54,87.4,2207.3
+government,Gujarat/Ahmadabad,pearl_millet,0.998,pearl,123,Gujarat,Ahmadabad,22.727,72.203,7.28,29.85,72.49,741.1
+government,Gujarat/Banas Kantha,pearl_millet,0.997,pearl,126,Gujarat,Banas Kantha,24.281,72.039,7.36,30.3,67.85,577.2
+government,Gujarat/Bharuch,pearl_millet,0.961,pearl,127,Gujarat,Bharuch,21.788,72.923,7.0,28.14,82.4,1331.2
+government,Gujarat/Bhavnagar,pearl_millet,0.998,pearl,128,Gujarat,Bhavnagar,21.671,71.85,7.13,28.96,76.41,801.4
+government,Gujarat/Dahod,pearl_millet,0.129,small,129,Gujarat,Dahod,22.91,74.02,7.26,28.62,76.97,833.3
+government,Gujarat/Dahod,little_millet,0.871,small,129,Gujarat,Dahod,22.91,74.02,7.26,28.62,76.97,833.3
+government,Gujarat/Gandhinagar,pearl_millet,0.994,pearl,130,Gujarat,Gandhinagar,23.208,72.7,7.51,29.85,72.49,741.1
+government,Gujarat/Jamnagar,pearl_millet,1.0,pearl,131,Gujarat,Jamnagar,22.248,69.927,7.07,28.71,77.69,661.9
+government,Gujarat/Junagadh,pearl_millet,0.985,pearl,132,Gujarat,Junagadh,21.214,70.568,6.97,27.84,80.74,824.0
+government,Gujarat/Mahesana,pearl_millet,0.989,pearl,135,Gujarat,Mahesana,23.58,72.496,7.39,29.84,71.24,690.5
+government,Gujarat/Narmada,pearl_millet,1.0,pearl,136,Gujarat,Narmada,21.712,73.657,7.01,27.18,83.36,1205.1
+government,Gujarat/Panch Mahals,pearl_millet,0.933,pearl,138,Gujarat,Panch Mahals,22.853,73.609,7.24,28.62,76.97,833.3
+government,Gujarat/Patan,pearl_millet,0.995,pearl,139,Gujarat,Patan,23.768,71.8,7.35,30.44,69.05,618.3
+government,Gujarat/Porbandar,pearl_millet,1.0,pearl,140,Gujarat,Porbandar,21.638,69.802,6.96,28.27,80.1,806.6
+government,Gujarat/Sabar Kantha,pearl_millet,1.0,pearl,142,Gujarat,Sabar Kantha,23.658,73.167,7.37,28.94,73.33,721.4
+government,Gujarat/Surendranagar,pearl_millet,0.996,pearl,144,Gujarat,Surendranagar,22.795,71.552,7.27,29.71,72.19,688.7
+government,Haryana/Faridabad,pearl_millet,1.0,pearl,150,Haryana,Faridabad,28.164,77.323,8.08,31.86,59.85,556.5
+government,Haryana/Fatehabad,pearl_millet,1.0,pearl,151,Haryana,Fatehabad,29.579,75.569,7.98,32.89,52.27,364.9
+government,Haryana/Gurgaon,pearl_millet,1.0,pearl,152,Haryana,Gurgaon,28.169,76.983,7.76,31.86,58.21,524.4
+government,Haryana/Hisar,pearl_millet,1.0,pearl,153,Haryana,Hisar,29.22,75.805,7.81,33.01,51.15,360.8
+government,Haryana/Jhajjar,pearl_millet,1.0,pearl,154,Haryana,Jhajjar,28.592,76.617,7.96,31.86,58.21,524.4
+government,Haryana/Jind,pearl_millet,1.0,pearl,155,Haryana,Jind,29.442,76.294,8.21,32.27,55.39,454.0
+government,Haryana/Kaithal,pearl_millet,1.0,pearl,156,Haryana,Kaithal,29.816,76.408,8.28,32.19,55.27,497.7
+government,Haryana/Karnal,pearl_millet,1.0,pearl,157,Haryana,Karnal,29.697,76.881,8.1,31.53,59.66,610.5
+government,Haryana/Panchkula,pearl_millet,1.0,pearl,160,Haryana,Panchkula,30.71,76.959,6.43,29.94,63.39,848.9
+government,Haryana/Panipat,pearl_millet,1.0,pearl,161,Haryana,Panipat,29.337,76.915,8.79,31.53,59.66,610.5
+government,Haryana/Sirsa,pearl_millet,1.0,pearl,164,Haryana,Sirsa,29.616,74.892,7.85,33.46,49.22,321.1
+government,Haryana/Sonepat,pearl_millet,1.0,pearl,165,Haryana,Sonepat,29.065,76.864,8.42,31.84,58.36,554.9
+government,Haryana/Yamuna Nagar,pearl_millet,1.0,pearl,166,Haryana,Yamuna Nagar,30.258,77.33,6.85,26.96,69.33,1115.6
+government,Himachal Pradesh/Chamba,foxtail_millet,0.994,small,168,Himachal Pradesh,Chamba,32.678,76.338,6.2,14.9,72.86,569.8
+government,Himachal Pradesh/Kinnaur,foxtail_millet,0.988,small,171,Himachal Pradesh,Kinnaur,31.601,78.397,6.56,7.95,71.57,434.7
+government,Himachal Pradesh/Mandi,finger_millet,0.277,small,174,Himachal Pradesh,Mandi,31.641,76.978,5.99,21.42,71.04,837.9
+government,Himachal Pradesh/Mandi,foxtail_millet,0.705,small,174,Himachal Pradesh,Mandi,31.641,76.978,5.99,21.42,71.04,837.9
+government,Jammu and Kashmir/Doda,foxtail_millet,0.913,small,182,Jammu and Kashmir,Doda,33.439,75.934,6.6,12.47,70.17,317.7
+government,Jammu and Kashmir/Jammu,pearl_millet,1.0,pearl,183,Jammu and Kashmir,Jammu,32.736,74.896,6.75,30.82,56.32,640.2
+government,Jammu and Kashmir/Kargil,foxtail_millet,1.0,small,184,Jammu and Kashmir,Kargil,33.813,76.619,7.44,6.19,62.42,159.1
+government,Jammu and Kashmir/Kathua,pearl_millet,0.998,pearl,185,Jammu and Kashmir,Kathua,32.548,75.59,6.24,26.68,61.38,681.4
+government,Jammu and Kashmir/Udhampur,pearl_millet,1.0,pearl,192,Jammu and Kashmir,Udhampur,33.062,75.188,6.03,25.74,60.91,535.3
+government,Jharkhand/Garhwa,finger_millet,1.0,finger,198,Jharkhand,Garhwa,24.103,83.69,7.11,29.09,74.76,920.0
+government,Jharkhand/Giridih,finger_millet,1.0,finger,199,Jharkhand,Giridih,24.297,86.104,6.56,28.47,79.75,969.4
+government,Jharkhand/Gumla,finger_millet,1.0,finger,201,Jharkhand,Gumla,23.101,84.528,6.45,26.27,80.76,1122.7
+government,Jharkhand/Hazaribag,finger_millet,1.0,finger,202,Jharkhand,Hazaribag,23.98,85.45,6.56,27.68,80.17,1051.3
+government,Jharkhand/Koderma,finger_millet,1.0,finger,204,Jharkhand,Koderma,24.518,85.702,6.59,28.81,76.8,911.7
+government,Jharkhand/Latehar,finger_millet,1.0,finger,205,Jharkhand,Latehar,23.717,84.436,6.64,26.38,80.06,1099.3
+government,Jharkhand/Lohardaga,finger_millet,1.0,finger,206,Jharkhand,Lohardaga,23.475,84.663,6.47,26.38,80.06,1099.3
+government,Jharkhand/Palamu,finger_millet,1.0,finger,208,Jharkhand,Palamu,24.2,84.159,7.14,28.57,76.49,1024.1
+government,Jharkhand/Ranchi,finger_millet,1.0,finger,211,Jharkhand,Ranchi,23.211,85.33,6.48,26.84,82.0,1139.5
+government,Jharkhand/Saraikela Kharsawan,finger_millet,1.0,finger,213,Jharkhand,Saraikela Kharsawan,22.842,85.946,6.36,28.16,82.49,1161.5
+government,Jharkhand/Simdega,finger_millet,1.0,finger,214,Jharkhand,Simdega,22.578,84.56,6.5,27.41,81.53,1162.7
+government,Karnataka/Bagalkot,pearl_millet,0.996,pearl,215,Karnataka,Bagalkot,16.218,75.627,7.28,25.72,75.58,404.9
+government,Karnataka/Bangalore Rural,finger_millet,0.999,finger,216,Karnataka,Bangalore Rural,12.887,77.422,6.5,24.31,76.55,412.3
+government,Karnataka/Bidar,pearl_millet,0.974,pearl,220,Karnataka,Bidar,17.95,77.224,7.12,26.27,75.48,680.1
+government,Karnataka/Bijapur,pearl_millet,0.998,pearl,221,Karnataka,Bijapur,16.792,75.953,7.36,26.5,72.39,412.0
+government,Karnataka/Chamrajnagar,finger_millet,0.971,finger,222,Karnataka,Chamrajnagar,11.949,77.09,6.63,24.11,77.09,402.3
+government,Karnataka/Chikmagalur,finger_millet,0.976,finger,223,Karnataka,Chikmagalur,13.449,75.69,6.13,22.2,89.51,2014.6
+government,Karnataka/Chitradurga,finger_millet,0.841,finger,224,Karnataka,Chitradurga,14.162,76.512,7.04,23.95,80.59,544.5
+government,Karnataka/Chitradurga,foxtail_millet,0.109,finger,224,Karnataka,Chitradurga,14.162,76.512,7.04,23.95,80.59,544.5
+government,Karnataka/Dharwad,finger_millet,0.177,small,227,Karnataka,Dharwad,15.386,75.156,7.11,24.02,84.89,811.0
+government,Karnataka/Dharwad,foxtail_millet,0.784,small,227,Karnataka,Dharwad,15.386,75.156,7.11,24.02,84.89,811.0
+government,Karnataka/Gadag,pearl_millet,0.789,pearl,228,Karnataka,Gadag,15.428,75.667,7.6,24.88,79.45,483.5
+government,Karnataka/Gadag,foxtail_millet,0.198,pearl,228,Karnataka,Gadag,15.428,75.667,7.6,24.88,79.45,483.5
+government,Karnataka/Hassan,finger_millet,0.998,finger,230,Karnataka,Hassan,12.99,76.105,6.64,22.67,86.31,1377.1
+government,Karnataka/Haveri,finger_millet,0.19,small,231,Karnataka,Haveri,14.734,75.419,7.14,23.98,85.36,1049.0
+government,Karnataka/Haveri,foxtail_millet,0.787,small,231,Karnataka,Haveri,14.734,75.419,7.14,23.98,85.36,1049.0
+government,Karnataka/Kolar,finger_millet,0.995,finger,233,Karnataka,Kolar,13.356,78.012,6.74,24.11,75.54,423.7
+government,Karnataka/Koppal,pearl_millet,0.933,pearl,234,Karnataka,Koppal,15.558,76.22,7.11,25.89,74.32,368.2
+government,Karnataka/Mandya,finger_millet,1.0,finger,235,Karnataka,Mandya,12.604,76.79,6.8,23.86,79.65,471.1
+government,Karnataka/Mysore,finger_millet,1.0,finger,236,Karnataka,Mysore,12.202,76.436,6.55,22.31,87.93,1176.8
+government,Karnataka/Shimoga,finger_millet,0.998,finger,238,Karnataka,Shimoga,14.052,75.176,6.1,23.64,88.99,1913.5
+government,Karnataka/Tumkur,finger_millet,0.983,finger,239,Karnataka,Tumkur,13.419,76.897,6.86,24.09,77.47,426.6
+government,Kerala/Palakkad,finger_millet,0.913,finger,251,Kerala,Palakkad,10.787,76.548,5.54,24.22,90.33,1266.6
+government,Madhya Pradesh/Balaghat,kodo_millet,0.97,small,259,Madhya Pradesh,Balaghat,21.881,80.354,6.77,26.97,80.28,1165.1
+government,Madhya Pradesh/Barwani,pearl_millet,0.925,pearl,260,Madhya Pradesh,Barwani,21.79,75.023,7.3,27.42,78.17,764.9
+government,Madhya Pradesh/Betul,kodo_millet,0.996,small,261,Madhya Pradesh,Betul,21.88,77.867,7.08,26.37,79.68,1014.4
+government,Madhya Pradesh/Bhind,pearl_millet,1.0,pearl,262,Madhya Pradesh,Bhind,26.427,78.715,8.02,31.69,63.1,585.2
+government,Madhya Pradesh/Chhindwara,kodo_millet,0.996,small,266,Madhya Pradesh,Chhindwara,22.123,78.85,7.06,26.51,79.24,1098.5
+government,Madhya Pradesh/Damoh,little_millet,0.931,small,267,Madhya Pradesh,Damoh,23.816,79.521,7.3,28.25,75.86,1123.5
+government,Madhya Pradesh/Datia,pearl_millet,0.991,pearl,268,Madhya Pradesh,Datia,25.845,78.607,7.66,31.25,65.02,632.9
+government,Madhya Pradesh/Dhar,pearl_millet,0.984,pearl,270,Madhya Pradesh,Dhar,22.5,75.105,7.41,27.39,78.3,816.2
+government,Madhya Pradesh/Dindori,kodo_millet,1.0,small,271,Madhya Pradesh,Dindori,22.835,81.046,6.76,26.5,79.35,1104.9
+government,Madhya Pradesh/East Nimar,pearl_millet,0.208,small,272,Madhya Pradesh,East Nimar,21.939,76.57,7.33,27.8,77.31,984.5
+government,Madhya Pradesh/East Nimar,little_millet,0.792,small,272,Madhya Pradesh,East Nimar,21.939,76.57,7.33,27.8,77.31,984.5
+government,Madhya Pradesh/Gwalior,pearl_millet,1.0,pearl,274,Madhya Pradesh,Gwalior,26.045,78.139,7.44,30.78,65.01,617.2
+government,Madhya Pradesh/Hoshangabad,kodo_millet,0.972,small,276,Madhya Pradesh,Hoshangabad,22.591,77.984,7.06,27.38,78.72,1209.6
+government,Madhya Pradesh/Mandla,kodo_millet,1.0,small,281,Madhya Pradesh,Mandla,22.666,80.447,6.92,27.0,78.85,1186.9
+government,Madhya Pradesh/Morena,pearl_millet,1.0,pearl,283,Madhya Pradesh,Morena,26.419,77.861,7.66,31.57,62.76,581.2
+government,Madhya Pradesh/Panna,kodo_millet,0.975,small,286,Madhya Pradesh,Panna,24.425,80.185,7.29,28.65,74.88,1013.0
+government,Madhya Pradesh/Raisen,little_millet,0.99,small,287,Madhya Pradesh,Raisen,23.221,78.113,7.19,27.86,77.19,1204.8
+government,Madhya Pradesh/Rajgarh,little_millet,0.992,small,288,Madhya Pradesh,Rajgarh,23.865,76.731,7.38,28.25,74.15,903.6
+government,Madhya Pradesh/Rewa,kodo_millet,0.9,small,290,Madhya Pradesh,Rewa,24.758,81.582,7.28,29.85,72.02,812.1
+government,Madhya Pradesh/Satna,kodo_millet,0.987,small,292,Madhya Pradesh,Satna,24.536,80.825,7.28,29.38,72.78,886.1
+government,Madhya Pradesh/Shahdol,kodo_millet,1.0,small,295,Madhya Pradesh,Shahdol,23.463,81.433,7.14,27.42,77.28,997.1
+government,Madhya Pradesh/Sheopur,pearl_millet,1.0,pearl,297,Madhya Pradesh,Sheopur,25.758,77.005,7.32,30.23,66.52,622.6
+government,Madhya Pradesh/Shivpuri,pearl_millet,0.969,pearl,298,Madhya Pradesh,Shivpuri,25.368,77.806,7.28,29.26,70.16,717.5
+government,Madhya Pradesh/Sidhi,kodo_millet,0.999,small,299,Madhya Pradesh,Sidhi,24.22,82.148,7.09,28.79,74.47,880.2
+government,Madhya Pradesh/Tikamgarh,little_millet,0.957,small,300,Madhya Pradesh,Tikamgarh,24.993,78.94,7.37,29.67,70.92,790.5
+government,Madhya Pradesh/Umaria,kodo_millet,1.0,small,302,Madhya Pradesh,Umaria,23.606,80.914,6.98,27.65,77.06,1087.1
+government,Madhya Pradesh/West Nimar,pearl_millet,0.928,pearl,304,Madhya Pradesh,West Nimar,21.923,75.774,7.36,27.53,77.39,783.2
+government,Maharashtra/Akola,pearl_millet,0.909,pearl,306,Maharashtra,Akola,20.75,77.045,7.33,27.45,76.64,790.8
+government,Maharashtra/Amravati,pearl_millet,0.478,small,307,Maharashtra,Amravati,21.189,77.569,7.18,27.32,77.85,888.0
+government,Maharashtra/Amravati,foxtail_millet,0.522,small,307,Maharashtra,Amravati,21.189,77.569,7.18,27.32,77.85,888.0
+government,Maharashtra/Aurangabad,pearl_millet,0.993,pearl,308,Maharashtra,Aurangabad,20.023,75.276,7.26,26.43,76.42,658.4
+government,Maharashtra/Bid,pearl_millet,0.999,pearl,310,Maharashtra,Bid,18.925,75.802,7.25,26.33,74.76,573.7
+government,Maharashtra/Buldana,pearl_millet,0.709,pearl,311,Maharashtra,Buldana,20.511,76.404,7.22,26.6,76.76,728.9
+government,Maharashtra/Buldana,foxtail_millet,0.291,pearl,311,Maharashtra,Buldana,20.511,76.404,7.22,26.6,76.76,728.9
+government,Maharashtra/Chandrapur,foxtail_millet,1.0,small,312,Maharashtra,Chandrapur,20.117,79.438,7.05,28.01,78.65,1075.4
+government,Maharashtra/Dhule,pearl_millet,0.95,pearl,313,Maharashtra,Dhule,21.112,74.605,7.23,27.02,79.03,751.2
+government,Maharashtra/Garhchiroli,foxtail_millet,1.0,small,314,Maharashtra,Garhchiroli,19.782,80.234,6.4,27.55,80.82,1152.3
+government,Maharashtra/Gondiya,pearl_millet,0.143,small,315,Maharashtra,Gondiya,21.121,80.155,6.92,27.7,79.93,1194.1
+government,Maharashtra/Gondiya,barnyard_millet,0.857,small,315,Maharashtra,Gondiya,21.121,80.155,6.92,27.7,79.93,1194.1
+government,Maharashtra/Hingoli,pearl_millet,0.696,pearl,317,Maharashtra,Hingoli,19.615,77.117,7.17,27.05,75.54,718.9
+government,Maharashtra/Hingoli,foxtail_millet,0.304,pearl,317,Maharashtra,Hingoli,19.615,77.117,7.17,27.05,75.54,718.9
+government,Maharashtra/Jalgaon,pearl_millet,0.989,pearl,318,Maharashtra,Jalgaon,20.937,75.491,7.31,27.42,76.51,706.9
+government,Maharashtra/Jalna,pearl_millet,0.98,pearl,319,Maharashtra,Jalna,19.82,75.983,7.33,26.98,74.73,679.0
+government,Maharashtra/Latur,pearl_millet,0.943,pearl,321,Maharashtra,Latur,18.373,76.76,7.19,26.29,74.68,621.8
+government,Maharashtra/Nanded,pearl_millet,0.392,small,323,Maharashtra,Nanded,19.115,77.621,7.18,27.13,75.92,742.5
+government,Maharashtra/Nanded,foxtail_millet,0.608,small,323,Maharashtra,Nanded,19.115,77.621,7.18,27.13,75.92,742.5
+government,Maharashtra/Nandurbar,pearl_millet,0.8,pearl,324,Maharashtra,Nandurbar,21.547,74.22,7.1,27.0,80.69,836.6
+government,Maharashtra/Nandurbar,little_millet,0.187,pearl,324,Maharashtra,Nandurbar,21.547,74.22,7.1,27.0,80.69,836.6
+government,Maharashtra/Osmanabad,pearl_millet,0.965,pearl,326,Maharashtra,Osmanabad,18.188,76.039,7.3,26.16,74.17,549.6
+government,Maharashtra/Sindhudurg,finger_millet,0.929,finger,333,Maharashtra,Sindhudurg,16.132,73.743,6.09,25.66,89.27,2091.2
+government,Maharashtra/Thane,finger_millet,0.83,finger,335,Maharashtra,Thane,19.618,73.166,6.54,26.63,87.39,2280.4
+government,Maharashtra/Thane,little_millet,0.17,finger,335,Maharashtra,Thane,19.618,73.166,6.54,26.63,87.39,2280.4
+government,Maharashtra/Washim,pearl_millet,0.941,pearl,337,Maharashtra,Washim,20.238,77.217,7.2,27.09,76.66,784.5
+government,Maharashtra/Yavatmal,pearl_millet,0.961,pearl,338,Maharashtra,Yavatmal,20.084,78.158,7.15,27.6,76.97,860.3
+government,Meghalaya/Jaintia Hills,foxtail_millet,1.0,small,350,Meghalaya,Jaintia Hills,25.371,92.381,5.19,24.21,88.62,1473.9
+government,Meghalaya/South Garo Hills,foxtail_millet,1.0,small,352,Meghalaya,South Garo Hills,25.303,90.596,5.19,26.86,87.72,1631.9
+government,Meghalaya/West Garo Hills,foxtail_millet,1.0,small,353,Meghalaya,West Garo Hills,25.582,90.146,5.24,28.07,86.44,1462.7
+government,Nagaland/Dimapur,pearl_millet,0.191,small,363,Nagaland,Dimapur,25.778,93.787,5.45,26.81,82.41,884.0
+government,Nagaland/Dimapur,foxtail_millet,0.796,small,363,Nagaland,Dimapur,25.778,93.787,5.45,26.81,82.41,884.0
+government,Nagaland/Kohima,foxtail_millet,0.912,small,364,Nagaland,Kohima,25.616,93.832,5.22,24.28,84.29,794.2
+government,Nagaland/Mokokchung,pearl_millet,0.133,small,365,Nagaland,Mokokchung,26.477,94.532,5.13,27.1,81.68,1148.1
+government,Nagaland/Mokokchung,foxtail_millet,0.842,small,365,Nagaland,Mokokchung,26.477,94.532,5.13,27.1,81.68,1148.1
+government,Nagaland/Mon,pearl_millet,0.108,small,366,Nagaland,Mon,26.685,95.022,5.18,24.24,82.59,1106.8
+government,Nagaland/Mon,foxtail_millet,0.88,small,366,Nagaland,Mon,26.685,95.022,5.18,24.24,82.59,1106.8
+government,Nagaland/Phek,foxtail_millet,0.936,small,367,Nagaland,Phek,25.652,94.538,5.34,22.52,82.29,774.6
+government,Nagaland/Tuensang,pearl_millet,0.105,small,368,Nagaland,Tuensang,26.137,94.857,5.32,22.02,83.03,930.6
+government,Nagaland/Tuensang,foxtail_millet,0.874,small,368,Nagaland,Tuensang,26.137,94.857,5.32,22.02,83.03,930.6
+government,Nagaland/Wokha,foxtail_millet,0.892,small,369,Nagaland,Wokha,26.19,94.193,5.28,24.5,81.87,933.8
+government,Nagaland/Zunheboto,pearl_millet,0.111,small,370,Nagaland,Zunheboto,26.008,94.487,5.3,24.5,81.87,933.8
+government,Nagaland/Zunheboto,foxtail_millet,0.889,small,370,Nagaland,Zunheboto,26.008,94.487,5.3,24.5,81.87,933.8
+government,Orissa/Kalahandi,finger_millet,0.858,finger,385,Orissa,Kalahandi,19.862,83.102,6.34,27.13,81.05,1094.9
+government,Orissa/Kalahandi,little_millet,0.132,finger,385,Orissa,Kalahandi,19.862,83.102,6.34,27.13,81.05,1094.9
+government,Orissa/Kandhamal,finger_millet,0.372,small,386,Orissa,Kandhamal,20.123,84.04,5.91,26.49,83.37,1147.1
+government,Orissa/Kandhamal,little_millet,0.567,small,386,Orissa,Kandhamal,20.123,84.04,5.91,26.49,83.37,1147.1
+government,Orissa/Mayurbhanj,little_millet,0.973,small,392,Orissa,Mayurbhanj,21.891,86.406,6.07,27.33,85.8,1152.9
+government,Orissa/Nabarangpur,finger_millet,0.928,finger,393,Orissa,Nabarangpur,19.583,82.33,6.32,25.83,82.66,1225.5
+government,Orissa/Nuapada,finger_millet,0.488,small,395,Orissa,Nuapada,20.461,82.571,6.63,26.93,80.92,1181.2
+government,Orissa/Nuapada,little_millet,0.511,small,395,Orissa,Nuapada,20.461,82.571,6.63,26.93,80.92,1181.2
+government,Orissa/Sonepur,finger_millet,0.539,finger,399,Orissa,Sonepur,20.927,83.818,6.69,28.35,80.33,1201.3
+government,Orissa/Sonepur,little_millet,0.461,finger,399,Orissa,Sonepur,20.927,83.818,6.69,28.35,80.33,1201.3
+government,Orissa/Sundargarh,finger_millet,0.333,small,400,Orissa,Sundargarh,22.077,84.504,6.38,27.61,81.6,1172.3
+government,Orissa/Sundargarh,little_millet,0.653,small,400,Orissa,Sundargarh,22.077,84.504,6.38,27.61,81.6,1172.3
+government,Punjab/Amritsar,pearl_millet,1.0,pearl,405,Punjab,Amritsar,31.53,74.866,7.92,32.93,51.42,518.4
+government,Punjab/Bathinda,pearl_millet,1.0,pearl,406,Punjab,Bathinda,30.184,75.03,7.87,33.4,49.67,339.2
+government,Punjab/Faridkot,pearl_millet,1.0,pearl,407,Punjab,Faridkot,30.611,74.768,7.81,33.35,49.57,373.0
+government,Punjab/Fatehgarh Sahib,pearl_millet,1.0,pearl,408,Punjab,Fatehgarh Sahib,30.636,76.349,7.71,31.91,56.52,572.3
+government,Punjab/Firozpur,pearl_millet,1.0,pearl,409,Punjab,Firozpur,30.562,74.394,7.86,33.69,47.9,357.3
+government,Punjab/Gurdaspur,pearl_millet,1.0,pearl,410,Punjab,Gurdaspur,32.023,75.373,7.43,32.38,54.2,614.8
+government,Punjab/Hoshiarpur,pearl_millet,1.0,pearl,411,Punjab,Hoshiarpur,31.627,75.845,7.11,31.32,56.01,712.4
+government,Punjab/Kapurthala,pearl_millet,1.0,pearl,413,Punjab,Kapurthala,31.372,75.307,7.77,32.93,51.42,518.4
+government,Punjab/Mansa,pearl_millet,1.0,pearl,415,Punjab,Mansa,29.911,75.428,8.0,32.89,51.59,388.5
+government,Punjab/Moga,pearl_millet,1.0,pearl,416,Punjab,Moga,30.767,75.158,7.92,33.35,49.57,373.0
+government,Punjab/Muktsar,pearl_millet,1.0,pearl,417,Punjab,Muktsar,30.295,74.531,7.84,34.08,46.18,313.6
+government,Punjab/Rupnagar,pearl_millet,1.0,pearl,420,Punjab,Rupnagar,30.963,76.539,7.13,31.53,57.35,660.2
+government,Punjab/Sangrur,pearl_millet,1.0,pearl,421,Punjab,Sangrur,30.269,75.751,7.96,32.75,51.98,435.2
+government,Rajasthan/Ajmer,pearl_millet,0.999,pearl,422,Rajasthan,Ajmer,26.241,74.785,7.49,30.05,62.86,466.0
+government,Rajasthan/Banswara,kodo_millet,0.982,small,424,Rajasthan,Banswara,23.509,74.396,7.25,28.31,75.96,768.9
+government,Rajasthan/Baran,pearl_millet,1.0,pearl,425,Rajasthan,Baran,25.0,76.752,7.31,29.25,70.74,753.5
+government,Rajasthan/Bharatpur,pearl_millet,1.0,pearl,427,Rajasthan,Bharatpur,27.251,77.271,7.7,31.94,59.45,504.0
+government,Rajasthan/Bhilwara,pearl_millet,1.0,pearl,428,Rajasthan,Bhilwara,25.483,74.727,7.41,29.42,66.01,551.0
+government,Rajasthan/Bikaner,pearl_millet,1.0,pearl,429,Rajasthan,Bikaner,28.191,73.077,8.02,34.36,43.18,207.9
+government,Rajasthan/Bundi,pearl_millet,1.0,pearl,430,Rajasthan,Bundi,25.474,75.774,7.35,30.24,65.92,627.9
+government,Rajasthan/Churu,pearl_millet,1.0,pearl,432,Rajasthan,Churu,28.293,74.562,7.91,33.27,47.33,302.7
+government,Rajasthan/Dausa,pearl_millet,1.0,pearl,433,Rajasthan,Dausa,26.866,76.52,7.44,31.08,61.16,515.9
+government,Rajasthan/Dhaulpur,pearl_millet,1.0,pearl,434,Rajasthan,Dhaulpur,26.686,77.696,7.66,31.43,62.05,563.5
+government,Rajasthan/Dungarpur,kodo_millet,0.973,small,435,Rajasthan,Dungarpur,23.734,73.858,7.33,28.84,74.68,732.9
+government,Rajasthan/Ganganagar,pearl_millet,1.0,pearl,436,Rajasthan,Ganganagar,29.408,73.598,7.92,34.99,41.26,192.5
+government,Rajasthan/Hanumangarh,pearl_millet,1.0,pearl,437,Rajasthan,Hanumangarh,29.24,74.597,7.98,33.95,45.78,287.5
+government,Rajasthan/Jalor,pearl_millet,0.998,pearl,440,Rajasthan,Jalor,25.095,72.217,7.56,30.89,63.14,449.8
+government,Rajasthan/Jhunjhunun,pearl_millet,1.0,pearl,442,Rajasthan,Jhunjhunun,28.096,75.545,7.54,32.2,52.33,383.9
+government,Rajasthan/Karauli,pearl_millet,1.0,pearl,444,Rajasthan,Karauli,26.522,76.94,7.35,30.94,63.01,539.4
+government,Rajasthan/Pali,pearl_millet,0.999,pearl,447,Rajasthan,Pali,25.709,73.521,7.52,30.13,63.89,431.9
+government,Rajasthan/Rajsamand,pearl_millet,0.712,pearl,448,Rajasthan,Rajsamand,25.197,73.875,7.35,27.73,69.71,535.5
+government,Rajasthan/Rajsamand,kodo_millet,0.288,pearl,448,Rajasthan,Rajsamand,25.197,73.875,7.35,27.73,69.71,535.5
+government,Rajasthan/Sawai Madhopur,pearl_millet,1.0,pearl,449,Rajasthan,Sawai Madhopur,26.193,76.444,7.4,30.64,65.11,606.4
+government,Rajasthan/Sikar,pearl_millet,1.0,pearl,450,Rajasthan,Sikar,27.64,75.281,7.52,31.39,54.52,396.1
+government,Rajasthan/Sirohi,pearl_millet,0.858,pearl,451,Rajasthan,Sirohi,24.758,72.779,7.4,29.32,69.5,612.2
+government,Rajasthan/Sirohi,kodo_millet,0.142,pearl,451,Rajasthan,Sirohi,24.758,72.779,7.4,29.32,69.5,612.2
+government,Rajasthan/Tonk,pearl_millet,1.0,pearl,452,Rajasthan,Tonk,26.15,75.667,7.41,30.54,63.97,550.5
+government,Rajasthan/Udaipur,kodo_millet,0.947,small,453,Rajasthan,Udaipur,24.392,73.756,7.32,28.14,73.06,660.1
+government,Sikkim/North Sikkim,foxtail_millet,1.0,small,455,Sikkim,North Sikkim,27.744,88.526,6.52,9.89,84.7,649.4
+government,Sikkim/South Sikkim,foxtail_millet,1.0,small,456,Sikkim,South Sikkim,27.287,88.38,5.6,11.03,89.69,845.6
+government,Sikkim/West Sikkim,foxtail_millet,1.0,small,457,Sikkim,West Sikkim,27.347,88.174,5.69,11.03,89.69,845.6
+government,Tamil Nadu/Kanniyakumari,little_millet,1.0,small,466,Tamil Nadu,Kanniyakumari,8.306,77.346,5.85,25.53,84.02,468.9
+government,Tamil Nadu/Namakkal,finger_millet,0.133,small,470,Tamil Nadu,Namakkal,11.305,78.122,6.89,27.74,67.55,307.8
+government,Tamil Nadu/Namakkal,little_millet,0.774,small,470,Tamil Nadu,Namakkal,11.305,78.122,6.89,27.74,67.55,307.8
+government,Tamil Nadu/Perambalur,pearl_millet,0.569,pearl,472,Tamil Nadu,Perambalur,11.26,78.878,7.22,28.02,66.9,329.6
+government,Tamil Nadu/Perambalur,kodo_millet,0.391,pearl,472,Tamil Nadu,Perambalur,11.26,78.878,7.22,28.02,66.9,329.6
+government,Tamil Nadu/Pudukkottai,finger_millet,0.547,finger,473,Tamil Nadu,Pudukkottai,10.342,78.867,7.27,29.4,63.76,270.1
+government,Tamil Nadu/Pudukkottai,kodo_millet,0.357,finger,473,Tamil Nadu,Pudukkottai,10.342,78.867,7.27,29.4,63.76,270.1
+government,Tamil Nadu/Salem,pearl_millet,0.124,finger,475,Tamil Nadu,Salem,11.663,78.209,6.76,28.02,66.9,329.6
+government,Tamil Nadu/Salem,finger_millet,0.55,finger,475,Tamil Nadu,Salem,11.663,78.209,6.76,28.02,66.9,329.6
+government,Tamil Nadu/Salem,little_millet,0.327,finger,475,Tamil Nadu,Salem,11.663,78.209,6.76,28.02,66.9,329.6
+government,Tamil Nadu/Theni,pearl_millet,0.784,pearl,478,Tamil Nadu,Theni,9.881,77.424,6.28,23.79,77.23,462.6
+government,Tamil Nadu/Theni,little_millet,0.189,pearl,478,Tamil Nadu,Theni,9.881,77.424,6.28,23.79,77.23,462.6
+government,Tamil Nadu/Thiruvarur,kodo_millet,0.996,small,480,Tamil Nadu,Thiruvarur,10.67,79.534,6.62,29.87,65.83,276.8
+government,Uttar Pradesh/Agra,pearl_millet,1.0,pearl,492,Uttar Pradesh,Agra,27.008,78.063,8.13,31.92,60.94,532.0
+government,Uttar Pradesh/Aligarh,pearl_millet,1.0,pearl,493,Uttar Pradesh,Aligarh,27.926,78.077,8.6,31.48,62.46,615.4
+government,Uttar Pradesh/Allahabad,pearl_millet,0.996,pearl,494,Uttar Pradesh,Allahabad,25.3,81.965,7.32,30.99,69.83,748.5
+government,Uttar Pradesh/Auraiya,pearl_millet,1.0,pearl,496,Uttar Pradesh,Auraiya,26.65,79.45,7.79,31.59,64.23,598.5
+government,Uttar Pradesh/Badaun,pearl_millet,1.0,pearl,498,Uttar Pradesh,Badaun,28.121,78.935,7.75,31.15,65.39,714.6
+government,Uttar Pradesh/Baghpat,pearl_millet,0.99,pearl,499,Uttar Pradesh,Baghpat,29.06,77.303,7.95,31.17,62.65,687.3
+government,Uttar Pradesh/Bahraich,pearl_millet,0.212,small,500,Uttar Pradesh,Bahraich,27.741,81.412,6.92,30.49,70.43,1032.6
+government,Uttar Pradesh/Bahraich,barnyard_millet,0.781,small,500,Uttar Pradesh,Bahraich,27.741,81.412,6.92,30.49,70.43,1032.6
+government,Uttar Pradesh/Ballia,pearl_millet,0.932,pearl,501,Uttar Pradesh,Ballia,25.877,84.097,7.29,30.55,73.22,858.4
+government,Uttar Pradesh/Banda,pearl_millet,0.957,pearl,503,Uttar Pradesh,Banda,25.471,80.553,7.35,31.08,68.48,741.6
+government,Uttar Pradesh/Bara Banki,pearl_millet,0.632,pearl,504,Uttar Pradesh,Bara Banki,26.917,81.372,7.11,30.82,69.77,888.8
+government,Uttar Pradesh/Bara Banki,barnyard_millet,0.367,pearl,504,Uttar Pradesh,Bara Banki,26.917,81.372,7.11,30.82,69.77,888.8
+government,Uttar Pradesh/Bareilly,pearl_millet,1.0,pearl,505,Uttar Pradesh,Bareilly,28.456,79.411,7.13,30.64,68.15,926.7
+government,Uttar Pradesh/Bulandshahr,pearl_millet,1.0,pearl,508,Uttar Pradesh,Bulandshahr,28.367,77.999,8.0,31.21,63.61,701.5
+government,Uttar Pradesh/Chandauli,pearl_millet,0.999,pearl,509,Uttar Pradesh,Chandauli,25.139,83.253,7.23,30.17,71.83,711.6
+government,Uttar Pradesh/Chitrakoot,pearl_millet,0.896,pearl,510,Uttar Pradesh,Chitrakoot,25.209,81.081,7.21,30.08,71.26,784.8
+government,Uttar Pradesh/Chitrakoot,kodo_millet,0.104,pearl,510,Uttar Pradesh,Chitrakoot,25.209,81.081,7.21,30.08,71.26,784.8
+government,Uttar Pradesh/Etah,pearl_millet,1.0,pearl,512,Uttar Pradesh,Etah,27.635,78.762,8.61,31.73,61.83,537.9
+government,Uttar Pradesh/Etawah,pearl_millet,1.0,pearl,513,Uttar Pradesh,Etawah,26.79,79.081,8.16,31.56,63.94,593.1
+government,Uttar Pradesh/Farrukhabad,pearl_millet,0.984,pearl,515,Uttar Pradesh,Farrukhabad,27.436,79.451,7.78,31.34,64.97,659.3
+government,Uttar Pradesh/Fatehpur,pearl_millet,0.997,pearl,516,Uttar Pradesh,Fatehpur,25.878,80.798,7.29,31.12,68.35,721.7
+government,Uttar Pradesh/Firozabad,pearl_millet,1.0,pearl,517,Uttar Pradesh,Firozabad,27.206,78.457,8.5,31.84,61.83,529.6
+government,Uttar Pradesh/Ghazipur,pearl_millet,0.999,pearl,520,Uttar Pradesh,Ghazipur,25.625,83.548,7.27,30.86,71.12,762.0
+government,Uttar Pradesh/Hardoi,pearl_millet,0.998,pearl,524,Uttar Pradesh,Hardoi,27.334,80.152,7.45,31.14,66.81,732.9
+government,Uttar Pradesh/Hathras,pearl_millet,1.0,pearl,525,Uttar Pradesh,Hathras,27.576,78.144,8.51,31.83,60.94,535.3
+government,Uttar Pradesh/Jalaun,pearl_millet,1.0,pearl,526,Uttar Pradesh,Jalaun,26.096,79.38,7.71,31.38,65.65,631.0
+government,Uttar Pradesh/Jaunpur,pearl_millet,0.999,pearl,527,Uttar Pradesh,Jaunpur,25.749,82.567,7.39,30.98,70.31,718.7
+government,Uttar Pradesh/Kannauj,pearl_millet,0.998,pearl,530,Uttar Pradesh,Kannauj,27.018,79.678,7.68,31.56,63.94,593.1
+government,Uttar Pradesh/Kanpur Dehat,pearl_millet,1.0,pearl,531,Uttar Pradesh,Kanpur Dehat,26.428,79.954,7.46,31.41,65.63,634.5
+government,Uttar Pradesh/Kanpur,pearl_millet,0.999,pearl,532,Uttar Pradesh,Kanpur,26.38,80.321,7.34,31.16,67.51,727.8
+government,Uttar Pradesh/Kaushambi,pearl_millet,0.999,pearl,533,Uttar Pradesh,Kaushambi,25.492,81.459,7.2,31.06,68.97,742.6
+government,Uttar Pradesh/Lakhimpur Kheri,pearl_millet,0.628,pearl,535,Uttar Pradesh,Lakhimpur Kheri,28.128,80.657,6.89,30.38,70.21,1025.2
+government,Uttar Pradesh/Lakhimpur Kheri,barnyard_millet,0.372,pearl,535,Uttar Pradesh,Lakhimpur Kheri,28.128,80.657,6.89,30.38,70.21,1025.2
+government,Uttar Pradesh/Lalitpur,kodo_millet,0.982,small,536,Uttar Pradesh,Lalitpur,24.658,78.555,7.38,28.79,73.44,929.1
+government,Uttar Pradesh/Lucknow,pearl_millet,0.958,pearl,537,Uttar Pradesh,Lucknow,26.847,80.897,7.18,31.02,68.11,788.9
+government,Uttar Pradesh/Mainpuri,pearl_millet,1.0,pearl,540,Uttar Pradesh,Mainpuri,27.186,79.044,8.43,31.84,61.83,529.6
+government,Uttar Pradesh/Mathura,pearl_millet,1.0,pearl,541,Uttar Pradesh,Mathura,27.601,77.621,8.06,32.14,58.6,498.4
+government,Uttar Pradesh/Mirzapur,pearl_millet,0.92,pearl,544,Uttar Pradesh,Mirzapur,24.988,82.611,7.29,30.43,70.97,737.8
+government,Uttar Pradesh/Moradabad,pearl_millet,1.0,pearl,545,Uttar Pradesh,Moradabad,28.761,78.702,7.23,30.89,65.36,760.9
+government,Uttar Pradesh/Pratapgarh,pearl_millet,0.998,pearl,548,Uttar Pradesh,Pratapgarh,25.876,81.822,7.26,30.93,69.77,754.3
+government,Uttar Pradesh/Rae Bareli,pearl_millet,0.989,pearl,549,Uttar Pradesh,Rae Bareli,26.233,81.222,7.26,30.95,69.22,778.2
+government,Uttar Pradesh/Rampur,pearl_millet,1.0,pearl,550,Uttar Pradesh,Rampur,28.802,79.094,7.0,29.74,69.21,1031.6
+government,Uttar Pradesh/Sant Ravi Das Nagar,pearl_millet,1.0,pearl,553,Uttar Pradesh,Sant Ravi Das Nagar,25.351,82.456,7.25,30.98,70.31,718.7
+government,Uttar Pradesh/Shahjahanpur,pearl_millet,1.0,pearl,554,Uttar Pradesh,Shahjahanpur,27.982,79.834,7.15,30.68,68.94,942.9
+government,Uttar Pradesh/Siddharth Nagar,barnyard_millet,0.946,small,556,Uttar Pradesh,Siddharth Nagar,27.233,82.86,7.01,30.45,72.57,1028.3
+government,Uttar Pradesh/Sitapur,pearl_millet,0.857,pearl,557,Uttar Pradesh,Sitapur,27.523,80.847,7.13,30.79,69.33,914.6
+government,Uttar Pradesh/Sitapur,barnyard_millet,0.143,pearl,557,Uttar Pradesh,Sitapur,27.523,80.847,7.13,30.79,69.33,914.6
+government,Uttar Pradesh/Sonbhadra,kodo_millet,0.965,small,558,Uttar Pradesh,Sonbhadra,24.404,83.046,7.24,29.19,73.89,837.7
+government,Uttar Pradesh/Sultanpur,pearl_millet,0.597,pearl,559,Uttar Pradesh,Sultanpur,26.279,82.011,7.31,30.86,70.26,782.0
+government,Uttar Pradesh/Sultanpur,kodo_millet,0.393,pearl,559,Uttar Pradesh,Sultanpur,26.279,82.011,7.31,30.86,70.26,782.0
+government,Uttar Pradesh/Unnao,pearl_millet,0.993,pearl,560,Uttar Pradesh,Unnao,26.614,80.55,7.41,31.16,67.51,727.8
+government,Uttar Pradesh/Varanasi,pearl_millet,0.999,pearl,561,Uttar Pradesh,Varanasi,25.391,82.909,7.26,30.99,70.26,704.2
+government,Uttaranchal/Bageshwar,finger_millet,0.898,finger,563,Uttaranchal,Bageshwar,29.997,79.846,5.98,17.9,77.79,714.7
+government,Uttaranchal/Bageshwar,little_millet,0.102,finger,563,Uttaranchal,Bageshwar,29.997,79.846,5.98,17.9,77.79,714.7
+government,Uttaranchal/Chamoli,finger_millet,0.763,finger,564,Uttaranchal,Chamoli,30.499,79.558,6.11,12.34,78.37,707.4
+government,Uttaranchal/Chamoli,little_millet,0.237,finger,564,Uttaranchal,Chamoli,30.499,79.558,6.11,12.34,78.37,707.4
+government,Uttaranchal/Dehra Dun,finger_millet,0.691,finger,566,Uttaranchal,Dehra Dun,30.469,77.96,6.02,28.5,69.14,1080.9
+government,Uttaranchal/Dehra Dun,little_millet,0.309,finger,566,Uttaranchal,Dehra Dun,30.469,77.96,6.02,28.5,69.14,1080.9
+government,Uttaranchal/Rudra Prayag,finger_millet,0.792,finger,571,Uttaranchal,Rudra Prayag,30.595,79.098,5.93,12.98,80.4,734.9
+government,Uttaranchal/Rudra Prayag,little_millet,0.208,finger,571,Uttaranchal,Rudra Prayag,30.595,79.098,5.93,12.98,80.4,734.9
+government,Uttaranchal/Tehri Garhwal,finger_millet,0.569,finger,572,Uttaranchal,Tehri Garhwal,30.443,78.57,5.93,21.04,75.81,1062.0
+government,Uttaranchal/Tehri Garhwal,little_millet,0.431,finger,572,Uttaranchal,Tehri Garhwal,30.443,78.57,5.93,21.04,75.81,1062.0
+government,Uttaranchal/Uttarkashi,finger_millet,0.676,finger,574,Uttaranchal,Uttarkashi,30.978,78.589,6.14,12.37,78.58,780.1
+government,Uttaranchal/Uttarkashi,little_millet,0.324,finger,574,Uttaranchal,Uttarkashi,30.978,78.589,6.14,12.37,78.58,780.1
+government,West Bengal/Jalpaiguri,finger_millet,0.673,finger,583,West Bengal,Jalpaiguri,26.663,89.081,5.48,28.11,85.19,1552.4
+government,West Bengal/Jalpaiguri,kodo_millet,0.327,finger,583,West Bengal,Jalpaiguri,26.663,89.081,5.48,28.11,85.19,1552.4
+government,West Bengal/Maldah,little_millet,1.0,small,586,West Bengal,Maldah,25.136,88.088,6.61,29.28,82.6,947.1
+government,West Bengal/Puruliya,finger_millet,0.205,small,590,West Bengal,Puruliya,23.275,86.413,6.36,28.42,82.33,1118.9
+government,West Bengal/Puruliya,little_millet,0.705,small,590,West Bengal,Puruliya,23.275,86.413,6.36,28.42,82.33,1118.9
