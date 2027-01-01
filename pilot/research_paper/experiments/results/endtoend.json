@@ -1,0 +1,238 @@
+{
+ "samples": 2254,
+ "place": {
+  "state": "Maharashtra",
+  "district": "Latur",
+  "Temperature": 26.29,
+  "Humidity": 74.68,
+  "Rainfall": 621.8
+ },
+ "recorded": [
+  [
+   "pearl_millet",
+   0.943
+  ]
+ ],
+ "crop": {
+  "Pearl Millet": 0.9991,
+  "Little Millet": 0.0004,
+  "Finger Millet": 0.0004
+ },
+ "second": {
+  "foxtail_millet": 0.9929,
+  "little_millet": 0.004,
+  "kodo_millet": 0.0027,
+  "finger_millet": 0.0004
+ },
+ "product": {
+  "28-28": 0.8119,
+  "DAP": 0.1224,
+  "17-17-17": 0.059,
+  "14-35-14": 0.0067
+ },
+ "levels": {
+  "N": {
+   "Medium": 0.5949,
+   "Low": 0.2564,
+   "High": 0.1486
+  },
+  "P": {
+   "Low": 0.8469,
+   "Medium": 0.1482,
+   "High": 0.0049
+  },
+  "K": {
+   "High": 0.4747,
+   "Medium": 0.4601,
+   "Low": 0.0652
+  }
+ },
+ "usual": {
+  "N": 59.98669032830524,
+  "P2O5": 30.0,
+  "K2O": 0.011091393078970719
+ },
+ "need": {
+  "N": 61.60159716060337,
+  "P2O5": 36.316548358473824,
+  "K2O": 1.3154392191659272
+ },
+ "need_same_as_usual": 0.08385093167701864,
+ "level_combinations": 25,
+ "by_level": [
+  {
+   "crop": "Pearl Millet",
+   "level_N": "Medium",
+   "level_P": "Low",
+   "level_K": "High",
+   "product": "28-28",
+   "n": 533,
+   "kg": 54,
+   "cost": 1960,
+   "need_N": 60.0,
+   "need_P": 37.5,
+   "need_K": 0.0
+  },
+  {
+   "crop": "Pearl Millet",
+   "level_N": "Medium",
+   "level_P": "Low",
+   "level_K": "Medium",
+   "product": "28-28",
+   "n": 521,
+   "kg": 54,
+   "cost": 1960,
+   "need_N": 60.0,
+   "need_P": 37.5,
+   "need_K": 0.0
+  },
+  {
+   "crop": "Pearl Millet",
+   "level_N": "Low",
+   "level_P": "Low",
+   "level_K": "Medium",
+   "product": "28-28",
+   "n": 264,
+   "kg": 54,
+   "cost": 2040,
+   "need_N": 75.0,
+   "need_P": 37.5,
+   "need_K": 0.0
+  },
+  {
+   "crop": "Pearl Millet",
+   "level_N": "Low",
+   "level_P": "Low",
+   "level_K": "High",
+   "product": "28-28",
+   "n": 184,
+   "kg": 54,
+   "cost": 2040,
+   "need_N": 75.0,
+   "need_P": 37.5,
+   "need_K": 0.0
+  },
+  {
+   "crop": "Pearl Millet",
+   "level_N": "High",
+   "level_P": "Low",
+   "level_K": "High",
+   "product": "DAP",
+   "n": 151,
+   "kg": 33,
+   "cost": 1050,
+   "need_N": 45.0,
+   "need_P": 37.5,
+   "need_K": 0.0
+  },
+  {
+   "crop": "Pearl Millet",
+   "level_N": "High",
+   "level_P": "Low",
+   "level_K": "Medium",
+   "product": "DAP",
+   "n": 125,
+   "kg": 33,
+   "cost": 1050,
+   "need_N": 45.0,
+   "need_P": 37.5,
+   "need_K": 0.0
+  },
+  {
+   "crop": "Pearl Millet",
+   "level_N": "Medium",
+   "level_P": "Medium",
+   "level_K": "High",
+   "product": "28-28",
+   "n": 111,
+   "kg": 43,
+   "cost": 1630,
+   "need_N": 60.0,
+   "need_P": 30.0,
+   "need_K": 0.0
+  },
+  {
+   "crop": "Pearl Millet",
+   "level_N": "Medium",
+   "level_P": "Low",
+   "level_K": "Low",
+   "product": "17-17-17",
+   "n": 85,
+   "kg": 89,
+   "cost": 2710,
+   "need_N": 60.0,
+   "need_P": 37.5,
+   "need_K": 20.0
+  },
+  {
+   "crop": "Pearl Millet",
+   "level_N": "Medium",
+   "level_P": "Medium",
+   "level_K": "Medium",
+   "product": "28-28",
+   "n": 78,
+   "kg": 43,
+   "cost": 1630,
+   "need_N": 60.0,
+   "need_P": 30.0,
+   "need_K": 0.0
+  },
+  {
+   "crop": "Pearl Millet",
+   "level_N": "Low",
+   "level_P": "Medium",
+   "level_K": "High",
+   "product": "28-28",
+   "n": 58,
+   "kg": 43,
+   "cost": 1700,
+   "need_N": 75.0,
+   "need_P": 30.0,
+   "need_K": 0.0
+  },
+  {
+   "crop": "Pearl Millet",
+   "level_N": "Low",
+   "level_P": "Low",
+   "level_K": "Low",
+   "product": "17-17-17",
+   "n": 31,
+   "kg": 89,
+   "cost": 2790,
+   "need_N": 75.0,
+   "need_P": 37.5,
+   "need_K": 20.0
+  },
+  {
+   "crop": "Pearl Millet",
+   "level_N": "Low",
+   "level_P": "Medium",
+   "level_K": "Medium",
+   "product": "28-28",
+   "n": 30,
+   "kg": 43,
+   "cost": 1700,
+   "need_N": 75.0,
+   "need_P": 30.0,
+   "need_K": 0.0
+  }
+ ],
+ "cost_per_acre": {
+  "median": 1960.0,
+  "min": 1050.0,
+  "max": 2790.0
+ },
+ "with_top_up": 1.0,
+ "speed": {
+  "crop": {
+   "median_ms": 0.1309000072069466,
+   "p95_ms": 0.18659999477677047,
+   "size_kb": 4819.208984375
+  },
+  "fertilizer": {
+   "median_ms": 0.027699978090822697,
+   "p95_ms": 0.05299999611452222,
+   "size_kb": 2.23046875
+  }
+ }
+}

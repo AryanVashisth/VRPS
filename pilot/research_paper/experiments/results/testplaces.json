@@ -1,0 +1,73 @@
+{
+ "doses_by_recorded_crop": {
+  "barnyard_millet": [
+   [
+    40,
+    20,
+    20
+   ]
+  ],
+  "finger_millet": [
+   [
+    40,
+    20,
+    20
+   ]
+  ],
+  "foxtail_millet": [
+   [
+    40,
+    20,
+    20
+   ]
+  ],
+  "kodo_millet": [
+   [
+    40,
+    20,
+    20
+   ]
+  ],
+  "little_millet": [
+   [
+    40,
+    20,
+    20
+   ]
+  ],
+  "pearl_millet": [
+   [
+    40,
+    20,
+    20
+   ]
+  ],
+  "proso_millet": [
+   [
+    25,
+    15,
+    10
+   ]
+  ]
+ },
+ "with_dose": {
+  "grown": 91,
+  "named": 80,
+  "first": 27,
+  "top3": 61
+ },
+ "without_dose": {
+  "grown": 95,
+  "named": 88,
+  "first": 27,
+  "top3": 60
+ },
+ "qda_without_dose": {
+  "grown": 51,
+  "named": 35,
+  "first": 17,
+  "top3": 43
+ },
+ "fit_seconds": 0.22770579997450113,
+ "qda_fit_seconds": 0.024214600009145215
+}
